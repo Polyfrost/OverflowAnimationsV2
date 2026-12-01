@@ -99,7 +99,7 @@ open class EntryBundle(protected val category: Category, private val name: Strin
                 "oldCraftingSlotsPosition", "fixSneakingFeetPosition", "oldSkyRenderingCheck", "smoothParticles",
                 "fixMirrorArmSwing", "fixOffHandUsingPose",
                 "fixCastLineCheck", "fixCastLineSwing", "fixFireballClientsideVisual", "fixTextStrikethroughStyle",
-                "fixHighAttackSpeedIndicator", "upMinPixelTransparencyLimit", "fixDoubleUsageVisual", "blueVoidSky",
+                "fixHighAttackSpeedIndicator", "upMinPixelTransparencyLimit", "fixDoubleUsageVisual", "fixArmorSwapEmptyHand", "blueVoidSky",
                 "cloudHeight", "playerVoidBox", "oldY0Height", "oldWaterOverlayOpacity", "oldWaterColorFog",
                 "oldWaterColorEffects", "oldCloudRendering", "legacyLightmap", "legacyFogDarkness",
                 "restoreParticleBlending", "disableInventoryEntityScissor",
