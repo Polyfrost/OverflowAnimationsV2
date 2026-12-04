@@ -116,6 +116,7 @@ public final class ItemsConfigCategory extends Category {
     public float reequipSpeed = 0.4F;
     public boolean smartSwingScaling = false;
     public boolean disableDropSwingInContainers = false;
+    public boolean legacyDropHandling = false;
     public boolean resetMiningOnUse = false;
     public boolean blockHitWhileMining = true;
     public boolean disableAdventureSwing = false;
@@ -208,6 +209,7 @@ public final class ItemsConfigCategory extends Category {
                 .booleanEntry("disableSwingOnEntityInteract")
                 .enumEntry("dropSwing", DropSwingSetting.class)
                 .booleanEntry("disableDropSwingInContainers")
+                .booleanEntry("legacyDropHandling")
                 .enumEntry("swapSwingAnimation", SwapSwingAnimationSetting.class)
                 .booleanEntry("disableHandSway")
                 .booleanEntry("resetMiningOnUse")
