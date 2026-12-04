@@ -89,6 +89,7 @@ public final class ItemsConfigCategory extends Category {
     public boolean fakeMissPenaltyParticles = false;
     public boolean disableSwingTranslate = false;
     public boolean disableSwingPivot = false;
+    public boolean disableSwingRotation = false;
     public boolean legacySwingAnimation = false;
     public SwapSwingAnimationSetting swapSwingAnimation = SwapSwingAnimationSetting.V26_2;
     // Item Modifications
@@ -246,7 +247,8 @@ public final class ItemsConfigCategory extends Category {
                 .booleanEntry("ignoreHasteSpeed")
                 .booleanEntry("ignoreMiningFatigueSpeed")
                 .booleanEntry("disableSwingTranslate")
-                .booleanEntry("disableSwingPivot");
+                .booleanEntry("disableSwingPivot")
+                .booleanEntry("disableSwingRotation");
 
         bundle.group("drops2d")
                 .booleanEntry("itemDropsFaceCamera")

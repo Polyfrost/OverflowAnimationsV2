@@ -242,7 +242,9 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
     //?}
 
     //? if >=26.3 {
-        original.call(poseStack, arm, attackValue);
+        if (!(OverflowAnimations.isEnabled() && items.disableSwingRotation)) {
+            original.call(poseStack, arm, attackValue);
+        }
         if (shouldApply) {
             poseStack.translate(items.itemOffsetX * -overflowanimations$TRANSLATE_OFFSET_MULTIPLIER, items.itemOffsetY * -overflowanimations$TRANSLATE_OFFSET_MULTIPLIER, items.itemOffsetZ * -overflowanimations$TRANSLATE_OFFSET_MULTIPLIER);
         }

@@ -107,6 +107,15 @@ public abstract class MixinItemInHandRenderer_Swing {
         original.call(x * scaleX, y * scaleY, z * scaleZ);
     }
 
+    @WrapWithCondition(method = "applyFirstPersonTransform", at = {
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1),
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 2),
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3)
+    })
+    private boolean overflowanimations$disableSwingRotation(final float angle, final float x, final float y, final float z) {
+        return !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().disableSwingRotation);
+    }
+
     @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1))
     private void overflowanimations$preSwingPivot(final float equipProgress, final float swingProgress, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
