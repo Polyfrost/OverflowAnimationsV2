@@ -68,11 +68,7 @@ class OverflowAnimationsCommand : Command<FabricClientCommandSource> {
                 command.then(subCommand("birthday", BirthdaySubCommand.UNIT))
             }
 
-            //? if <1.21.9 {
-            /*val uuid = Minecraft.getInstance().gameProfile.id
-            *///?} else {
             val uuid = Minecraft.getInstance().gameProfile.id()
-            //?}
             if (uuid in UUIDS) {
                 command.then(subCommand("debug", DebugSubCommand.UNIT))
             }

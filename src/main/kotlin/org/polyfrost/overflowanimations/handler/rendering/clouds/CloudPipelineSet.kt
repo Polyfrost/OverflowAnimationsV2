@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.clouds
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if 26.2 {
 /*import com.mojang.blaze3d.GpuFormat
 *///?}
@@ -107,4 +105,3 @@ data class CloudPipelineSet(
     else
         flatPipeline
 }
-//?}

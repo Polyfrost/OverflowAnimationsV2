@@ -32,27 +32,6 @@ deps.celeritas = "2.5.0-pre.1"
 deps.fabric_language_kotlin = "1.14.1+kotlin.2.4.20"
 deps.overflowparticles = "GPN2xTSL" # Modrinth version id, v1.2.1
 
-["1.21.4"]
-mod.mc_compat = "1.21.4"
-mod.mc_releases = ["1.21.4"]
-deps.fabric_api = "0.119.4+1.21.4"
-deps.fabric_language_kotlin = "1.14.1+kotlin.2.4.20"
-deps.overflowparticles = "yaucPcIn" # Modrinth version id, v1.2.1
-
-["1.21.8"]
-mod.mc_compat = ">=1.21.6 <=1.21.8"
-mod.mc_releases = ["1.21.6", "1.21.7", "1.21.8"]
-deps.fabric_api = "0.136.1+1.21.8"
-deps.fabric_language_kotlin = "1.14.1+kotlin.2.4.20"
-deps.overflowparticles = "FFq7i7Bl" # Modrinth version id, v1.2.1
-
-["1.21.10"]
-mod.mc_compat = ">=1.21.9 <=1.21.10"
-mod.mc_releases = ["1.21.9", "1.21.10"]
-deps.fabric_api = "0.138.4+1.21.10"
-deps.fabric_language_kotlin = "1.14.1+kotlin.2.4.20"
-deps.overflowparticles = "FBNugMRL" # Modrinth version id, v1.2.1
-
 ["1.21.11"]
 mod.mc_compat = "1.21.11"
 mod.mc_releases = ["1.21.11"]

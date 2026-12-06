@@ -31,11 +31,7 @@ import com.llamalad7.mixinextras.expression.Expression;
 *///?}
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-//? if <1.21.11 {
-/*import net.minecraft.client.renderer.RenderStateShard;
-*///?} else {
 import net.minecraft.client.renderer.rendertype.TextureTransform;
-//?}
 //? if >=26.1 {
 import org.objectweb.asm.Opcodes;
 //?}
@@ -46,11 +42,7 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.ItemGlintSetting;
 
-//? if <1.21.11 {
-/*@Mixin(RenderStateShard.class)
-*///?} else {
 @Mixin(TextureTransform.class)
-//?}
 public abstract class MixinTextureTransform_GlintSpeeds {
     //? if <26.1 {
     /*@Definition(id = "Double", type = Double.class)

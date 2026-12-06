@@ -58,11 +58,7 @@ public abstract class MixinGameRenderer_TickDarkness {
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;tick()V", shift = At.Shift.AFTER))
     private void overflowanimations$tickFogDarkness(final CallbackInfo ci) {
-        //? if <1.21.11 {
-        /*final Entity entity = this.mainCamera.getEntity();
-        *///?} else {
         final Entity entity = this.mainCamera.entity();
-        //?}
         if (entity != null) {
             //? if <26.1 {
             /*LegacyFogDarkness.tick(entity, this.minecraft.options.renderDistance().get());

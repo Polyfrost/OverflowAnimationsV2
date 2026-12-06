@@ -27,8 +27,6 @@ package org.polyfrost.overflowanimations.mixins.v1.general.camera.view_bobbing;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-//? if <1.21.5
-//import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -114,25 +112,7 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
         }
     }
 
-    //? if <1.21.9 {
-    /*@WrapOperation(method = "bobView", at = @At(value = "FIELD", target = "Lnet/minecraft/client/player/AbstractClientPlayer;walkDist:F", opcode = Opcodes.GETFIELD))
-    private float overflowanimations$viewBobbing$changeDistance(final AbstractClientPlayer instance, final Operation<Float> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakBobbing == SneakBobbingSetting.V1_21_1) {
-            return instance.overflowanimations$getHorizontalSpeed();
-        } else {
-            return original.call(instance);
-        }
-    }
-
-    @WrapOperation(method = "bobView", at = @At(value = "FIELD", target = "Lnet/minecraft/client/player/AbstractClientPlayer;walkDistO:F", opcode = Opcodes.GETFIELD))
-    private float overflowanimations$viewBobbing$changePreviousDistance(final AbstractClientPlayer instance, final Operation<Float> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakBobbing == SneakBobbingSetting.V1_21_1) {
-            return instance.overflowanimations$getPreviousHorizontalSpeed();
-        } else {
-            return original.call(instance);
-        }
-    }
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@WrapOperation(method = "bobView", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/ClientAvatarState;getBackwardsInterpolatedWalkDistance(F)F"))
     private float overflowanimations$viewBobbing$changeDistance(final ClientAvatarState instance, final float tickDelta, final Operation<Float> original) {
         final Entity bobbingStorage = this.minecraft.getCameraEntity();
@@ -159,22 +139,13 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     //?}
 
     // TODO/MOVE
-    //? if <1.21.5 {
-    /*@Inject(method = "render", at = @At("HEAD"))
-    private void overflowanimations$forceMaxGlintStrength(final CallbackInfo ci) {
-        final boolean maxGlint = OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties;
-        RenderSystem.setShaderGlintAlpha(maxGlint ? 1.0 : this.minecraft.options.glintStrength().get());
-    }
-    *///?} elif <1.21.11 {
-    /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJLnet/minecraft/client/DeltaTracker;I)V"), index = 2)
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJLnet/minecraft/client/DeltaTracker;ILnet/minecraft/client/Camera;Z)V"), index = 2)
     *///?} elif >=26.1 <26.3 {
     /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJLnet/minecraft/client/DeltaTracker;ILnet/minecraft/world/phys/Vec3;Z)V"), index = 2)
     *///?} else {
     @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJFILnet/minecraft/world/phys/Vec3;Z)V"), index = 2)
     //?}
-    //? if >=1.21.5 {
     private double overflowanimations$forceMaxGlintStrength(final double original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties) {
             // 100% glint strength
@@ -183,5 +154,4 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
             return original;
         }
     }
-    //?}
 }

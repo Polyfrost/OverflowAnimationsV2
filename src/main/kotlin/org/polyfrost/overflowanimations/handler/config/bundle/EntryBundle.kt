@@ -111,15 +111,6 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             *///?} else {
             addAll(LEGACY_ONLY_OPTIONS)
             //?}
-            // Built on the 1.21.5 GPU API and the 1.21.6 rendering/fog/GUI rewrites
-            //? if >1.8.9 <1.21.6 {
-            /*addAll(listOf(
-                "panoramaRendering", "oldCloudRendering", "legacyLightmap", "legacyDiffuseLighting", "planarSkyFog",
-                "voidFog", "oldY0Height", "legacyFogDarkness", "oldWaterColorFog", "blueVoidSky", "playerVoidBox",
-                "fastGrass", "disableRandomBlockRotations", "disableInventoryEntityScissor", "thinFishingRodLineThickness",
-                "glintAffectsArmorTint"
-            ))
-            *///?}
             //? if <1.21.9 {
             /*add("fixTextStrikethroughStyle") // Fixes a bug in the 1.21.9 glyph pipeline
             *///?}

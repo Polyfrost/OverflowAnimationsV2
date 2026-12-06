@@ -25,51 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.glint;
 
-//? if <1.21.9 {
-/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorGlint;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-
-import java.util.List;
-
-@Mixin(EquipmentLayerRenderer.class)
-public abstract class MixinEquipmentLayerRenderer_ArmorGlint {
-    @Unique
-    private static final String RENDER_LAYERS_TARGET = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/resources/Identifier;)V";
-
-    @Unique
-    private List<RenderType> overflowanimations$glint = List.of();
-
-    @ModifyExpressionValue(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;hasFoil()Z"))
-    private boolean overflowanimations$replaceGlint(final boolean original) {
-        this.overflowanimations$glint = original ? ArmorGlint.layers() : List.of();
-        return original && this.overflowanimations$glint.isEmpty();
-    }
-
-    @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/Model;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V"))
-    private void overflowanimations$renderGlint(final Model model, final PoseStack poseStack, final VertexConsumer buffer, final int light, final int overlay, final int color, final Operation<Void> original, @Local(argsOnly = true) final MultiBufferSource bufferSource) {
-        original.call(model, poseStack, buffer, light, overlay, color);
-        final int glintOverlay = ArmorGlint.tintsWithArmor() ? overlay : OverlayTexture.NO_OVERLAY;
-        for (final RenderType renderType : this.overflowanimations$glint) {
-            original.call(model, poseStack, bufferSource.getBuffer(renderType), light, glintOverlay, color);
-        }
-
-        this.overflowanimations$glint = List.of();
-    }
-}
-*///?} else {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -136,4 +91,3 @@ public abstract class MixinEquipmentLayerRenderer_ArmorGlint {
     }
     //?}
 }
-//?}

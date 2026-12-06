@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.fog;
 
-// Targets the fog environments added in 1.21.6
-//? if >=1.21.6 {
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Camera;
@@ -60,11 +58,7 @@ public abstract class MixinWaterFogEnvironment_OldWaterColor {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterColorFog) {
             float value = 0.0F;
-            //? if <1.21.11 {
-            /*if (camera.getEntity() instanceof LivingEntity livingEntity) {
-            *///?} else {
             if (camera.entity() instanceof LivingEntity livingEntity) {
-            //?}
                 value = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(Enchantments.RESPIRATION), livingEntity) * 0.2F;
                 if (livingEntity.hasEffect(MobEffects.WATER_BREATHING)) {
                     value *= 0.9F;
@@ -81,4 +75,3 @@ public abstract class MixinWaterFogEnvironment_OldWaterColor {
         }
     }
 }
-//?}

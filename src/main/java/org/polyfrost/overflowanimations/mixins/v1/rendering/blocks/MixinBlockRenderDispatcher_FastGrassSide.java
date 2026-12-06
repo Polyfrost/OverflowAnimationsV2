@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.blocks;
 
-// Extra block state models were added in 1.21.5
-//? if >=1.21.5 {
 //? if <26.1 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -64,4 +62,3 @@ public abstract class MixinBlockRenderDispatcher_FastGrassSide {
     }
 }
 *///?}
-//?}

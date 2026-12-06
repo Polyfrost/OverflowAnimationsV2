@@ -29,10 +29,7 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-//? if <1.21.6 {
-/*import net.minecraft.client.renderer.rendertype.RenderType;
-import java.util.function.Function;
-*///?} elif 26.3 {
+//? if 26.3 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //?} else {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -74,10 +71,7 @@ public abstract class MixinHud_CrosshairAndHearts {
         }
     }
 
-    //? if <1.21.6 {
-    /*@WrapWithCondition(method = "renderCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Ljava/util/function/Function;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 2))
-    private boolean overflowanimations$fixHighAttackSpeedIndicator(final GuiGraphics instance, final Function<Identifier, RenderType> renderType, final Identifier location, final int x, final int y, final int width, final int height, @Local(ordinal = 0) final float attackStrengthScale) {
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@WrapWithCondition(method = "renderCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 2))
     private boolean overflowanimations$fixHighAttackSpeedIndicator(final GuiGraphics instance, final RenderPipeline renderPipeline, final Identifier location, final int x, final int y, final int width, final int height, @Local(ordinal = 0) final float attackStrengthScale) {
     *///?} else {

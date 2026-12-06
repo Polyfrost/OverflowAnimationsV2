@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.lighting;
 
-// Needs the 1.21.5 GPU API / 1.21.6 rendering changes; compiled out on older versions
-//? if >=1.21.6 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.Lighting;
@@ -115,4 +113,3 @@ public abstract class MixinLighting_LegacyDiffuseLighting {
         }
     }
 }
-//?}

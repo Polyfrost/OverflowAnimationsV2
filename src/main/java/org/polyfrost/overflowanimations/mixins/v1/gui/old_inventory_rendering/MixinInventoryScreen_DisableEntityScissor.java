@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.old_inventory_rendering;
 
-// Targets GUI render states added in 1.21.6
-//? if >=1.21.6 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if <26.1 {
@@ -57,9 +55,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 @Mixin(InventoryScreen.class)
 public abstract class MixinInventoryScreen_DisableEntityScissor {
-    //? if <1.21.11 {
-    /*@WrapOperation(method = "renderEntityInInventory", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;submitEntityRenderState(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FLorg/joml/Vector3f;Lorg/joml/Quaternionf;Lorg/joml/Quaternionf;IIII)V"))
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@WrapOperation(method = "renderEntityInInventoryFollowsMouse", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;submitEntityRenderState(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FLorg/joml/Vector3f;Lorg/joml/Quaternionf;Lorg/joml/Quaternionf;IIII)V"))
     *///?}
     //? if <26.1 {
@@ -84,4 +80,3 @@ public abstract class MixinInventoryScreen_DisableEntityScissor {
         }
     }
 }
-//?}
