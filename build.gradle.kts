@@ -75,7 +75,7 @@ repositories {
     strictMaven("https://maven.taumc.org/releases", "TauMC", "dev.rdh", "org.embeddedt.celeritas")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     strictMaven("https://maven.bawnorton.com/releases", "Bawnorton", "com.github.bawnorton.mixinsquared")
-    strictMaven("https://maven.pkg.jetbrains.space/public/p/compose/dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
+    strictMaven("https://redirector.kotlinlang.org/maven/compose-dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
 }
 
 dependencies {
