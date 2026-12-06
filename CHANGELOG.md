@@ -1,2 +1,2 @@
-## 5.1.13
-- block-hit while mining now works with fists
+## Unreleased changes
+- Updated to OneConfig 1.11.0
