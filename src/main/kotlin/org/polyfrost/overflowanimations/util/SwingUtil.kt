@@ -70,9 +70,7 @@ fun Player.fakeHandSwing(hand: InteractionHand) {
         this.swingTime = -1
         this.swinging = true
         this.swingingArm = hand
-        //? if >=1.21.11 {
         (this as SwingLockExt).`overflowanimations$lockSwing`(hand)
-        //?}
     }
 }
 
@@ -85,11 +83,7 @@ fun LocalPlayer.sendSwingPacket(hand: InteractionHand) {
     if (this.isNotSwinging() && level is ServerLevel) {
         val swingHand =
             if (hand == InteractionHand.MAIN_HAND) ClientboundAnimatePacket.SWING_MAIN_HAND else ClientboundAnimatePacket.SWING_OFF_HAND
-        //? if <1.21.9 {
-        /*level.chunkSource.broadcast(this, ClientboundAnimatePacket(this, swingHand))
-        *///?} else {
         level.chunkSource.sendToTrackingPlayers(this, ClientboundAnimatePacket(this, swingHand))
-        //?}
     }
 
     this.connection.send(ServerboundSwingPacket(hand))
@@ -138,9 +132,7 @@ fun LivingEntity.getItemSwingSpeed(animation: SwingAnimation, fallback: Int): In
 //?}
     val items = OverflowAnimationsConfig.instance().items
     if (OverflowAnimations.isEnabled() && items.customSwingSpeed) {
-        //? if <1.21.11 {
-        /*val swingDuration = 6 // Items have no swing animation component yet
-        *///?} elif <26.3 {
+        //? if <26.3 {
         /*val swingingHand = if (this.swingingArm != null) this.swingingArm!! else InteractionHand.MAIN_HAND
         val stack = this.getItemInHand(swingingHand)
         val swingDuration = (this as SwingLockExt).`overflowanimations$swingAnimation`(stack.swingAnimation).duration()

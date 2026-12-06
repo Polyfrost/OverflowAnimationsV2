@@ -25,28 +25,11 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.pipeline
 
-//? if <1.21.6 {
-/*import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.blaze3d.vertex.DefaultVertexFormat
-import com.mojang.blaze3d.vertex.VertexFormat
-import net.minecraft.client.renderer.RenderStateShard
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.util.TriState
-*///?} elif <1.21.11 {
-/*import com.mojang.blaze3d.systems.RenderSystem
-import net.minecraft.client.renderer.RenderStateShard
-import net.minecraft.client.renderer.RenderType
-*///?} else {
 import net.minecraft.client.renderer.rendertype.LayeringTransform
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.client.renderer.rendertype.TextureTransform
-//?}
-//? if <1.21.11 {
-/*import net.minecraft.Util
-*///?} else {
 import net.minecraft.util.Util
-//?}
 //? if <26.1 {
 /*import net.minecraft.client.renderer.entity.ItemRenderer
 *///?} else {
@@ -93,46 +76,6 @@ object ArmorGlint {
         return Matrix4f().translation((-sin(angle) * scroll % 1.0).toFloat(), (cos(angle) * scroll % 1.0).toFloat(), 0.0F).scale(1.0F / 3.0F).rotateZ(angle.toFloat())
     }
 
-    //? if <1.21.6 {
-    /*private fun renderType(name: String, texture: Identifier, matrix: () -> Matrix4f): RenderType {
-        var strength = 1.0F
-        return RenderType.create(
-            "overflowanimations_armor_glint_$name",
-            DefaultVertexFormat.POSITION_TEX,
-            VertexFormat.Mode.QUADS,
-            1536,
-            RenderType.CompositeState.builder()
-                .setShaderState(RenderStateShard.RENDERTYPE_ARMOR_ENTITY_GLINT_SHADER)
-                .setTextureState(RenderStateShard.TextureStateShard(texture, TriState.DEFAULT, false))
-                .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                .setCullState(RenderStateShard.NO_CULL)
-                .setDepthTestState(RenderStateShard.EQUAL_DEPTH_TEST)
-                .setTransparencyState(RenderStateShard.GLINT_TRANSPARENCY)
-                .setTexturingState(RenderStateShard.TexturingStateShard("overflowanimations_armor_glint_$name", {
-                    strength = RenderSystem.getShaderGlintAlpha()
-                    RenderSystem.setShaderGlintAlpha(1.0F)
-                    RenderSystem.setTextureMatrix(matrix())
-                }, {
-                    RenderSystem.resetTextureMatrix()
-                    RenderSystem.setShaderGlintAlpha(strength)
-                }))
-                .setLayeringState(RenderStateShard.VIEW_OFFSET_Z_LAYERING)
-                .createCompositeState(false)
-        )
-    }
-    *///?} elif <1.21.11 {
-    /*private fun renderType(name: String, texture: Identifier, matrix: () -> Matrix4f): RenderType = RenderType.create(
-        "overflowanimations_armor_glint_$name",
-        1536,
-        OverflowAnimationsPipelines.FULL_STRENGTH_ARMOR_GLINT,
-        RenderType.CompositeState.builder()
-            .setTextureState(RenderStateShard.TextureStateShard(texture, false))
-            .setTexturingState(RenderStateShard.TexturingStateShard("overflowanimations_armor_glint_$name", { RenderSystem.setTextureMatrix(matrix()) }, RenderSystem::resetTextureMatrix))
-            .setLayeringState(RenderStateShard.VIEW_OFFSET_Z_LAYERING)
-            .setOverlayState(RenderStateShard.OVERLAY)
-            .createCompositeState(false)
-    )
-    *///?} else {
     private fun renderType(name: String, texture: Identifier, matrix: () -> Matrix4f): RenderType = RenderType.create(
         "overflowanimations_armor_glint_$name",
         RenderSetup.builder(OverflowAnimationsPipelines.FULL_STRENGTH_ARMOR_GLINT)
@@ -144,5 +87,4 @@ object ArmorGlint {
             .withForcedSolidModelPhase()
             .createRenderSetup()
     )
-    //?}
 }

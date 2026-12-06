@@ -104,7 +104,6 @@ object OverflowAnimations {
         }
         OverflowAnimationsConfig.load()
 
-        //? if >=1.21.9
         DebugScreenEntries.register(OverflowAnimationsDebugEntry.GROUP, OverflowAnimationsDebugEntry())
     }
     //?} else {

@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.GameRenderer
@@ -76,4 +74,3 @@ class LegacyLightmapExtractor {
         }
     }
 }
-//?}

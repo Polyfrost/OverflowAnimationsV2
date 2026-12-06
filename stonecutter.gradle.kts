@@ -30,13 +30,6 @@ stonecutter parameters {
             }
         }
 
-        // 1.21.5 renamed some mob effects and made the selected inventory slot private
-        string(current.parsed < "1.21.5" && current.parsed > "1.8.9") {
-            replace("MobEffects.MINING_FATIGUE", "MobEffects.DIG_SLOWDOWN")
-            replace("getInventory().getSelectedSlot()", "getInventory().selected")
-            replace("getInventory().getSelectedItem()", "getInventory().getSelected()")
-        }
-
         // Mojang mappings are the official names from 26.1 onwards
         string(current.parsed >= "26.1") {
             replace("accessWidener v2 named", "accessWidener v2 official")

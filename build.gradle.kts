@@ -283,14 +283,6 @@ tasks {
             // Copies of the modern vanilla glint for 1.8.9
             exclude("assets/$modid/textures/misc/enchanted_glint_item.png*", "assets/$modid/textures/misc/enchanted_glint_armor.png*")
         }
-
-        // The custom renderer is compiled out before 1.21.6, and older shader loaders choke on its includes
-        if (sc.current.parsed < "1.21.6" && !isOrnithe) exclude("assets/$modid/shaders/**")
-
-        // The player head special model was split out of "head" in 1.21.5
-        if (sc.current.parsed < "1.21.5") filesMatching("**/items/player_skull.json") {
-            filter { it.replace("\"type\": \"minecraft:player_head\"", "\"type\": \"minecraft:head\", \"kind\": \"player\"") }
-        }
     }
 
     jar {

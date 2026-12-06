@@ -43,10 +43,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 @Mixin(AbstractSelectionList.class)
 public abstract class MixinAbstractSelectionList<E extends AbstractSelectionList.Entry<E>> {
-    //? if <1.21.9 {
-    /*@Inject(method = "renderItem", at = @At("HEAD"))
-    private void overflowanimations$updateScroll(final GuiGraphics graphics, final int mouseX, final int mouseY, final float tickDelta, final int index, final int left, final int top, final int width, final int height, final CallbackInfo ci) {
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@Inject(method = "renderItem", at = @At("HEAD"))
     private void overflowanimations$updateScroll(final GuiGraphics graphics, final int mouseX, final int mouseY, final float tickDelta, final E entry, final CallbackInfo ci) {
     *///?} else {

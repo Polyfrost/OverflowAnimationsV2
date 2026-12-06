@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.debug;
 
-//? if >=1.21.9 {
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
@@ -44,4 +43,3 @@ public abstract class MixinDebugScreenEntryList_DebugCrosshairStyle {
         return enabled && !(location.equals(DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR) && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugCrosshairStyle == DebugCrosshairSetting.V1_7);
     }
 }
-//?}

@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.panorama
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 import com.mojang.blaze3d.systems.RenderSystem
 //? if <26.3 {
 /*import com.mojang.blaze3d.textures.FilterMode
@@ -56,11 +54,7 @@ class LegacyPanoramaBlitTexture(
     val width: Int,
     val height: Int
 ) : GuiElementRenderState {
-    //? if <1.21.9 {
-    /*override fun buildVertices(vertexConsumer: VertexConsumer, z: Float) {
-    *///?} else {
     override fun buildVertices(vertexConsumer: VertexConsumer) {
-    //?}
         val color = ARGB.white(1.0F)
         val aspect = if (this.width > this.height) 120.0F / this.width else 120.0F / this.height
         val sw = this.width * aspect / 256.0F
@@ -86,14 +80,9 @@ class LegacyPanoramaBlitTexture(
     override fun pipeline() = RenderPipelines.GUI_TEXTURED
 
     override fun textureSetup() =
-        //? if <1.21.11 {
-        /*TextureSetup.singleTexture(this.textureView)
-        *///?} else {
         TextureSetup.singleTexture(this.textureView, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
-        //?}
 
     override fun scissorArea() = null
 
     override fun bounds() = ScreenRectangle(0, 0, this.width, this.height)
 }
-//?}

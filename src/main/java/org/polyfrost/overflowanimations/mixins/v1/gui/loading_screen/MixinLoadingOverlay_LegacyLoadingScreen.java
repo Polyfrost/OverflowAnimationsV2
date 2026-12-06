@@ -28,10 +28,7 @@ package org.polyfrost.overflowanimations.mixins.v1.gui.loading_screen;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-//? if <1.21.6 {
-/*import net.minecraft.client.renderer.rendertype.RenderType;
-import java.util.function.Function;
-*///?} elif <26.3 {
+//? if <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 *///?}
 //? if <26.1 {
@@ -45,14 +42,11 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}
 import net.minecraft.client.gui.screens.LoadingOverlay;
-//? if >=1.21.6
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ReloadInstance;
 import net.minecraft.util.ARGB;
-//? if <1.21.9
-//import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -94,16 +88,6 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     }
 
     // TODO/NOTE: It still doesn't feel instant, as the debug hud renders before the title screen does meaning theres still some time inbetween
-    //? if <1.21.9 {
-    /*@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;fadeIn:Z", ordinal = 2))
-    private boolean overflowanimations$instantFadeOut(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen && this.reload.isDone()) {
-            return false; // Not fading in, so the fade out can start right away
-        } else {
-            return original;
-        }
-    }
-    *///?} else {
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;isReadyToFadeOut()Z"))
     private boolean overflowanimations$instantFadeOut(final LoadingOverlay instance, final Operation<Boolean> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen && this.reload.isDone()) {
@@ -112,7 +96,6 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
             return original.call(instance);
         }
     }
-    //?}
 
     //? if <26.1 {
     /*@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;replaceAlpha(II)I"))
@@ -150,7 +133,6 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     //? if >=26.1 {
     private void overflowanimations$changeLogo(final GuiGraphicsExtractor instance, final RenderPipeline renderPipeline, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final int color, final Operation<Void> original) {
     //?}
-    //? if >=1.21.6 {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
             final int size = 256;
             instance.blit(RenderPipelines.GUI_TEXTURED, overflowanimations$MOJANG_LOGO, (instance.guiWidth() - size) / 2, (instance.guiHeight() - size) / 2, 0, 0, size, size, size, size, size, size);
@@ -158,7 +140,6 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
             original.call(instance, renderPipeline, texture, x, y, u, v, width, height, srcWidth, srcHeight, textureWidth, textureHeight, color);
         }
     }
-    //?}
 
     //? if <1.21.6 {
     /*@WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Ljava/util/function/Function;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V", ordinal = 1))
