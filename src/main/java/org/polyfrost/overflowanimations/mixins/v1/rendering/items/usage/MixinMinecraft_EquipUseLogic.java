@@ -96,7 +96,9 @@ public abstract class MixinMinecraft_EquipUseLogic {
     @ModifyVariable(method = "startUseItem", at = @At("STORE"), name = "heldItem")
     //?}
     private ItemStack overflowanimations$fixCopyStackUseItem(final ItemStack heldItem) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion != EquipAnimationVersionSetting.VANILLA) {
+        if (OverflowAnimations.isEnabled()
+                && OverflowAnimationsConfig.instance().items.equipAnimationVersion != EquipAnimationVersionSetting.VANILLA
+                && OverflowAnimationsConfig.instance().fixes.useEquipAnimation.isLegacy()) {
             // Update the stack to match mutations to the stack in other classes
             return heldItem.copy();
         } else {
@@ -206,6 +208,7 @@ public abstract class MixinMinecraft_EquipUseLogic {
     //?}
         if (OverflowAnimations.isEnabled()
                 && OverflowAnimationsConfig.instance().items.equipAnimationVersion != EquipAnimationVersionSetting.VANILLA
+                && OverflowAnimationsConfig.instance().fixes.useEquipAnimation.isLegacy()
                 && !heldItem.isEmpty()
                 && this.player != null
                 && (heldItem.getCount() != oldCount || this.player.hasInfiniteMaterials())) {
