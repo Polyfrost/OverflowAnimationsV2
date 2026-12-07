@@ -25,12 +25,15 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.entity;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.entity.FishingBobberRenderer;
+import net.minecraft.entity.FishingBobberEntity;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.opengl.GL11;
 import org.polyfrost.overflowanimations.OverflowAnimations;
@@ -72,11 +75,24 @@ public abstract class MixinFishingBobberRenderer_FishingLine {
             baseZ = 0.4;
         }
 
-        if (items.customRodLine) {
-            return original.call(baseX + items.rodLinePositionX, baseY + items.rodLinePositionY, baseZ + items.rodLinePositionZ);
+        double finalX = items.customRodLine ? baseX + items.rodLinePositionX : baseX;
+        final double finalY = items.customRodLine ? baseY + items.rodLinePositionY : baseY;
+        final double finalZ = items.customRodLine ? baseZ + items.rodLinePositionZ : baseZ;
+        if (items.leftHanded) {
+            finalX = -finalX;
         }
+        return original.call(finalX, finalY, finalZ);
+    }
 
-        return original.call(baseX, baseY, baseZ);
+    @ModifyExpressionValue(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = {
+            @At(value = "CONSTANT", args = "doubleValue=0.35", ordinal = 2),
+            @At(value = "CONSTANT", args = "doubleValue=0.35", ordinal = 3)
+    })
+    private double overflowanimations$thirdPersonLeftHandLine(final double original, @Local(argsOnly = true) final FishingBobberEntity bobber) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.leftHanded && bobber.thrower == Minecraft.getInstance().player) {
+            return -original;
+        }
+        return original;
     }
 
     @Inject(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/BufferBuilder;begin(ILnet/minecraft/client/render/vertex/VertexFormat;)V", ordinal = 1))
