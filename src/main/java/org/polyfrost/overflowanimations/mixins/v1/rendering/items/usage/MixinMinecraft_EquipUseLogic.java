@@ -200,7 +200,7 @@ public abstract class MixinMinecraft_EquipUseLogic {
     @Expression("useResult instanceof Fail")
     @Inject(method = "startUseItem", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.BEFORE))
     //? if <26.1 {
-    /*private void overflowanimations$oldEquipUse(final CallbackInfo ci, @Local(ordinal = 0) final ItemStack heldItem, @Local(ordinal = 0) final int oldCount, @Local(ordinal = 0) final InteractionHand hand) {
+    /*private void overflowanimations$oldEquipUse(final CallbackInfo ci, @Local(ordinal = 0) final ItemStack heldItem, @Local(ordinal = 2) final int oldCount, @Local(ordinal = 0) final InteractionHand hand) {
     *///?} else {
     private void overflowanimations$oldEquipUse(final CallbackInfo ci, @Local(name = "heldItem") final ItemStack heldItem, @Local(name = "oldCount") final int oldCount, @Local(name = "hand") final InteractionHand hand) {
     //?}
