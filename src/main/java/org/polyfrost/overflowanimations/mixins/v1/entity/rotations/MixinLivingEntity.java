@@ -60,6 +60,7 @@ public abstract class MixinLivingEntity extends Entity {
     @WrapOperation(method = "tickHeadTurn", at = @At(value = "INVOKE", target = "Ljava/lang/Math;abs(F)F"))
     private float overflowanimations$backwardsWalkingHeadRotation(final float value, final Operation<Float> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.backwardsWalking.isLegacy()) {
+            //~ if >=26.4-alpha 'Mth.clamp' -> 'Math.clamp'
             final float rotation = Mth.clamp(value, -75.0F, 75.0F);
             this.yBodyRot = this.getYRot() - rotation;
             if (Math.abs(rotation) > 50.0F) {

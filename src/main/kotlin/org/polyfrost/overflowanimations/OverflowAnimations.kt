@@ -27,13 +27,20 @@ package org.polyfrost.overflowanimations
 
 //? if >1.8.9 {
 import com.mojang.logging.LogUtils
-import net.minecraft.SharedConstants
 //?}
+//? if >1.8.9 <26.4-alpha
+import net.minecraft.SharedConstants
 import net.minecraft.client.Minecraft
-//? if >=1.21.9
+//? if >=26.4-alpha
+//import net.minecraft.client.core.registries.BuiltInClientRegistries
+//? if >=1.21.9 <26.4-alpha
 import net.minecraft.client.gui.components.debug.DebugScreenEntries
+//? if >=26.4-alpha
+//import net.minecraft.core.Registry
 //? if >1.8.9
 import net.minecraft.resources.Identifier
+//? if >=26.4-alpha
+//import net.minecraft.util.DevUtil
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 //? if >=1.21.6
 import org.polyfrost.overflowanimations.handler.rendering.lighting.LegacyDiffuseLighting
@@ -92,6 +99,7 @@ object OverflowAnimations {
     @JvmStatic
     fun initialize() {
         if (OverflowAnimationsConstants.IS_DEVELOPMENT) {
+            //~ if >=26.4-alpha 'SharedConstants' -> 'DevUtil'
             SharedConstants.IS_RUNNING_IN_IDE = true
         }
 
@@ -104,7 +112,10 @@ object OverflowAnimations {
         }
         OverflowAnimationsConfig.load()
 
+        //? if <26.4-alpha {
         DebugScreenEntries.register(OverflowAnimationsDebugEntry.GROUP, OverflowAnimationsDebugEntry())
+        //?} else
+        //Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, location("debug"), OverflowAnimationsDebugEntry())
     }
     //?} else {
     /*@JvmStatic

@@ -78,6 +78,7 @@ object ArmorGlint {
 
     private fun renderType(name: String, texture: Identifier, matrix: () -> Matrix4f): RenderType = RenderType.create(
         "overflowanimations_armor_glint_$name",
+        //~ if >=26.4-alpha 'builder(' -> 'nonOitBuilder('
         RenderSetup.builder(OverflowAnimationsPipelines.FULL_STRENGTH_ARMOR_GLINT)
             .withTexture("Sampler0", texture)
             .setTextureTransform(TextureTransform("overflowanimations_armor_glint_$name") { matrix() })

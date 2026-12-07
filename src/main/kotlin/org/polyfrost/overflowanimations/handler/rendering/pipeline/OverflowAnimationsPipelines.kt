@@ -52,7 +52,7 @@ import com.mojang.blaze3d.platform.SourceFactor
 *///?}
 //? if <26.3 {
 /*import com.mojang.blaze3d.shaders.UniformType
-*///?} elif 26.4 {
+*///?} elif >=26.4-alpha {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?}
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
@@ -61,7 +61,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 *///?}
 //? if <26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormatElement
-*///?} elif 26.4 {
+*///?} elif >=26.4-alpha {
 /*import com.mojang.blaze3d.vertex.VertexFormat
 *///?}
 //? if >=26.3 {
@@ -113,7 +113,7 @@ object OverflowAnimationsPipelines {
     //? if >=26.1 {
     fun panoramaBlendState(colorMask: @ColorTargetState.WriteMask Int) =
     //?}
-        //? if 26.1 {
+        //? if 26.1 || >=26.4-alpha {
         /*ColorTargetState(Optional.of(PANORAMA_BLEND), colorMask)
         *///?} elif >=26.2 {
         ColorTargetState(Optional.of(PANORAMA_BLEND), GpuFormat.RGBA8_UNORM, colorMask)
@@ -157,7 +157,7 @@ object OverflowAnimationsPipelines {
         .buildSnippet()
 
     @JvmField
-    val LEGACY_PANORAMA_1 = RenderPipelines.register(
+    val LEGACY_PANORAMA_1 = registerPipeline(
         RenderPipeline.builder(LEGACY_PANORAMA_SNIPPET)
             .withLocation(location("pipeline/legacy_panorama_1"))
             //? if <26.1 {
@@ -169,7 +169,7 @@ object OverflowAnimationsPipelines {
     )
 
     @JvmField
-    val LEGACY_PANORAMA_2 = RenderPipelines.register(
+    val LEGACY_PANORAMA_2 = registerPipeline(
         RenderPipeline.builder(LEGACY_PANORAMA_SNIPPET)
             .withLocation(location("pipeline/legacy_panorama_2"))
             //? if <26.1 {
@@ -182,7 +182,7 @@ object OverflowAnimationsPipelines {
     )
 
     @JvmField
-    val LEGACY_PANORAMA_BLUR = RenderPipelines.register(
+    val LEGACY_PANORAMA_BLUR = registerPipeline(
         RenderPipeline.builder(TEXTURED_QUAD)
             .withLocation(location("pipeline/legacy_panorama_blur"))
             .withVertexShader(location("core/legacy_panorama_blur"))
@@ -213,7 +213,8 @@ object OverflowAnimationsPipelines {
         //?}
             .withVertexShader("core/position_color")
             .withFragmentShader("core/position_color")
-            //? if >=26.1 {
+            // 26.4 can draw the sky into a colour-only target, so like vanilla's sky it skips depth there
+            //? if >=26.1 <26.4-alpha {
             .withDepthStencilState(NO_DEPTH_WRITE)
             //?}
             //? if <26.2 {
@@ -228,7 +229,7 @@ object OverflowAnimationsPipelines {
             .buildSnippet()
 
     @JvmField
-    val VOID_BOX = RenderPipelines.register(
+    val VOID_BOX = registerPipeline(
         RenderPipeline.builder(VOID_BOX_SNIPPET)
             .withLocation(location("pipeline/void_box"))
             .build()
@@ -244,7 +245,8 @@ object OverflowAnimationsPipelines {
             .withLocation(location("pipeline/legacy_sky"))
             .withVertexShader(location("core/legacy_sky"))
             .withFragmentShader(location("core/legacy_sky"))
-            //? if >=26.1 {
+            // 26.4 can draw the sky into a colour-only target, so like vanilla's sky it skips depth there
+            //? if >=26.1 <26.4-alpha {
             .withDepthStencilState(NO_DEPTH_WRITE)
             //?}
             //? if <26.2 {
@@ -260,7 +262,7 @@ object OverflowAnimationsPipelines {
 
     @JvmField
     val LEGACY_SKY =
-        RenderPipelines.register(
+        registerPipeline(
             RenderPipeline.builder(LEGACY_SKY_SNIPPET)
                 .withLocation(location("pipeline/legacy_sky"))
                 .build()
@@ -268,7 +270,7 @@ object OverflowAnimationsPipelines {
 
     @JvmField
     val LEGACY_SKY_PLANAR_FOG: RenderPipeline =
-        RenderPipelines.register(
+        registerPipeline(
             RenderPipeline.builder(LEGACY_SKY_SNIPPET)
                 .withLocation(location("pipeline/legacy_sky_planar_fog"))
                 .withShaderDefine("PLANAR_FOG")
@@ -329,9 +331,10 @@ object OverflowAnimationsPipelines {
     //?}
 
     @JvmField
-    val LEGACY_LIGHTMAP: RenderPipeline = RenderPipelines.register(
+    val LEGACY_LIGHTMAP: RenderPipeline = registerPipeline(
         RenderPipeline.builder()
             .withLocation(location("pipeline/legacy_lightmap"))
+            //~ if >=26.4-alpha 'screenquad' -> 'screentriangle'
             .withVertexShader("core/screenquad")
             .withFragmentShader(location("core/legacy_lightmap"))
             //? if <26.2 {

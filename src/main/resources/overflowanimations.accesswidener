@@ -19,7 +19,7 @@ accessible class net/minecraft/client/particle/ParticleResources$MutableSpriteSe
 #?}
 accessible method com/mojang/blaze3d/pipeline/MainTarget$Dimension listWithFallback (II)Ljava/util/List;
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState displayContext Lnet/minecraft/world/item/ItemDisplayContext;
-#? if >=1.21.9
+#? if >=1.21.9 <26.4-alpha
 accessible method net/minecraft/client/gui/components/debug/DebugScreenEntries register (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/Identifier;
 #? if >=1.21.9
 accessible field net/minecraft/world/entity/Avatar STANDING_DIMENSIONS Lnet/minecraft/world/entity/EntityDimensions;

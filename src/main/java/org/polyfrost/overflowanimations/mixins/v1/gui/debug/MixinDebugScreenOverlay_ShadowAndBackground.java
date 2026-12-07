@@ -25,6 +25,8 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.debug;
 
+// 26.4 moved the debug text into DebugGroupContents, see MixinDebugGroupContents_ShadowAndBackground
+//? if <26.4-alpha {
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 //? if <26.1 {
 /*import net.minecraft.client.gui.GuiGraphics;
@@ -63,3 +65,4 @@ public abstract class MixinDebugScreenOverlay_ShadowAndBackground {
         }
     }
 }
+//?}

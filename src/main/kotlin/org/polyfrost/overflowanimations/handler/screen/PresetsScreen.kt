@@ -131,17 +131,21 @@ class PresetsScreen(private val original: Screen?) :
     //? if <26.1 {
     /*override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, tickDelta: Float) {
         this.original?.render(graphics, -999, -999, tickDelta)
-    *///?} else {
+    *///?} elif <26.4-alpha {
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, tickDelta: Float) {
         this.original?.extractRenderState(graphics, -999, -999, tickDelta)
-    //?}
+    //?} else {
+    /*override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        graphics.extractWithoutMouse { this.original?.extractRenderState(graphics) }
+    *///?}
 
         graphics.fill(0, 0, this.width, this.height, ARGB.color((0.35F * 255).toInt(), 0))
         //? if <26.1 {
         /*super.render(graphics, mouseX, mouseY, tickDelta)
-        *///?} else {
+        *///?} elif <26.4-alpha {
         super.extractRenderState(graphics, mouseX, mouseY, tickDelta)
-        //?}
+        //?} else
+        //super.extractRenderState(graphics)
 
         graphics.drawScaledText(
             this.font,
