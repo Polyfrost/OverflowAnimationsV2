@@ -26,11 +26,7 @@
 package org.polyfrost.overflowanimations.handler
 
 import net.minecraft.client.player.LocalPlayer
-//? if <1.21.11 {
-/*import net.minecraft.Util
-*///?} else {
 import net.minecraft.util.Util
-//?}
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Inventory
@@ -39,10 +35,10 @@ import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 
 object LegacyDropHandling {
-    private class PendingDrop(val inventory: Inventory, val slot: Int, val stack: ItemStack, val count: Int, val deadline: Long)
+    private class PendingDrop(val inventory: Inventory, val slot: Int, val stack: ItemStack, val count: Int, val x: Double, val y: Double, val z: Double, val deadline: Long)
 
     private const val FALLBACK_TIMEOUT_MS = 1000L
-    private const val MAX_SPAWN_DISTANCE_SQR = 4.0
+    private const val MAX_SPAWN_DISTANCE_SQR = 64.0
 
     private val pending = ArrayDeque<PendingDrop>()
 
@@ -52,22 +48,20 @@ object LegacyDropHandling {
     @JvmStatic
     fun deferDrop(player: LocalPlayer, all: Boolean): ItemStack {
         val inventory = player.inventory
-        //? if <1.21.5 {
-        /*val slot = inventory.selected
-        *///?} else {
         val slot = inventory.selectedSlot
-        //?}
         val stack = inventory.getItem(slot)
-        if (!stack.isEmpty) {
-            pending.addLast(PendingDrop(inventory, slot, stack, if (all) stack.count else 1, Util.getMillis() + FALLBACK_TIMEOUT_MS))
+        val available = stack.count - pending.sumOf { if (it.inventory === inventory && it.stack === stack) it.count else 0 }
+        if (available <= 0) {
+            return ItemStack.EMPTY
         }
 
+        pending.addLast(PendingDrop(inventory, slot, stack, if (all) available else 1, player.x, player.eyeY, player.z, Util.getMillis() + FALLBACK_TIMEOUT_MS))
         return stack
     }
 
     @JvmStatic
     fun onEntityData(player: LocalPlayer?, entity: Entity?) {
-        if (pending.isEmpty() || player == null || entity !is ItemEntity || entity.distanceToSqr(player.x, player.eyeY, player.z) > MAX_SPAWN_DISTANCE_SQR) {
+        if (pending.isEmpty() || player == null || entity !is ItemEntity) {
             return
         }
 
@@ -75,7 +69,7 @@ object LegacyDropHandling {
         val iterator = pending.iterator()
         while (iterator.hasNext()) {
             val drop = iterator.next()
-            if (drop.inventory === player.inventory && drop.inventory.getItem(drop.slot) === drop.stack && drop.count == spawned.count && ItemStack.isSameItemSameComponents(drop.stack, spawned)) {
+            if (drop.inventory === player.inventory && drop.inventory.getItem(drop.slot) === drop.stack && entity.distanceToSqr(drop.x, drop.y, drop.z) <= MAX_SPAWN_DISTANCE_SQR && drop.count == spawned.count && ItemStack.isSameItemSameComponents(drop.stack, spawned)) {
                 drop.inventory.removeItem(drop.slot, drop.count)
                 iterator.remove()
                 return

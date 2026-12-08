@@ -76,7 +76,7 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             "cameraVersion" to listOf("eye height", "camera height"),
             "healthBarFlashing" to listOf("heart flash", "health blink"),
             "dropSwing" to listOf("drop animation"),
-            "legacyDropHandling" to listOf("drop animation", "drop flicker", "drop prediction"),
+            "legacyDropHandling" to listOf("drop flicker", "drop prediction"),
             "tabListStyle" to listOf("tab list", "player list"),
             "legacyDebugScreen" to listOf("f3", "debug"),
             "debugCrosshairStyle" to listOf("f3", "debug crosshair"),
