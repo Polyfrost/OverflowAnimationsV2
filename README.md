@@ -74,7 +74,7 @@ On the Fabric versions, a server can turn on a few old gameplay mechanics for yo
 ## Supported versions
 
 - Minecraft 1.8.9 on Ornithe.
-- Minecraft 1.21.11-26.3 and 26.4-rc-2 on Fabric.
+- Minecraft 1.21.11-26.3 and 26.4 on Fabric.
 
 OverflowAnimations needs [OneConfig](https://modrinth.com/mod/oneconfig) and Fabric Language Kotlin. The Fabric builds also need Fabric API, and the 1.8.9 build needs Ornithe Standard Libraries.
 
