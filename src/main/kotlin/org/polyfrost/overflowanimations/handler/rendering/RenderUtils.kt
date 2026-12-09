@@ -43,7 +43,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.mixins.accessor.GameRendererAccessor
 //? if <26.4
-import org.polyfrost.overflowanimations.mixins.accessor.OverlayTextureAccessor
+//import org.polyfrost.overflowanimations.mixins.accessor.OverlayTextureAccessor
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.joml.Matrix3x2f
 
@@ -146,22 +146,22 @@ fun resetOverlayTexture() {
 }
 
 //? if >=26.4 {
-/*// the hurt tint the next OverlayTexture is built with, or null for vanilla's
+// the hurt tint the next OverlayTexture is built with, or null for vanilla's
 @JvmField
 var overlayTintOverride: Int? = null
-*///?}
+//?}
 
 fun setOverlayColor(color: Int) {
     //? if >=26.4 {
-    /*// OverlayTexture closes its texture right after uploading it, so a new one is built with the tint instead
+    // OverlayTexture closes its texture right after uploading it, so a new one is built with the tint instead
     overlayTintOverride = color
     try {
         resetOverlayTexture()
     } finally {
         overlayTintOverride = null
     }
-    *///?} else {
-    val overlayTexture = Minecraft.getInstance().gameRenderer.overlayTexture()
+    //?} else {
+    /*val overlayTexture = Minecraft.getInstance().gameRenderer.overlayTexture()
     val dynamicTexture = (overlayTexture as OverlayTextureAccessor).`overflowanimations$getDynamicTexture`()
     val pixels = dynamicTexture.pixels
     //? if <26.1 {
@@ -189,7 +189,7 @@ fun setOverlayColor(color: Int) {
     *///?} else {
     dynamicTexture.upload()
     //?}
-    //?}
+    *///?}
 }
 
 fun updateOverlayTint(style: DamageTintSetting = OverflowAnimationsConfig.instance().other.damageTintStyle) {

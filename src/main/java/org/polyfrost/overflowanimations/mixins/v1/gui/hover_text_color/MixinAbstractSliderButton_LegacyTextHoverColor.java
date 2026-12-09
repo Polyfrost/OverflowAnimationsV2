@@ -50,7 +50,7 @@ public abstract class MixinAbstractSliderButton_LegacyTextHoverColor extends Abs
         final Component component = original.call(instance);
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyWidgetHoverTextColor) {
             //~ if >=26.4 'isHoveredOrFocused' -> 'isHighlighted'
-            return component.copy().withColor(!this.active ? 0xA0A0A0 : (this.isHoveredOrFocused() ? 0xFFFFA0 : 0xE0E0E0));
+            return component.copy().withColor(!this.active ? 0xA0A0A0 : (this.isHighlighted() ? 0xFFFFA0 : 0xE0E0E0));
         } else {
             return component;
         }

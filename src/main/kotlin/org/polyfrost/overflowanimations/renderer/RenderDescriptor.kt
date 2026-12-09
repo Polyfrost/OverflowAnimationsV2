@@ -44,7 +44,7 @@ import com.mojang.renderpearl.api.commands.RenderPassDescriptor
 import com.mojang.renderpearl.api.textures.GpuTextureView
 //?}
 //? if >=26.4
-//import net.minecraft.client.renderer.RenderPassLayouts
+import net.minecraft.client.renderer.RenderPassLayouts
 import java.util.function.Supplier
 
 data class RenderDescriptor(
@@ -65,28 +65,28 @@ data class RenderDescriptor(
         *///?} elif 26.2 {
         /*val descriptor = RenderPassDescriptor.create(this.name)
         *///?} elif 26.3 {
-        val descriptor = RenderPassDescriptor.builder(this.name)
-        //?} else {
-        /*val descriptor = RenderPassDescriptor.builder(this.name, if (this.depthTexture != null) RenderPassLayouts.COLOR_DEPTH else RenderPassLayouts.COLOR_ONLY)
+        /*val descriptor = RenderPassDescriptor.builder(this.name)
+        *///?} else {
+        val descriptor = RenderPassDescriptor.builder(this.name, if (this.depthTexture != null) RenderPassLayouts.COLOR_DEPTH else RenderPassLayouts.COLOR_ONLY)
         descriptor.withAttachment(this.colorTexture)
         if (this.depthTexture != null) {
             descriptor.withAttachment(this.depthTexture)
         }
         return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build(this.area.vanilla()))
-        *///?}
+        //?}
         //? if >=26.2 <26.4 {
-        descriptor.withColorAttachment(this.colorTexture)
+        /*descriptor.withColorAttachment(this.colorTexture)
         if (this.depthTexture != null) {
             descriptor.withDepthAttachment(this.depthTexture)
         }
 
         descriptor.withRenderArea(this.area.vanilla())
-        //?}
+        *///?}
         //? if 26.2 {
         /*return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor)
         *///?} elif 26.3 {
-        return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build())
-        //?}
+        /*return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build())
+        *///?}
     }
 
     data class Area(val x: Int, val y: Int, val width: Int, val height: Int) {

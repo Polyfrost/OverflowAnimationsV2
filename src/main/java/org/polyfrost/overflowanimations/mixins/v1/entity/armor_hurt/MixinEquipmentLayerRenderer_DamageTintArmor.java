@@ -71,10 +71,10 @@ import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnima
 public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     @Unique
     //? if <26.4 {
-    private static final String RENDER_LAYERS_TARGET = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V";
-    //?} else {
-    /*private static final String RENDER_LAYERS_TARGET = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I";
-    *///?}
+    /*private static final String RENDER_LAYERS_TARGET = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V";
+    *///?} else {
+    private static final String RENDER_LAYERS_TARGET = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I";
+    //?}
 
     @Unique
     private static final int overflowanimations$DAMAGE_UV = 196608;
@@ -185,7 +185,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     @Unique
     private boolean overflowanimations$isVanillaProportions(final Identifier location) {
         //~ if >=26.4 'getTexture(location).getTexture()' -> 'getTexture(location).textureView().texture()'
-        final GpuTexture texture = Minecraft.getInstance().getTextureManager().getTexture(location).getTexture();
+        final GpuTexture texture = Minecraft.getInstance().getTextureManager().getTexture(location).textureView().texture();
         return texture.getWidth(0) == texture.getHeight(0) * 2;
     }
 }

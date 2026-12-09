@@ -34,23 +34,23 @@ package org.polyfrost.overflowanimations.handler.rendering.pipeline
 //? if 26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormat
 *///?} elif >=26.4 {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.VertexFormat
-*///?}
+//?}
 //? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
-//?}
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+*///?}
 //? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.ShaderType
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.vertex.VertexFormat
-//?}
+/*import com.mojang.renderpearl.api.vertex.VertexFormat
+*///?}
 //? if <26.4
-import net.minecraft.client.renderer.RenderPipelines
+//import net.minecraft.client.renderer.pipeline.RenderPipelines
 //? if >=26.1 {
 import java.util.*
 //?}
@@ -60,9 +60,9 @@ import java.util.*
  */
 fun registerPipeline(pipeline: RenderPipeline): RenderPipeline =
     //? if <26.4 {
-    RenderPipelines.register(pipeline)
-    //?} else
-    //pipeline // vanilla closes its precompile list during class init, so the pipeline compiles on first use
+    /*RenderPipelines.register(pipeline)
+    *///?} else
+    pipeline // vanilla closes its precompile list during class init, so the pipeline compiles on first use
 
 //? if >=26.2 {
 fun RenderPipeline.Builder.withVertexFormat(vertexFormat: VertexFormat) = withVertexBinding(0, vertexFormat)

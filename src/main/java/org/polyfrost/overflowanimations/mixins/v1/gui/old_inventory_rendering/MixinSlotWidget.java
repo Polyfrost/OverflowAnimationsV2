@@ -26,7 +26,7 @@
 package org.polyfrost.overflowanimations.mixins.v1.gui.old_inventory_rendering;
 
 //? if >=26.4 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -57,4 +57,4 @@ public abstract class MixinSlotWidget {
         }
     }
 }
-*///?}
+//?}

@@ -26,7 +26,7 @@
 package org.polyfrost.overflowanimations.mixins.v1.gui.debug;
 
 //? if >=26.4 {
-/*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.debug.DebugGroupContents;
 import org.polyfrost.overflowanimations.OverflowAnimations;
@@ -62,4 +62,4 @@ public abstract class MixinDebugGroupContents_ShadowAndBackground {
         return dropShadow || OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow;
     }
 }
-*///?}
+//?}

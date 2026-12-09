@@ -613,7 +613,7 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
 
     //? if <26.3 {
     /*// Fixes MC-262560
-    @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F", ordinal = 2), index = 0)
+    @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F", ordinal = 2), index = 0)
     *///?}
     //? if <26.1 {
     /*private float overflowanimations$handleEquipLogic(final float original, @Local(ordinal = 0) float attackAnim) {

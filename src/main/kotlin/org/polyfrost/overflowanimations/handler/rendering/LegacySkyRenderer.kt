@@ -49,7 +49,7 @@ import org.polyfrost.overflowanimations.renderer.impl.WrappedRenderer
 //?}
 import org.polyfrost.overflowanimations.renderer.vertex.VertexLayouts
 //? if >=26.4
-//import org.polyfrost.overflowanimations.util.getHorizonHeight
+import org.polyfrost.overflowanimations.util.getHorizonHeight
 import org.polyfrost.overflowanimations.util.profile
 
 object LegacySkyRenderer {
@@ -193,7 +193,7 @@ object LegacySkyRenderer {
     @JvmStatic
     fun getHorizonEyeHeight(level: ClientLevel, tickDelta: Float) =
         //~ if >=26.4 'getLevelData().getHorizonHeight(level)' -> 'getHorizonHeight()'
-        Minecraft.getInstance().player!!.getEyePosition(tickDelta).y - level.getLevelData().getHorizonHeight(level)
+        Minecraft.getInstance().player!!.getEyePosition(tickDelta).y - level.getHorizonHeight()
 
     // TODO/NOTE: Figure out why its rendering differently than in 18w07a (last snapshot to have it)
     @JvmStatic
