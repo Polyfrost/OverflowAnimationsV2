@@ -113,6 +113,7 @@ public final class OverflowAnimationsConfig extends Config {
 
     private OverflowAnimationsConfig() {
         super(ID, "/assets/overflowanimations/icon.svg", "OverflowAnimations", Category.VISUALS);
+        addAliases(new String[]{"viewmodel", "view model", "item position", "item size", "hand position"});
     }
 
     @Override
