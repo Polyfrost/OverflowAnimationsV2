@@ -71,6 +71,11 @@ repositories {
     google()
     maven("https://repo.polyfrost.org/releases") { name = "Polyfrost Releases" }
     maven("https://repo.polyfrost.org/snapshots") { name = "Polyfrost Snapshots" }
+    // OneConfig on 26.4 depends on an adventure-platform-fabric snapshot
+    maven("https://central.sonatype.com/repository/maven-snapshots") {
+        name = "Sonatype Snapshots"
+        content { includeGroup("net.kyori") }
+    }
     strictMaven("https://maven.cloverclient.com/releases", "CloverClient", "pl.tomgirl")
     strictMaven("https://maven.taumc.org/releases", "TauMC", "dev.rdh", "org.embeddedt.celeritas")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")

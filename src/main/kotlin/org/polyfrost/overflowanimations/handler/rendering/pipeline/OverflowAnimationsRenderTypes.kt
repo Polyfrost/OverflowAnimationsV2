@@ -40,6 +40,7 @@ object OverflowAnimationsRenderTypes {
     @JvmField
     val ARMOR_GLINT = RenderType.create(
         "overflowanimations_armor_glint",
+        //~ if >=26.4 'builder(' -> 'nonOitBuilder('
         RenderSetup.builder(OverflowAnimationsPipelines.ARMOR_GLINT)
             //? if <26.1 {
             /*.withTexture("Sampler0", ItemRenderer.ENCHANTED_GLINT_ARMOR)

@@ -36,11 +36,12 @@ package org.polyfrost.overflowanimations.handler.rendering.clouds
 *///?}
 //? if <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?} elif 26.4 {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?}
-//? if >=26.3 {
+//? if 26.3
 import com.mojang.renderpearl.api.GpuFormat
+//? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 //?}
@@ -48,8 +49,8 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 //?}
 import net.minecraft.client.CloudStatus
-import net.minecraft.client.renderer.RenderPipelines
 import org.polyfrost.overflowanimations.OverflowAnimations.location
+import org.polyfrost.overflowanimations.handler.rendering.pipeline.registerPipeline
 //? if >=26.1 {
 import java.util.*
 //?}
@@ -61,13 +62,13 @@ data class CloudPipelineSet(
 ) {
     companion object {
         fun create(name: String, snippet: RenderPipeline.Snippet): CloudPipelineSet {
-            val defaultPipeline = RenderPipelines.register(
+            val defaultPipeline = registerPipeline(
                 RenderPipeline.builder(snippet)
                     .withLocation(location("pipeline/${name}"))
                     .build()
             )
 
-            val depthOnlyPipeline = RenderPipelines.register(
+            val depthOnlyPipeline = registerPipeline(
                 RenderPipeline.builder(snippet)
                     .withLocation(location("pipeline/${name}_depth_only"))
                     //? if <26.1 {
@@ -78,7 +79,7 @@ data class CloudPipelineSet(
                         ColorTargetState(
                             Optional.of(BlendFunction.TRANSLUCENT),
                     //?}
-                            //? if >=26.2 {
+                            //? if >=26.2 <26.4 {
                             GpuFormat.RGBA8_UNORM,
                             //?}
                     //? if >=26.1 {
@@ -89,7 +90,7 @@ data class CloudPipelineSet(
                     .build()
             )
 
-            val flatPipeline = RenderPipelines.register(
+            val flatPipeline = registerPipeline(
                 RenderPipeline.builder(snippet)
                     .withLocation(location("pipeline/${name}_flat"))
                     .withCull(false)

@@ -33,8 +33,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 *///?} elif 26.3 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-//?} elif 26.4 {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?} elif >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
 *///?}
 //? if >=26.1 {
 import net.minecraft.client.Minecraft;
@@ -56,10 +56,11 @@ public abstract class MixinPanorama_LegacyPanorama {
     /*@WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIII)V"))
     *///?} elif 26.3 {
     @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIII)V"))
-    //?} elif 26.4 {
-    /*@WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIII)V"))
+    //?} elif >=26.4 {
+    /*@WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIII)V"))
     *///?}
 //? if >=26.1 {
+    //~ if >=26.4 'RenderPipeline renderPipeline' -> 'GuiPipeline renderPipeline'
     private void overflowanimations$legacyPanorama(final GuiGraphicsExtractor instance, final RenderPipeline renderPipeline, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final Operation<Void> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering) {
             LegacyPanoramaRenderer.INSTANCE.extractRenderState(instance, width, height, Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks());

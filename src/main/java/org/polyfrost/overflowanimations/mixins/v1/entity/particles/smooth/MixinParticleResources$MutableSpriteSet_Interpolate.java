@@ -55,6 +55,7 @@ public abstract class MixinParticleResources$MutableSpriteSet_Interpolate {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.smoothParticles) {
             final int frames = this.sprites.size() - 1;
             final float tickDelta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false); // TODO/NOTE: Find better way to do this?
+            //~ if >=26.4 'Mth.clamp' -> 'Math.clamp'
             return this.sprites.get(Mth.clamp((int) ((age + tickDelta) * ((float) frames) / lifetime), 0, frames)); // TODO/NOTE: Why do I need to clamp? Figure it out.
         } else {
             return original.call(age, lifetime);

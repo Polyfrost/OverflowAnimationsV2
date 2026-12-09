@@ -25,6 +25,8 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.old_inventory_rendering;
 
+// 26.4 moved slot highlights into SlotWidget, see MixinSlotWidget
+//? if <26.4 {
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -73,3 +75,4 @@ public abstract class MixinAbstractContainerScreen {
         }
     }
 }
+//?}

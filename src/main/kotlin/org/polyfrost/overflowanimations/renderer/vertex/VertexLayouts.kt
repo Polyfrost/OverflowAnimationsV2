@@ -34,7 +34,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 *///?}
 //? if <26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormat.Mode
-*///?} elif 26.4 {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.vertex.VertexFormat
 *///?}
 //? if >=26.3 {

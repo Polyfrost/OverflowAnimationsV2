@@ -184,6 +184,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     // TODO/Revisit to patch better/nicer as it currently disables the overlay entirely which is not ideal
     @Unique
     private boolean overflowanimations$isVanillaProportions(final Identifier location) {
+        //~ if >=26.4 'getTexture(location).getTexture()' -> 'getTexture(location).textureView().texture()'
         final GpuTexture texture = Minecraft.getInstance().getTextureManager().getTexture(location).getTexture();
         return texture.getWidth(0) == texture.getHeight(0) * 2;
     }

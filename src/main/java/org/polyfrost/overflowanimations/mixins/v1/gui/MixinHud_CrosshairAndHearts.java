@@ -31,7 +31,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 //? if 26.3 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-//?} else {
+//?} elif <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 *///?}
 import net.minecraft.client.CameraType;
@@ -43,6 +43,8 @@ import net.minecraft.client.CameraType;
 *///?} else {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}
+//? if >=26.4
+//import net.minecraft.client.gui.GuiPipeline;
 //? if >=26.2 {
 import net.minecraft.client.gui.Hud;
 //?}
@@ -77,9 +79,12 @@ public abstract class MixinHud_CrosshairAndHearts {
     *///?} else {
     //? if 26.3 {
     @WrapWithCondition(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 2))
-    //?} else {
+    //?} elif <26.3 {
     /*@WrapWithCondition(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 2))
+    *///?} else {
+    /*@WrapWithCondition(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 2))
     *///?}
+    //~ if >=26.4 'RenderPipeline renderPipeline' -> 'GuiPipeline renderPipeline'
     private boolean overflowanimations$fixHighAttackSpeedIndicator(final GuiGraphicsExtractor instance, final RenderPipeline renderPipeline, final Identifier location, final int x, final int y, final int width, final int height, @Local(name = "attackStrengthScale") final float attackStrengthScale) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixHighAttackSpeedIndicator) {

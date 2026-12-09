@@ -25,6 +25,8 @@
 
 package org.polyfrost.overflowanimations.handler.rendering
 
+// the texture manager loads it on demand from 26.4 onwards
+//? if <26.4 {
 import com.mojang.blaze3d.platform.NativeImage
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.texture.MipmapStrategy
@@ -50,3 +52,4 @@ class LegacyLogoTexture(id: Identifier) : ReloadableTexture(id) {
         }
     }
 }
+//?}

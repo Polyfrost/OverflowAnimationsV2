@@ -28,7 +28,7 @@ package org.polyfrost.overflowanimations.handler.rendering.clouds
 //? if <26.3 {
 /*import com.mojang.blaze3d.buffers.GpuBuffer
 import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?} elif 26.4 {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?}
 import com.mojang.blaze3d.platform.NativeImage
