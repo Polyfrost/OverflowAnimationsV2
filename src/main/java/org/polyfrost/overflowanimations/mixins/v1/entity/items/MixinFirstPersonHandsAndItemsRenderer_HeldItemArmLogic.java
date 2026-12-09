@@ -46,7 +46,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 //? if >=26.3 {
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class MixinFirstPersonHandsAndItemsRenderer_HeldItemArmLogic {
-    //~ if >=26.4-alpha 'renderPlayerHand' -> 'submitPlayerHand'
+    //~ if >=26.4 'renderPlayerHand' -> 'submitPlayerHand'
     @Inject(method = "renderPlayerHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/ClientAsset$Texture;texturePath()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
     private void overflowanimations$extractArmState(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final HumanoidArm arm, final PlayerRenderState playerState, final CallbackInfo ci, @Local(name = "avatarRenderer") final AvatarRenderer<AbstractClientPlayer> avatarRenderer) {
         final Minecraft minecraft = Minecraft.getInstance();

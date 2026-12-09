@@ -40,7 +40,7 @@ import com.mojang.blaze3d.buffers.GpuBufferSlice
 *///?}
 //? if <26.3 {
 /*import com.mojang.blaze3d.systems.RenderPass
-*///?} elif >=26.4-alpha {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?}
 import com.mojang.blaze3d.systems.RenderSystem
@@ -136,7 +136,7 @@ abstract class AbstractRenderer : AutoCloseable {
             //? if <26.3 {
             /*pass.setPipeline(pipeline)
             *///?} else {
-            //~ if >=26.4-alpha '(pipeline)' -> '(pipeline, pass.activeSubpass())'
+            //~ if >=26.4 '(pipeline)' -> '(pipeline, pass.activeSubpass())'
             pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
             //?}
 

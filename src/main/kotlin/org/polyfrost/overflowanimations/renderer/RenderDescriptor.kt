@@ -43,7 +43,7 @@ import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.commands.RenderPassDescriptor
 import com.mojang.renderpearl.api.textures.GpuTextureView
 //?}
-//? if >=26.4-alpha
+//? if >=26.4
 //import net.minecraft.client.renderer.RenderPassLayouts
 import java.util.function.Supplier
 
@@ -74,7 +74,7 @@ data class RenderDescriptor(
         }
         return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build(this.area.vanilla()))
         *///?}
-        //? if >=26.2 <26.4-alpha {
+        //? if >=26.2 <26.4 {
         descriptor.withColorAttachment(this.colorTexture)
         if (this.depthTexture != null) {
             descriptor.withDepthAttachment(this.depthTexture)

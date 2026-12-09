@@ -33,7 +33,7 @@ package org.polyfrost.overflowanimations.handler.rendering.pipeline
 *///?}
 //? if 26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormat
-*///?} elif >=26.4-alpha {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.VertexFormat
 *///?}
@@ -49,7 +49,7 @@ import com.mojang.renderpearl.api.pipeline.ShaderType
 //? if 26.3 {
 import com.mojang.renderpearl.api.vertex.VertexFormat
 //?}
-//? if <26.4-alpha
+//? if <26.4
 import net.minecraft.client.renderer.RenderPipelines
 //? if >=26.1 {
 import java.util.*
@@ -59,7 +59,7 @@ import java.util.*
  * Registers [pipeline] for precompilation on versions that allow it, and otherwise returns it as is.
  */
 fun registerPipeline(pipeline: RenderPipeline): RenderPipeline =
-    //? if <26.4-alpha {
+    //? if <26.4 {
     RenderPipelines.register(pipeline)
     //?} else
     //pipeline // vanilla closes its precompile list during class init, so the pipeline compiles on first use

@@ -28,18 +28,18 @@ package org.polyfrost.overflowanimations
 //? if >1.8.9 {
 import com.mojang.logging.LogUtils
 //?}
-//? if >1.8.9 <26.4-alpha
+//? if >1.8.9 <26.4
 import net.minecraft.SharedConstants
 import net.minecraft.client.Minecraft
-//? if >=26.4-alpha
+//? if >=26.4
 //import net.minecraft.client.core.registries.BuiltInClientRegistries
-//? if >=1.21.9 <26.4-alpha
+//? if >=1.21.9 <26.4
 import net.minecraft.client.gui.components.debug.DebugScreenEntries
-//? if >=26.4-alpha
+//? if >=26.4
 //import net.minecraft.core.Registry
 //? if >1.8.9
 import net.minecraft.resources.Identifier
-//? if >=26.4-alpha
+//? if >=26.4
 //import net.minecraft.util.DevUtil
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 //? if >=1.21.6
@@ -99,7 +99,7 @@ object OverflowAnimations {
     @JvmStatic
     fun initialize() {
         if (OverflowAnimationsConstants.IS_DEVELOPMENT) {
-            //~ if >=26.4-alpha 'SharedConstants' -> 'DevUtil'
+            //~ if >=26.4 'SharedConstants' -> 'DevUtil'
             SharedConstants.IS_RUNNING_IN_IDE = true
         }
 
@@ -112,7 +112,7 @@ object OverflowAnimations {
         }
         OverflowAnimationsConfig.load()
 
-        //? if <26.4-alpha {
+        //? if <26.4 {
         DebugScreenEntries.register(OverflowAnimationsDebugEntry.GROUP, OverflowAnimationsDebugEntry())
         //?} else
         //Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, location("debug"), OverflowAnimationsDebugEntry())

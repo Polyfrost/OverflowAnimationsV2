@@ -35,14 +35,14 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.renderpearl.api.textures.FilterMode
 import com.mojang.renderpearl.api.textures.GpuTextureView
 //?}
-//? if >=26.4-alpha
+//? if >=26.4
 //import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 //? if <26.1 {
 /*import net.minecraft.client.gui.render.state.GuiElementRenderState
 *///?}
-//? if <26.4-alpha
+//? if <26.4
 import net.minecraft.client.renderer.RenderPipelines
 //? if >=26.1 {
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
@@ -80,7 +80,7 @@ class LegacyPanoramaBlitTexture(
             .setColor(color)
     }
 
-    //? if <26.4-alpha {
+    //? if <26.4 {
     override fun pipeline() = RenderPipelines.GUI_TEXTURED
     //?} else
     //override fun pipeline() = GuiPipeline.TEXTURED

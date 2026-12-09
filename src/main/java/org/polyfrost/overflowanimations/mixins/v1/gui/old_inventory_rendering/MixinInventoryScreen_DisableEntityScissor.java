@@ -36,7 +36,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 //? if <26.1 {
 /*import net.minecraft.client.gui.render.state.pip.GuiEntityRenderState;
 *///?}
-//? if <26.4-alpha {
+//? if <26.4 {
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 //?} else
 //import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
@@ -57,7 +57,7 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 // 26.4 moved the inventory entity rendering into EntityPortraitWidget
-//? if <26.4-alpha {
+//? if <26.4 {
 @Mixin(InventoryScreen.class)
 //?} else
 //@Mixin(EntityPortraitWidget.class)
@@ -71,7 +71,7 @@ public abstract class MixinInventoryScreen_DisableEntityScissor {
     /*@WrapOperation(method = "extractEntityInInventoryFollowsMouse", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;entity(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FLorg/joml/Vector3f;Lorg/joml/Quaternionf;Lorg/joml/Quaternionf;IIII)V"))
     private static void overflowanimations$disableEntityScissor(final GuiGraphicsExtractor instance, final EntityRenderState renderState, final float scale, final Vector3f translation, final Quaternionf rotation, final Quaternionf overrideCameraAngle, final int x0, final int y0, final int x1, final int y1, final Operation<Void> original) {
     *///?} else {
-    //~ if >=26.4-alpha '"extractEntityInInventoryFollowsMouse"' -> '"extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFFLnet/minecraft/client/renderer/entity/state/EntityRenderState;)V"'
+    //~ if >=26.4 '"extractEntityInInventoryFollowsMouse"' -> '"extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFFLnet/minecraft/client/renderer/entity/state/EntityRenderState;)V"'
     @WrapOperation(method = "extractEntityInInventoryFollowsMouse", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;entity(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FLorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Quaternionfc;IIII)V"))
     private static void overflowanimations$disableEntityScissor(final GuiGraphicsExtractor instance, final EntityRenderState renderState, final float scale, final Vector3fc translation, final Quaternionfc rotation, final Quaternionfc overrideCameraAngle, final int x0, final int y0, final int x1, final int y1, final Operation<Void> original) {
     //?}

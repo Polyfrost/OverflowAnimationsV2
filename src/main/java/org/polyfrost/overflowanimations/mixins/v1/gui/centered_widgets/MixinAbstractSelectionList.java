@@ -48,7 +48,7 @@ public abstract class MixinAbstractSelectionList<E extends AbstractSelectionList
     private void overflowanimations$updateScroll(final GuiGraphics graphics, final int mouseX, final int mouseY, final float tickDelta, final E entry, final CallbackInfo ci) {
     *///?} else {
     @Inject(method = "extractItem", at = @At("HEAD"))
-    //~ if >=26.4-alpha 'final int mouseX, final int mouseY, final float tickDelta, final E' -> 'final E'
+    //~ if >=26.4 'final int mouseX, final int mouseY, final float tickDelta, final E' -> 'final E'
     private void overflowanimations$updateScroll(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float tickDelta, final E entry, final CallbackInfo ci) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets) {

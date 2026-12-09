@@ -42,7 +42,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.renderer.texture.OverlayTexture
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.mixins.accessor.GameRendererAccessor
-//? if <26.4-alpha
+//? if <26.4
 import org.polyfrost.overflowanimations.mixins.accessor.OverlayTextureAccessor
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.joml.Matrix3x2f
@@ -145,14 +145,14 @@ fun resetOverlayTexture() {
     (gameRenderer as GameRendererAccessor).`overflowanimations$setOverlayTexture`(OverlayTexture())
 }
 
-//? if >=26.4-alpha {
+//? if >=26.4 {
 /*// the hurt tint the next OverlayTexture is built with, or null for vanilla's
 @JvmField
 var overlayTintOverride: Int? = null
 *///?}
 
 fun setOverlayColor(color: Int) {
-    //? if >=26.4-alpha {
+    //? if >=26.4 {
     /*// OverlayTexture closes its texture right after uploading it, so a new one is built with the tint instead
     overlayTintOverride = color
     try {

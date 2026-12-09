@@ -105,7 +105,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
             //? if <26.3 {
             /*pipeline = OverflowAnimationsPipelines.LEGACY_SKY_PLANAR_FOG;
             *///?} else {
-            //~ if >=26.4-alpha 'LEGACY_SKY_PLANAR_FOG)' -> 'LEGACY_SKY_PLANAR_FOG, instance.activeSubpass())'
+            //~ if >=26.4 'LEGACY_SKY_PLANAR_FOG)' -> 'LEGACY_SKY_PLANAR_FOG, instance.activeSubpass())'
             pipeline = RenderSystem.getCompiledPipeline(OverflowAnimationsPipelines.LEGACY_SKY_PLANAR_FOG);
             //?}
         }
@@ -132,7 +132,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     }
 
     // 26.4 replaced the dark disc with a fullscreen sky occluder
-    //? if <26.4-alpha {
+    //? if <26.4 {
     //? if <26.3 {
     /*@WrapOperation(method = "renderDarkDisc", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;setPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V"))
     private void overflowanimations$planarFogPipeline$darkSkyDisc(final RenderPass instance, final RenderPipeline renderPipeline, final Operation<Void> original) {
@@ -177,7 +177,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     }
 
     // 26.4 replaced the dark disc with a fullscreen sky occluder
-    //? if <26.4-alpha {
+    //? if <26.4 {
     //? if <26.2 {
     /*@WrapOperation(method = "renderDarkDisc", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;setVertexBuffer(ILcom/mojang/blaze3d/buffers/GpuBuffer;)V", ordinal = 0))
     private void overflowanimations$planarFogPipeline$darkSkyDisc$vertexBuffer(final RenderPass instance, final int slot, final GpuBuffer vertexBuffer, final Operation<Void> original) {

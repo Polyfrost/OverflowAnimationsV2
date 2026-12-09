@@ -131,7 +131,7 @@ class PresetsScreen(private val original: Screen?) :
     //? if <26.1 {
     /*override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, tickDelta: Float) {
         this.original?.render(graphics, -999, -999, tickDelta)
-    *///?} elif <26.4-alpha {
+    *///?} elif <26.4 {
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, tickDelta: Float) {
         this.original?.extractRenderState(graphics, -999, -999, tickDelta)
     //?} else {
@@ -142,7 +142,7 @@ class PresetsScreen(private val original: Screen?) :
         graphics.fill(0, 0, this.width, this.height, ARGB.color((0.35F * 255).toInt(), 0))
         //? if <26.1 {
         /*super.render(graphics, mouseX, mouseY, tickDelta)
-        *///?} elif <26.4-alpha {
+        *///?} elif <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, tickDelta)
         //?} else
         //super.extractRenderState(graphics)

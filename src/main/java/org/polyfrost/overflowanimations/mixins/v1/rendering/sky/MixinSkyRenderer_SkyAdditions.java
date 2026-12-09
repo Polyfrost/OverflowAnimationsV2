@@ -32,7 +32,7 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 //? if >=26.3
 import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Camera;
-//? if >=26.4-alpha
+//? if >=26.4
 //import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SkyRenderer;
@@ -45,7 +45,7 @@ import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.dimension.DimensionType;
 //?}
-//? if >=26.4-alpha
+//? if >=26.4
 //import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -69,7 +69,7 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderDarkDisc(Lcom/mojang/renderpearl/api/commands/RenderPass;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci, @Local(name = "renderPass") final RenderPass pass) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox) {
-    //?} elif >=26.4-alpha {
+    //?} elif >=26.4 {
     /*// the sky occluder replaced the dark disc, which was only drawn below the horizon and above water
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderSkyOccluder(Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector4f;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
@@ -84,7 +84,7 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     //? if 26.3 {
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;close()V"))
     private static void overflowanimations$blueVoid(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci, @Local(name = "renderPass") final RenderPass pass) {
-    //?} elif >=26.4-alpha {
+    //?} elif >=26.4 {
     /*// the sky is drawn into a pass owned by the caller from 26.4 onwards
     @Inject(method = "render", at = @At("TAIL"))
     private static void overflowanimations$blueVoid(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {

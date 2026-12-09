@@ -40,7 +40,7 @@ data class TextureAndSampler(val textureView: GpuTextureView?, val sampler: GpuS
         @JvmStatic
         fun get(location: Identifier): TextureAndSampler {
             val texture = Minecraft.getInstance().textureManager.getTexture(location)
-            //~ if >=26.4-alpha 'getTextureView(), texture.getSampler()' -> 'textureView(), texture.sampler()'
+            //~ if >=26.4 'getTextureView(), texture.getSampler()' -> 'textureView(), texture.sampler()'
             return TextureAndSampler(texture.getTextureView(), texture.getSampler())
         }
     }

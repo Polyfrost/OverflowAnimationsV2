@@ -30,7 +30,7 @@ stonecutter parameters {
             }
         }
 
-        string(current.parsed >= "26.4-alpha") {
+        string(current.parsed >= "26.4") {
             replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
             // vanilla calls Java's clamp instead of Mth's, which no longer exists
             replace("Lnet/minecraft/util/Mth;clamp(FFF)F", "Ljava/lang/Math;clamp(FFF)F")

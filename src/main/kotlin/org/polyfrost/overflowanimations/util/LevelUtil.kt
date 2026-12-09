@@ -28,7 +28,7 @@ package org.polyfrost.overflowanimations.util
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.util.Mth
 import net.minecraft.world.level.Level
-//? if >=26.4-alpha {
+//? if >=26.4 {
 /*import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 *///?}
@@ -41,7 +41,7 @@ fun ClientLevel.hasVoidFog(): Boolean {
             !this.dimensionType().hasCeiling() // "isDark" method from 1.7/1.8
 }
 
-//? if >=26.4-alpha {
+//? if >=26.4 {
 /*// vanilla has no horizon height of its own from 26.4 onwards
 fun ClientLevel.getHorizonHeight(): Double = if ((this.getLevelData() as ClientLevelDataAccessor).`overflowanimations$isFlatWorld`()) {
     (if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height) 0 else this.minY).toDouble()
@@ -52,7 +52,7 @@ fun ClientLevel.getHorizonHeight(): Double = if ((this.getLevelData() as ClientL
 
 fun ClientLevel.getLegacySkyDarken(): Float {
     var value = 1.0F - (Mth.cos((this.getTimeOfDay(1.0F) * (Math.PI * 2).toFloat()).toDouble()) * 2.0F + 0.2F)
-    //~ if >=26.4-alpha 'Mth.clamp' -> 'Math.clamp'
+    //~ if >=26.4 'Mth.clamp' -> 'Math.clamp'
     value = Mth.clamp(value, 0.0F, 1.0F)
     value = 1.0F - value
     value *= 1.0F - this.getRainLevel(1.0F) * 5.0F / 16.0F

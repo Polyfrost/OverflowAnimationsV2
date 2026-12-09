@@ -36,7 +36,7 @@ package org.polyfrost.overflowanimations.handler.rendering.clouds
 *///?}
 //? if <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?} elif >=26.4-alpha {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?}
 //? if 26.3
@@ -79,7 +79,7 @@ data class CloudPipelineSet(
                         ColorTargetState(
                             Optional.of(BlendFunction.TRANSLUCENT),
                     //?}
-                            //? if >=26.2 <26.4-alpha {
+                            //? if >=26.2 <26.4 {
                             GpuFormat.RGBA8_UNORM,
                             //?}
                     //? if >=26.1 {

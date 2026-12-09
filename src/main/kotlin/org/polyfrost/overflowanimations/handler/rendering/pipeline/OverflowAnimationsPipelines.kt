@@ -52,7 +52,7 @@ import com.mojang.blaze3d.platform.SourceFactor
 *///?}
 //? if <26.3 {
 /*import com.mojang.blaze3d.shaders.UniformType
-*///?} elif >=26.4-alpha {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?}
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
@@ -61,7 +61,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 *///?}
 //? if <26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormatElement
-*///?} elif >=26.4-alpha {
+*///?} elif >=26.4 {
 /*import com.mojang.blaze3d.vertex.VertexFormat
 *///?}
 //? if >=26.3 {
@@ -113,7 +113,7 @@ object OverflowAnimationsPipelines {
     //? if >=26.1 {
     fun panoramaBlendState(colorMask: @ColorTargetState.WriteMask Int) =
     //?}
-        //? if 26.1 || >=26.4-alpha {
+        //? if 26.1 || >=26.4 {
         /*ColorTargetState(Optional.of(PANORAMA_BLEND), colorMask)
         *///?} elif >=26.2 {
         ColorTargetState(Optional.of(PANORAMA_BLEND), GpuFormat.RGBA8_UNORM, colorMask)
@@ -214,7 +214,7 @@ object OverflowAnimationsPipelines {
             .withVertexShader("core/position_color")
             .withFragmentShader("core/position_color")
             // 26.4 can draw the sky into a colour-only target, so like vanilla's sky it skips depth there
-            //? if >=26.1 <26.4-alpha {
+            //? if >=26.1 <26.4 {
             .withDepthStencilState(NO_DEPTH_WRITE)
             //?}
             //? if <26.2 {
@@ -246,7 +246,7 @@ object OverflowAnimationsPipelines {
             .withVertexShader(location("core/legacy_sky"))
             .withFragmentShader(location("core/legacy_sky"))
             // 26.4 can draw the sky into a colour-only target, so like vanilla's sky it skips depth there
-            //? if >=26.1 <26.4-alpha {
+            //? if >=26.1 <26.4 {
             .withDepthStencilState(NO_DEPTH_WRITE)
             //?}
             //? if <26.2 {
@@ -334,7 +334,7 @@ object OverflowAnimationsPipelines {
     val LEGACY_LIGHTMAP: RenderPipeline = registerPipeline(
         RenderPipeline.builder()
             .withLocation(location("pipeline/legacy_lightmap"))
-            //~ if >=26.4-alpha 'screenquad' -> 'screentriangle'
+            //~ if >=26.4 'screenquad' -> 'screentriangle'
             .withVertexShader("core/screenquad")
             .withFragmentShader(location("core/legacy_lightmap"))
             //? if <26.2 {
