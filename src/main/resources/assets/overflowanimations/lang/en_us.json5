@@ -469,6 +469,8 @@
 	"overflowanimations.smartSwingScaling.description": "The swing follows your custom item size.",
 	"overflowanimations.disableDropSwingInContainers": "Disable Drop Item Swing in Containers",
 	"overflowanimations.disableDropSwingInContainers.description": "Stops the drop swing while a container is open.",
+	"overflowanimations.legacyDropHandling": "[1.8] Server-Side Item Dropping",
+	"overflowanimations.legacyDropHandling.description": "Keeps a dropped item in your hand until the server takes it, like 1.8. Stops the flicker when a server cancels the drop.",
 	"overflowanimations.resetMiningOnUse": "Reset Mining on Item Use",
 	"overflowanimations.resetMiningOnUse.description": "Stops breaking a block when you use an item or move out of reach.",
 	"overflowanimations.blockHitWhileMining": "[1.7] Block-Hit While Mining",
