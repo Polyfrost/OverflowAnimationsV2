@@ -235,6 +235,8 @@
 	"overflowanimations.disableSwingTranslate.description": "Stops the item from moving while you swing.",
 	"overflowanimations.disableSwingPivot": "Disable Swing Pivot",
 	"overflowanimations.disableSwingPivot.description": "Stops the item from pivoting while you swing.",
+	"overflowanimations.disableSwingRotation": "Disable Swing Rotation",
+	"overflowanimations.disableSwingRotation.description": "Stops the item from rotating while you swing.",
 	"overflowanimations.legacySwingAnimation": "[1.8] Remove Attack Cooldown Swing",
 	"overflowanimations.legacySwingAnimation.description": "Removes the 1.9+ attack cooldown animation from your swing.",
 	"overflowanimations.swapSwingAnimation": "[*] Swing When Swapping Items",
