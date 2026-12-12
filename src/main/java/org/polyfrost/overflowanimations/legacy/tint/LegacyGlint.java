@@ -43,6 +43,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.ArmorGlintSetting;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -76,7 +77,19 @@ public final class LegacyGlint {
     }
 
     public static BakedModel itemSpace(final BakedModel model) {
-        return ITEM_SPACE_MODELS.computeIfAbsent(model, key -> transform(key, quad -> new MiningQuad(quad, ITEM_SPACE)));
+        return ITEM_SPACE_MODELS.computeIfAbsent(model, key -> transform(key, key.isGui3d() ? quad -> new MiningQuad(quad, ITEM_SPACE) : LegacyGlint::flatItemSpace));
+    }
+
+    private static BakedQuad flatItemSpace(final BakedQuad quad) {
+        final int[] vertices = Arrays.copyOf(quad.getVertices(), quad.getVertices().length);
+        final int stride = vertices.length / 4;
+        for (int vertex = 0; vertex < 4; vertex++) {
+            final int at = vertex * stride;
+            vertices[at + 4] = Float.floatToRawIntBits(1.0F - Float.intBitsToFloat(vertices[at]));
+            vertices[at + 5] = Float.floatToRawIntBits(1.0F - Float.intBitsToFloat(vertices[at + 1]));
+        }
+
+        return new BakedQuad(vertices, quad.getTintIndex(), quad.getFace());
     }
 
     public static BakedModel potionLiquid(final BakedModel model) {
@@ -203,19 +216,17 @@ public final class LegacyGlint {
         final int top = y - 2;
         final int size = 20;
         final float texel = 1.0F / 256.0F;
-        for (int layer = 0; layer < 2; layer++) {
-            color(itemColor(GUI_ITEM_COLOR, layer));
-            GlStateManager.blendFuncSeparate(GL11.GL_DST_ALPHA, GL11.GL_ONE, GL11.GL_ZERO, GL11.GL_ZERO);
-            final float period = 3000.0F + layer * 1873;
-            final float offset = (Minecraft.getTime() % (long) period) / period * 256.0F;
-            final float skew = layer == 0 ? 4.0F : -1.0F;
-            buffer.begin(GL11.GL_QUADS, DefaultVertexFormat.POSITION_TEX);
-            buffer.vertex(left, top + size, z).texture((offset + size * skew) * texel, size * texel).nextVertex();
-            buffer.vertex(left + size, top + size, z).texture((offset + size + size * skew) * texel, size * texel).nextVertex();
-            buffer.vertex(left + size, top, z).texture((offset + size) * texel, 0.0).nextVertex();
-            buffer.vertex(left, top, z).texture(offset * texel, 0.0).nextVertex();
-            tesselator.end();
-        }
+        color(itemColor(GUI_ITEM_COLOR, 0));
+        GlStateManager.blendFuncSeparate(GL11.GL_DST_ALPHA, GL11.GL_ONE, GL11.GL_ZERO, GL11.GL_ONE);
+        final float period = 3000.0F;
+        final float offset = (Minecraft.getTime() % (long) period) / period * 256.0F;
+        final float skew = 4.0F;
+        buffer.begin(GL11.GL_QUADS, DefaultVertexFormat.POSITION_TEX);
+        buffer.vertex(left, top + size, z).texture((offset + size * skew) * texel, size * texel).nextVertex();
+        buffer.vertex(left + size, top + size, z).texture((offset + size + size * skew) * texel, size * texel).nextVertex();
+        buffer.vertex(left + size, top, z).texture((offset + size) * texel, 0.0).nextVertex();
+        buffer.vertex(left, top, z).texture(offset * texel, 0.0).nextVertex();
+        tesselator.end();
 
         GlStateManager.blendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
         GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F);
