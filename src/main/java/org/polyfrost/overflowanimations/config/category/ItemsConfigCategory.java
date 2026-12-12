@@ -104,6 +104,8 @@ public final class ItemsConfigCategory extends Category {
     public boolean applyCustomizationToBlockItems = true;
     public boolean scaleAnimationsWithItem = true;
     public boolean scaleHandWithItem = false;
+    //? if <=1.8.9
+    //public boolean leftHanded = false;
 
     public boolean itemDrops2DColors = false;
     public boolean legacyProjectiles = false;
@@ -236,6 +238,8 @@ public final class ItemsConfigCategory extends Category {
                 .booleanEntry("applyCustomizationToBlockItems")
                 .booleanEntry("scaleAnimationsWithItem")
                 .booleanEntry("scaleHandWithItem")
+                //? if <=1.8.9
+                //.booleanEntry("leftHanded")
                 .booleanEntry("smartSwingScaling");
 
         bundle.group("item_swing")
