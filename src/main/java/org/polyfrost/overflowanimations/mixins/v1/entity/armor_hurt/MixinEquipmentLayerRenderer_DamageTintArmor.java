@@ -102,7 +102,6 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
                 return RenderTypes.entityCutoutZOffset(texture);
                 //?}
             }
-            // The overlay is translucent, so it draws after every solid armor layer; one per piece is enough
             if (layer == layers.getFirst()) {
                 this.overflowanimations$hurtOverlay = true;
             }
@@ -132,7 +131,6 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorTrim(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
     private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final Identifier texture, final boolean decal, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
     //?}
-        // Before 26.1 each order draws its translucents right after its solids, so the overlay would sit under the trim
         if (this.overflowanimations$isArmorHurt(state) && !decal
                 //? if >=26.1
                 && !ArmorShaderOverride.isOverridden()
