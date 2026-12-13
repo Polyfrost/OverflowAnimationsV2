@@ -100,9 +100,6 @@ dependencies {
     if (!isOrnithe) modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get<String>("deps.fabric_api")}")
     val oneconfig: String = sc.properties["deps.oneconfig"]
     modImplementation("org.polyfrost.oneconfig:${sc.properties.getOrNull<String>("deps.oneconfig_platform") ?: sc.current.version}-${if (isOrnithe) "ornithe" else "fabric"}:$oneconfig")
-    for (module in arrayOf("config", "config-impl", "internal", "ui", "utils")) {
-        implementation("org.polyfrost.oneconfig:$module:$oneconfig")
-    }
     modImplementation("net.fabricmc:fabric-language-kotlin:${sc.properties.get<String>("deps.fabric_language_kotlin")}")
 
     compileOnly("org.jspecify:jspecify:1.0.0") // Bundled by Minecraft from 1.21.11
