@@ -29,17 +29,22 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 //? if <26.3 {
 /*import com.mojang.blaze3d.textures.GpuTexture;
 *///?} else {
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 //?}
 import com.moulberry.mixinconstraints.annotations.IfModAbsent;
 import net.minecraft.client.Minecraft;
-//? if >=26.3 {
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+//? if <26.3 {
+/*import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+*///?} else {
 import net.minecraft.client.renderer.SubmitNodeCollector;
 //?}
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
@@ -55,15 +60,22 @@ import net.minecraft.client.renderer.texture.UvMapping;
 import net.minecraft.resources.Identifier;
 //? if >=26.3 {
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
 //?}
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+//? if <26.4 {
+/*import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+*///?} else {
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+//?}
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorGlint;
+import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorShaderOverride;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsRenderTypes;
 
 @IfModAbsent("ichor")
@@ -85,15 +97,40 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     //?}
 
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCull(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$renderLayerArmorTint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
-        if (this.overflowanimations$isArmorHurt(state) && this.overflowanimations$isVanillaProportions(texture)) {
-            //? if <26.1 {
-            /*return RenderTypes.entityCutoutNoCullZOffset(texture);
-            *///?} else {
-            return RenderTypes.entityCutoutZOffset(texture);
-            //?}
-        } else {
-            return original.call(texture);
+    private <S> RenderType overflowanimations$renderLayerArmorTint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state, @Share("hurtOverlay") final LocalBooleanRef hurtOverlay) {
+        if (this.overflowanimations$isArmorHurt(state)) {
+            if (this.overflowanimations$isVanillaProportions(texture) && !ArmorShaderOverride.isOverridden()) {
+                //? if <26.1 {
+                /*return RenderTypes.entityCutoutNoCullZOffset(texture);
+                *///?} else {
+                return RenderTypes.entityCutoutZOffset(texture);
+                //?}
+            }
+            hurtOverlay.set(true);
+        }
+        return original.call(texture);
+    }
+
+    //? if <26.3 {
+    /*@WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", ordinal = 0))
+    private <S> void overflowanimations$queueHurtOverlay(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final @Nullable TextureAtlasSprite sprite, final int outlineColor, final ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay, final Operation<Void> original, @Share("hurtOverlay") final LocalBooleanRef hurtOverlay, @Share("pendingHurtOverlay") final LocalRef<Runnable> pendingHurtOverlay) {
+        original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, sprite, outlineColor, crumblingOverlay);
+        if (hurtOverlay.get()) {
+            hurtOverlay.set(false);
+            pendingHurtOverlay.set(() -> instance.submitModel(model, state, poseStack, OverflowAnimationsRenderTypes.ARMOR_HURT_OVERLAY, lightCoords, overlayCoords, -1, null, 0, null));
+        }
+    }
+    *///?}
+
+    @Inject(method = RENDER_LAYERS_TARGET, at = @At("RETURN"))
+    //? if <26.4 {
+    /*private void overflowanimations$submitHurtOverlay(final CallbackInfo ci, @Share("pendingHurtOverlay") final LocalRef<Runnable> pendingHurtOverlay) {
+    *///?} else {
+    private void overflowanimations$submitHurtOverlay(final CallbackInfoReturnable<Integer> cir, @Share("pendingHurtOverlay") final LocalRef<Runnable> pendingHurtOverlay) {
+    //?}
+        final Runnable submit = pendingHurtOverlay.get();
+        if (submit != null) {
+            submit.run();
         }
     }
 
@@ -138,10 +175,14 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
             /*return OverflowAnimationsRenderTypes.ARMOR_GLINT;
     *///?} else {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCullGlint(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$disableVanillaGlint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
-        if (this.overflowanimations$isArmorHurt(state) && this.overflowanimations$isVanillaProportions(texture)) {
+    private <S> RenderType overflowanimations$disableVanillaGlint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state, @Share("hurtOverlay") final LocalBooleanRef hurtOverlay) {
+        if (this.overflowanimations$isArmorHurt(state)) {
             this.overflowanimations$glintSwapped = true;
-            return RenderTypes.entityCutoutZOffset(texture);
+            if (this.overflowanimations$isVanillaProportions(texture) && !ArmorShaderOverride.isOverridden()) {
+                return RenderTypes.entityCutoutZOffset(texture);
+            }
+            hurtOverlay.set(true);
+            return RenderTypes.armorCutoutNoCull(texture);
     //?}
         } else {
     //? if <26.3 {
@@ -154,8 +195,12 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
 
     //? if >=26.3 {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V", ordinal = 0))
-    private <S> void overflowanimations$useOverlayArmorGlint(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final @Nullable UvMapping uvMapping, final int outlineColor, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack, @Local(argsOnly = true, ordinal = 0) final SubmitNodeCollector submitNodeCollector, @Local(name = "nextOrder") final int nextOrder) {
+    private <S> void overflowanimations$useOverlayArmorGlint(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final @Nullable UvMapping uvMapping, final int outlineColor, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack, @Local(argsOnly = true, ordinal = 0) final SubmitNodeCollector submitNodeCollector, @Local(name = "nextOrder") final int nextOrder, @Share("hurtOverlay") final LocalBooleanRef hurtOverlay, @Share("pendingHurtOverlay") final LocalRef<Runnable> pendingHurtOverlay) {
         original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, uvMapping, outlineColor);
+        if (hurtOverlay.get()) {
+            hurtOverlay.set(false);
+            pendingHurtOverlay.set(() -> instance.submitModel(model, state, poseStack, OverflowAnimationsRenderTypes.ARMOR_HURT_OVERLAY, lightCoords, overlayCoords, -1, null, 0));
+        }
         final boolean glintSwapped = this.overflowanimations$glintSwapped;
         this.overflowanimations$glintSwapped = false;
         if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty()) {
@@ -179,9 +224,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
                 livingEntityRenderState.hasRedOverlay;
     }
 
-    // Patches (https://github.com/Legacy-Visuals-Project/Animatium/issues/76) temporarily
-    // Prevents damage tint on armor if the respective armor texture proportions do not match vanilla.
-    // TODO/Revisit to patch better/nicer as it currently disables the overlay entirely which is not ideal
+    // Patches (https://github.com/Legacy-Visuals-Project/Animatium/issues/76)
     @Unique
     private boolean overflowanimations$isVanillaProportions(final Identifier location) {
         //~ if >=26.4 'getTexture(location).getTexture()' -> 'getTexture(location).textureView().texture()'
