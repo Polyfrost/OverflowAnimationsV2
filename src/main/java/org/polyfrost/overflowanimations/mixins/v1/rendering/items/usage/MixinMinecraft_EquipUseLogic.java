@@ -42,7 +42,9 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 *///?}
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 //? if >=26.3 {
 import net.minecraft.world.item.component.SwingAnimation;
 //?}
@@ -51,6 +53,7 @@ import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -90,12 +93,16 @@ public abstract class MixinMinecraft_EquipUseLogic {
     public GameRenderer gameRenderer;
     *///?}
 
+    @Unique
+    private Item overflowanimations$usedItem = Items.AIR;
+
     //? if <26.1 {
     /*@ModifyVariable(method = "startUseItem", at = @At("STORE"), ordinal = 0)
     *///?} else {
     @ModifyVariable(method = "startUseItem", at = @At("STORE"), name = "heldItem")
     //?}
     private ItemStack overflowanimations$fixCopyStackUseItem(final ItemStack heldItem) {
+        this.overflowanimations$usedItem = heldItem.getItem();
         if (OverflowAnimations.isEnabled()
                 && OverflowAnimationsConfig.instance().items.equipAnimationVersion != EquipAnimationVersionSetting.VANILLA
                 && OverflowAnimationsConfig.instance().fixes.useEquipAnimation.isLegacy()) {
@@ -108,16 +115,12 @@ public abstract class MixinMinecraft_EquipUseLogic {
 
     //? if <26.3 {
     /*@WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;)V", ordinal = 2))
-    *///?}
-    //? if <26.1 {
-    /*private void overflowanimations$swingOnUse(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original, @Local(ordinal = 0) final ItemStack heldItem) {
-    *///?} elif >=26.1 <26.3 {
-    /*private void overflowanimations$swingOnUse(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original, @Local(name = "heldItem") final ItemStack heldItem) {
+    private void overflowanimations$swingOnUse(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original) {
     *///?} else {
     @WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z", ordinal = 2))
-    private boolean overflowanimations$swingOnUse(final LocalPlayer instance, final InteractionHand hand, final SwingAnimation animation, final boolean sendToSwingingEntity, final Operation<Boolean> original, @Local(name = "heldItem") final ItemStack heldItem) {
+    private boolean overflowanimations$swingOnUse(final LocalPlayer instance, final InteractionHand hand, final SwingAnimation animation, final boolean sendToSwingingEntity, final Operation<Boolean> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnUse && ItemUtilKt.isSwingItemBlacklisted(heldItem)) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnUse && ItemUtilKt.isSwingItemBlacklisted(this.overflowanimations$usedItem)) {
             //? if <26.3 {
             /*SwingUtilKt.sendSwingPacket(instance, hand);
             *///?} else {
