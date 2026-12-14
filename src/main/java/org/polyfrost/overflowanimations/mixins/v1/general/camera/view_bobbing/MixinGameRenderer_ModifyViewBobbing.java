@@ -85,11 +85,14 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     private float overflowanimations$offsetHurtTime(final CameraEntityRenderState instance, final Operation<Float> original) {
         final float hurtTime = original.call(instance);
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime) {
-            return Math.max(hurtTime - 1, 0);
-        } else {
-            return hurtTime;
+        //? if <26.1 {
+        /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime && hurtTime >= instance.hurtDuration) {
+        *///?} else {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime && hurtTime > instance.hurtDuration - 1) {
+        //?}
+            return 0;
         }
+        return hurtTime;
     }
 
     @Inject(method = "bobView", at = @At("TAIL"))
