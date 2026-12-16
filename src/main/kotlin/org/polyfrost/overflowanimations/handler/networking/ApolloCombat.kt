@@ -25,9 +25,7 @@
 
 package org.polyfrost.overflowanimations.handler.networking
 
-import com.google.gson.JsonElement
 import com.google.gson.JsonParser
-import com.google.gson.JsonPrimitive
 //? if >1.8.9 {
 import com.mojang.logging.LogUtils
 import net.minecraft.network.FriendlyByteBuf
@@ -84,6 +82,7 @@ object ApolloCombat {
     fun reset() {
         enabled = false
         options.clear()
+        ApolloNametags.reset()
     }
 
     //? if >1.8.9 {
@@ -99,6 +98,7 @@ object ApolloCombat {
         try {
             val packet = ByteBuffer.wrap(data).fields()
             val type = packet.string(1) ?: return
+            if (ApolloNametags.handle(type, packet.messages(2).firstOrNull().orEmpty())) return
             val modules = when {
                 type.endsWith(OVERRIDE_MESSAGE) -> packet.messages(2).flatMap { it.messages(1) }
                 type.endsWith(SETTINGS_MESSAGE) -> packet.messages(2)
@@ -112,7 +112,7 @@ object ApolloCombat {
                 applyCombat(settings.bool(3), properties.toMap())
             }
         } catch (e: RuntimeException) {
-            LOGGER.warn("Failed to read Apollo settings", e)
+            LOGGER.warn("Failed to read Apollo packet", e)
         }
     }
 
@@ -124,6 +124,7 @@ object ApolloCombat {
             /*val packet = JsonParser().parse(String(data, Charsets.UTF_8)).asJsonObject
             *///?}
             val type = packet.get("@type")?.asString ?: return
+            if (ApolloNametags.handleJson(type, packet)) return
             val modules = when {
                 type.endsWith(OVERRIDE_MESSAGE) -> packet.getAsJsonArray("configurable_settings")?.map { it.asJsonObject }.orEmpty()
                 type.endsWith(SETTINGS_MESSAGE) -> listOf(packet)
@@ -137,57 +138,14 @@ object ApolloCombat {
                 applyCombat(settings.get("enable").bool() == true, properties.toMap())
             }
         } catch (e: RuntimeException) {
-            LOGGER.warn("Failed to read Apollo settings", e)
+            LOGGER.warn("Failed to read Apollo packet", e)
         }
     }
-
-    private fun JsonElement?.bool() = (this as? JsonPrimitive)?.takeIf { it.isBoolean }?.asBoolean
 
     private fun applyCombat(enable: Boolean, properties: Map<String, Boolean>) {
         enabled = enable
         for ((key, value) in properties) {
             if (value) options.add(key) else options.remove(key)
-        }
-    }
-
-    private class Field(val number: Int, val varint: Long = 0, val bytes: ByteBuffer? = null)
-
-    private fun List<Field>.string(number: Int) =
-        firstOrNull { it.number == number }?.bytes?.let { Charsets.UTF_8.decode(it).toString() }
-
-    private fun List<Field>.bool(number: Int) = any { it.number == number && it.varint != 0L }
-
-    private fun List<Field>.messages(number: Int) = filter { it.number == number }.mapNotNull { it.bytes?.fields() }
-
-    private fun ByteBuffer.skip(length: Int) {
-        position(position() + length)
-    }
-
-    private fun ByteBuffer.varint(): Long {
-        var result = 0L
-        for (shift in 0..63 step 7) {
-            val byte = get().toInt()
-            result = result or ((byte and 0x7F).toLong() shl shift)
-            if (byte >= 0) return result
-        }
-        error("Varint too long")
-    }
-
-    private fun ByteBuffer.fields(): List<Field> = buildList {
-        while (hasRemaining()) {
-            val tag = varint().toInt()
-            val number = tag ushr 3
-            when (tag and 7) {
-                0 -> add(Field(number, varint = varint()))
-                1 -> skip(8)
-                2 -> {
-                    val length = varint().toInt()
-                    add(Field(number, bytes = slice(position(), length)))
-                    skip(length)
-                }
-                5 -> skip(4)
-                else -> error("Unknown wire type in tag $tag")
-            }
         }
     }
 }
