@@ -61,6 +61,11 @@ public abstract class MixinLivingEntityRenderer_ApolloNametags extends EntityRen
         }
 
         final List<String> lines = nametag.getFormattedLines();
+        if (lines.isEmpty()) {
+            original.call(entity, dx, dy, dz);
+            return;
+        }
+
         final double lineHeight = this.getTextRenderer().fontHeight * 1.15F * 0.02666667F;
         ApolloNametagRenderState.nametag = nametag;
         try {

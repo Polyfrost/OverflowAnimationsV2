@@ -60,7 +60,7 @@ public abstract class MixinAvatarRenderer_ApolloNametags {
     }
 
     @ModifyReturnValue(method = "shouldShowName(Lnet/minecraft/world/entity/Avatar;D)Z", at = @At("RETURN"))
-    private boolean overflowanimations$apolloNametagVisibility(final boolean shouldShow, @Local(argsOnly = true) final Avatar entity) {
+    private boolean overflowanimations$apolloNametagVisibility(final boolean shouldShow, @Local(argsOnly = true) final Avatar entity, @Local(argsOnly = true) final double distanceToCameraSq) {
         final ApolloNametags.Nametag nametag = overflowanimations$apolloNametag(entity);
         if (nametag == null) {
             return shouldShow;
@@ -70,7 +70,7 @@ public abstract class MixinAvatarRenderer_ApolloNametags {
             return false;
         }
 
-        if (nametag.getShown()) {
+        if (nametag.getShown() && (!entity.isDiscrete() || distanceToCameraSq < 1024.0)) {
             final Minecraft minecraft = Minecraft.getInstance();
             //? if <26.2 {
             /*return Minecraft.renderNames() && entity != minecraft.getCameraEntity();
@@ -92,9 +92,13 @@ public abstract class MixinAvatarRenderer_ApolloNametags {
         }
 
         final List<Component> lines = nametag.getComponents();
-        if (nametag.getHidden() || lines.isEmpty()) {
+        if (nametag.getHidden()) {
             state.nameTag = null;
             state.scoreText = null;
+            return;
+        }
+
+        if (lines.isEmpty()) {
             return;
         }
 

@@ -53,11 +53,11 @@ object ApolloNametags {
         //? if >1.8.9 {
         val components: List<Component> by lazy {
             val ops: DynamicOps<JsonElement> = Minecraft.getInstance().connection?.registryAccess()?.createSerializationContext(JsonOps.INSTANCE) ?: JsonOps.INSTANCE
-            lines.map { line -> runCatching { ComponentSerialization.CODEC.parse(ops, JsonParser.parseString(line)).result().orElse(null) }.getOrNull() ?: Component.empty() }
+            lines.mapNotNull { line -> runCatching { ComponentSerialization.CODEC.parse(ops, JsonParser.parseString(line)).result().orElse(null) }.getOrNull() }
         }
         //?} else {
         /*val formattedLines: List<String> by lazy {
-            lines.map { line -> runCatching { Text.Serializer.fromJson(line)?.formattedString }.getOrNull() ?: "" }
+            lines.mapNotNull { line -> runCatching { Text.Serializer.fromJson(line)?.formattedString }.getOrNull() }
         }
         *///?}
     }
