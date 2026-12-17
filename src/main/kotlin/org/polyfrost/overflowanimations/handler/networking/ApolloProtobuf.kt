@@ -33,11 +33,11 @@ import java.nio.ByteBuffer
 internal class Field(val number: Int, val value: Long = 0, val bytes: ByteBuffer? = null)
 
 internal fun List<Field>.string(number: Int) =
-    firstOrNull { it.number == number }?.bytes?.let { Charsets.UTF_8.decode(it).toString() }
+    firstOrNull { it.number == number }?.bytes?.let { Charsets.UTF_8.decode(it.duplicate()).toString() }
 
 internal fun List<Field>.bool(number: Int) = any { it.number == number && it.value != 0L }
 
-internal fun List<Field>.messages(number: Int) = filter { it.number == number }.mapNotNull { it.bytes?.fields() }
+internal fun List<Field>.messages(number: Int) = filter { it.number == number }.mapNotNull { it.bytes?.duplicate()?.fields() }
 
 private fun ByteBuffer.skip(length: Int) {
     position(position() + length)
@@ -74,6 +74,6 @@ internal fun ByteBuffer.fields(): List<Field> = buildList {
 internal fun List<Field>.long(number: Int) = firstOrNull { it.number == number }?.value ?: 0L
 
 internal fun List<Field>.strings(number: Int) =
-    filter { it.number == number }.mapNotNull { field -> field.bytes?.let { Charsets.UTF_8.decode(it).toString() } }
+    filter { it.number == number }.mapNotNull { field -> field.bytes?.let { Charsets.UTF_8.decode(it.duplicate()).toString() } }
 
 internal fun JsonElement?.bool() = (this as? JsonPrimitive)?.takeIf { it.isBoolean }?.asBoolean
