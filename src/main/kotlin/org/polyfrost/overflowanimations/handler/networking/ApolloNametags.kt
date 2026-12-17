@@ -27,7 +27,14 @@ package org.polyfrost.overflowanimations.handler.networking
 
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-//? if 1.8.9 {
+//? if >1.8.9 {
+import com.google.gson.JsonParser
+import com.mojang.serialization.DynamicOps
+import com.mojang.serialization.JsonOps
+import net.minecraft.client.Minecraft
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.ComponentSerialization
+//?} else {
 /*import net.minecraft.text.Text
 *///?}
 import java.lang.Long as JavaLong
@@ -43,7 +50,12 @@ object ApolloNametags {
         val shown get() = visibility == 2
         val hidden get() = visibility == 3
 
-        //? if 1.8.9 {
+        //? if >1.8.9 {
+        val components: List<Component> by lazy {
+            val ops: DynamicOps<JsonElement> = Minecraft.getInstance().connection?.registryAccess()?.createSerializationContext(JsonOps.INSTANCE) ?: JsonOps.INSTANCE
+            lines.map { line -> runCatching { ComponentSerialization.CODEC.parse(ops, JsonParser.parseString(line)).result().orElse(null) }.getOrNull() ?: Component.empty() }
+        }
+        //?} else {
         /*val formattedLines: List<String> by lazy {
             lines.map { line -> runCatching { Text.Serializer.fromJson(line)?.formattedString }.getOrNull() ?: "" }
         }
