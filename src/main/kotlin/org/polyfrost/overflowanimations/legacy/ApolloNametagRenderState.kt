@@ -39,4 +39,7 @@ object ApolloNametagRenderState {
 
     @JvmField
     var scoreShown = false
+
+    @JvmField
+    var bodyRan = false
 }

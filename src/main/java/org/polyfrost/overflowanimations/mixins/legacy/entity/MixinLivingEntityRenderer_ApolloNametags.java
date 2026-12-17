@@ -69,7 +69,11 @@ public abstract class MixinLivingEntityRenderer_ApolloNametags extends EntityRen
                 ApolloNametagRenderState.line = lines.get(i);
                 ApolloNametagRenderState.bottomLine = i == lines.size() - 1;
                 ApolloNametagRenderState.scoreShown = false;
+                ApolloNametagRenderState.bodyRan = false;
                 original.call(entity, dx, dy + offset, dz);
+                if (!ApolloNametagRenderState.bodyRan) {
+                    break;
+                }
                 offset += ApolloNametagRenderState.scoreShown ? lineHeight * 2.0 : lineHeight;
             }
         } finally {
@@ -77,7 +81,14 @@ public abstract class MixinLivingEntityRenderer_ApolloNametags extends EntityRen
             ApolloNametagRenderState.line = null;
             ApolloNametagRenderState.bottomLine = false;
             ApolloNametagRenderState.scoreShown = false;
+            ApolloNametagRenderState.bodyRan = false;
         }
+    }
+
+    @ModifyExpressionValue(method = "renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;shouldRenderNameTag(Lnet/minecraft/entity/living/LivingEntity;)Z"))
+    private boolean overflowanimations$markApolloNametagBody(final boolean shouldRender) {
+        ApolloNametagRenderState.bodyRan = true;
+        return shouldRender;
     }
 
     @ModifyExpressionValue(method = "renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/text/Text;getFormattedString()Ljava/lang/String;"))
