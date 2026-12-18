@@ -25,8 +25,10 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.model;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.render.GameRenderer;
+import net.minecraft.entity.living.LivingEntity;
 import org.objectweb.asm.Opcodes;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -36,18 +38,19 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(GameRenderer.class)
 public abstract class MixinGameRenderer_HurtCamera {
-    @ModifyExpressionValue(method = "applyHurtCam", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/LivingEntity;damagedTimer:I"))
-    private int overflowanimations$hurtTime(final int original) {
+    @WrapOperation(method = "applyHurtCam", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/LivingEntity;damagedTimer:I"))
+    private int overflowanimations$hurtTime(final LivingEntity instance, final Operation<Integer> original) {
+        final int hurtTime = original.call(instance);
         if (!OverflowAnimations.isEnabled()) {
-            return original;
+            return hurtTime;
         }
         final MovementConfigCategory config = OverflowAnimationsConfig.instance().movement;
         if (config.disableHurtCamera) {
             return 0;
-        } else if (config.offsetHurtTiltTime) {
-            return Math.max(original - 1, 0);
-        } else {
-            return original;
         }
+        if (config.offsetHurtTiltTime && hurtTime >= instance.damagedTime) {
+            return 0;
+        }
+        return hurtTime;
     }
 }
