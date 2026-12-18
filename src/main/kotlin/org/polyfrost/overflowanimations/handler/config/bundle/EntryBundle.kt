@@ -76,6 +76,7 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             "cameraVersion" to listOf("eye height", "camera height"),
             "healthBarFlashing" to listOf("heart flash", "health blink"),
             "dropSwing" to listOf("drop animation"),
+            "legacyDropHandling" to listOf("drop flicker", "drop prediction"),
             "tabListStyle" to listOf("tab list", "player list"),
             "legacyDebugScreen" to listOf("f3", "debug"),
             "debugCrosshairStyle" to listOf("f3", "debug crosshair"),
@@ -90,7 +91,7 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             //? if <=1.8.9 {
             /*addAll(listOf(
                 "disableCapeSwingRotation", "capeChestplateTranslation", "uncapBlockingHeadRotation", "skullPosition",
-                "disableSwingOnUse", "disableSwingOnEntityInteract", "durabilityBarColors",
+                "disableSwingOnUse", "disableSwingOnEntityInteract", "durabilityBarColors", "legacyDropHandling",
                 "legacyItemRarities", "heldItemVisibilityInBoat", "offhandUsageSwinging", "legacySwingAnimation",
                 "listWidgetSelectedBorderColor", "legacyWidgetHoverTextColor",
                 "disableCameraTransparentPassthrough", "tooltipStyleRendering", "slotHoverStyleRendering",
