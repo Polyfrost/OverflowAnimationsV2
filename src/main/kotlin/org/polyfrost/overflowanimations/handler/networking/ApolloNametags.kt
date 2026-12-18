@@ -50,6 +50,8 @@ object ApolloNametags {
         val shown get() = visibility == 2
         val hidden get() = visibility == 3
 
+        fun forcesShown(invisibleToViewer: Boolean) = shown && !invisibleToViewer
+
         //? if >1.8.9 {
         val components: List<Component> by lazy {
             val ops: DynamicOps<JsonElement> = Minecraft.getInstance().connection?.registryAccess()?.createSerializationContext(JsonOps.INSTANCE) ?: JsonOps.INSTANCE

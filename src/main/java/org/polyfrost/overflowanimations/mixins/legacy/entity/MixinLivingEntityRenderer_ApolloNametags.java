@@ -104,7 +104,7 @@ public abstract class MixinLivingEntityRenderer_ApolloNametags extends EntityRen
     @ModifyReturnValue(method = "shouldRenderNameTag(Lnet/minecraft/entity/living/LivingEntity;)Z", at = @At("RETURN"))
     private boolean overflowanimations$showApolloNametag(final boolean shouldRender, @Local(argsOnly = true) final LivingEntity entity) {
         final ApolloNametags.Nametag nametag = ApolloNametagRenderState.nametag;
-        if (nametag != null && nametag.getShown()) {
+        if (nametag != null && nametag.forcesShown(entity.isInvisibleTo(Minecraft.getInstance().player))) {
             return Minecraft.isDisplayGui() && entity != this.dispatcher.camera;
         }
 

@@ -32,6 +32,7 @@ import io.netty.buffer.Unpooled
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.resources.Identifier
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
@@ -119,6 +120,14 @@ class ApolloNametagsTest {
         val nametag = ApolloNametags[PLAYER]!!
         assertEquals(LINES, nametag.lines)
         assertTrue(nametag.hidden)
+    }
+
+    @Test
+    fun `shown override does not reveal invisible players`() {
+        ApolloCombat.handle(override(LINES, visibility = 2))
+        val nametag = ApolloNametags[PLAYER]!!
+        assertTrue(nametag.forcesShown(invisibleToViewer = false))
+        assertFalse(nametag.forcesShown(invisibleToViewer = true))
     }
 
     @Test

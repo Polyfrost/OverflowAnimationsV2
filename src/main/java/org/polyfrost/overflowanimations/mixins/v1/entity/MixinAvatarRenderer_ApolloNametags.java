@@ -70,8 +70,8 @@ public abstract class MixinAvatarRenderer_ApolloNametags {
             return false;
         }
 
-        if (nametag.getShown() && !nametag.getComponents().isEmpty() && (!entity.isDiscrete() || distanceToCameraSq < 1024.0)) {
-            final Minecraft minecraft = Minecraft.getInstance();
+        final Minecraft minecraft = Minecraft.getInstance();
+        if (nametag.forcesShown(entity.isInvisibleTo(minecraft.player)) && !nametag.getComponents().isEmpty() && (!entity.isDiscrete() || distanceToCameraSq < 1024.0)) {
             //? if <26.2 {
             /*return Minecraft.renderNames() && entity != minecraft.getCameraEntity();
             *///?} else {
