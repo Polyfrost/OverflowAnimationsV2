@@ -76,23 +76,23 @@ public abstract class MixinGuiItemGlints_Argentum {
         }
 
         ci.cancel();
-        final boolean modern = style == ItemGlintSetting.V1_15;
-        if (modern && direction < 0.0F) {
-            return; // single layer
+        if (direction < 0.0F) {
+            return;
         }
 
+        final boolean modern = style == ItemGlintSetting.V1_15;
         GlStateManager.loadIdentity();
         if (modern) {
             Minecraft.getInstance().getTextureManager().bind(LegacyGlint.MODERN_ITEM_TEXTURE);
             LegacyGlint.color(LegacyGlint.itemColor(LegacyGlint.gray(LegacyGlint.modernStrength()), 0));
             LegacyGlint.setupModernTexturing(8.0F, LegacyGlint.modernSpeed());
         } else {
-            LegacyGlint.color(LegacyGlint.itemColor(LegacyGlint.GUI_ITEM_COLOR, direction > 0.0F ? 0 : 1));
+            LegacyGlint.color(LegacyGlint.itemColor(LegacyGlint.GUI_ITEM_COLOR, 0));
             GlStateManager.blendFuncSeparate(GL11.GL_ONE, GL11.GL_ONE, GL11.GL_SRC_COLOR, GL11.GL_ONE);
             GlStateManager.translatef((float) (Minecraft.getTime() % period) / period, 0.0F, 0.0F);
         }
 
-        final float skew = direction > 0.0F ? 4.0F : -1.0F;
+        final float skew = 4.0F;
         final float texel = 1.0F / 256.0F;
         this.buffer.begin(GL11.GL_QUADS, FORMAT);
         for (int i = 0; i < this.size; i++) {
