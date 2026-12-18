@@ -267,6 +267,8 @@
 	"overflowanimations.scaleAnimationsWithItem": "Scale Animations With Item",
 	"overflowanimations.scaleHandWithItem": "Scale and Move Hand With Item",
 	"overflowanimations.scaleHandWithItem.description": "Your empty hand uses the item size and position settings too.",
+	"overflowanimations.leftHanded": "Left Handed",
+	"overflowanimations.leftHanded.description": "Sets your main hand to the left hand. Client-side only.",
 	"overflowanimations.scaleAnimationsWithItem.description": "Swinging, blocking, eating and equipping follow your custom item size and position. Replaces Smart Item Swing Scaling, Scale Eating/Drinking With Item and Disable Swing Pivot.",
 
 	"overflowanimations.category.items.group.other": "Other",
