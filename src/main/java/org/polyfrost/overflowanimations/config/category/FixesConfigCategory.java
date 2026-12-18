@@ -46,6 +46,7 @@ public final class FixesConfigCategory extends Category {
     public UseEquipAnimationSetting useEquipAnimation = UseEquipAnimationSetting.V1_8;
     public boolean fixItemUsageVisualInGUI = true;
     public boolean fixDoubleUsageVisual = true;
+    public boolean fixArmorSwapEmptyHand = true;
     public boolean oldSkyRenderingCheck = true;
     //? if >=26.1 {
     public boolean smoothParticles = true;
@@ -71,6 +72,7 @@ public final class FixesConfigCategory extends Category {
         bundle.enumEntry("useEquipAnimation", UseEquipAnimationSetting.class);
         bundle.booleanEntry("fixItemUsageVisualInGUI");
         bundle.booleanEntry("fixDoubleUsageVisual");
+        bundle.booleanEntry("fixArmorSwapEmptyHand");
         bundle.booleanEntry("oldSkyRenderingCheck");
         //? if >=26.1 {
         bundle.booleanEntry("smoothParticles");

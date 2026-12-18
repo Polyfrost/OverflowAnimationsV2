@@ -338,6 +338,8 @@
 	"overflowanimations.fixItemUsageVisualInGUI.description": "Keeps item use animations like blocking playing while a menu is open.",
 	"overflowanimations.fixDoubleUsageVisual": "[*] Fix Double Item Usage Visual",
 	"overflowanimations.fixDoubleUsageVisual.description": "Fixes items appearing to be used twice on high ping.",
+	"overflowanimations.fixArmorSwapEmptyHand": "[*] Fix Empty Hand When Equipping Armor",
+	"overflowanimations.fixArmorSwapEmptyHand.description": "Keeps the armor or elytra in hand while it lowers instead of flashing an empty hand when you equip it.",
 	"overflowanimations.oldSkyRenderingCheck": "[*] Hide Sky at Low Render Distance",
 	"overflowanimations.oldSkyRenderingCheck.description": "Hides the sky at a render distance of 4 or less.",
 	//? if >=26.1 {
