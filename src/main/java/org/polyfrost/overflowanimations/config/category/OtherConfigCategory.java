@@ -117,9 +117,7 @@ public final class OtherConfigCategory implements Category {
                 .booleanEntry("disableInventoryEntityScissor")
                 .booleanEntry("maxGlintProperties")
                 .booleanEntry("flameOffset")
-                //? if <=1.8.9 {
-                /*.booleanEntry("fastGrass", value -> Minecraft.getInstance().levelRenderer.reload())
-                *///?} elif <26.2 {
+                //? if <26.2 {
                 /*.booleanEntry("fastGrass", value -> Minecraft.getInstance().levelRenderer.allChanged())
                 *///?} else {
                 .booleanEntry("fastGrass", value -> Minecraft.getInstance().levelExtractor.allChanged())
@@ -135,7 +133,7 @@ public final class OtherConfigCategory implements Category {
                 .booleanEntry("oldWaterColorEffects", value -> Minecraft.getInstance().levelExtractor.allChanged())
                 //?}
                 //? if <=1.8.9 {
-                /*.booleanEntry("disableRandomBlockRotations", value -> Minecraft.getInstance().levelRenderer.reload())
+                /*.booleanEntry("disableRandomBlockRotations", value -> Minecraft.getInstance().levelRenderer.allChanged())
                 *///?} else
                 .booleanEntry("disableRandomBlockRotations")
                 //? if <1.21.6 {
