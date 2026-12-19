@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -74,20 +74,20 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
     override fun name(): String = this.name
 
     override fun <T> set(key: UniformKey<T>, value: T) = if (this.isClosed) {
-        throw RuntimeException("Cannot set value in Uniform Storage (${this.name}) as it has been closed!")
+        error("Cannot set value in Uniform Storage (${this.name}) as it has been closed!")
     } else if (!this.keys.contains(key)) {
-        throw RuntimeException("Uniform storage does not contain key '${key.name}'!")
+        error("Uniform storage does not contain key '${key.name}'!")
     } else {
         this.values[key] = value
         this
     }
 
+    // set() only stores a value under a key of the same type
     @Suppress("UNCHECKED_CAST")
     override fun <T> get(key: UniformKey<T>) = if (!this.keys.contains(key)) null else this.values[key] as T?
 
-    @Suppress("UNCHECKED_CAST")
     override fun upload() = if (this.isClosed) {
-        throw RuntimeException("Cannot upload Uniform Storage (${this.name}) as it has been closed!")
+        error("Cannot upload Uniform Storage (${this.name}) as it has been closed!")
     } else {
         //? if <26.2 {
         /*RenderSystem.getDevice().createCommandEncoder().mapBuffer(this.buffer, false, true).use { view ->
@@ -105,8 +105,11 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
         //?}
             for (key in this.keys) {
                 val value = this.values[key]
-                    ?: throw RuntimeException("Failed to bind \"${key.name}\" in Uniform Storage (${this.name}) as value is not set!")
-                (key.serializer as UniformSerializer<Any>).put(builder, value)
+                    ?: error("Failed to bind \"${key.name}\" in Uniform Storage (${this.name}) as value is not set!")
+                // set() only stores a value under a key of the same type, so the key's serializer takes it
+                @Suppress("UNCHECKED_CAST")
+                val serializer = key.serializer as UniformSerializer<Any>
+                serializer.put(builder, value)
             }
 
             //? if >=26.2 {
@@ -133,7 +136,7 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
         override fun build(): DynamicUniformStorage {
             val size = this.calculator.get()
             if (size == 0) {
-                throw RuntimeException("Cannot build Uniform Storage (${this.name}) as it contains no uniforms!")
+                error("Cannot build Uniform Storage (${this.name}) as it contains no uniforms!")
             } else {
                 return DynamicUniformStorage(this.name, this.keys.toList(), HashMap(this.defaults), size)
             }

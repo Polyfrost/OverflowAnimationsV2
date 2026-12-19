@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -36,20 +36,26 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel
 import org.polyfrost.overflowanimations.handler.networking.payloads.InfoPayload
 //? if >1.8.9
 import org.polyfrost.overflowanimations.util.version.Version
-import java.lang.Boolean.parseBoolean
-import java.util.*
+//? if >1.8.9
+import net.fabricmc.loader.api.FabricLoader
+import java.util.Optional
+import java.util.Properties
 
 object OverflowAnimationsConstants {
-    const val MOD_ID = "@MODID@"
-    const val DEVELOPMENT_VERSION = "@COMMIT@"
+    const val MOD_ID = "overflowanimations"
+
+    // polyfrost-gradle marks beta builds for testers in this file
+    @JvmField
+    val IS_DEVELOPMENT = OverflowAnimationsConstants::class.java.getResourceAsStream("/$MOD_ID-build.properties")
+        ?.use { Properties().apply { load(it) }.getProperty("beta").toBoolean() } ?: false
 
     //? if >1.8.9 {
-    @JvmField
-    val VERSION = Version.parse("@VERSION@") ?: Version.BOGUS
-    //?}
+    private val FULL_VERSION: String by lazy {
+        FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().metadata.version.friendlyString
+    }
 
-    @JvmField
-    val IS_DEVELOPMENT = parseBoolean("@DEVELOPMENT@")
+    val VERSION: Version by lazy { Version.parse(FULL_VERSION.substringBefore('-')) ?: Version.BOGUS }
+    //?}
 
     //? if >1.8.9 {
     @JvmField
@@ -59,8 +65,6 @@ object OverflowAnimationsConstants {
     val FAST_GRASS_MODEL_KEY: ExtraModelKey<BlockStateModel> =
         ExtraModelKey.create(FAST_GRASS_MODEL_LOCATION::toString)
 
-    @JvmField
-    val INFO_PAYLOAD =
-        InfoPayload(VERSION, if (IS_DEVELOPMENT) Optional.of(DEVELOPMENT_VERSION) else Optional.empty())
+    val INFO_PAYLOAD by lazy { InfoPayload(VERSION, if (IS_DEVELOPMENT) Optional.of(FULL_VERSION) else Optional.empty()) }
     //?}
 }

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,11 +31,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.living.player.LocalClientPlayerEntity;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.render.ItemInHandRenderer;
 import net.minecraft.client.render.entity.ItemRenderer;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.item.ItemStack;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -59,7 +60,7 @@ public abstract class MixinItemInHandRenderer_Swing {
     private Minecraft minecraft;
 
     @Shadow
-    private ItemStack itemInHand;
+    private @Nullable ItemStack itemInHand;
 
     @Shadow
     @Final
@@ -76,17 +77,17 @@ public abstract class MixinItemInHandRenderer_Swing {
         return OverflowAnimations.isEnabled() && LegacyFirstPerson.items().punchingDuringUsage.isOld() ? this.minecraft.player.getAttackAnimationProgress(tickDelta) : swingProgress;
     }
 
-    @ModifyExpressionValue(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;getItemUseTimer()I"))
+    @ModifyExpressionValue(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;getItemUseTimer()I"))
     private int overflowanimations$itemUsageVisualInGUI(final int original) {
         return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixItemUsageVisualInGUI && this.minecraft.screen != null ? 0 : original;
     }
 
-    @WrapWithCondition(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyHandSway(Lnet/minecraft/client/entity/living/player/LocalClientPlayerEntity;F)V"))
-    private boolean overflowanimations$disableHandSway(final ItemInHandRenderer instance, final LocalClientPlayerEntity player, final float tickDelta) {
+    @WrapWithCondition(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyHandSway(Lnet/minecraft/client/player/LocalPlayer;F)V"))
+    private boolean overflowanimations$disableHandSway(final ItemInHandRenderer instance, final LocalPlayer player, final float tickDelta) {
         return !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().disableHandSway);
     }
 
-    @WrapOperation(method = "applyArmSwing", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V"))
+    @WrapOperation(method = "applyArmSwing", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;translatef(FFF)V"))
     private void overflowanimations$swingTranslate(final float x, final float y, final float z, final Operation<Void> original) {
         if (!OverflowAnimations.isEnabled()) {
             original.call(x, y, z);
@@ -108,15 +109,15 @@ public abstract class MixinItemInHandRenderer_Swing {
     }
 
     @WrapWithCondition(method = "applyFirstPersonTransform", at = {
-            @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1),
-            @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 2),
-            @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3)
+            @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1),
+            @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 2),
+            @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3)
     })
     private boolean overflowanimations$disableSwingRotation(final float angle, final float x, final float y, final float z) {
         return !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().disableSwingRotation);
     }
 
-    @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1))
+    @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1))
     private void overflowanimations$preSwingPivot(final float equipProgress, final float swingProgress, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
         if (this.overflowanimations$movesSwingPivot()) {
@@ -124,7 +125,7 @@ public abstract class MixinItemInHandRenderer_Swing {
         }
     }
 
-    @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3, shift = At.Shift.AFTER))
+    @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3, shift = At.Shift.AFTER))
     private void overflowanimations$postSwingPivot(final float equipProgress, final float swingProgress, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
         if (this.overflowanimations$movesSwingPivot()) {

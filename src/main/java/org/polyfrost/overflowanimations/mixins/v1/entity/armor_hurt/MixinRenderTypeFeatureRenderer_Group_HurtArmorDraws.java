@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,7 +29,6 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.armor_hurt;
 import com.moulberry.mixinconstraints.annotations.IfModAbsent;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import org.polyfrost.overflowanimations.handler.rendering.pipeline.HurtArmorDraws;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsRenderTypes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -49,7 +48,7 @@ public abstract class MixinRenderTypeFeatureRenderer_Group_HurtArmorDraws {
     @Inject(method = "getOrAddDraw", at = @At("TAIL"))
     private void overflowanimations$addHurtArmor(final RenderType renderType, final CallbackInfoReturnable<StagedVertexBuffer.Draw> cir) {
         if (OverflowAnimationsRenderTypes.isHurtArmor(renderType)) {
-            ((HurtArmorDraws) this.stagedBuffer).overflowanimations$addHurtArmor(cir.getReturnValue());
+            this.stagedBuffer.overflowanimations$addHurtArmor(cir.getReturnValue());
         }
     }
 }

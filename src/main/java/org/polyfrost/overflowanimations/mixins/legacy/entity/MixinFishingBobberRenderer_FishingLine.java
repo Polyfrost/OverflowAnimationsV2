@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,7 +31,7 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.entity.FishingBobberRenderer;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -44,8 +44,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FishingBobberRenderer.class)
 public abstract class MixinFishingBobberRenderer_FishingLine {
-    @WrapOperation(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "NEW", target = "(DDD)Lnet/minecraft/util/math/Vec3d;"))
-    private Vec3d overflowanimations$fishingLinePosition(final double x, final double y, final double z, final Operation<Vec3d> original) {
+    @WrapOperation(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "NEW", target = "(DDD)Lnet/minecraft/world/phys/Vec3;"))
+    private Vec3 overflowanimations$fishingLinePosition(final double x, final double y, final double z, final Operation<Vec3> original) {
         if (!OverflowAnimations.isEnabled()) {
             return original.call(x, y, z);
         }
@@ -79,7 +79,7 @@ public abstract class MixinFishingBobberRenderer_FishingLine {
         return original.call(baseX, baseY, baseZ);
     }
 
-    @Inject(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/BufferBuilder;begin(ILnet/minecraft/client/render/vertex/VertexFormat;)V", ordinal = 1))
+    @Inject(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;begin(ILnet/minecraft/client/render/vertex/VertexFormat;)V", ordinal = 1))
     private void overflowanimations$fishingLineThickness(final CallbackInfo ci, @Share("lineWidth") final LocalFloatRef previousWidth) {
         if (!OverflowAnimations.isEnabled()) {
             return;

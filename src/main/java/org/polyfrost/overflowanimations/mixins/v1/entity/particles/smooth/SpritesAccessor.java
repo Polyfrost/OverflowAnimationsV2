@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,34 @@
 package org.polyfrost.overflowanimations.mixins.v1.entity.particles.smooth;
 
 //? if >=26.1 {
-import net.minecraft.client.particle.*;
+import net.minecraft.client.particle.AttackSweepParticle;
+import net.minecraft.client.particle.BaseAshSmokeParticle;
+import net.minecraft.client.particle.BubblePopParticle;
+import net.minecraft.client.particle.DragonBreathParticle;
+import net.minecraft.client.particle.DustParticleBase;
+import net.minecraft.client.particle.ExplodeParticle;
+import net.minecraft.client.particle.FallingDustParticle;
+import net.minecraft.client.particle.GlowParticle;
+import net.minecraft.client.particle.GustParticle;
+import net.minecraft.client.particle.HugeExplosionParticle;
+import net.minecraft.client.particle.PlayerCloudParticle;
+import net.minecraft.client.particle.SculkChargeParticle;
+import net.minecraft.client.particle.SculkChargePopParticle;
+import net.minecraft.client.particle.SimpleAnimatedParticle;
+import net.minecraft.client.particle.SnowflakeParticle;
+import net.minecraft.client.particle.SpellParticle;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.particle.TrialSpawnerDetectionParticle;
+import net.minecraft.client.particle.WakeParticle;
+//?}
+//? if >=26.3
+import net.minecraft.client.particle.EmissiveRisingParticle;
+//? if >=26.2
+import net.minecraft.client.particle.GeyserPlumeParticle;
+//? if >=26.1 <26.3
+//import net.minecraft.client.particle.SoulParticle;
+//? if >=26.1 {
+import org.polyfrost.lint.annotations.AllowInjector;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 //?}
@@ -68,6 +95,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
         WakeParticle.class
 })
 public interface SpritesAccessor {
+    @AllowInjector.VanillaAccessor(reason = "One interface reads the same field on every animated particle class")
     @Accessor("sprites")
     SpriteSet overflowanimations$sprites();
 }

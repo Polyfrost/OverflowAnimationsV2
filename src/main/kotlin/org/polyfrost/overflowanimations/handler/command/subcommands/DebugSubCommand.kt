@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -38,7 +38,6 @@ class DebugSubCommand : Command<FabricClientCommandSource> {
     }
 
     override fun run(context: CommandContext<FabricClientCommandSource>): Int {
-        context.getSource().sendFeedback(Component.literal("Commit: " + OverflowAnimationsConstants.DEVELOPMENT_VERSION))
         context.getSource().sendFeedback(Component.literal("Version: " + OverflowAnimationsConstants.VERSION))
         context.getSource().sendFeedback(Component.literal("Packed Version: " + OverflowAnimationsConstants.VERSION.packedValue))
         context.getSource().sendFeedback(Component.literal("Is Dev Build: " + OverflowAnimationsConstants.IS_DEVELOPMENT))

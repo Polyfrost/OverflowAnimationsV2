@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,7 +27,13 @@ package org.polyfrost.overflowanimations.renderer.uniform
 
 import com.mojang.blaze3d.buffers.Std140Builder
 import com.mojang.blaze3d.buffers.Std140SizeCalculator
-import org.joml.*
+import org.joml.Matrix4f
+import org.joml.Vector2f
+import org.joml.Vector2i
+import org.joml.Vector3f
+import org.joml.Vector3i
+import org.joml.Vector4f
+import org.joml.Vector4i
 
 abstract class UniformSerializer<T> {
     companion object {

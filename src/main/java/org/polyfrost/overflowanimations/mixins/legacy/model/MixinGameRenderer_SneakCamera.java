@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,8 +28,8 @@ package org.polyfrost.overflowanimations.mixins.legacy.model;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.entity.Entity;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.world.entity.Entity;
 import org.polyfrost.overflowanimations.legacy.model.LegacyEyeHeight;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -44,16 +44,16 @@ public abstract class MixinGameRenderer_SneakCamera {
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;tick()V"))
     private void overflowanimations$tickEyeHeight(final CallbackInfo ci) {
-        LegacyEyeHeight.tick(this.minecraft.getCamera());
+        LegacyEyeHeight.tick(this.minecraft.getCameraEntity());
     }
 
-    @ModifyExpressionValue(method = "transformCamera", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getEyeHeight()F"))
-    private float overflowanimations$cameraEyeHeight(final float original, @Local final Entity entity, @Local(argsOnly = true) final float tickDelta) {
+    @ModifyExpressionValue(method = "transformCamera", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getEyeHeight()F"))
+    private float overflowanimations$cameraEyeHeight(final float original, final float tickDelta, @Local final Entity entity) {
         return LegacyEyeHeight.get(entity, original, tickDelta);
     }
 
-    @ModifyExpressionValue(method = "renderAxisIndicators", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getEyeHeight()F"))
-    private float overflowanimations$axisIndicatorEyeHeight(final float original, @Local final Entity entity, @Local(argsOnly = true) final float tickDelta) {
+    @ModifyExpressionValue(method = "renderAxisIndicators", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getEyeHeight()F"))
+    private float overflowanimations$axisIndicatorEyeHeight(final float original, final float tickDelta, @Local final Entity entity) {
         return LegacyEyeHeight.get(entity, original, tickDelta);
     }
 }

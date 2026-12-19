@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,7 +29,7 @@ import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.client.render.model.block.BakedQuad;
 import net.minecraft.client.render.texture.TextureAtlasSprite;
 import net.minecraft.client.resource.model.ModelTransformations;
-import net.minecraft.util.math.Direction;
+import net.minecraft.core.Direction;
 
 import java.util.ArrayList;
 import java.util.Collections;

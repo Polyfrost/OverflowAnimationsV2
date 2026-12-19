@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -35,8 +35,9 @@ import net.minecraft.client.render.entity.layer.SlimeOuterLayer;
 import net.minecraft.client.render.entity.layer.SpiderEyesLayer;
 import net.minecraft.client.render.entity.layer.WolfCollarLayer;
 import net.minecraft.client.render.model.Model;
-import net.minecraft.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyDamageTint;
+import org.polyfrost.lint.annotations.AllowInjector;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -47,11 +48,12 @@ public abstract class MixinMobLayers_DamageTint {
         return original && !LegacyDamageTint.flatTint();
     }
 
-    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/Model;render(Lnet/minecraft/entity/Entity;FFFFFF)V"))
+    @AllowInjector.LocalArgument(reason = "The targets' first parameter types differ, so no trailing parameter list matches them all")
+    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/Model;render(Lnet/minecraft/world/entity/Entity;FFFFFF)V"))
     private void overflowanimations$flatTint(final Model model, final Entity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, @Local(argsOnly = true, ordinal = 2) final float tickDelta) {
         original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
         if (LegacyDamageTint.beginFlatPass(entity, tickDelta)) {
-            original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
+            model.render(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
             LegacyDamageTint.endFlatPass();
         }
     }

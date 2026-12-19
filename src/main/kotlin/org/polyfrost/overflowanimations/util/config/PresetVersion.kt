@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,7 +27,34 @@ package org.polyfrost.overflowanimations.util.config
 
 import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
-import org.polyfrost.overflowanimations.util.enums.*
+import org.polyfrost.overflowanimations.util.enums.ArmorGlintSetting
+import org.polyfrost.overflowanimations.util.enums.BackwardsWalkingSetting
+import org.polyfrost.overflowanimations.util.enums.BlockHittingSetting
+import org.polyfrost.overflowanimations.util.enums.BlockMiningProgressSetting
+import org.polyfrost.overflowanimations.util.enums.CameraVersionSetting
+import org.polyfrost.overflowanimations.util.enums.CapeMovementSetting
+import org.polyfrost.overflowanimations.util.enums.DamageTiltSetting
+import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
+import org.polyfrost.overflowanimations.util.enums.DropSwingSetting
+import org.polyfrost.overflowanimations.util.enums.DroppedItemsSetting
+import org.polyfrost.overflowanimations.util.enums.EquipAnimationVersionSetting
+import org.polyfrost.overflowanimations.util.enums.FirstPersonItemPositionsSetting
+import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting
+import org.polyfrost.overflowanimations.util.enums.HeadRotationInterpolationSetting
+import org.polyfrost.overflowanimations.util.enums.HeartFlashingSetting
+import org.polyfrost.overflowanimations.util.enums.HitColorArmorSetting
+import org.polyfrost.overflowanimations.util.enums.InventoryEffectsSetting
+import org.polyfrost.overflowanimations.util.enums.ItemGlintSetting
+import org.polyfrost.overflowanimations.util.enums.PotionGlintSetting
+import org.polyfrost.overflowanimations.util.enums.SlimArmPositionSetting
+import org.polyfrost.overflowanimations.util.enums.SneakAnimationSetting
+import org.polyfrost.overflowanimations.util.enums.SneakBobbingSetting
+import org.polyfrost.overflowanimations.util.enums.ThirdPersonBlockAnimationSetting
+import org.polyfrost.overflowanimations.util.enums.ThirdPersonCrosshairSetting
+import org.polyfrost.overflowanimations.util.enums.ThirdPersonItemPositionsSetting
+import org.polyfrost.overflowanimations.util.enums.UnsneakSetting
+import org.polyfrost.overflowanimations.util.enums.UsingTextureInGUISetting
+import org.polyfrost.overflowanimations.util.enums.VoidFogSetting
 
 enum class PresetVersion(private val applier: Runnable) {
     V1_7({

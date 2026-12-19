@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,7 +27,6 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.items;
 
 //? if <26.3 {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.LivingEntity;
@@ -43,10 +42,8 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinItemInHandRenderer_DamageTintItems {
     @ModifyExpressionValue(method = "renderItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/texture/OverlayTexture;NO_OVERLAY:I", opcode = Opcodes.GETSTATIC))
 *///?}
-    //? if <26.1 {
-    /*private int overflowanimations$damageTintItems(final int original, @Local(argsOnly = true, ordinal = 0) final LivingEntity mob) {
-    *///?} elif >=26.1 <26.3 {
-    /*private int overflowanimations$damageTintItems(final int original, @Local(argsOnly = true, name = "mob") final LivingEntity mob) {
+    //? if <26.3 {
+    /*private int overflowanimations$damageTintItems(final int original, final LivingEntity mob) {
     *///?}
 //? if <26.3 {
         /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson()) {

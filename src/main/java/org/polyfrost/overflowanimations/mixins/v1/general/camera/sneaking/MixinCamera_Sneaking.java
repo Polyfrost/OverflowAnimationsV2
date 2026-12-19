@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -40,12 +40,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.mixins.accessor.PlayerAccessor;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
 import org.polyfrost.overflowanimations.util.enums.SneakAnimationSetting;
 
 @Mixin(Camera.class)
 public abstract class MixinCamera_Sneaking {
+    // only written, to snap the interpolated eye height
+    @SuppressWarnings("UnusedVariable")
     @Shadow
     private float eyeHeightOld;
 
@@ -109,7 +110,7 @@ public abstract class MixinCamera_Sneaking {
                 OverflowAnimationsConfig.instance().movement.sneakEyeHeight.isLegacy() &&
                 this.entity.hasPose(Pose.CROUCHING) &&
                 this.entity instanceof Player player &&
-                ((PlayerAccessor) player).overflowanimations$canChangeIntoPose(Pose.STANDING)) {
+                player.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.STANDING)) {
             return 1.54F * player.getScale();
         } else {
             return currentEyeHeight;

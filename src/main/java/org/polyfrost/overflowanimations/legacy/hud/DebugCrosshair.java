@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,11 +27,11 @@ package org.polyfrost.overflowanimations.legacy.hud;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.Window;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.client.render.vertex.BufferBuilder;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import net.minecraft.client.render.vertex.DefaultVertexFormat;
 import net.minecraft.client.render.vertex.Tesselator;
-import net.minecraft.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public final class DebugCrosshair {
@@ -41,15 +41,15 @@ public final class DebugCrosshair {
     }
 
     public static boolean isDebugCrosshairVisible(final Minecraft minecraft) {
-        return minecraft.options.debugEnabled && !minecraft.options.hideGui && !minecraft.player.hasReducedDebugInfo() && !minecraft.options.reducedDebugInfo;
+        return minecraft.options.debugEnabled && !minecraft.options.hideGui && !minecraft.player.isReducedDebugInfo() && !minecraft.options.reducedDebugInfo;
     }
 
     public static void render(final Minecraft minecraft, final Window window, final float tickDelta) {
-        final Entity camera = minecraft.getCamera();
+        final Entity camera = minecraft.getCameraEntity();
         GlStateManager.pushMatrix();
-        GlStateManager.translatef(window.getWidth() / 2, window.getHeight() / 2, 0.0F);
-        GlStateManager.rotatef(camera.lastPitch + (camera.pitch - camera.lastPitch) * tickDelta, -1.0F, 0.0F, 0.0F);
-        GlStateManager.rotatef(camera.lastYaw + (camera.yaw - camera.lastYaw) * tickDelta, 0.0F, 1.0F, 0.0F);
+        GlStateManager.translatef(window.getWidth() / 2.0F, window.getHeight() / 2.0F, 0.0F);
+        GlStateManager.rotatef(camera.xRotO + (camera.xRot - camera.xRotO) * tickDelta, -1.0F, 0.0F, 0.0F);
+        GlStateManager.rotatef(camera.yRotO + (camera.yRot - camera.yRotO) * tickDelta, 0.0F, 1.0F, 0.0F);
         GlStateManager.scalef(-1.0F, -1.0F, -1.0F);
         GlStateManager.disableTexture();
         GlStateManager.depthMask(false);

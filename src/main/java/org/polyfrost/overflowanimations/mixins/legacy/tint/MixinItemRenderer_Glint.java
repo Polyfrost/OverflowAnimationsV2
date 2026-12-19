@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,17 +25,17 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.render.entity.ItemRenderer;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.render.texture.TextureAtlas;
-import net.minecraft.client.render.texture.TextureManager;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.PotionItem;
-import net.minecraft.resource.Identifier;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -56,7 +56,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MixinItemRenderer_Glint {
     @Shadow
     @Final
-    private static Identifier ENCHANTMENT_GLINT_LOCATION;
+    private static ResourceLocation ENCHANTMENT_GLINT_LOCATION;
 
     @Shadow
     @Final
@@ -72,7 +72,7 @@ public abstract class MixinItemRenderer_Glint {
     private static ItemGlintSetting overflowanimations$style;
 
     @WrapOperation(method = "renderItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderEnchantmentGlint(Lnet/minecraft/client/render/model/block/BakedModel;)V"))
-    private void overflowanimations$modifyGlint(final ItemRenderer instance, BakedModel model, final Operation<Void> original, @Local(argsOnly = true) final ItemStack item) {
+    private void overflowanimations$modifyGlint(final ItemRenderer instance, BakedModel model, final Operation<Void> original, final ItemStack item) {
         if (!OverflowAnimations.isEnabled()) {
             original.call(instance, model);
             return;
@@ -86,7 +86,7 @@ public abstract class MixinItemRenderer_Glint {
             model = LegacyGlint.potionLiquid(model);
         }
 
-        final boolean custom = config.itemGlint == ItemGlintSetting.V1_15 || config.itemGlint == ItemGlintSetting.V1_7 && !LegacyGlint.renderingGui;
+        final boolean custom = config.itemGlint == ItemGlintSetting.V1_15 || (config.itemGlint == ItemGlintSetting.V1_7 && !LegacyGlint.renderingGui);
         overflowanimations$style = custom ? config.itemGlint : null;
         try {
             original.call(instance, model);
@@ -95,11 +95,12 @@ public abstract class MixinItemRenderer_Glint {
         }
     }
 
-    @Inject(method = "renderEnchantmentGlint", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$customGlint(final BakedModel model, final CallbackInfo ci) {
+    @WrapMethod(method = "renderEnchantmentGlint")
+    private void overflowanimations$inline$customGlint(final BakedModel model, final Operation<Void> original) {
         if (overflowanimations$style != null) {
             this.overflowanimations$renderGlint(model, overflowanimations$style == ItemGlintSetting.V1_15);
-            ci.cancel();
+        } else {
+            original.call(model);
         }
     }
 
@@ -134,7 +135,7 @@ public abstract class MixinItemRenderer_Glint {
         this.textureManager.bind(TextureAtlas.BLOCKS_LOCATION);
     }
 
-    @WrapOperation(method = "renderGuiItemModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/BakedModel;)V"))
+    @WrapOperation(method = "renderGuiItemModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/render/model/block/BakedModel;)V"))
     private void overflowanimations$markGuiRendering(final ItemRenderer instance, final ItemStack item, final BakedModel model, final Operation<Void> original) {
         final boolean previous = LegacyGlint.renderingGui;
         LegacyGlint.renderingGui = true;

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,9 +26,8 @@
 package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.PotionItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PotionItem;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,7 +40,7 @@ public abstract class MixinPotionItem_ColoredPotionBottles {
     public abstract int getPotionColor(int metadata);
 
     @ModifyExpressionValue(method = "getColorTint", at = @At(value = "CONSTANT", args = "intValue=16777215"))
-    private int overflowanimations$tintBottle(final int original, @Local(argsOnly = true) final ItemStack stack) {
+    private int overflowanimations$tintBottle(final int original, final ItemStack stack) {
         return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.coloredPotionBottles ? this.getPotionColor(stack.getMetadata()) : original;
     }
 }

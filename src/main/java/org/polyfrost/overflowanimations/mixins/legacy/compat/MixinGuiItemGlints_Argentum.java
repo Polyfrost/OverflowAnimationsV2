@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,8 +27,8 @@ package org.polyfrost.overflowanimations.mixins.legacy.compat;
 
 import dev.rdh.argentum.impl.render.gui.hud.item.GuiItemAtlas;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.client.render.vertex.BufferBuilder;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import net.minecraft.client.render.vertex.BufferUploader;
 import net.minecraft.client.render.vertex.VertexFormat;
 import org.lwjgl.opengl.GL11;

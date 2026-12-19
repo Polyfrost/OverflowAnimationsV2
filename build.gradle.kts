@@ -1,142 +1,58 @@
-import dev.detekt.gradle.Detekt
-import net.ltgt.gradle.errorprone.errorprone
-import net.ornithemc.ploceus.api.PloceusGradleExtensionApi
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
-    id("dev.kikugie.loom-back-compat")
-    id("org.jetbrains.kotlin.jvm") version "2.4.20"
-    id("com.google.devtools.ksp") version "2.3.6"
-    id("dev.kikugie.fletching-table.fabric") version "0.1.0-alpha.22"
-    id("dev.deftu.gradle.bloom") version "0.2.0"
-    id("me.modmuss50.mod-publish-plugin") version "2.2.0"
-    id("net.fabricmc.fabric-loom-remap") version "1.19-SNAPSHOT" apply false
-    id("ploceus") version "1.17.4" apply false
-    id("dev.detekt") version "2.0.0-alpha.6"
-    id("net.ltgt.errorprone") version "5.1.1"
+    id("org.polyfrost.mod")
+    kotlin("jvm")
 }
 
-val isOrnithe = sc.current.version == "1.8.9"
-val ploceus = if (isOrnithe) {
-    pluginManager.apply("net.fabricmc.fabric-loom-remap")
-    pluginManager.apply("ploceus")
+val isOrnithe = sc.current.project.endsWith("-ornithe")
+val modid = polyfrost.prop("mod.id")
 
-    configurations.configureEach {
-        exclude(group = "org.lwjgl.lwjgl")
+polyfrost {
+    oneconfig()
+    mixinConstraints()
+    lint {
+        // the name the old YACL config file is moved to, not a translation key
+        ignoreLangKeys("overflowanimations.json.yacl")
     }
-
-    extensions.getByType<PloceusGradleExtensionApi>().apply {
-        setIntermediaryGeneration(2)
+    modJson {
+        onlyOn("fabric") {
+            entrypoint("client", "org.polyfrost.overflowanimations.OverflowAnimationsFabricClient", adapter = "kotlin")
+            depends("fabric-networking-api-v1")
+            depends("fabric-command-api-v2")
+            depends("fabric-resource-loader-v0")
+        }
+        onlyOn("ornithe") {
+            entrypoint("client", "org.polyfrost.overflowanimations.legacy.OverflowAnimationsLegacy", adapter = "kotlin")
+        }
     }
-} else {
-    null
+    publishing {
+        displayName = "Release {version} for {minecraft}"
+        if (!isOrnithe) {
+            modrinth { optional("modmenu") }
+            curseforge { optional("modmenu") }
+        }
+    }
 }
-
-val modid: String = sc.properties["mod.id"]
-val modname: String = sc.properties["mod.name"]
-val modversion: String = sc.properties["mod.version"]
-val development: Boolean = sc.properties["mod.development"]
-val mcversion: String = sc.properties.getOrNull<String>("deps.minecraft") ?: sc.current.version
-val versionrange: String = sc.properties["mod.mc_compat"]
-val loaderversion: String = sc.properties["deps.fabric_loader"]
-val oneconfigversion: String = sc.properties["deps.oneconfig"]
-
-version = "$modversion+$mcversion-fabric" + (if (development) "_development" else "")
-group = sc.properties.get<String>("mod.group")
-base.archivesName = modid
-
-val requiredJava: JavaVersion = when {
-    sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
-    sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
-    sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
-    sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
-    else -> JavaVersion.VERSION_25
-}
-
-val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
-    ?.asList().orEmpty().map { it.toString() }
 
 repositories {
-    fun strictMaven(url: String, alias: String, vararg groups: String) = exclusiveContent {
-        forRepository { maven(url) { name = alias } }
-        filter { groups.forEach(::includeGroup) }
+    maven("https://maven.taumc.org/releases") {
+        name = "TauMCCeleritas"
+        content { includeGroup("org.embeddedt.celeritas") }
     }
-
-    mavenLocal()
-    mavenCentral()
-    strictMaven("https://maven.fabricmc.net/", "FabricMC", "net.fabricmc", "net.fabricmc.fabric-api")
-    strictMaven("https://maven.terraformersmc.com/", "TerraformersMC", "com.terraformersmc")
-    google()
-    maven("https://repo.polyfrost.org/releases") { name = "Polyfrost Releases" }
-    maven("https://repo.polyfrost.org/snapshots") { name = "Polyfrost Snapshots" }
-    // OneConfig on 26.4 depends on an adventure-platform-fabric snapshot
-    maven("https://central.sonatype.com/repository/maven-snapshots") {
-        name = "Sonatype Snapshots"
-        content { includeGroup("net.kyori") }
-    }
-    strictMaven("https://maven.cloverclient.com/releases", "CloverClient", "pl.tomgirl")
-    strictMaven("https://maven.taumc.org/releases", "TauMC", "dev.rdh", "org.embeddedt.celeritas")
-    strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
-    strictMaven("https://maven.bawnorton.com/releases", "Bawnorton", "com.github.bawnorton.mixinsquared")
-    strictMaven("https://redirector.kotlinlang.org/maven/compose-dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:$mcversion")
+    modCompileOnly("maven.modrinth:overflowparticles:${polyfrost.prop("deps.overflowparticles")}") { isTransitive = false }
     if (isOrnithe) {
-        mappings(ploceus!!.layeredMappings {
-            mappings("net.ornithemc:feather-gen2:$mcversion+build.${sc.properties.get<String>("deps.feather")}:v2") {
-                containsUnpick()
-            }
-        })
-        ploceus.dependOsl(sc.properties.get<String>("deps.osl"))
-    } else {
-        loomx.applyMojangMappings()
-    }
-
-    modImplementation("net.fabricmc:fabric-loader:$loaderversion")
-    if (!isOrnithe) modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get<String>("deps.fabric_api")}")
-    val oneconfig: String = sc.properties["deps.oneconfig"]
-    modImplementation("org.polyfrost.oneconfig:${sc.properties.getOrNull<String>("deps.oneconfig_platform") ?: sc.current.version}-${if (isOrnithe) "ornithe" else "fabric"}:$oneconfig")
-    modImplementation("net.fabricmc:fabric-language-kotlin:${sc.properties.get<String>("deps.fabric_language_kotlin")}")
-
-    compileOnly("org.jspecify:jspecify:1.0.0") // Bundled by Minecraft from 1.21.11
-    modCompileOnly("maven.modrinth:overflowparticles:${sc.properties.get<String>("deps.overflowparticles")}") { isTransitive = false }
-    if (isOrnithe) {
-        modCompileOnly("dev.rdh:argentum:${sc.properties.get<String>("deps.argentum")}") { isTransitive = false }
+        val argentum = "dev.rdh:argentum:${polyfrost.prop("deps.argentum")}"
+        modCompileOnly(argentum) { isTransitive = false }
+        modLocalRuntime(argentum) { isTransitive = false }
+        // Minecraft bundles JSpecify from 1.21.11 and JOML from 1.19.3
+        compileOnly("org.jspecify:jspecify:1.0.0")
         compileOnly("org.joml:joml:1.10.5")
-        modLocalRuntime("dev.rdh:argentum:${sc.properties.get<String>("deps.argentum")}") { isTransitive = false }
-        localRuntime("org.embeddedt.celeritas:celeritas-common:${sc.properties.get<String>("deps.celeritas")}") // jar-in-jar isn't loaded from dev deps
         localRuntime("org.joml:joml:1.10.5")
+        // Argentum's jar-in-jar isn't loaded from dev dependencies
+        localRuntime("org.embeddedt.celeritas:celeritas-common:${polyfrost.prop("deps.celeritas")}")
     }
-
-    if (!isOrnithe) {
-        include(implementation("com.moulberry:mixinconstraints:${sc.properties.get<String>("deps.mixinconstraints")}")!!)
-        include(implementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${sc.properties.get<String>("deps.mixinsquared")}")!!)!!)
-    }
-
-    testImplementation("org.junit.jupiter:junit-jupiter:${sc.properties.get<String>("deps.junit")}")
-    testImplementation("net.fabricmc:fabric-loader-junit:$loaderversion")
-
-    errorprone("com.google.errorprone:error_prone_core:${sc.properties.get<String>("deps.errorprone")}")
-}
-
-// Loom only feeds localRuntime to the main runtime, but tests load the same modLocalRuntime mods
-configurations.testRuntimeClasspath { extendsFrom(configurations["localRuntime"]) }
-
-tasks.withType<JavaCompile>().configureEach {
-    options.errorprone {
-        disableAllChecks = true
-        error("UnnecessarilyFullyQualified")
-    }
-}
-
-// the enabled Detekt rules need type resolution, which only the per-compilation tasks have
-tasks.named<Detekt>("detekt") {
-    enabled = false
-    dependsOn(tasks.withType<Detekt>().matching { it.name != "detekt" && !it.name.endsWith("SourceSet") })
 }
 
 sourceSets.main {
@@ -160,200 +76,11 @@ sourceSets.main {
     }
 }
 
-loom {
-    fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
-    if (!isOrnithe) accessWidenerPath = sc.process(rootProject.file("src/main/resources/$modid.accesswidener"), "build/processed.accesswidener")
-
-    runConfigs.all {
-        preferGradleTask = true
-        generateRunConfig = true
-        runDirectory = rootProject.file("run")
-        jvmArguments.add("-Dmixin.debug.export=true")
-        jvmArguments.add("-Dmixin.hotSwap=true")
-        if (isOrnithe && System.getProperty("os.name").startsWith("Mac")) jvmArguments.add("-XstartOnFirstThread")
-    }
-
-    runConfigs.remove(runConfigs["server"])
-}
-
-val legacyPackages = listOf("org.polyfrost.overflowanimations.legacy.", "org.polyfrost.overflowanimations.mixins.legacy.")
-tasks.matching { it.name == "kspKotlin" }.configureEach {
-    val generated = layout.buildDirectory.dir("generated/ksp/main/resources")
-    doLast {
-        generated.get().asFileTree.matching { include("fletching-table.*.json") }.forEach { file ->
-            @Suppress("UNCHECKED_CAST")
-            val entries = groovy.json.JsonSlurper().parse(file) as List<Map<String, Any?>>
-            val kept = entries.filter { entry -> entry.values.any { it is String && legacyPackages.any(it::startsWith) } == isOrnithe }
-            file.writeText(groovy.json.JsonOutput.toJson(kept))
-        }
-    }
-}
-
-fletchingTable {
-    mixins.create("main") {
-        // Every @Mixin class compiled for this node is registered, so version-gated mixins only need a Stonecutter condition
-        mixin("default", "$modid.mixins.json") {
-            env("CLIENT")
-        }
-    }
-
-    lang.create("main") {
-        patterns.add("assets/$modid/lang/**")
-    }
-}
-
-java {
-    withSourcesJar()
-    targetCompatibility = requiredJava
-    sourceCompatibility = requiredJava
-
-    toolchain {
-        vendor = JvmVendorSpec.ADOPTIUM
-        languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
-    }
-}
-
-tasks.withType<JavaCompile>().configureEach {
-    options.release = requiredJava.majorVersion.toInt()
-    finalizedBy(":spotlessJavaCheck")
-}
-
-tasks.withType<KotlinCompile>().configureEach {
-    compilerOptions.jvmTarget = JvmTarget.fromTarget(requiredJava.majorVersion)
-    finalizedBy(":spotlessKotlinCheck")
-}
-
-val currentCommitHash: String by lazy {
-    providers.exec {
-        commandLine("git", "rev-parse", "--verify", "--short", "HEAD")
-        isIgnoreExitValue = true
-    }.standardOutput.asText.get().trim()
-}
-
-bloom {
-    replacement("@MODID@", modid)
-    replacement("@VERSION@", modversion)
-    replacement("@DEVELOPMENT@", development.toString())
-    replacement("@COMMIT@", currentCommitHash)
-}
-
-tasks {
-    test {
-        useJUnitPlatform()
-        // The loader treats this as the game directory and fills it with mods/logs caches
-        workingDir = layout.buildDirectory.dir("test-run").get().asFile.apply { mkdirs() }
-        testLogging {
-            showStackTraces = true
-            exceptionFormat = TestExceptionFormat.FULL
-        }
-    }
-
-    processTestResources {
-        // A second copy of the mod metadata lands here, and the loader then picks either copy at random
-        exclude("fabric.mod.json")
-        // Fabric Loader's JUnit launcher can't locate the 1.8.9 game without this stub; elsewhere it'd just mute test logs
-        if (!isOrnithe) exclude("log4j2.xml")
-    }
-
-    processResources {
-        val props = mapOf(
-            "id" to modid,
-            "name" to modname,
-            "version" to modversion,
-            "description" to sc.properties.get<String>("mod.description"),
-            "source" to sc.properties.get<String>("mod.source"),
-            "issues" to sc.properties.get<String>("mod.issues"),
-            "license" to sc.properties.get<String>("mod.license"),
-            "modrinth" to sc.properties.get<String>("mod.modrinth"),
-            "discord" to sc.properties.get<String>("mod.discord"),
-            "fabric_loader_version" to loaderversion,
-            "minecraft_version_range" to versionrange,
-            "oneconfig_version" to oneconfigversion,
-        )
-
-        inputs.properties(props)
-
-        filesMatching("fabric.mod.json") {
-            expand(props)
-            if (isOrnithe) filter { line -> if ("\"accessWidener\"" in line || "\"fabric-" in line && "kotlin" !in line) "" else line }
-        }
-
-        if (isOrnithe) {
-            exclude("$modid.accesswidener", "resourcepacks/**", "assets/$modid/shaders/**", "assets/$modid/items/**", "assets/$modid/models/**", "assets/$modid/textures/item/**", "assets/$modid/textures/misc/enchanted_glint_legacy_armor.png*")
-        } else {
-            // Copies of the modern vanilla glint for 1.8.9
-            exclude("assets/$modid/textures/misc/enchanted_glint_item.png*", "assets/$modid/textures/misc/enchanted_glint_armor.png*")
-        }
-    }
-
-    jar {
-        inputs.property("archivesName", base.archivesName)
-
-        from(rootProject.file("LICENSE")) {
-            rename { "${it}_${inputs.properties["archivesName"]}" }
-        }
-    }
-
-    register<Copy>("buildAndCollect") {
-        group = "build"
-        description = "Builds mod jars and copies results to `build/libs/{mod version}/`"
-
-        inputs.property("version", modversion)
-        from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
-        into(rootProject.layout.buildDirectory.file("libs/$modversion"))
-    }
-}
-
-val modrinthId = findProperty("publish.modrinth")?.toString()?.takeIf { it.isNotBlank() }
-val curseforgeId = findProperty("publish.curseforge")?.toString()?.takeIf { it.isNotBlank() }
-
-// Tokens go in the user Gradle gradle.properties file (e.g. ~/.gradle/gradle.properties):
-// modrinth.token=
-// curseforge.token=
-// discord.webhook=
-publishMods {
-    file = loomx.modJar.flatMap { it.archiveFile }
-
-    val releases = compatibleVersions.ifEmpty { listOf(mcversion) }
-    displayName = "Release $modversion for " + if (releases.size > 1) "${releases.first()}-${releases.last()}" else releases.first()
-    version = modversion
-    changelog = rootProject.file("CHANGELOG.md").takeIf { it.exists() }?.readText() ?: "No changelog provided."
-    type = STABLE
-
-    modLoaders.add(if (isOrnithe) "ornithe" else "fabric")
-
-    dryRun = modrinthId == null && curseforgeId == null
-    if (modrinthId != null) {
-        modrinth {
-            projectId = modrinthId
-            accessToken = findProperty("modrinth.token").toString()
-            minecraftVersions.addAll(releases)
-
-            requires(if (isOrnithe) "osl" else "fabric-api")
-            requires("oneconfig")
-            requires("fabric-language-kotlin")
-            if (!isOrnithe) optional("modmenu")
-        }
-    }
-
-    if (curseforgeId != null && !isOrnithe) {
-        curseforge {
-            projectId = curseforgeId
-            projectSlug = "animations"
-            accessToken = findProperty("curseforge.token").toString()
-            minecraftVersions.addAll(releases)
-            client = true
-
-            requires("fabric-api")
-            requires("oneconfig")
-            requires("fabric-language-kotlin")
-            optional("modmenu")
-        }
-    }
-
-    findProperty("discord.webhook")?.toString()?.takeIf { it.isNotBlank() }?.let { url ->
-        discord {
-            webhookUrl = url
-        }
+tasks.processResources {
+    if (isOrnithe) {
+        exclude("resourcepacks/**", "assets/$modid/shaders/**", "assets/$modid/items/**", "assets/$modid/models/**", "assets/$modid/textures/item/**", "assets/$modid/textures/misc/enchanted_glint_legacy_armor.png*")
+    } else {
+        // copies of the modern vanilla glint for 1.8.9
+        exclude("assets/$modid/textures/misc/enchanted_glint_item.png*", "assets/$modid/textures/misc/enchanted_glint_armor.png*")
     }
 }

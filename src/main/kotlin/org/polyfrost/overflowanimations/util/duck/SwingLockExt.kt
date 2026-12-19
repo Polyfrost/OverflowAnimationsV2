@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -30,8 +30,12 @@ package org.polyfrost.overflowanimations.util.duck
 import net.minecraft.world.item.component.SwingAnimation
 
 interface SwingLockExt {
-    fun `overflowanimations$lockSwing`(hand: InteractionHand)
+    fun `overflowanimations$lockSwing`(hand: InteractionHand) {
+        throw UnsupportedOperationException()
+    }
 
-    fun `overflowanimations$swingAnimation`(held: SwingAnimation): SwingAnimation
+    fun `overflowanimations$swingAnimation`(held: SwingAnimation): SwingAnimation {
+        throw UnsupportedOperationException()
+    }
 }
 *///?}

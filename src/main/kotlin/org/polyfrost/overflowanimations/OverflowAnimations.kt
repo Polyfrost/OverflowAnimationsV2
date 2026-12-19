@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -66,18 +66,14 @@ object OverflowAnimations {
 
     @JvmStatic
     fun reloadIfInWorld() {
-        //? if <=1.8.9 {
-        /*if (Minecraft.getInstance().world != null) reload()
-        *///?} else {
         if (Minecraft.getInstance().level != null) reload()
-        //?}
     }
 
     @JvmStatic
     fun reload() {
         val minecraft = Minecraft.getInstance()
         //? if <=1.8.9 {
-        /*minecraft.worldRenderer.reload()
+        /*minecraft.levelRenderer.reload()
         *///?} elif <26.2 {
         /*minecraft.levelRenderer.allChanged()
         *///?} else {

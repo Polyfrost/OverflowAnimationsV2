@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,11 @@
 package org.polyfrost.overflowanimations.legacy.model;
 
 public interface HeadYawLerp {
-    void overflowanimations$lerpHeadTo(float headYaw, int steps);
+    default void overflowanimations$lerpHeadTo(float headYaw, int steps) {
+        throw new UnsupportedOperationException();
+    }
 
-    void overflowanimations$tickHeadLerp();
+    default void overflowanimations$tickHeadLerp() {
+        throw new UnsupportedOperationException();
+    }
 }

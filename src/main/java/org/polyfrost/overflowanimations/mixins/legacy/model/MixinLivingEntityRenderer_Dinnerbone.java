@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,12 +25,12 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.model;
 
-import net.minecraft.client.render.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.render.model.PlayerModelPart;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.entity.living.LivingEntity;
-import net.minecraft.entity.living.player.PlayerEntity;
-import net.minecraft.text.Formatting;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.ChatFormatting;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.MovementConfigCategory;
@@ -45,8 +45,8 @@ public abstract class MixinLivingEntityRenderer_Dinnerbone {
     @Inject(method = "applyRotation", at = @At("TAIL"))
     private void overflowanimations$dinnerbone(final LivingEntity entity, final float bob, final float bodyYaw, final float tickDelta, final CallbackInfo ci) {
         final MovementConfigCategory config = OverflowAnimationsConfig.instance().movement;
-        final boolean isPlayer = entity instanceof PlayerEntity;
-        if (!OverflowAnimations.isEnabled() || entity.deathTicks > 0 || !(config.dinnerboneModeEntities || (config.dinnerboneMode && isPlayer)) || overflowanimations$isVanillaDinnerbone(entity, isPlayer)) {
+        final boolean isPlayer = entity instanceof Player;
+        if (!OverflowAnimations.isEnabled() || entity.deathTime > 0 || !(config.dinnerboneModeEntities || (config.dinnerboneMode && isPlayer)) || overflowanimations$isVanillaDinnerbone(entity, isPlayer)) {
             return;
         }
 
@@ -56,8 +56,8 @@ public abstract class MixinLivingEntityRenderer_Dinnerbone {
 
     @Unique
     private static boolean overflowanimations$isVanillaDinnerbone(final LivingEntity entity, final boolean isPlayer) {
-        final String name = Formatting.strip(entity.getName());
+        final String name = ChatFormatting.stripFormatting(entity.getName());
         return name != null && (name.equals("Dinnerbone") || name.equals("Grumm")) &&
-                (!isPlayer || ((PlayerEntity) entity).isModelPartVisible(PlayerModelPart.CAPE));
+                (!isPlayer || ((Player) entity).isModelPartVisible(PlayerModelPart.CAPE));
     }
 }

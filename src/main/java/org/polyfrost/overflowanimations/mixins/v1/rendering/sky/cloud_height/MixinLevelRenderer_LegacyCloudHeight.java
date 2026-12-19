@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -53,9 +53,9 @@ public abstract class MixinLevelRenderer_LegacyCloudHeight {
     /*@WrapOperation(method = "extractLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;", ordinal = 1))
     *///?}
 //? if >=1.21.11 <26.2 {
-    /*private <Value> Value overflowanimations$cloudHeight(final EnvironmentAttributeProbe instance, final EnvironmentAttribute<Value> attribute, final float partialTicks, final Operation<Value> original) {
+    /*private Object overflowanimations$cloudHeight(final EnvironmentAttributeProbe instance, final EnvironmentAttribute<?> attribute, final float partialTicks, final Operation<Object> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.cloudHeight && !this.level.dimensionType().hasCeiling()) {
-            return (Value) (Object) 128.0F;
+            return 128.0F;
         } else {
             return original.call(instance, attribute, partialTicks);
         }

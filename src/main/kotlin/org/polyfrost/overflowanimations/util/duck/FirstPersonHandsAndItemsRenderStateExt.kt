@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,10 +31,14 @@ import net.minecraft.world.item.ItemStack
 
 //? if >=26.3 {
 interface FirstPersonHandsAndItemsRenderStateExt {
-    fun `overflowanimations$getMainHandItem`(): ItemStack
+    fun `overflowanimations$getMainHandItem`(): ItemStack {
+        throw UnsupportedOperationException()
+    }
 //?}
 
 //? if >=26.3 {
-    fun `overflowanimations$setMainHandItem`(stack: ItemStack)
+    fun `overflowanimations$setMainHandItem`(stack: ItemStack) {
+        throw UnsupportedOperationException()
+    }
 }
 //?}

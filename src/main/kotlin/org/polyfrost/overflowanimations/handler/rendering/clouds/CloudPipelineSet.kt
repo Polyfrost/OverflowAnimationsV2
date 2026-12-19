@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -52,7 +52,7 @@ import net.minecraft.client.CloudStatus
 import org.polyfrost.overflowanimations.OverflowAnimations.location
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.registerPipeline
 //? if >=26.1 {
-import java.util.*
+import java.util.Optional
 //?}
 
 data class CloudPipelineSet(

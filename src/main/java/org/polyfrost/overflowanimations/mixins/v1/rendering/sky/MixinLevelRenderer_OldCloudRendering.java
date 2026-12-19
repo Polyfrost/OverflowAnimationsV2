@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -39,17 +39,9 @@ import net.minecraft.client.renderer.LevelRenderer;
 /*import net.minecraft.client.renderer.oit.OitRenderPassProvider;
 import net.minecraft.client.renderer.oit.OitStage;
 *///?}
-//? if >=26.3 {
-import net.minecraft.client.renderer.state.OptionsRenderState;
-import net.minecraft.client.renderer.state.level.LevelRenderState;
-//?}
 import net.minecraft.world.phys.Vec3;
-//? if >=26.3 {
-import org.spongepowered.asm.mixin.Final;
-//?}
 import org.spongepowered.asm.mixin.Mixin;
 //? if >=26.3 {
-import org.spongepowered.asm.mixin.Shadow;
 //?}
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -60,18 +52,6 @@ import org.polyfrost.overflowanimations.handler.rendering.clouds.LegacyCloudRend
 
 @Mixin(LevelRenderer.class)
 public abstract class MixinLevelRenderer_OldCloudRendering {
-    //? if >=26.3 {
-    @Shadow
-    @Final
-    private OptionsRenderState optionsRenderState;
-    //?}
-
-    //? if >=26.3 {
-    @Shadow
-    @Final
-    private LevelRenderState levelRenderState;
-    //?}
-
     @Inject(method = "close", at = @At("TAIL"))
     private void overflowanimations$closeLegacyClouds(final CallbackInfo ci) {
         LegacyCloudRenderer.INSTANCE.close();

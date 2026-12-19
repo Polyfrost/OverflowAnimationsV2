@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -34,7 +34,6 @@ import net.minecraft.client.resources.model.WeightedVariants;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.WeightedVariants;
 //?}
-import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -50,10 +49,9 @@ public abstract class MixinWeightedVariantsUnbaked_DisableRandomBlockRotations {
     *///?} else {
     @WrapOperation(method = "bake", at = @At(value = "NEW", target = "(Lnet/minecraft/util/random/WeightedList;)Lnet/minecraft/client/renderer/block/dispatch/WeightedVariants;"))
     //?}
-    private WeightedVariants overflowanimations$disableRandomBlockRotations(final WeightedList<?> list, final Operation<WeightedVariants> original) {
+    private WeightedVariants overflowanimations$disableRandomBlockRotations(final WeightedList<BlockStateModel> list, final Operation<WeightedVariants> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.disableRandomBlockRotations) {
-            final List<? extends Weighted<?>> items = list.unwrap();
-            return new WeightedVariants(WeightedList.of(List.of((Weighted<BlockStateModel>) items.getFirst())));
+            return new WeightedVariants(WeightedList.of(List.of(list.unwrap().getFirst())));
         } else {
             return original.call(list);
         }

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,8 +26,9 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.items.usage;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.conditional.IsUsingItem;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,7 +40,7 @@ import org.polyfrost.overflowanimations.util.ItemUtilKt;
 @Mixin(IsUsingItem.class)
 public abstract class MixinIsUsingItem {
     @ModifyReturnValue(method = "get", at = @At(value = "RETURN"))
-    private boolean overflowanimations$getValue(final boolean original, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack, @Local(argsOnly = true, ordinal = 0) final ItemDisplayContext displayContext) {
+    private boolean overflowanimations$getValue(final boolean original, final ItemStack itemStack, final ClientLevel level, final LivingEntity owner, final int seed, final ItemDisplayContext displayContext) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.usingTextureInGUI.isLegacy() && ItemUtilKt.isRangedWeaponItem(itemStack) && displayContext == ItemDisplayContext.GUI) {
             return false;
         } else {

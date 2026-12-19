@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,14 +25,16 @@
 
 package org.polyfrost.overflowanimations.legacy.hud;
 
-import net.minecraft.world.World;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.gen.WorldGeneratorType;
 
 public final class VoidFog {
     private VoidFog() {
     }
 
-    public static boolean hasVoidFog(final World world) {
+    // items, materials and generator types are singletons, so identity is their equality
+    @SuppressWarnings("ReferenceEquality")
+    public static boolean hasVoidFog(final Level world) {
         return world.getData().getGeneratorType() != WorldGeneratorType.FLAT && !world.dimension.hasNoSky();
     }
 }

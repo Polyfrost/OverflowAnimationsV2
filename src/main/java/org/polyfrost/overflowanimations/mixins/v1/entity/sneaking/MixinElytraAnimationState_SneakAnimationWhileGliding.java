@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -41,7 +41,7 @@ public class MixinElytraAnimationState_SneakAnimationWhileGliding {
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isCrouching()Z"))
     private boolean overflowanimations$sneakAnimationWhileGliding(final LivingEntity instance, final Operation<Boolean> original) {
         final boolean isCrouching = original.call(instance);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation.ordinal() <= SneakAnimationSetting.V1_13.ordinal()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation.compareTo(SneakAnimationSetting.V1_13) <= 0) {
             return isCrouching || instance.isShiftKeyDown();
         } else {
             return isCrouching;

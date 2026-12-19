@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,7 +28,6 @@ package org.polyfrost.overflowanimations.mixins.v1.gui.screen_tweaks.panorama;
 //? if <26.1 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -46,7 +45,7 @@ import org.polyfrost.overflowanimations.handler.rendering.panorama.LegacyPanoram
 /*@Mixin(PanoramaRenderer.class)
 public abstract class MixinPanoramaRenderer_LegacyPanorama {
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CubeMap;render(Lnet/minecraft/client/Minecraft;FF)V"))
-    private void overflowanimations$panoramaRendering(final CubeMap instance, final Minecraft minecraft, final float rotXInDegrees, final float rotYInDegrees, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final GuiGraphics guiGraphics, @Local(argsOnly = true, ordinal = 0) final int width, @Local(argsOnly = true, ordinal = 1) final int height) {
+    private void overflowanimations$panoramaRendering(final CubeMap instance, final Minecraft minecraft, final float rotXInDegrees, final float rotYInDegrees, final Operation<Void> original, final GuiGraphics guiGraphics, final int width, final int height) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering) {
             LegacyPanoramaRenderer.INSTANCE.extractRenderState(guiGraphics, width, height, Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks());
             LegacyPanoramaRenderer.INSTANCE.render();

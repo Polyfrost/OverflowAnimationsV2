@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,8 +25,8 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.model;
 
-import net.minecraft.entity.living.LivingEntity;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.util.Mth;
 import org.polyfrost.overflowanimations.legacy.model.HeadYawLerp;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -55,12 +55,12 @@ public abstract class MixinLivingEntity_SmoothHeadYaw implements HeadYawLerp {
     @Override
     public void overflowanimations$tickHeadLerp() {
         if (this.overflowanimations$lerpHeadSteps > 0) {
-            this.headYaw += MathHelper.wrapDegrees(this.overflowanimations$lerpHeadYaw - this.headYaw) / this.overflowanimations$lerpHeadSteps;
+            this.headYaw += Mth.wrapDegrees(this.overflowanimations$lerpHeadYaw - this.headYaw) / this.overflowanimations$lerpHeadSteps;
             this.overflowanimations$lerpHeadSteps--;
         }
     }
 
-    @Inject(method = "mobTick", at = @At("HEAD"))
+    @Inject(method = "aiStep", at = @At("HEAD"))
     private void overflowanimations$onMobTick(final CallbackInfo ci) {
         this.overflowanimations$tickHeadLerp();
     }

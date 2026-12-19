@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -129,9 +129,9 @@ abstract class AbstractRenderer : AutoCloseable {
     abstract fun draw(geometry: Geometry)
 
     protected fun render(pass: RenderPass, geometry: Geometry, dynamicTransforms: GpuBufferSlice) {
-        val pipeline = this.pipeline ?: throw RuntimeException("Cannot render, pipeline is null!")
+        val pipeline = this.pipeline ?: error("Cannot render, pipeline is null!")
         if (geometry.isClosed()) {
-            throw RuntimeException("Cannot render, the provided geometry has already been closed!")
+            error("Cannot render, the provided geometry has already been closed!")
         } else {
             //? if <26.3 {
             /*pass.setPipeline(pipeline)

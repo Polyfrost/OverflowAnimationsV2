@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -32,7 +32,7 @@ import org.polyfrost.overflowanimations.handler.config.category.Category;
 import org.polyfrost.overflowanimations.util.enums.UseEquipAnimationSetting;
 import org.polyfrost.overflowanimations.util.enums.ViewBobbingTiltSetting;
 
-public final class FixesConfigCategory extends Category {
+public final class FixesConfigCategory implements Category {
     public boolean fixSneakingFeetPosition = true;
     public boolean fixMirrorArmSwing = true;
     public boolean fixOffHandUsingPose = true;

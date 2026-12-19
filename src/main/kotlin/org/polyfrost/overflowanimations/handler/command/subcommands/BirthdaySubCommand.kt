@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -58,7 +58,7 @@ class BirthdaySubCommand : Command<FabricClientCommandSource> {
             val x = entity.blockX + this.random.nextDouble()
             val y = entity.blockY + this.random.nextDouble()
             val z = entity.blockZ + this.random.nextDouble()
-            for (i in 0..<180) {
+            repeat(180) {
                 val sound = if (this.random.nextIntBetweenInclusive(0, 6) > 3) {
                     SoundEvents.AMETHYST_BLOCK_CHIME
                 } else {
