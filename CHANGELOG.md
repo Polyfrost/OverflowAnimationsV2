@@ -398,7 +398,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed 2D Items being on by default
 
-## [2.0.0] - 2022-11-16
+## [2.0.0] - 2023-11-24
 
 ### Added
 
