@@ -72,9 +72,7 @@ object OverflowAnimations {
     @JvmStatic
     fun reload() {
         val minecraft = Minecraft.getInstance()
-        //? if <=1.8.9 {
-        /*minecraft.levelRenderer.reload()
-        *///?} elif <26.2 {
+        //? if <26.2 {
         /*minecraft.levelRenderer.allChanged()
         *///?} else {
         minecraft.levelExtractor.allChanged()
