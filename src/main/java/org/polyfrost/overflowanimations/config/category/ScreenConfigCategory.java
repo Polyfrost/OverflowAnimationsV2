@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -37,7 +37,7 @@ import org.polyfrost.overflowanimations.util.enums.CameraVersionSetting;
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonCrosshairSetting;
 import org.polyfrost.overflowanimations.util.enums.HeartFlashingSetting;
 
-public final class ScreenConfigCategory extends Category {
+public final class ScreenConfigCategory implements Category {
     public CameraVersionSetting cameraVersion = LEGACY ? CameraVersionSetting.V1_8 : CameraVersionSetting.VANILLA;
     public ThirdPersonCrosshairSetting thirdPersonCrosshair = LEGACY ? ThirdPersonCrosshairSetting.V1_9 : ThirdPersonCrosshairSetting.VANILLA;
     public HeartFlashingSetting healthBarFlashing = LEGACY ? HeartFlashingSetting.V1_7 : HeartFlashingSetting.V1_8;

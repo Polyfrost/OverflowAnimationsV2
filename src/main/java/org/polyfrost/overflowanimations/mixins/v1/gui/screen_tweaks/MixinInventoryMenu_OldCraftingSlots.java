@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -34,7 +34,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.mixins.accessor.SlotAccessor;
 
 // TODO: Move recipe book button
 @Mixin(InventoryMenu.class)
@@ -64,7 +63,7 @@ public abstract class MixinInventoryMenu_OldCraftingSlots {
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;addSlot(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;", ordinal = 1))
     private Slot overflowanimations$moveOffhandSlot(final InventoryMenu instance, final Slot slot, final Operation<Slot> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition) {
-            ((SlotAccessor) slot).overflowanimations$setX(slot.x + 75);
+            slot.x += 75;
         }
 
         return original.call(instance, slot);

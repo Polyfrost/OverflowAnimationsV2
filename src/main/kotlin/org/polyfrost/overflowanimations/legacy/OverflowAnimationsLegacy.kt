@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,10 +25,9 @@
 
 package org.polyfrost.overflowanimations.legacy
 
-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint
 import io.netty.buffer.Unpooled
 import net.fabricmc.api.ClientModInitializer
-import net.minecraft.client.options.KeyBinding
+import net.minecraft.client.KeyMapping
 import net.minecraft.network.PacketByteBuf
 import net.minecraft.network.packet.c2s.play.CustomPayloadC2SPacket
 import net.ornithemc.osl.keybinds.api.KeybindEvents
@@ -42,10 +41,9 @@ import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.handler.networking.ApolloCombat
 
-@Entrypoint
 class OverflowAnimationsLegacy : ClientModInitializer {
-    private lateinit var configKey: KeyBinding
-    private lateinit var reloadKey: KeyBinding
+    private lateinit var configKey: KeyMapping
+    private lateinit var reloadKey: KeyMapping
     private var openConfig = false
 
     override fun onInitializeClient() {
@@ -67,7 +65,7 @@ class OverflowAnimationsLegacy : ClientModInitializer {
 
         ClientConnectionEvents.LOGIN.register { context ->
             val channels = ApolloCombat.CHANNELS.keys.joinToString("\u0000").toByteArray()
-            context.minecraft().networkHandler.sendPacket(CustomPayloadC2SPacket("REGISTER", PacketByteBuf(Unpooled.wrappedBuffer(channels))))
+            context.minecraft().connection.sendPacket(CustomPayloadC2SPacket("REGISTER", PacketByteBuf(Unpooled.wrappedBuffer(channels))))
         }
         ClientConnectionEvents.DISCONNECT.register { ApolloCombat.reset() }
 

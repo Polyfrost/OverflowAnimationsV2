@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -52,6 +52,7 @@ object ApolloCombat {
     )
 
     private val LOGGER = LogUtils.getLogger()
+
     //?} else {
     /*val CHANNELS: Map<String, (ByteArray) -> Unit> = mapOf(
         "apollo:json" to ::handleJson,
@@ -65,6 +66,7 @@ object ApolloCombat {
     const val MISS_PENALTY = "disable-miss-penalty"
     const val BLOCK_MISS_PENALTY = "disable-block-miss-penalty"
     const val DIG_AND_USE = "allow-dig-and-use"
+
     //? if >1.8.9 {
     private val OPTIONS = mapOf(
         ServerFeatures.MISS_PENALTY to MISS_PENALTY,
@@ -121,7 +123,9 @@ object ApolloCombat {
             //? if >1.8.9 {
             val packet = JsonParser.parseString(String(data, Charsets.UTF_8)).asJsonObject
             //?} else {
-            /*val packet = JsonParser().parse(String(data, Charsets.UTF_8)).asJsonObject
+            /*// 1.8.9 ships Gson 2.2.4, which has no static JsonParser.parseString
+            @Suppress("DEPRECATION")
+            val packet = JsonParser().parse(String(data, Charsets.UTF_8)).asJsonObject
             *///?}
             val type = packet.get("@type")?.asString ?: return
             val modules = when {
@@ -179,13 +183,17 @@ object ApolloCombat {
             val number = tag ushr 3
             when (tag and 7) {
                 0 -> add(Field(number, varint = varint()))
+
                 1 -> skip(8)
+
                 2 -> {
                     val length = varint().toInt()
                     add(Field(number, bytes = slice(position(), length)))
                     skip(length)
                 }
+
                 5 -> skip(4)
+
                 else -> error("Unknown wire type in tag $tag")
             }
         }

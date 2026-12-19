@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -47,7 +47,7 @@ public abstract class MixinEntityRenderer_SneakAnimationWhileFlying {
     @WrapOperation(method = "submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;I)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/EntityRenderState;isDiscrete:Z", opcode = Opcodes.GETFIELD))
     //?}
     private boolean overflowanimations$sneakAnimationWhileFlying(final EntityRenderState instance, final Operation<Boolean> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation.ordinal() <= SneakAnimationSetting.V1_13.ordinal() && instance instanceof LivingEntityRenderState livingEntityRenderState) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation.compareTo(SneakAnimationSetting.V1_13) <= 0 && instance instanceof LivingEntityRenderState livingEntityRenderState) {
             return livingEntityRenderState.isDiscrete || livingEntityRenderState.hasPose(Pose.CROUCHING);
         } else {
             return original.call(instance);

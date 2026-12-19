@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,13 +25,8 @@
 
 package org.polyfrost.overflowanimations.handler.compatibility
 
-//? if <=1.8.9 {
-/*import net.minecraft.entity.Entity
-import net.minecraft.entity.living.player.PlayerEntity as Player
-*///?} else {
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
-//?}
 import org.polyfrost.oneconfig.api.event.v1.EventManager
 import org.polyfrost.overflowparticles.client.config.OverflowParticlesConfig
 import org.polyfrost.overflowparticles.client.event.AttackEntityEvent

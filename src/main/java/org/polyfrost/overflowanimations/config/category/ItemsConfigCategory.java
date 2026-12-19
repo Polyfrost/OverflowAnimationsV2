@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -43,7 +43,7 @@ import org.polyfrost.overflowanimations.util.enums.PotionGlintSetting;
 import org.polyfrost.overflowanimations.util.enums.SwapSwingAnimationSetting;
 import org.polyfrost.overflowanimations.util.enums.UsingTextureInGUISetting;
 
-public final class ItemsConfigCategory extends Category {
+public final class ItemsConfigCategory implements Category {
     // (Items) Enchantment Glint
     public ItemGlintSetting itemGlint = LEGACY ? ItemGlintSetting.V1_15 : ItemGlintSetting.VANILLA;
     public ArmorGlintSetting armorGlint = LEGACY ? ArmorGlintSetting.V1_8 : ArmorGlintSetting.VANILLA;

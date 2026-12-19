@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -42,7 +42,6 @@ import net.minecraft.world.phys.HitResult
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.handler.server_features.ServerFeatureManager
 import org.polyfrost.overflowanimations.handler.server_features.ServerFeatures
-import java.util.*
 
 fun getHandMultiplier(player: Player): Int {
     //? if <26.3 {
@@ -67,7 +66,7 @@ fun Player.getPosWithEyeHeight(tickDelta: Float, eyeHeight: Double) =
 
 fun isBlockingArm(arm: HumanoidArm, armedEntityState: ArmedEntityRenderState) =
     (arm == HumanoidArm.LEFT && armedEntityState.leftArmPose == HumanoidModel.ArmPose.BLOCK) ||
-            (arm == HumanoidArm.RIGHT && armedEntityState.rightArmPose == HumanoidModel.ArmPose.BLOCK)
+        (arm == HumanoidArm.RIGHT && armedEntityState.rightArmPose == HumanoidModel.ArmPose.BLOCK)
 
 fun applySwingWhilstMining(level: ClientLevel?, player: Player, hitResult: HitResult?) {
     val activeHand = player.usedItemHand

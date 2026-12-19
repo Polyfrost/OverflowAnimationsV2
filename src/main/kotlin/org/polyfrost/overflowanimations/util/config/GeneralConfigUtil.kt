@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -39,6 +39,7 @@ object GeneralConfigUtil {
 
     //? if >1.8.9 {
     private val GSON = GsonBuilder().setStrictness(Strictness.LENIENT).create()
+
     //?} else
     //private val GSON = GsonBuilder().create()
     private val CONFIG_FILE = File(FabricLoader.getInstance().gameDir.toFile(), "overflowanimations_utility.json")

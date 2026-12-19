@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -41,10 +41,15 @@ import org.polyfrost.oneconfig.api.config.v1.Property;
 import org.polyfrost.oneconfig.api.config.v1.Tree;
 import org.polyfrost.oneconfig.api.config.v1.Visualizer;
 import org.polyfrost.oneconfig.api.ui.v1.OneConfigUI;
+import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigDestination;
 import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigPages;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.OverflowAnimationsConstants;
-import org.polyfrost.overflowanimations.config.category.*;
+import org.polyfrost.overflowanimations.config.category.FixesConfigCategory;
+import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
+import org.polyfrost.overflowanimations.config.category.MovementConfigCategory;
+import org.polyfrost.overflowanimations.config.category.OtherConfigCategory;
+import org.polyfrost.overflowanimations.config.category.ScreenConfigCategory;
 import org.polyfrost.overflowanimations.handler.config.bundle.EntryBundle;
 //? if >1.8.9 {
 import org.polyfrost.overflowanimations.util.config.GeneralConfigUtil;
@@ -280,9 +285,11 @@ public final class OverflowAnimationsConfig extends Config {
         return object.get(key) instanceof JsonPrimitive value && value.getAsBoolean();
     }
 
+    //? if >1.8.9 {
     private static boolean isFalse(final JsonObject object, final String key) {
         return object != null && object.get(key) instanceof JsonPrimitive value && !value.getAsBoolean();
     }
+    //?}
 
     private void migrateDefaults() {
         final ItemsConfigCategory items = this.items;
@@ -309,6 +316,7 @@ public final class OverflowAnimationsConfig extends Config {
         items.fishingRodLineFov = true;
     }
 
+    //? if >1.8.9 {
     private void migrateSplitDefaults() {
         final ItemsConfigCategory items = this.items;
         final OtherConfigCategory other = this.other;
@@ -319,7 +327,9 @@ public final class OverflowAnimationsConfig extends Config {
         if (other.hitColorArmor == HitColorArmorSetting.UNCHANGED) other.hitColorArmor = HitColorArmorSetting.RED;
         if (other.thirdPersonBlockAnimation == ThirdPersonBlockAnimationSetting.V1_8) other.thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_7;
     }
+    //?}
 
+    //? if >1.8.9 {
     private void migrateVanillaDefaults() {
         final ItemsConfigCategory items = this.items;
         final MovementConfigCategory movement = this.movement;
@@ -341,8 +351,10 @@ public final class OverflowAnimationsConfig extends Config {
         if (fixes.viewBobbingTilt == ViewBobbingTiltSetting.V1_14) fixes.viewBobbingTilt = ViewBobbingTiltSetting.VANILLA;
         if (other.blockMiningProgress == BlockMiningProgressSetting.V1_20) other.blockMiningProgress = BlockMiningProgressSetting.VANILLA;
     }
+    //?}
 
-    private void migrateLegacySplitDefaults() {
+    //? if <=1.8.9 {
+    /*private void migrateLegacySplitDefaults() {
         final ItemsConfigCategory items = this.items;
         final MovementConfigCategory movement = this.movement;
         final ScreenConfigCategory screen = this.screen;
@@ -367,6 +379,7 @@ public final class OverflowAnimationsConfig extends Config {
         other.disableRandomBlockRotations = false;
         other.planarSkyFog = false;
     }
+    *///?}
 
     public static void load() {
         INSTANCE.preload();
@@ -378,7 +391,7 @@ public final class OverflowAnimationsConfig extends Config {
     }
 
     public static void openScreen() {
-        OneConfigUI.open(OneConfigPages.modConfig(ID));
+        OneConfigUI.open(new OneConfigDestination.ModConfig(OneConfigPages.modConfig(ID)));
     }
 
     public static OverflowAnimationsConfig instance() {
@@ -417,7 +430,8 @@ public final class OverflowAnimationsConfig extends Config {
         final Path filePath = CONFIG_DIR.resolve(ID);
         //? if <=1.8.9 {
         /*final Path sharedPath = CONFIG_DIR.resolve(SHARED_ID);
-        if (!Files.exists(filePath) && readObject(sharedPath) instanceof JsonObject shared && !(shared.get("movement") instanceof JsonObject)) {
+        final JsonObject shared = Files.exists(filePath) ? null : readObject(sharedPath);
+        if (shared != null && !(shared.get("movement") instanceof JsonObject)) {
             try {
                 Files.copy(sharedPath, filePath);
             } catch (final Exception exception) {
@@ -430,7 +444,7 @@ public final class OverflowAnimationsConfig extends Config {
 
     private static JsonObject readObject(final Path path) {
         try {
-            return Files.exists(path) ? GSON.fromJson(new String(Files.readAllBytes(path)), JsonObject.class) : null;
+            return Files.exists(path) ? GSON.fromJson(Files.readString(path), JsonObject.class) : null;
         } catch (final Exception exception) {
             return null;
         }
@@ -473,13 +487,13 @@ public final class OverflowAnimationsConfig extends Config {
     }
 
     private static void migrateSneakBobbing(final JsonObject root) {
-        if (root.get("movement") instanceof JsonObject movement && movement.remove("hand_view_bobbing_movement") instanceof JsonElement value && value.getAsBoolean()) {
+        if (root.get("movement") instanceof JsonObject movement && movement.remove("hand_view_bobbing_movement") instanceof JsonPrimitive value && value.getAsBoolean()) {
             movement.addProperty("sneak_bobbing", "V1_21_1");
         }
     }
 
     private static void migrateCapeMovement(final JsonObject root) {
-        if (root.get("movement") instanceof JsonObject movement && movement.remove("old_cape_movement") instanceof JsonElement value) {
+        if (root.get("movement") instanceof JsonObject movement && movement.remove("old_cape_movement") instanceof JsonPrimitive value) {
             movement.addProperty("cape_movement", value.getAsBoolean() ? "V1_12" : "V1_13");
         }
     }
@@ -498,7 +512,7 @@ public final class OverflowAnimationsConfig extends Config {
                 {"screen", "crosshair_in_third_person", "third_person_crosshair"}
         };
         for (final String[] toggle : toggles) {
-            if (root.get(toggle[0]) instanceof JsonObject category && category.remove(toggle[1]) instanceof JsonElement value && value.getAsBoolean()) {
+            if (root.get(toggle[0]) instanceof JsonObject category && category.remove(toggle[1]) instanceof JsonPrimitive value && value.getAsBoolean()) {
                 category.addProperty(toggle[2], "V1_8");
             }
         }
@@ -517,25 +531,25 @@ public final class OverflowAnimationsConfig extends Config {
                 {"other", "third_person_sword_blocking_position", "third_person_block_animation", "V1_7", "V1_8"}
         };
         for (final String[] toggle : toggles) {
-            if (root.get(toggle[0]) instanceof JsonObject category && category.remove(toggle[1]) instanceof JsonElement value) {
+            if (root.get(toggle[0]) instanceof JsonObject category && category.remove(toggle[1]) instanceof JsonPrimitive value) {
                 category.addProperty(toggle[2], value.getAsBoolean() ? toggle[3] : toggle[4]);
             }
         }
     }
 
     private static void migrateDamageTintItems(final JsonObject root) {
-        if (root.get("other") instanceof JsonObject other && other.remove("damage_tint_items") instanceof JsonElement value) {
+        if (root.get("other") instanceof JsonObject other && other.remove("damage_tint_items") instanceof JsonPrimitive value) {
             other.addProperty("damage_tint_held_items", value.getAsBoolean() ? "BOTH" : "OFF");
         }
     }
 
     private static void migrateLegacyGlint(final JsonObject root) {
         final JsonObject items = root.get("items") instanceof JsonObject object ? object : new JsonObject();
-        if (items.remove("legacy_glint_speed") instanceof JsonElement value) {
+        if (items.remove("legacy_glint_speed") instanceof JsonPrimitive value) {
             items.addProperty("item_glint", value.getAsBoolean() ? "V1_8" : "VANILLA");
         }
 
-        if (root.get("other") instanceof JsonObject other && other.remove("item_glint_on_entity") instanceof JsonElement value) {
+        if (root.get("other") instanceof JsonObject other && other.remove("item_glint_on_entity") instanceof JsonPrimitive value) {
             items.addProperty("armor_glint", value.getAsBoolean() ? "V1_8" : "VANILLA");
         }
 

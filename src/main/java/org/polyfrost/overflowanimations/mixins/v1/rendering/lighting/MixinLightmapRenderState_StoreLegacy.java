@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -47,10 +47,10 @@ public abstract class MixinLightmapRenderState_StoreLegacy implements LightmapSt
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @Override
     public void overflowanimations$setState(final LegacyLightmapState state) {
         this.overflowanimations$legacyState = state;
     }
 }
-//?}
+    //?}

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,9 +28,9 @@ package org.polyfrost.overflowanimations.mixins.legacy.hud;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.living.player.PlayerEntity;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.legacy.hud.VoidFog;
@@ -48,17 +48,19 @@ public abstract class MixinGameRenderer_Fog {
     @Shadow
     private Minecraft minecraft;
 
-    @ModifyExpressionValue(method = "setupFog", at = @At(value = "FIELD", target = "Lnet/minecraft/client/render/GameRenderer;renderDistance:F", ordinal = 1))
-    private float overflowanimations$voidFog(final float renderDistance, @Local(argsOnly = true) final float tickDelta) {
-        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.voidFog.hasFog() || !VoidFog.hasVoidFog(this.minecraft.world)) {
+    // the local player is compared by identity, Entity.equals compares network IDs
+    @SuppressWarnings("ReferenceEquality")
+    @ModifyExpressionValue(method = "setupFog", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/GameRenderer;renderDistance:F", ordinal = 1))
+    private float overflowanimations$voidFog(final float renderDistance, final int mode, final float tickDelta) {
+        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.voidFog.hasFog() || !VoidFog.hasVoidFog(this.minecraft.level)) {
             return renderDistance;
         }
-        final Entity camera = this.minecraft.getCamera();
-        if (camera instanceof PlayerEntity && (((PlayerEntity) camera).abilities.creativeMode || ((PlayerEntity) camera).isSpectator())) {
+        final Entity camera = this.minecraft.getCameraEntity();
+        if (camera instanceof Player player && (player.abilities.instabuild || player.isSpectator())) {
             return renderDistance;
         }
         final double eyeOffset = camera == this.minecraft.player ? camera.getEyeHeight() : 0.0;
-        double depth = ((camera.getLightLevel(tickDelta) & 0xF00000) >> 20) / 16.0 + (camera.prevY + (camera.y - camera.prevY) * tickDelta + eyeOffset + 4.0) / 32.0;
+        double depth = ((camera.getLightLevel(tickDelta) & 0xF00000) >> 20) / 16.0 + (camera.yo + (camera.y - camera.yo) * tickDelta + eyeOffset + 4.0) / 32.0;
         if (depth >= 1.0) {
             return renderDistance;
         }

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -149,7 +149,7 @@ object LegacySkyRenderer {
             /*DeferredRenderer.of("Lower Sky Disc").use { renderer ->
             *///?}
             //? if <26.2 {
-                /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
+            /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
             *///?} elif >=26.3 {
             WrappedRenderer.of(pass).use { renderer ->
                 pass.pushDebugGroup({ "Lower Sky Disc" })
@@ -193,7 +193,7 @@ object LegacySkyRenderer {
     @JvmStatic
     fun getHorizonEyeHeight(level: ClientLevel, tickDelta: Float) =
         //~ if >=26.4 'getLevelData().getHorizonHeight(level)' -> 'getHorizonHeight()'
-        Minecraft.getInstance().player!!.getEyePosition(tickDelta).y - level.getHorizonHeight()
+        checkNotNull(Minecraft.getInstance().player).getEyePosition(tickDelta).y - level.getHorizonHeight()
 
     // TODO/NOTE: Figure out why its rendering differently than in 18w07a (last snapshot to have it)
     @JvmStatic

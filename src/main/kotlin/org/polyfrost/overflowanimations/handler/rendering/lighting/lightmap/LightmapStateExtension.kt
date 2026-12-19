@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,11 @@
 package org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap
 
 interface LightmapStateExtension {
-    fun `overflowanimations$getState`(): LegacyLightmapState
+    fun `overflowanimations$getState`(): LegacyLightmapState {
+        throw UnsupportedOperationException()
+    }
 
-    fun `overflowanimations$setState`(state: LegacyLightmapState)
+    fun `overflowanimations$setState`(state: LegacyLightmapState) {
+        throw UnsupportedOperationException()
+    }
 }

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -32,9 +32,13 @@ import net.minecraft.world.item.component.SwingAnimation
 
 //? if >=26.3 {
 interface SwingStateExt {
-    fun `overflowanimations$forceSwing`(hand: InteractionHand, animation: SwingAnimation, duration: Int)
+    fun `overflowanimations$forceSwing`(hand: InteractionHand, animation: SwingAnimation, duration: Int) {
+        throw UnsupportedOperationException()
+    }
 
     // Mirrors vanilla SwingState.startIfAble: no swing active, or past the halfway point of the current one
-    fun `overflowanimations$canStartSwing`(): Boolean
+    fun `overflowanimations$canStartSwing`(): Boolean {
+        throw UnsupportedOperationException()
+    }
 }
 //?}

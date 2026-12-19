@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -52,7 +52,7 @@ import com.mojang.renderpearl.api.pipeline.ShaderType
 //? if <26.4
 //import net.minecraft.client.renderer.pipeline.RenderPipelines
 //? if >=26.1 {
-import java.util.*
+import java.util.Optional
 //?}
 
 /**
@@ -75,10 +75,10 @@ fun RenderPipeline.Builder.withBindGroupLayouts(vararg layouts: BindGroupLayout)
     }
 //?}
 
-//? if >=26.2 {
+    //? if >=26.2 {
     return this
 }
-//?}
+    //?}
 
 //? if <26.3 {
 /*fun RenderPipeline.builder() = RenderPipeline.builder().apply {
@@ -151,7 +151,7 @@ fun RenderPipeline.builderIgnoreDefines(vararg ignoreDefines: String) = RenderPi
         }
         //?}
 
-        this.withShaderDefine(define.key) // TODO: Int/Float value
+        this.withShaderDefine(define.key) // Int and Float values aren't passed on yet, only the key
     }
 
     //? if <26.2 {

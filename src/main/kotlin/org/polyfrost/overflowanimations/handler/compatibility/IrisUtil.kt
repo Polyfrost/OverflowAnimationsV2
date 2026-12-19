@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -34,7 +34,7 @@ import com.mojang.blaze3d.pipeline.RenderPipeline
 //?}
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
 import java.lang.reflect.Method
-import java.util.*
+import java.util.Arrays
 
 object IrisUtil {
     private val pipelineCache = Object2ObjectOpenHashMap<RenderPipeline, IrisPipeline>()
@@ -52,7 +52,7 @@ object IrisUtil {
             Arrays.stream(IrisPipeline.VALUES).forEach { it.initialize(irisProgramEnum) }
 
             // Methods
-            IRIS_ASSIGN_PIPELINE_METHOD = IRIS_INSTANCE!!::class.java.getMethod("assignPipeline", RenderPipeline::class.java, irisProgramEnum)
+            IRIS_ASSIGN_PIPELINE_METHOD = checkNotNull(IRIS_INSTANCE)::class.java.getMethod("assignPipeline", RenderPipeline::class.java, irisProgramEnum)
         } catch (_: Exception) {
         }
     }

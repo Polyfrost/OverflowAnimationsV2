@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -73,7 +73,7 @@ public abstract class MixinEquipmentLayerRenderer_ArmorGlint {
         original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, sprite, outlineColor, crumblingOverlay);
         final int glintOverlay = ArmorGlint.tintsWithArmor() ? overlayCoords : OverlayTexture.NO_OVERLAY;
         for (final RenderType glint : this.overflowanimations$glint) {
-            original.call(instance, model, state, poseStack, glint, lightCoords, glintOverlay, color, null, outlineColor, null);
+            instance.submitModel(model, state, poseStack, glint, lightCoords, glintOverlay, color, null, outlineColor, null);
         }
 
         this.overflowanimations$glint = List.of();
@@ -84,7 +84,7 @@ public abstract class MixinEquipmentLayerRenderer_ArmorGlint {
         original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, uvMapping, outlineColor);
         final int glintOverlay = ArmorGlint.tintsWithArmor() ? overlayCoords : OverlayTexture.NO_OVERLAY;
         for (final RenderType glint : this.overflowanimations$glint) {
-            original.call(instance, model, state, poseStack, glint, lightCoords, glintOverlay, color, null, 0);
+            instance.submitModel(model, state, poseStack, glint, lightCoords, glintOverlay, color, null, 0);
         }
 
         this.overflowanimations$glint = List.of();

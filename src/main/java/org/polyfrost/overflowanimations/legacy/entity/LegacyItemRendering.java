@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,14 +26,14 @@
 package org.polyfrost.overflowanimations.legacy.entity;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.living.player.LocalClientPlayerEntity;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.client.render.model.block.BakedQuad;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.resource.model.ModelTransformations;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.util.math.Direction;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.Direction;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -86,16 +86,18 @@ public final class LegacyItemRendering {
         return transform == ModelTransformations.Type.GROUND ? !items.glintOnItemDrops2D : !items.glintOnItemFramed2D;
     }
 
+    // the exact held stack instance matters, not a stack with equal contents
+    @SuppressWarnings("ReferenceEquality")
     public static String guiUseModel(final ItemStack item) {
-        final LocalClientPlayerEntity player = Minecraft.getInstance().player;
+        final LocalPlayer player = Minecraft.getInstance().player;
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().items.usingTextureInGUI.isLegacy() || player == null) {
             return null;
         }
 
-        if (item.getItem() == Items.FISHING_ROD && player.fishingBobber != null && item == player.getItemInHand()) {
+        if (item.getItem() == Items.FISHING_ROD && player.fishingBobber != null && item == player.getMainHandItem()) {
             return "fishing_rod_cast";
         }
-        if (item.getItem() == Items.BOW && item == player.getItemInUse()) {
+        if (item.getItem() == Items.BOW && item == player.getUseItem()) {
             final int useTicks = item.getUseDuration() - player.getItemUseTimer();
             if (useTicks >= 18) {
                 return "bow_pulling_2";

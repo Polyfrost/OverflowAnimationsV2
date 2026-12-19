@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -142,22 +142,22 @@ public abstract class MixinMinecraft_EquipUseLogic {
             return SwingUtilKt.sendSwingPacket(instance, hand, animation);
     //?}
         } else {
-    //? if <26.3 {
+            //? if <26.3 {
             /*original.call(instance, hand);
-        }
-    }
-    *///?}
+            }
+            }
+            *///?}
 
-    //? if <26.3 {
-    /*@WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;)V", ordinal = 0))
-    private void overflowanimations$swingOnEntityInteract(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnEntityInteract) {
+            //? if <26.3 {
+            /*@WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;)V", ordinal = 0))
+            private void overflowanimations$swingOnEntityInteract(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original) {
+                if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnEntityInteract) {
             SwingUtilKt.sendSwingPacket(instance, hand);
-        } else {
+                } else {
             original.call(instance, hand);
-    *///?} else {
+            *///?} else {
             return original.call(instance, hand, animation, sendToSwingingEntity);
-    //?}
+            //?}
         }
     }
 

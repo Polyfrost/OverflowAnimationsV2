@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -43,7 +43,6 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapExtractor;
 import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapState;
-import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LightmapStateExtension;
 //?}
 
 //? if >=26.1 {
@@ -82,16 +81,16 @@ public abstract class MixinLightmapRenderStateExtractor_LegacyLightmap {
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @WrapMethod(method = "extract")
     private void overflowanimations$legacyLightmap$extract(final LightmapRenderState renderState, final float tickDelta, final Operation<Void> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
             final LegacyLightmapState state = new LegacyLightmapState();
             this.overflowanimations$extractor.extract(this.minecraft, state, tickDelta);
-            ((LightmapStateExtension) renderState).overflowanimations$setState(state);
+            renderState.overflowanimations$setState(state);
         } else {
             original.call(renderState, tickDelta);
         }
     }
 }
-//?}
+    //?}

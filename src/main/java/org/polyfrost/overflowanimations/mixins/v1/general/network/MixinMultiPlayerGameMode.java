@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,6 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.general.network;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
@@ -36,8 +37,6 @@ import net.minecraft.world.level.GameType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
@@ -49,11 +48,9 @@ public abstract class MixinMultiPlayerGameMode {
     @Shadow
     private GameType localPlayerMode;
 
-    @Inject(method = "getDestroyStage", at = @At(value = "RETURN"), cancellable = true)
-    private void overflowanimations$blockMiningProgress(final CallbackInfoReturnable<Integer> cir) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockMiningProgress.isLegacy()) {
-            cir.setReturnValue(((int) (this.destroyProgress * 10.0F)) - 1);
-        }
+    @ModifyReturnValue(method = "getDestroyStage", at = @At("RETURN"))
+    private int overflowanimations$blockMiningProgress(final int original) {
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockMiningProgress.isLegacy() ? ((int) (this.destroyProgress * 10.0F)) - 1 : original;
     }
 
     @WrapOperation(method = "performUseItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;useOn(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;"))

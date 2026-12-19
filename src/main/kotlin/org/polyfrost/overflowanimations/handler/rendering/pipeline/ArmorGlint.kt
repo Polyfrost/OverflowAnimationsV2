@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -46,13 +46,13 @@ import kotlin.math.sin
 
 object ArmorGlint {
     //? if <26.1 {
-    /*private val V1_15 = listOf(renderType("v1_15", ItemRenderer.ENCHANTED_GLINT_ITEM) { v1_15Matrix() })
+    /*private val V1_15 = listOf(renderType("v1_15", ItemRenderer.ENCHANTED_GLINT_ITEM) { modernMatrix() })
     *///?} else {
-    private val V1_15 = listOf(renderType("v1_15", ItemFeatureRenderer.ENCHANTED_GLINT_ITEM) { v1_15Matrix() })
+    private val V1_15 = listOf(renderType("v1_15", ItemFeatureRenderer.ENCHANTED_GLINT_ITEM) { modernMatrix() })
     //?}
 
     private val V1_8 = listOf(0, 1).map { layer ->
-        renderType("v1_8_$layer", location("textures/misc/enchanted_glint_legacy_armor.png")) { v1_8Matrix(layer) }
+        renderType("v1_8_$layer", location("textures/misc/enchanted_glint_legacy_armor.png")) { legacyMatrix(layer) }
     }
 
     @JvmStatic
@@ -65,12 +65,12 @@ object ArmorGlint {
     @JvmStatic
     fun tintsWithArmor(): Boolean = OverflowAnimationsConfig.instance().items.armorGlint == ArmorGlintSetting.V1_8 && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint
 
-    private fun v1_15Matrix(): Matrix4f {
+    private fun modernMatrix(): Matrix4f {
         val time = Util.getMillis() * 8L
         return Matrix4f().translation(-(time % 110000L) / 110000.0F, (time % 30000L) / 30000.0F, 0.0F).rotateZ(0.17453292F).scale(0.16F)
     }
 
-    private fun v1_8Matrix(layer: Int): Matrix4f {
+    private fun legacyMatrix(layer: Int): Matrix4f {
         val angle = Math.toRadians(30.0 - layer * 60.0)
         val scroll = Util.getMillis() / 50.0 * (0.001 + layer * 0.003) * 20.0 / 3.0
         return Matrix4f().translation((-sin(angle) * scroll % 1.0).toFloat(), (cos(angle) * scroll % 1.0).toFloat(), 0.0F).scale(1.0F / 3.0F).rotateZ(angle.toFloat())

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -71,7 +71,7 @@ import org.polyfrost.overflowanimations.renderer.vertex.VertexLayouts
 /*import org.polyfrost.overflowanimations.util.profile
 *///?}
 import java.io.IOException
-import java.util.*
+import java.util.Optional
 import kotlin.math.abs
 
 /**
@@ -111,8 +111,8 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             builder.build().use { meshData ->
                 val indexCount = meshData?.drawState()?.indexCount() ?: 0
                 if (meshData != null) {
-                    if (this.vertexBuffer != null && this.vertexBuffer!!.size() >= meshData.vertexBuffer().remaining()) {
-                        RenderSystem.getDevice().createCommandEncoder().writeToBuffer(this.vertexBuffer!!.slice(), meshData.vertexBuffer())
+                    if (this.vertexBuffer != null && checkNotNull(this.vertexBuffer).size() >= meshData.vertexBuffer().remaining()) {
+                        RenderSystem.getDevice().createCommandEncoder().writeToBuffer(checkNotNull(this.vertexBuffer).slice(), meshData.vertexBuffer())
                         this.geometry = this.geometry?.copy(indexCount = indexCount)
                     } else {
                         if (this.geometry != null) {
@@ -121,7 +121,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
 
                         this.vertexBuffer = RenderSystem.getDevice()
                             .createBuffer({ "Legacy Cloud vertex buffer" }, GpuBuffer.USAGE_VERTEX or GpuBuffer.USAGE_COPY_DST, meshData.vertexBuffer())
-                        this.geometry = IndexedGeometry(VertexLayouts.POSITIONED_COLOR_QUAD, this.vertexBuffer!!, indexCount, true)
+                        this.geometry = IndexedGeometry(VertexLayouts.POSITIONED_COLOR_QUAD, checkNotNull(this.vertexBuffer), indexCount, true)
                     }
                 }
 
@@ -142,12 +142,12 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
         fancy: Boolean
     ) {
         if (this.textureData != null) {
-            val width = this.textureData!!.width()
+            val width = checkNotNull(this.textureData).width()
             for (z in -32..32) {
-                val modX = Math.floorMod(cellZ + z, this.textureData!!.height())
+                val modX = Math.floorMod(cellZ + z, checkNotNull(this.textureData).height())
                 for (x in -32..32) {
                     val modZ = Math.floorMod(cellX + x, width)
-                    val cellData = this.textureData!!.cells()[modZ + modX * width]
+                    val cellData = checkNotNull(this.textureData).cells()[modZ + modX * width]
                     if (cellData != 0L) {
                         val cellColor = (cellData shr 4 and 4294967295L).toInt()
                         if (fancy) {
@@ -268,8 +268,8 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
         //? if >=26.3 {
         var x = cameraOffset.x + tickDelta * 0.030000001F
         var z = cameraOffset.z + 3.96F
-        val scaledWidth = this.textureData!!.width() * 12.0
-        val scaledHeight = this.textureData!!.height() * 12.0
+        val scaledWidth = checkNotNull(this.textureData).width() * 12.0
+        val scaledHeight = checkNotNull(this.textureData).height() * 12.0
         x -= Mth.floor(x / scaledWidth) * scaledWidth
         z -= Mth.floor(z / scaledHeight) * scaledHeight
         val cellX = Mth.floor(x / 12.0)
@@ -283,7 +283,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             if (offsetTop < 0.0F) RelativeCameraPos.ABOVE_CLOUDS else (if (offsetBottom > 0.0F) RelativeCameraPos.BELOW_CLOUDS else RelativeCameraPos.INSIDE_CLOUDS)
         //?}
 
-    //? if >=26.3 {
+        //? if >=26.3 {
         if (this.needsRebuild || cellX != this.prevCellX || cellZ != this.prevCellZ || relativeCameraPos != this.prevRelativeCameraPos || cloudStatus != this.prevType) {
             this.needsRebuild = false
             this.prevRelativeCameraPos = relativeCameraPos
@@ -293,7 +293,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             this.setupMesh(cellX, cellZ, cloudStatus, relativeCameraPos)
         }
     }
-    //?}
+        //?}
 
     //? if >=26.3 {
     fun render(pass: RenderPass) {
@@ -302,8 +302,8 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             var x = state.cameraPosition.x + state.tickDelta * 0.030000001F
             var z = state.cameraPosition.z + 3.96F
     //?}
-            val scaledWidth = this.textureData!!.width() * 12.0
-            val scaledHeight = this.textureData!!.height() * 12.0
+            val scaledWidth = checkNotNull(this.textureData).width() * 12.0
+            val scaledHeight = checkNotNull(this.textureData).height() * 12.0
             x -= Mth.floor(x / scaledWidth) * scaledWidth
             z -= Mth.floor(z / scaledHeight) * scaledHeight
             val cellX = Mth.floor(x / 12.0)
@@ -351,7 +351,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             *///?}
 
             //? if <26.3 {
-                    /*this.draw(pipeline, offset, cloudColor)
+            /*this.draw(pipeline, offset, cloudColor)
                 }
             }
             *///?} else {
@@ -363,25 +363,25 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
     //? if <26.3 {
     /*private fun draw(pipeline: RenderPipeline, offset: Vector3f, color: Int) {
     *///?}
-        //? if <26.2 {
-        /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget
-        *///?} elif 26.2 {
-        /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget()
-        *///?}
-        //? if <26.3 {
-        /*if (cloudsTarget == null) {
-        *///?}
-            //? if <26.2 {
-            /*cloudsTarget = Minecraft.getInstance().mainRenderTarget
-            *///?} elif 26.2 {
-            /*cloudsTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget()
-            *///?}
-        //? if <26.3 {
-        /*}
-        *///?}
+    //? if <26.2 {
+    /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget
+    *///?} elif 26.2 {
+    /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget()
+    *///?}
+    //? if <26.3 {
+    /*if (cloudsTarget == null) {
+    *///?}
+    //? if <26.2 {
+    /*cloudsTarget = Minecraft.getInstance().mainRenderTarget
+    *///?} elif 26.2 {
+    /*cloudsTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget()
+    *///?}
+    //? if <26.3 {
+    /*}
+    *///?}
 
     //? if <26.3 {
-        /*DeferredRenderer.of("Legacy Clouds (${pipeline.location})", cloudsTarget).use { renderer ->
+    /*DeferredRenderer.of("Legacy Clouds (${pipeline.location})", cloudsTarget).use { renderer ->
     *///?} else {
     private fun draw(pass: RenderPass, pipeline: RenderPipeline, offset: Vector3f, color: Int) {
         WrappedRenderer.of(pass).use { renderer ->
@@ -394,7 +394,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
                     .withModelOffset(offset)
                     .build()
             )
-            renderer.draw(this.geometry!!)
+            renderer.draw(checkNotNull(this.geometry))
             //? if >=26.3 {
             pass.popDebugGroup()
             //?}

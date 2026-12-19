@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -45,7 +45,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.mixins.accessor.AbstractRecipeBookScreenAccessor;
 import org.polyfrost.overflowanimations.util.enums.InventoryEffectsSetting;
 
 @Mixin(EffectsInInventory.class)
@@ -63,7 +62,7 @@ public abstract class MixinEffectsInInventory_EffectBackgroundWidthAndPosition {
     @ModifyExpressionValue(method = "extractRenderState", at = @At("MIXINEXTRAS:EXPRESSION"))
     //?}
     private int overflowanimations$fullWidthInventoryEffects(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects != InventoryEffectsSetting.VANILLA && !(this.screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen && ((AbstractRecipeBookScreenAccessor) recipeBookScreen).overflowanimations$getRecipeBookComponent().isVisible())) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects != InventoryEffectsSetting.VANILLA && !(this.screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen && recipeBookScreen.recipeBookComponent.isVisible())) {
             return 120;
         } else {
             return original;
@@ -90,7 +89,7 @@ public abstract class MixinEffectsInInventory_EffectBackgroundWidthAndPosition {
     //?}
     private int overflowanimations$effectsInventoryPosition(final AbstractContainerScreen<?> instance, final Operation<Integer> original) {
         final int imageWidth = original.call(instance);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects == InventoryEffectsSetting.V1_8 && !(this.screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen && ((AbstractRecipeBookScreenAccessor) recipeBookScreen).overflowanimations$getRecipeBookComponent().isVisible())) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects == InventoryEffectsSetting.V1_8 && !(this.screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen && recipeBookScreen.recipeBookComponent.isVisible())) {
             return 0;
         } else {
             return imageWidth;
@@ -103,7 +102,7 @@ public abstract class MixinEffectsInInventory_EffectBackgroundWidthAndPosition {
     @ModifyExpressionValue(method = "extractRenderState", at = @At(value = "CONSTANT", args = "intValue=2"))
     //?}
     private int overflowanimations$effectsInventoryPosition(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects == InventoryEffectsSetting.V1_8 && !(this.screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen && ((AbstractRecipeBookScreenAccessor) recipeBookScreen).overflowanimations$getRecipeBookComponent().isVisible())) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects == InventoryEffectsSetting.V1_8 && !(this.screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen && recipeBookScreen.recipeBookComponent.isVisible())) {
             return -124;
         } else {
             return original;

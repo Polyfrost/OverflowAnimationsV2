@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -33,18 +33,16 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.state.level.CameraRenderState
 //?}
 import net.minecraft.util.Mth
-import org.polyfrost.overflowanimations.mixins.accessor.CameraAccessor
 
 fun Camera.getPositionLerped(): Float {
-    val cameraAccessor = this as CameraAccessor
     return Mth.lerp(
         //? if <26.1 {
         /*this.partialTickTime,
         *///?} else {
         this.getCameraEntityPartialTicks(Minecraft.getInstance().deltaTracker),
         //?}
-        cameraAccessor.`overflowanimations$getOldEyeHeight`(),
-        cameraAccessor.`overflowanimations$getEyeHeight`()
+        this.eyeHeightOld,
+        this.eyeHeight
     )
 }
 

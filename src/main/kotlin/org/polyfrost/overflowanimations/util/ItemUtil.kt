@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -30,8 +30,28 @@ import com.mojang.math.Axis
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
 import net.minecraft.client.renderer.entity.state.AvatarRenderState
 import net.minecraft.tags.ItemTags
-import net.minecraft.world.item.*
-import net.minecraft.world.level.block.*
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.BucketItem
+import net.minecraft.world.item.EnderpearlItem
+import net.minecraft.world.item.FishingRodItem
+import net.minecraft.world.item.FoodOnAStickItem
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.ProjectileItem
+import net.minecraft.world.item.ProjectileWeaponItem
+import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.ShearsItem
+import net.minecraft.world.item.ShieldItem
+import net.minecraft.world.level.block.BannerBlock
+import net.minecraft.world.level.block.BedBlock
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.CarpetBlock
+import net.minecraft.world.level.block.DaylightDetectorBlock
+import net.minecraft.world.level.block.PressurePlateBlock
+import net.minecraft.world.level.block.RodBlock
+import net.minecraft.world.level.block.SkullBlock
+import net.minecraft.world.level.block.SnowLayerBlock
+import net.minecraft.world.level.block.TrapDoorBlock
 import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.util.enums.FirstPersonItemPositionsSetting
@@ -60,17 +80,17 @@ fun isRangedWeaponItem(stack: ItemStack) = stack.item is ProjectileWeaponItem
 
 fun isHandheldItem(stack: ItemStack) =
     isDiggerItem(stack) ||
-            isSwordItem(stack) ||
-            isFishingRodItem(stack) ||
-            listOf(Items.MACE, Items.TRIDENT, Items.STICK, Items.BREEZE_ROD, Items.BLAZE_ROD).contains(stack.item)
+        isSwordItem(stack) ||
+        isFishingRodItem(stack) ||
+        listOf(Items.MACE, Items.TRIDENT, Items.STICK, Items.BREEZE_ROD, Items.BLAZE_ROD).contains(stack.item)
 
 fun isThinBlockItem(stack: ItemStack): Boolean {
     val block = Block.byItem(stack.item)
     return block is CarpetBlock ||
-            block is TrapDoorBlock ||
-            block is PressurePlateBlock ||
-            block is SnowLayerBlock ||
-            block is DaylightDetectorBlock
+        block is TrapDoorBlock ||
+        block is PressurePlateBlock ||
+        block is SnowLayerBlock ||
+        block is DaylightDetectorBlock
 }
 
 fun isSkullBlock(stack: ItemStack) = Block.byItem(stack.item) is SkullBlock
@@ -78,25 +98,25 @@ fun isSkullBlock(stack: ItemStack) = Block.byItem(stack.item) is SkullBlock
 fun isBlockItemBlacklisted(stack: ItemStack): Boolean {
     val block = Block.byItem(stack.item)
     return block is BannerBlock ||
-            block is RodBlock ||
-            block is BedBlock ||
-            isSkullBlock(stack)
+        block is RodBlock ||
+        block is BedBlock ||
+        isSkullBlock(stack)
 }
 
 fun isItemBlacklisted(stack: ItemStack) =
     isShieldItem(stack) ||
-            isBlockItemBlacklisted(stack) ||
-            stack.`is`(Items.CROSSBOW) ||
-            stack.`is`(ItemTags.SPEARS)
+        isBlockItemBlacklisted(stack) ||
+        stack.`is`(Items.CROSSBOW) ||
+        stack.`is`(ItemTags.SPEARS)
 
 fun isItemBlacklistedInThirdPerson(stack: ItemStack) =
     isItemBlacklisted(stack) || stack.`is`(Items.SPYGLASS)
 
 fun isSwingItemBlacklisted(stack: ItemStack) =
     stack.item is ProjectileItem ||
-            stack.item is BucketItem ||
-            stack.item is ShearsItem ||
-            stack.item is EnderpearlItem
+        stack.item is BucketItem ||
+        stack.item is ShearsItem ||
+        stack.item is EnderpearlItem
 
 fun isBlock3d(stack: ItemStack, usesBlockLight: Boolean) = stack.item is BlockItem && usesBlockLight
 
@@ -142,9 +162,9 @@ fun shouldApplyItemPositionsInThirdPerson(armedEntityRenderState: ArmedEntityRen
 
 fun hasLegacyThirdPersonTransform(stack: ItemStack, usesBlockLight: Boolean) =
     !OverflowAnimationsConfig.instance().items.strictItemPositionsInThirdPerson ||
-            isBlock3d(stack, usesBlockLight) ||
-            stack.`is`(Items.BOW) ||
-            isHandheldItem(stack)
+        isBlock3d(stack, usesBlockLight) ||
+        stack.`is`(Items.BOW) ||
+        isHandheldItem(stack)
 
 fun getLegacyDurabilityColorValue(stack: ItemStack): Int {
     val value = (255.0 - stack.damageValue.toDouble() * 255.0 / stack.maxDamage.toDouble())
@@ -169,7 +189,7 @@ fun getLegacyItemRarity(stack: ItemStack) =
     }
 
 // TODO/NOTE: Might need rework? as vanilla now has the fix as of 1.21.11+ but doesn't seem fully the same/accurate
-fun shouldInstantlyReplaceVisibleItem1_8(prevStack: ItemStack, currentStack: ItemStack): Boolean {
+fun shouldInstantlyReplaceVisibleItemLegacy(prevStack: ItemStack, currentStack: ItemStack): Boolean {
     // TODO/NOTE: Apparently 1.7 doesn't do any special checks inside the inventory
     val itemsMatch = ItemStack.isSameItem(prevStack, currentStack)
     val durabilityMatch = prevStack.damageValue == currentStack.damageValue

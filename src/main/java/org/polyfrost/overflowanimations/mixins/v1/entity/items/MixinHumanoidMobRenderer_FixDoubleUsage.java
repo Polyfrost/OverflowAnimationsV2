@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -37,6 +37,8 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 @Mixin(HumanoidMobRenderer.class)
 public abstract class MixinHumanoidMobRenderer_FixDoubleUsage {
+    // the local player is compared by identity, Entity.equals compares network IDs
+    @SuppressWarnings("ReferenceEquality")
     @WrapOperation(method = "extractHumanoidRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isUsingItem()Z"))
     private static boolean overflowanimations$fixDoubleBlockingVisual(final LivingEntity instance, final Operation<Boolean> original) {
         final boolean value = original.call(instance);

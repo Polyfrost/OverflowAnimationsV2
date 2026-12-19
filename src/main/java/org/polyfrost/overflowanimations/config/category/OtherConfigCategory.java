@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -42,8 +42,7 @@ import org.polyfrost.overflowanimations.util.enums.HitColorArmorSetting;
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonBlockAnimationSetting;
 import org.polyfrost.overflowanimations.util.enums.BlockMiningProgressSetting;
 
-
-public final class OtherConfigCategory extends Category {
+public final class OtherConfigCategory implements Category {
     // Sky
     public boolean blueVoidSky = LEGACY;
     public boolean planarSkyFog = false;
@@ -118,9 +117,7 @@ public final class OtherConfigCategory extends Category {
                 .booleanEntry("disableInventoryEntityScissor")
                 .booleanEntry("maxGlintProperties")
                 .booleanEntry("flameOffset")
-                //? if <=1.8.9 {
-                /*.booleanEntry("fastGrass", value -> Minecraft.getInstance().worldRenderer.reload())
-                *///?} elif <26.2 {
+                //? if <26.2 {
                 /*.booleanEntry("fastGrass", value -> Minecraft.getInstance().levelRenderer.allChanged())
                 *///?} else {
                 .booleanEntry("fastGrass", value -> Minecraft.getInstance().levelExtractor.allChanged())
@@ -136,7 +133,7 @@ public final class OtherConfigCategory extends Category {
                 .booleanEntry("oldWaterColorEffects", value -> Minecraft.getInstance().levelExtractor.allChanged())
                 //?}
                 //? if <=1.8.9 {
-                /*.booleanEntry("disableRandomBlockRotations", value -> Minecraft.getInstance().worldRenderer.reload())
+                /*.booleanEntry("disableRandomBlockRotations", value -> Minecraft.getInstance().levelRenderer.allChanged())
                 *///?} else
                 .booleanEntry("disableRandomBlockRotations")
                 //? if <1.21.6 {

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,20 +25,20 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.compat;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import dev.rdh.argentum.impl.render.entity.instancing.EntityCapture;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.entity.living.LivingEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyGlint;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Pseudo
 @Mixin(value = EntityCapture.class, remap = false)
@@ -48,11 +48,9 @@ public abstract class MixinEntityCapture_Argentum {
         return LegacyItemRendering.flat ? LegacyItemRendering.flatModel(model) : model;
     }
 
-    @Inject(method = "beginLayer", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$modernArmorGlint(final Object layer, final LivingEntity entity, final CallbackInfoReturnable<Boolean> cir) {
-        if (layer instanceof AbstractArmorLayer && LegacyGlint.replacesArmorGlint() && overflowanimations$enchantedArmor(entity)) {
-            cir.setReturnValue(false);
-        }
+    @WrapMethod(method = "beginLayer")
+    private boolean overflowanimations$inline$modernArmorGlint(final Object layer, final LivingEntity entity, final Operation<Boolean> original) {
+        return !(layer instanceof AbstractArmorLayer && LegacyGlint.replacesArmorGlint() && overflowanimations$enchantedArmor(entity)) && original.call(layer, entity);
     }
 
     @Unique

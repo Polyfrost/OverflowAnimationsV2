@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,7 +25,7 @@
 
 package org.polyfrost.overflowanimations.legacy.firstperson;
 
-import net.minecraft.block.Block;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.block.CarpetBlock;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.DaylightDetectorBlock;
@@ -36,16 +36,16 @@ import net.minecraft.block.PumpkinBlock;
 import net.minecraft.block.SnowLayerBlock;
 import net.minecraft.block.TrapdoorBlock;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.enchantment.EnchantmentHelper;
-import net.minecraft.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.entity.MobType;
-import net.minecraft.entity.living.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.entity.living.effect.StatusEffect;
-import net.minecraft.entity.living.player.PlayerEntity;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.item.SwordItem;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -53,7 +53,6 @@ import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.legacy.model.ItemTransformOverrides;
 import org.polyfrost.overflowanimations.handler.compatibility.ModsKt;
 import org.polyfrost.overflowanimations.handler.compatibility.OverflowParticlesCompat;
-import org.polyfrost.overflowanimations.mixins.legacy.firstperson.MixinLivingEntity_SwingAccessor;
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
 public final class LegacyFirstPerson {
@@ -65,14 +64,14 @@ public final class LegacyFirstPerson {
     }
 
     public static void fakeSwing(LivingEntity entity) {
-        final int duration = ((MixinLivingEntity_SwingAccessor) entity).overflowanimations$getArmSwingDuration();
+        final int duration = entity.getArmSwingDuration();
         if (!entity.armSwinging || entity.armSwingingTicks >= duration / 2 || entity.armSwingingTicks < 0) {
             entity.armSwingingTicks = -1;
             entity.armSwinging = true;
         }
     }
 
-    public static void fakeAttackParticles(PlayerEntity player, Entity target) {
+    public static void fakeAttackParticles(Player player, Entity target) {
         if (player.isSpectator() || !target.canBePunched()) {
             return;
         }
@@ -80,7 +79,7 @@ public final class LegacyFirstPerson {
         if (player.fallDistance > 0.0F && !player.onGround && !player.isClimbing() && !player.isInWater() && !player.hasStatusEffect(StatusEffect.BLINDNESS) && player.vehicle == null && living) {
             player.addCritParticles(target);
         }
-        if (EnchantmentHelper.modifyDamage(player.getItemInHand(), living ? ((LivingEntity) target).getMobType() : MobType.UNDEFINED) > 0.0F) {
+        if (EnchantmentHelper.modifyDamage(player.getMainHandItem(), living ? ((LivingEntity) target).getMobType() : MobType.UNDEFINED) > 0.0F) {
             player.addEnchantedCritParticles(target);
         }
         if (ModsKt.HAS_OVERFLOW_PARTICLES) {
@@ -88,11 +87,11 @@ public final class LegacyFirstPerson {
         }
     }
 
-    public static boolean cannotMine(PlayerEntity player, Block block) {
+    public static boolean cannotMine(Player player, Block block) {
         if (player.canModifyWorld()) {
             return false;
         }
-        final ItemStack stack = player.getItemInHand();
+        final ItemStack stack = player.getMainHandItem();
         return block == null || stack == null || !stack.hasMineBlockOverride(block);
     }
 
@@ -128,7 +127,7 @@ public final class LegacyFirstPerson {
         }
         final ItemsConfigCategory items = items();
         final Item item = stack.getItem();
-        final Block block = item instanceof BlockItem ? ((BlockItem) item).getBlock() : null;
+        final Block block = item instanceof BlockItem blockItem ? blockItem.getBlock() : null;
         if (model.isCustomRenderer()) {
             if (ItemTransformOverrides.usesLegacyFirstPerson(model) && !items.lunarItemPositions && (block instanceof ChestBlock || block instanceof EnderChestBlock)) {
                 GlStateManager.rotatef(-90.0F, 0.0F, 1.0F, 0.0F);

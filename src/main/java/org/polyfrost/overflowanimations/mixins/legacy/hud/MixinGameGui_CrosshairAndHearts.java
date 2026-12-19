@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,7 +31,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GameGui;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.render.Window;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -43,7 +43,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@Mixin(GameGui.class)
+@Mixin(Gui.class)
 public abstract class MixinGameGui_CrosshairAndHearts {
     @Shadow
     @Final
@@ -62,7 +62,7 @@ public abstract class MixinGameGui_CrosshairAndHearts {
         } else return value;
     }
 
-    @ModifyExpressionValue(method = "hasCrosshair", at = @At(value = "FIELD", target = "Lnet/minecraft/client/options/GameOptions;debugEnabled:Z"))
+    @ModifyExpressionValue(method = "hasCrosshair", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;debugEnabled:Z"))
     private boolean overflowanimations$debugCrosshairStyle(final boolean debugEnabled) {
         final DebugCrosshairSetting style = OverflowAnimationsConfig.instance().screen.debugCrosshairStyle;
         return debugEnabled && (!OverflowAnimations.isEnabled() || style == DebugCrosshairSetting.V1_8 || style == DebugCrosshairSetting.VANILLA);
@@ -73,8 +73,8 @@ public abstract class MixinGameGui_CrosshairAndHearts {
         return original && (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.thirdPersonCrosshair.isLegacy() || this.minecraft.options.perspective == 0);
     }
 
-    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GameGui;hasCrosshair()Z"))
-    private boolean overflowanimations$axisCrosshair(final GameGui instance, final Operation<Boolean> original, final float tickDelta, @Local final Window window) {
+    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;hasCrosshair()Z"))
+    private boolean overflowanimations$axisCrosshair(final Gui instance, final Operation<Boolean> original, final float tickDelta, @Local final Window window) {
         final boolean hasCrosshair = original.call(instance);
         if (hasCrosshair && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugCrosshairStyle == DebugCrosshairSetting.V1_12 && DebugCrosshair.isDebugCrosshairVisible(this.minecraft) && this.minecraft.options.perspective == 0) {
             DebugCrosshair.render(this.minecraft, window, tickDelta);

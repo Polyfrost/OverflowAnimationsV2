@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -51,7 +51,7 @@ interface UniformStorage : AutoCloseable {
 
         fun <T> with(key: UniformKey<T>, defaultValue: T?): Builder {
             if (this.keys.contains(key)) {
-                throw RuntimeException("Cannot add key '${key.name}' to uniform storage builder as it already contains it!")
+                error("Cannot add key '${key.name}' to uniform storage builder as it already contains it!")
             } else {
                 this.keys.add(key)
                 this.defaults[key] = defaultValue

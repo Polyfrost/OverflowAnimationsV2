@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -38,7 +38,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Pseudo
 @Mixin(value = BakedItemFrames.class, remap = false)
 public abstract class MixinBakedItemFrames_Argentum {
-    @ModifyExpressionValue(method = "snapshot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/item/ItemModelShaper;getModel(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/client/render/model/block/BakedModel;", remap = true))
+    @ModifyExpressionValue(method = "snapshot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/item/ItemModelShaper;getModel(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/client/render/model/block/BakedModel;", remap = true))
     private static BakedModel overflowanimations$flatFramedItems(final BakedModel model) {
         return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.itemFramed2D && !model.isGui3d() ? LegacyItemRendering.flatModel(model) : model;
     }

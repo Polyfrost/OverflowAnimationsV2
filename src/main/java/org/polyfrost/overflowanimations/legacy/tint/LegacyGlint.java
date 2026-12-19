@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,14 +29,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.client.render.model.block.BakedQuad;
 import net.minecraft.client.render.model.block.MiningQuad;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.render.texture.TextureAtlasSprite;
-import net.minecraft.client.render.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import net.minecraft.client.render.vertex.DefaultVertexFormat;
 import net.minecraft.client.render.vertex.Tesselator;
 import net.minecraft.client.resource.model.ModelTransformations;
-import net.minecraft.resource.Identifier;
-import net.minecraft.util.math.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Direction;
 import org.lwjgl.opengl.GL11;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -52,8 +52,8 @@ import java.util.function.Function;
 public final class LegacyGlint {
     public static final int ITEM_COLOR = 0xFF61309B;
     public static final int GUI_ITEM_COLOR = 0xFF8040CC;
-    public static final Identifier MODERN_ITEM_TEXTURE = new Identifier("overflowanimations", "textures/misc/enchanted_glint_item.png");
-    public static final Identifier MODERN_ARMOR_TEXTURE = new Identifier("overflowanimations", "textures/misc/enchanted_glint_armor.png");
+    public static final ResourceLocation MODERN_ITEM_TEXTURE = new ResourceLocation("overflowanimations", "textures/misc/enchanted_glint_item.png");
+    public static final ResourceLocation MODERN_ARMOR_TEXTURE = new ResourceLocation("overflowanimations", "textures/misc/enchanted_glint_armor.png");
 
     private static final TextureAtlasSprite ITEM_SPACE = new TextureAtlasSprite("overflowanimations:legacy_glint") {
         @Override

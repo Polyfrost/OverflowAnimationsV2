@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -152,6 +152,7 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             if (entry.name in EXTERNALLY_CONTROLLED_OPTIONS) {
                 property.addDisplayCondition(Supplier { Property.Display.DISABLED })
             }
+            // each listener takes the type of its own property, which this loop over every entry doesn't know
             @Suppress("UNCHECKED_CAST")
             (entry.listener as Consumer<Any?>?)?.let { listener ->
                 property.addCallback(Predicate { value ->

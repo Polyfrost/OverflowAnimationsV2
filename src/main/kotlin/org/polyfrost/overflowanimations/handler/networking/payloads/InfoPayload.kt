@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,7 +31,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import org.polyfrost.overflowanimations.OverflowAnimations.animatiumLocation
 import org.polyfrost.overflowanimations.OverflowAnimations.location
 import org.polyfrost.overflowanimations.util.version.Version
-import java.util.*
+import java.util.Optional
 
 data class InfoPayload(
     val version: Version,

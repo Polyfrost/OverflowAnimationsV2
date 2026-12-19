@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,7 @@
 package org.polyfrost.overflowanimations.legacy.model;
 
 import net.minecraft.block.AbstractPressurePlateBlock;
-import net.minecraft.block.Block;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.block.CarpetBlock;
 import net.minecraft.block.DaylightDetectorBlock;
 import net.minecraft.block.DispenserBlock;
@@ -36,15 +36,15 @@ import net.minecraft.block.SnowLayerBlock;
 import net.minecraft.block.TrapdoorBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.resource.model.ModelTransformation;
 import net.minecraft.client.resource.model.ModelTransformations;
-import net.minecraft.entity.living.LivingEntity;
-import net.minecraft.entity.living.player.PlayerEntity;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.item.UseAction;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -55,6 +55,8 @@ public final class ThirdPersonItemTransforms {
     private ThirdPersonItemTransforms() {
     }
 
+    // items, materials and generator types are singletons, so identity is their equality
+    @SuppressWarnings("ReferenceEquality")
     public static void apply(final LivingEntity entity, final ItemStack stack) {
         final BakedModel model = Minecraft.getInstance().getItemRenderer().getModelShaper().getModel(stack);
         if (model.isCustomRenderer()) {
@@ -65,9 +67,9 @@ public final class ThirdPersonItemTransforms {
         final Item item = stack.getItem();
         final boolean isBlock = model.isGui3d() && item instanceof BlockItem;
         final boolean swordBlocking = OverflowAnimationsConfig.instance().other.thirdPersonBlockAnimation.isOld() &&
-                entity instanceof PlayerEntity && ((PlayerEntity) entity).getItemUseTimer() > 0 && stack.getUseAction() == UseAction.BLOCK;
+                entity instanceof Player player && player.getItemUseTimer() > 0 && stack.getUseAction() == UseAction.BLOCK;
         final ModelTransformation transformation = model.getTransformations().get(ModelTransformations.Type.THIRD_PERSON);
-        final boolean legacy = ItemTransformOverrides.usesLegacyThirdPerson(model) && (entity instanceof PlayerEntity || items.entityItemPositions) &&
+        final boolean legacy = ItemTransformOverrides.usesLegacyThirdPerson(model) && (entity instanceof Player || items.entityItemPositions) &&
                 (!items.strictItemPositionsInThirdPerson || isBlock || item == Items.BOW || isHandheld(item)) &&
                 transformation.scale.x != 0.0F && transformation.scale.y != 0.0F && transformation.scale.z != 0.0F;
 
@@ -147,6 +149,8 @@ public final class ThirdPersonItemTransforms {
         GlStateManager.rotatef(-60.0F, 0.0F, 0.0F, 1.0F);
     }
 
+    // items, materials and generator types are singletons, so identity is their equality
+    @SuppressWarnings("ReferenceEquality")
     private static void undo(final ModelTransformation transformation) {
         if (transformation == ModelTransformation.NONE) {
             return;
@@ -159,6 +163,8 @@ public final class ThirdPersonItemTransforms {
         GlStateManager.translatef(-transformation.translation.x, -transformation.translation.y, -transformation.translation.z);
     }
 
+    // items, materials and generator types are singletons, so identity is their equality
+    @SuppressWarnings("ReferenceEquality")
     private static boolean isHandheld(final Item item) {
         return item.isWielded() && item != Items.BLAZE_ROD;
     }

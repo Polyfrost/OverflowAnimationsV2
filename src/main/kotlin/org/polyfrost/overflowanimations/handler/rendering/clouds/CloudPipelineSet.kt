@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -52,7 +52,7 @@ import net.minecraft.client.CloudStatus
 import org.polyfrost.overflowanimations.OverflowAnimations.location
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.registerPipeline
 //? if >=26.1 {
-import java.util.*
+import java.util.Optional
 //?}
 
 data class CloudPipelineSet(
@@ -64,7 +64,7 @@ data class CloudPipelineSet(
         fun create(name: String, snippet: RenderPipeline.Snippet): CloudPipelineSet {
             val defaultPipeline = registerPipeline(
                 RenderPipeline.builder(snippet)
-                    .withLocation(location("pipeline/${name}"))
+                    .withLocation(location("pipeline/$name"))
                     .build()
             )
 
@@ -82,11 +82,11 @@ data class CloudPipelineSet(
                             //? if >=26.2 <26.4 {
                             /*GpuFormat.RGBA8_UNORM,
                             *///?}
-                    //? if >=26.1 {
+                            //? if >=26.1 {
                             ColorTargetState.WRITE_NONE
                         )
                     )
-                    //?}
+                            //?}
                     .build()
             )
 

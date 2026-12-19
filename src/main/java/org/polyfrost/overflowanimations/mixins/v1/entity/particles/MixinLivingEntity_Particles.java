@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -90,4 +90,3 @@ public abstract class MixinLivingEntity_Particles extends Entity {
         original.call(instance, options, x, y, z, red, green, blue);
     }
 }
-

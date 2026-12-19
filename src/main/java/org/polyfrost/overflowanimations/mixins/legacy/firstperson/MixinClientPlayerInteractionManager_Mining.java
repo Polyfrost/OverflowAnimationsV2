@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,9 +29,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.ClientPlayerInteractionManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.network.handler.ClientPlayNetworkHandler;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.core.BlockPos;
 import org.objectweb.asm.Opcodes;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -60,7 +60,7 @@ public abstract class MixinClientPlayerInteractionManager_Mining {
     @Shadow
     private boolean isMiningBlock;
 
-    @ModifyArg(method = "tickBlockMining", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/world/ClientWorld;updateBlockMiningProgress(ILnet/minecraft/util/math/BlockPos;I)V"), index = 2)
+    @ModifyArg(method = "tickBlockMining", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;updateBlockMiningProgress(ILnet/minecraft/core/BlockPos;I)V"), index = 2)
     private int overflowanimations$modernBlockBreaking(final int progress) {
         if (OverflowAnimations.isEnabled() && !OverflowAnimationsConfig.instance().other.blockMiningProgress.isLegacy()) {
             return this.miningProgress > 0.0F ? (int) (this.miningProgress * 10.0F) : -1;
@@ -68,7 +68,7 @@ public abstract class MixinClientPlayerInteractionManager_Mining {
         return progress;
     }
 
-    @ModifyExpressionValue(method = "tickBlockMining", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;isMiningBlock(Lnet/minecraft/util/math/BlockPos;)Z"))
+    @ModifyExpressionValue(method = "tickBlockMining", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;isMiningBlock(Lnet/minecraft/core/BlockPos;)Z"))
     private boolean overflowanimations$requireMiningState(final boolean original) {
         return original && (this.isMiningBlock || !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().resetMiningOnUse));
     }
@@ -78,8 +78,8 @@ public abstract class MixinClientPlayerInteractionManager_Mining {
         return original || ApolloCombat.INSTANCE.isPresent(ApolloCombat.DIG_AND_USE);
     }
 
-    @WrapWithCondition(method = "stopMiningBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/handler/ClientPlayNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V"))
-    private boolean overflowanimations$miningItemUsage$stopPacket(final ClientPlayNetworkHandler instance, final Packet<?> packet) {
+    @WrapWithCondition(method = "stopMiningBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;sendPacket(Lnet/minecraft/network/protocol/Packet;)V"))
+    private boolean overflowanimations$miningItemUsage$stopPacket(final ClientPacketListener instance, final Packet<?> packet) {
         return this.isMiningBlock || !ApolloCombat.INSTANCE.isPresent(ApolloCombat.DIG_AND_USE);
     }
 
@@ -88,7 +88,7 @@ public abstract class MixinClientPlayerInteractionManager_Mining {
         if (OverflowAnimations.isEnabled() && this.isMiningBlock && LegacyFirstPerson.items().resetMiningOnUse && this.minecraft.player != null && this.minecraft.player.hasItemInUse() && !ApolloCombat.INSTANCE.isPresent(ApolloCombat.DIG_AND_USE)) {
             this.isMiningBlock = false;
             this.miningProgress = 0.0F;
-            this.minecraft.world.updateBlockMiningProgress(this.minecraft.player.getNetworkId(), this.target, -1);
+            this.minecraft.level.updateBlockMiningProgress(this.minecraft.player.getId(), this.target, -1);
         }
     }
 }

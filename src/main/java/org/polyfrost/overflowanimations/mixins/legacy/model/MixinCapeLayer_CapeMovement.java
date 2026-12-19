@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,8 +31,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.entity.living.player.ClientPlayerEntity;
 import net.minecraft.client.render.entity.PlayerRenderer;
 import net.minecraft.client.render.entity.layer.CapeLayer;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.util.math.MathHelper;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.util.Mth;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.legacy.model.LegacyEyeHeight;
@@ -52,7 +52,7 @@ public abstract class MixinCapeLayer_CapeMovement {
     @Final
     private PlayerRenderer parent;
 
-    @Inject(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 0))
+    @Inject(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;translatef(FFF)V", ordinal = 0))
     private void overflowanimations$followSneakingBody(final CallbackInfo ci, @Local(argsOnly = true) final ClientPlayerEntity entity) {
         if (overflowanimations$modern() && entity.isSneaking()) {
             if (!LegacyEyeHeight.isOldSneakModel()) {
@@ -68,12 +68,12 @@ public abstract class MixinCapeLayer_CapeMovement {
         return original && !overflowanimations$modern();
     }
 
-    @ModifyArg(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;sin(F)F", ordinal = 0))
+    @ModifyArg(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;sin(F)F", ordinal = 0))
     private float overflowanimations$modernBodyYawSin(final float original, @Local(argsOnly = true) final ClientPlayerEntity entity, @Local(argsOnly = true, ordinal = 2) final float tickDelta) {
         return overflowanimations$modern() ? overflowanimations$bodyYawRadians(entity, tickDelta) : original;
     }
 
-    @ModifyArg(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;cos(F)F", ordinal = 0))
+    @ModifyArg(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;cos(F)F", ordinal = 0))
     private float overflowanimations$modernBodyYawCos(final float original, @Local(argsOnly = true) final ClientPlayerEntity entity, @Local(argsOnly = true, ordinal = 2) final float tickDelta) {
         return overflowanimations$modern() ? overflowanimations$bodyYawRadians(entity, tickDelta) : original;
     }
@@ -87,7 +87,7 @@ public abstract class MixinCapeLayer_CapeMovement {
     @Expression("(float) (? * ? - ? * ?) * 100.0")
     @ModifyExpressionValue(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At("MIXINEXTRAS:EXPRESSION"))
     private float overflowanimations$modernSideLean(final float original) {
-        return overflowanimations$modern() ? MathHelper.clamp(original, -20.0F, 20.0F) : original;
+        return overflowanimations$modern() ? Mth.clamp(original, -20.0F, 20.0F) : original;
     }
 
     @Unique
@@ -97,6 +97,6 @@ public abstract class MixinCapeLayer_CapeMovement {
 
     @Unique
     private static float overflowanimations$bodyYawRadians(final ClientPlayerEntity entity, final float tickDelta) {
-        return (entity.lastBodyYaw + MathHelper.wrapDegrees(entity.bodyYaw - entity.lastBodyYaw) * tickDelta) * (float) Math.PI / 180.0F;
+        return (entity.lastBodyYaw + Mth.wrapDegrees(entity.bodyYaw - entity.lastBodyYaw) * tickDelta) * (float) Math.PI / 180.0F;
     }
 }

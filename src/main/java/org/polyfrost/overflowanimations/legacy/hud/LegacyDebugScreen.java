@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,10 +29,10 @@ import java.util.regex.Pattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiElement;
 import net.minecraft.client.entity.living.player.ClientPlayerEntity;
-import net.minecraft.client.render.TextRenderer;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.render.Window;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.LightType;
 import net.minecraft.world.chunk.WorldChunk;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -48,57 +48,57 @@ public final class LegacyDebugScreen {
     private LegacyDebugScreen() {
     }
 
-    public static void drawGameInfo(final Minecraft minecraft, final TextRenderer textRenderer) {
+    public static void drawGameInfo(final Minecraft minecraft, final Font textRenderer) {
         final String fps = CHUNK_UPDATES.matcher(minecraft.fpsDebugInfo).replaceFirst(", $1 chunk updates");
         draw(textRenderer, "Minecraft 1.8.9 (" + fps + ")", 2, 2, WHITE);
-        draw(textRenderer, minecraft.worldRenderer.getChunkDebugInfo(), 2, 12, WHITE);
-        draw(textRenderer, minecraft.worldRenderer.getEntityDebugInfo(), 2, 22, WHITE);
-        draw(textRenderer, "P: " + minecraft.particleManager.getDebugInfo() + ". T: " + minecraft.world.getDebugInfo(), 2, 32, WHITE);
-        draw(textRenderer, minecraft.world.getChunkSourceDebugInfo(), 2, 42, WHITE);
+        draw(textRenderer, minecraft.levelRenderer.getChunkDebugInfo(), 2, 12, WHITE);
+        draw(textRenderer, minecraft.levelRenderer.getEntityDebugInfo(), 2, 22, WHITE);
+        draw(textRenderer, "P: " + minecraft.particleEngine.getDebugInfo() + ". T: " + minecraft.level.getDebugInfo(), 2, 32, WHITE);
+        draw(textRenderer, minecraft.level.getChunkSourceDebugInfo(), 2, 42, WHITE);
 
         final ClientPlayerEntity player = minecraft.player;
-        if (player.hasReducedDebugInfo() || minecraft.options.reducedDebugInfo) {
+        if (player.isReducedDebugInfo() || minecraft.options.reducedDebugInfo) {
             return;
         }
 
         final double eyeY = player.y + player.getEyeHeight();
-        final int x = MathHelper.floor(player.x);
-        final int y = MathHelper.floor(eyeY);
-        final int z = MathHelper.floor(player.z);
+        final int x = Mth.floor(player.x);
+        final int y = Mth.floor(eyeY);
+        final int z = Mth.floor(player.z);
         draw(textRenderer, String.format("x: %.5f (%d) // c: %d (%d)", player.x, x, x >> 4, x & 15), 2, 64, GRAY);
-        draw(textRenderer, String.format("y: %.3f (feet pos, %.3f eyes pos)", player.getShape().minY, eyeY), 2, 72, GRAY);
+        draw(textRenderer, String.format("y: %.3f (feet pos, %.3f eyes pos)", player.getBoundingBox().minY, eyeY), 2, 72, GRAY);
         draw(textRenderer, String.format("z: %.5f (%d) // c: %d (%d)", player.z, z, z >> 4, z & 15), 2, 80, GRAY);
-        final int facing = MathHelper.floor(player.yaw * 4.0F / 360.0F + 0.5) & 3;
-        draw(textRenderer, "f: " + facing + " (" + FACINGS[facing] + ") / " + MathHelper.wrapDegrees(player.yaw), 2, 88, GRAY);
+        final int facing = Mth.floor(player.yRot * 4.0F / 360.0F + 0.5) & 3;
+        draw(textRenderer, "f: " + facing + " (" + FACINGS[facing] + ") / " + Mth.wrapDegrees(player.yRot), 2, 88, GRAY);
         final BlockPos pos = new BlockPos(x, y, z);
-        if (minecraft.world.isChunkLoaded(pos)) {
-            final WorldChunk chunk = minecraft.world.getChunk(pos);
+        if (minecraft.level.isChunkLoaded(pos)) {
+            final WorldChunk chunk = minecraft.level.getChunk(pos);
             draw(textRenderer, "lc: " + (chunk.getHighestSectionOffset() + 15)
-                    + " b: " + chunk.getBiome(pos, minecraft.world.getBiomeSource()).name
+                    + " b: " + chunk.getBiome(pos, minecraft.level.getBiomeSource()).name
                     + " bl: " + chunk.getLight(LightType.BLOCK, pos)
                     + " sl: " + chunk.getLight(LightType.SKY, pos)
                     + " rl: " + chunk.getLight(pos, 0), 2, 96, GRAY);
         }
-        draw(textRenderer, String.format("ws: %.3f, fs: %.3f, g: %b, fl: %d", player.abilities.getWalkSpeed(), player.abilities.getFlySpeed(), player.onGround, minecraft.world.getHeight(pos).getY()), 2, 104, GRAY);
+        draw(textRenderer, String.format("ws: %.3f, fs: %.3f, g: %b, fl: %d", player.abilities.getWalkSpeed(), player.abilities.getFlySpeed(), player.onGround, minecraft.level.getHeight(pos).getY()), 2, 104, GRAY);
         if (minecraft.gameRenderer != null && minecraft.gameRenderer.hasShader()) {
             draw(textRenderer, String.format("shader: %s", minecraft.gameRenderer.getShader().getName()), 2, 112, GRAY);
         }
     }
 
-    public static void drawSystemInfo(final TextRenderer textRenderer, final Window window) {
+    public static void drawSystemInfo(final Font textRenderer, final Window window) {
         final long max = Runtime.getRuntime().maxMemory();
         final long total = Runtime.getRuntime().totalMemory();
         final long used = total - Runtime.getRuntime().freeMemory();
         final String usedMemory = "Used memory: " + used * 100L / max + "% (" + used / 1024L / 1024L + "MB) of " + max / 1024L / 1024L + "MB";
         final String allocatedMemory = "Allocated memory: " + total * 100L / max + "% (" + total / 1024L / 1024L + "MB)";
-        draw(textRenderer, usedMemory, window.getWidth() - textRenderer.getWidth(usedMemory) - 2, 2, GRAY);
-        draw(textRenderer, allocatedMemory, window.getWidth() - textRenderer.getWidth(allocatedMemory) - 2, 12, GRAY);
+        draw(textRenderer, usedMemory, window.getWidth() - textRenderer.width(usedMemory) - 2, 2, GRAY);
+        draw(textRenderer, allocatedMemory, window.getWidth() - textRenderer.width(allocatedMemory) - 2, 12, GRAY);
     }
 
-    private static void draw(final TextRenderer textRenderer, final String text, final int x, final int y, final int color) {
+    private static void draw(final Font textRenderer, final String text, final int x, final int y, final int color) {
         final ScreenConfigCategory config = OverflowAnimationsConfig.instance().screen;
         if (!config.disableDebugHudBackground) {
-            GuiElement.fill(x - 1, y - 1, x + textRenderer.getWidth(text) + 1, y + textRenderer.fontHeight - 1, -1873784752);
+            GuiElement.fill(x - 1, y - 1, x + textRenderer.width(text) + 1, y + textRenderer.lineHeight - 1, -1873784752);
         }
         textRenderer.draw(text, x, y, color, config.debugHudTextShadow);
     }

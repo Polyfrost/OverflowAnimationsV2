@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -39,7 +39,7 @@ import net.minecraft.server.packs.resources.ResourceManager
 class LegacyLogoTexture(id: Identifier) : ReloadableTexture(id) {
     override fun loadContents(resourceManager: ResourceManager): TextureContents {
         Minecraft.getInstance().resourceManager.open(this.resourceId()).use { inputStream ->
-            // TODO: Get real metadata file
+            // default metadata stands in for the real metadata file for now
             return TextureContents(
                 NativeImage.read(inputStream),
                 TextureMetadataSection(

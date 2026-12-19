@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -83,6 +83,7 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
     // Data
     private val name: String = descriptor.name.get()
     private var projectionMatrix: Matrix4f? = null
+
     //? if <26.1 {
     /*private var projectionMatrixBuffer: PerspectiveProjectionMatrixBuffer? = null
     *///?} else {
@@ -105,7 +106,7 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
     override fun draw(geometry: Geometry) {
         val hasProjectionModifier = this.projectionMatrixBuffer != null && this.projectionMatrix != null
         if (hasProjectionModifier) {
-            val properties = this.projectionMatrix!!.properties()
+            val properties = checkNotNull(this.projectionMatrix).properties()
             val projectionType = if ((properties and Matrix4f.PROPERTY_PERSPECTIVE.toInt()) != 0) {
                 ProjectionType.PERSPECTIVE
             } else {
@@ -113,7 +114,7 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
             }
 
             RenderSystem.backupProjectionMatrix()
-            RenderSystem.setProjectionMatrix(this.projectionMatrixBuffer!!.getBuffer(this.projectionMatrix!!), projectionType)
+            RenderSystem.setProjectionMatrix(checkNotNull(this.projectionMatrixBuffer).getBuffer(checkNotNull(this.projectionMatrix)), projectionType)
         }
 
         //? if <26.2 {

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,6 +26,8 @@
 package org.polyfrost.overflowanimations.renderer.uniform
 
 class UniformKey<T> {
+    // the factories are named after the uniform types they create
+    @Suppress("FunctionNaming")
     companion object {
         @JvmStatic
         fun <T> of(name: String, serializer: UniformSerializer<T>) = UniformKey(name, serializer)

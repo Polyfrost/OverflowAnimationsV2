@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -48,10 +48,10 @@ public abstract class MixinFirstPersonHandsAndItemsRenderState implements FirstP
     }
     //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     @Override
     public void overflowanimations$setMainHandItem(final @NotNull ItemStack stack) {
         this.overflowanimations$mainHandItem = stack;
     }
 }
-//?}
+    //?}

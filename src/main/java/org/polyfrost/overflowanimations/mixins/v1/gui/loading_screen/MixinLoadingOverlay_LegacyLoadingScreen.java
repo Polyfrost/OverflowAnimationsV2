@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -31,11 +31,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 *///?}
-//? if <26.1 {
-/*import net.minecraft.client.gui.GuiGraphics;
-*///?} elif 26.3 {
-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-*///?}
+   //? if <26.1 {
+   /*import net.minecraft.client.gui.GuiGraphics;
+   *///?} elif 26.3 {
+   /*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+   *///?}
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}

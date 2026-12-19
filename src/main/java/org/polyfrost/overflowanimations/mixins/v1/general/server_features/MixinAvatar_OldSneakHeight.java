@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -40,12 +40,12 @@ import java.util.Map;
 @Mixin(Avatar.class)
 public abstract class MixinAvatar_OldSneakHeight {
     @WrapOperation(method = "getDefaultDimensions", at = @At(value = "INVOKE", target = "Ljava/util/Map;getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
-    private <V> V overflowanimations$oldSneakHeight(final Map<Pose, EntityDimensions> instance, final Object pose, final V defaultValue, final Operation<EntityDimensions> original) {
+    private Object overflowanimations$oldSneakHeight(final Map<Pose, EntityDimensions> instance, final Object pose, final Object defaultValue, final Operation<EntityDimensions> original) {
         final EntityDimensions entityDimensions = original.call(instance, pose, defaultValue);
         if (ServerFeatureManager.isPresent(ServerFeatures.OLD_SNEAK_HEIGHT) && pose == Pose.CROUCHING) {
-            return (V) new EntityDimensions(entityDimensions.width(), 1.65F, 1.54F, entityDimensions.attachments(), entityDimensions.fixed());
+            return new EntityDimensions(entityDimensions.width(), 1.65F, 1.54F, entityDimensions.attachments(), entityDimensions.fixed());
         } else {
-            return (V) entityDimensions;
+            return entityDimensions;
         }
     }
 }

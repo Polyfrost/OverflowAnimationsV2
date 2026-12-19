@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RemoteClientPlayerEntity.class)
 public abstract class MixinRemoteClientPlayerEntity_SmoothHeadYaw {
-    @Inject(method = "mobTick", at = @At("HEAD"))
+    @Inject(method = "aiStep", at = @At("HEAD"))
     private void overflowanimations$onRemoteMobTick(final CallbackInfo ci) {
         ((HeadYawLerp) this).overflowanimations$tickHeadLerp();
     }
