@@ -80,17 +80,17 @@ fun isRangedWeaponItem(stack: ItemStack) = stack.item is ProjectileWeaponItem
 
 fun isHandheldItem(stack: ItemStack) =
     isDiggerItem(stack) ||
-            isSwordItem(stack) ||
-            isFishingRodItem(stack) ||
-            listOf(Items.MACE, Items.TRIDENT, Items.STICK, Items.BREEZE_ROD, Items.BLAZE_ROD).contains(stack.item)
+        isSwordItem(stack) ||
+        isFishingRodItem(stack) ||
+        listOf(Items.MACE, Items.TRIDENT, Items.STICK, Items.BREEZE_ROD, Items.BLAZE_ROD).contains(stack.item)
 
 fun isThinBlockItem(stack: ItemStack): Boolean {
     val block = Block.byItem(stack.item)
     return block is CarpetBlock ||
-            block is TrapDoorBlock ||
-            block is PressurePlateBlock ||
-            block is SnowLayerBlock ||
-            block is DaylightDetectorBlock
+        block is TrapDoorBlock ||
+        block is PressurePlateBlock ||
+        block is SnowLayerBlock ||
+        block is DaylightDetectorBlock
 }
 
 fun isSkullBlock(stack: ItemStack) = Block.byItem(stack.item) is SkullBlock
@@ -98,25 +98,25 @@ fun isSkullBlock(stack: ItemStack) = Block.byItem(stack.item) is SkullBlock
 fun isBlockItemBlacklisted(stack: ItemStack): Boolean {
     val block = Block.byItem(stack.item)
     return block is BannerBlock ||
-            block is RodBlock ||
-            block is BedBlock ||
-            isSkullBlock(stack)
+        block is RodBlock ||
+        block is BedBlock ||
+        isSkullBlock(stack)
 }
 
 fun isItemBlacklisted(stack: ItemStack) =
     isShieldItem(stack) ||
-            isBlockItemBlacklisted(stack) ||
-            stack.`is`(Items.CROSSBOW) ||
-            stack.`is`(ItemTags.SPEARS)
+        isBlockItemBlacklisted(stack) ||
+        stack.`is`(Items.CROSSBOW) ||
+        stack.`is`(ItemTags.SPEARS)
 
 fun isItemBlacklistedInThirdPerson(stack: ItemStack) =
     isItemBlacklisted(stack) || stack.`is`(Items.SPYGLASS)
 
 fun isSwingItemBlacklisted(stack: ItemStack) =
     stack.item is ProjectileItem ||
-            stack.item is BucketItem ||
-            stack.item is ShearsItem ||
-            stack.item is EnderpearlItem
+        stack.item is BucketItem ||
+        stack.item is ShearsItem ||
+        stack.item is EnderpearlItem
 
 fun isBlock3d(stack: ItemStack, usesBlockLight: Boolean) = stack.item is BlockItem && usesBlockLight
 
@@ -162,9 +162,9 @@ fun shouldApplyItemPositionsInThirdPerson(armedEntityRenderState: ArmedEntityRen
 
 fun hasLegacyThirdPersonTransform(stack: ItemStack, usesBlockLight: Boolean) =
     !OverflowAnimationsConfig.instance().items.strictItemPositionsInThirdPerson ||
-            isBlock3d(stack, usesBlockLight) ||
-            stack.`is`(Items.BOW) ||
-            isHandheldItem(stack)
+        isBlock3d(stack, usesBlockLight) ||
+        stack.`is`(Items.BOW) ||
+        isHandheldItem(stack)
 
 fun getLegacyDurabilityColorValue(stack: ItemStack): Int {
     val value = (255.0 - stack.damageValue.toDouble() * 255.0 / stack.maxDamage.toDouble())

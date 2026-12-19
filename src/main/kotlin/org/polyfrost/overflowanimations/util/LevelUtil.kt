@@ -36,7 +36,7 @@ import kotlin.math.cos
 
 fun ClientLevel.hasVoidFog(): Boolean {
     return !this.getLevelData().isFlat &&
-            !this.dimensionType().hasCeiling() // "isDark" method from 1.7/1.8
+        !this.dimensionType().hasCeiling() // "isDark" method from 1.7/1.8
 }
 
 //? if >=26.4 {

@@ -106,6 +106,7 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
             for (key in this.keys) {
                 val value = this.values[key]
                     ?: error("Failed to bind \"${key.name}\" in Uniform Storage (${this.name}) as value is not set!")
+
                 // set() only stores a value under a key of the same type, so the key's serializer takes it
                 @Suppress("UNCHECKED_CAST")
                 val serializer = key.serializer as UniformSerializer<Any>

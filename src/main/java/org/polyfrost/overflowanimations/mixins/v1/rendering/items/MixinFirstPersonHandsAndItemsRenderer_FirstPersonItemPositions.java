@@ -241,13 +241,13 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
         }
     //?}
 
-    //? if >=26.3 {
+        //? if >=26.3 {
         original.call(poseStack, arm, attackValue);
         if (shouldApply) {
             poseStack.translate(items.itemOffsetX * -overflowanimations$TRANSLATE_OFFSET_MULTIPLIER, items.itemOffsetY * -overflowanimations$TRANSLATE_OFFSET_MULTIPLIER, items.itemOffsetZ * -overflowanimations$TRANSLATE_OFFSET_MULTIPLIER);
         }
     }
-    //?}
+        //?}
 
     //? if >=26.3 {
     @WrapOperation(method = "submitArmWithItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isUsingItem:Z", opcode = Opcodes.GETFIELD))
@@ -262,10 +262,10 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
         }
     //?}
 
-    //? if >=26.3 {
+        //? if >=26.3 {
         return value;
     }
-    //?}
+        //?}
 
     //? if >=26.3 {
     @WrapOperation(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V", ordinal = 1))
@@ -278,14 +278,14 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
         }
     //?}
 
-    //? if >=26.3 {
+        //? if >=26.3 {
         original.call(instance, xScale, yScale, zScale);
         if (legacy) {
             instance.rotate(Axis.YP.rotationDegrees(direction * 50.0F));
             instance.rotate(Axis.ZP.rotationDegrees(direction * 335));
         }
     }
-    //?}
+        //?}
 
     //? if >=26.3 {
     @Definition(id = "item", local = @Local(type = ItemStack.class, argsOnly = true))
@@ -390,13 +390,13 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
             poseStack.translate(direction * (-0.2F * Math.sin(radians) + 0.4375F), -0.2F * Math.cos(radians) + 0.4375F, 0.03125F);
             //?}
 
-        //? if >=26.3 {
+            //? if >=26.3 {
             poseStack.scale(1 / 0.68F, 1 / 0.68F, 1 / 0.68F);
             poseStack.rotate(Axis.ZP.rotationDegrees(direction * -25.0F));
             poseStack.rotate(Axis.YP.rotationDegrees(direction * 90.0F));
             poseStack.translate(direction * -1.13 * 0.0625F, -3.2 * 0.0625F, -1.13 * 0.0625F);
         }
-        //?}
+            //?}
 
         //? if >=26.3 {
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
@@ -419,10 +419,10 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
             }
             //?}
 
-        //? if >=26.3 {
+            //? if >=26.3 {
             poseStack.scale(1.125F, 1.125F, 1.125F);
         }
-        //?}
+            //?}
 
         //? if >=26.3 {
         if (isNotBlock3d || items.applyCustomizationToBlockItems) {
@@ -436,13 +436,13 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
             }
         //?}
 
-    //? if >=26.3 {
+            //? if >=26.3 {
             poseStack.rotateDegrees(Axis.XP, direction * items.itemRotationX);
             poseStack.rotateDegrees(Axis.YP, direction * items.itemRotationY);
             poseStack.rotateDegrees(Axis.ZP, direction * items.itemRotationZ);
         }
     }
-    //?}
+            //?}
 
     //? if >=26.3 {
     @Inject(method = "submitArmWithItem",
@@ -457,7 +457,7 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
     }
     //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     // Equip Animation Stuff
     @ModifyArg(method = "submitHandsWithItems", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;submitArmWithItem(Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V", ordinal = 0), index = 6)
     private ItemStack overflowanimations$useCopyStackFieldForRender(final ItemStack original, @Local(argsOnly = true, name = "state") final FirstPersonHandsAndItemsRenderState state) {
@@ -470,4 +470,4 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
         }
     }
 }
-//?}
+    //?}

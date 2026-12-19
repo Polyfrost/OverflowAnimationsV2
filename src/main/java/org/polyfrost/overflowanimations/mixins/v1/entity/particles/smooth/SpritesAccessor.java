@@ -89,7 +89,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
         //? if >=26.1 <26.3 {
         /*SoulParticle.class,
         *///?}
-//? if >=26.1 {
+        //? if >=26.1 {
         SpellParticle.class,
         TrialSpawnerDetectionParticle.class,
         WakeParticle.class
@@ -99,4 +99,4 @@ public interface SpritesAccessor {
     @Accessor("sprites")
     SpriteSet overflowanimations$sprites();
 }
-//?}
+        //?}

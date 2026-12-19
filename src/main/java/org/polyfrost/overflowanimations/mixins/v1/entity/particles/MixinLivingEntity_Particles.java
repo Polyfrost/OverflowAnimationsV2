@@ -90,4 +90,3 @@ public abstract class MixinLivingEntity_Particles extends Entity {
         original.call(instance, options, x, y, z, red, green, blue);
     }
 }
-

@@ -143,13 +143,13 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
             }
             //?}
 
-    //? if >=26.3 {
+            //? if >=26.3 {
             return mainHandTargetHeight - this.mainHandHeight;
         } else {
             return value;
         }
     }
-    //?}
+            //?}
 
     //? if >=26.3 {
     @Inject(method = "tick", at = @At("TAIL"))
@@ -161,7 +161,7 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
     }
     //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     /**
      * Mixces: TODO/NOTE: Should we just override mainHandItem in the vanilla state instead or?
      * Me (lowercasebtw) tried porting what we had prior to the new code, might be possible to cleanup/make better
@@ -171,4 +171,4 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
         state.overflowanimations$setMainHandItem(this.overflowanimations$mainHandItem);
     }
 }
-//?}
+    //?}

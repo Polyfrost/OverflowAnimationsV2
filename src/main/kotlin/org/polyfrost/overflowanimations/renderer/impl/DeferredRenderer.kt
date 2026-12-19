@@ -83,6 +83,7 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
     // Data
     private val name: String = descriptor.name.get()
     private var projectionMatrix: Matrix4f? = null
+
     //? if <26.1 {
     /*private var projectionMatrixBuffer: PerspectiveProjectionMatrixBuffer? = null
     *///?} else {

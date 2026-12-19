@@ -52,6 +52,7 @@ object ApolloCombat {
     )
 
     private val LOGGER = LogUtils.getLogger()
+
     //?} else {
     /*val CHANNELS: Map<String, (ByteArray) -> Unit> = mapOf(
         "apollo:json" to ::handleJson,
@@ -65,6 +66,7 @@ object ApolloCombat {
     const val MISS_PENALTY = "disable-miss-penalty"
     const val BLOCK_MISS_PENALTY = "disable-block-miss-penalty"
     const val DIG_AND_USE = "allow-dig-and-use"
+
     //? if >1.8.9 {
     private val OPTIONS = mapOf(
         ServerFeatures.MISS_PENALTY to MISS_PENALTY,
@@ -181,13 +183,17 @@ object ApolloCombat {
             val number = tag ushr 3
             when (tag and 7) {
                 0 -> add(Field(number, varint = varint()))
+
                 1 -> skip(8)
+
                 2 -> {
                     val length = varint().toInt()
                     add(Field(number, bytes = slice(position(), length)))
                     skip(length)
                 }
+
                 5 -> skip(4)
+
                 else -> error("Unknown wire type in tag $tag")
             }
         }

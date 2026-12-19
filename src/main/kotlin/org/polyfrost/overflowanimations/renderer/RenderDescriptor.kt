@@ -120,7 +120,7 @@ data class RenderDescriptor(
             *///?}
 
             //? if <26.3 {
-                /*if (RenderSystem.outputDepthTextureOverride != null) {
+            /*if (RenderSystem.outputDepthTextureOverride != null) {
                     this.depthTexture = if (renderTarget.useDepth) RenderSystem.outputDepthTextureOverride else null
                 }
             }

@@ -79,9 +79,11 @@ object ItemTransformOverrides {
 
     private fun modelIds(json: JsonElement): List<Identifier> = when {
         json.isJsonArray -> json.asJsonArray.flatMap(::modelIds)
+
         json.isJsonObject -> json.asJsonObject.entrySet().flatMap { (key, value) ->
             if ((key == "model" || key == "base") && value.isJsonPrimitive) listOf(Identifier.parse(value.asString)) else modelIds(value)
         }
+
         else -> emptyList()
     }
 

@@ -36,9 +36,9 @@ interface FirstPersonHandsAndItemsRenderStateExt {
     }
 //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     fun `overflowanimations$setMainHandItem`(stack: ItemStack) {
         throw UnsupportedOperationException()
     }
 }
-//?}
+    //?}

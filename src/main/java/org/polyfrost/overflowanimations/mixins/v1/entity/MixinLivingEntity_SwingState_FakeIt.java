@@ -53,7 +53,7 @@ public abstract class MixinLivingEntity_SwingState_FakeIt implements SwingStateE
     private int ticks;
     //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     @Override
     public void overflowanimations$forceSwing(final @NotNull InteractionHand hand, final @NotNull SwingAnimation animation, final int duration) {
         if (this.overflowanimations$canStartSwing()) {
@@ -66,4 +66,4 @@ public abstract class MixinLivingEntity_SwingState_FakeIt implements SwingStateE
         return this.currentSwing == null || this.ticks > this.currentSwing.durationTicks() / 2 || this.ticks <= 0;
     }
 }
-//?}
+    //?}

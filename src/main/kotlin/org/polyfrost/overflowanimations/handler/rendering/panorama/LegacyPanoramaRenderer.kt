@@ -73,10 +73,12 @@ class LegacyPanoramaRenderer : AutoCloseable {
     companion object {
         private const val SAMPLES = 64
         private val VIEWPORT = RenderDescriptor.Area(256, 256)
+
         //? if <26.2 {
         /*private val CLEAR_COLOR = ARGB.colorFromFloat(1.0F, 0.0F, 0.0F, 0.0F)
         *///?} else {
         private val CLEAR_COLOR = Vector4f(0.0F, 0.0F, 0.0F, 1.0F)
+
         //?}
         private val CUBE_MAP_LOCATION = Identifier.withDefaultNamespace("textures/gui/title/background/panorama")
         private val CUBE_MAP_PROJECTION = Matrix4f().setPerspective(toRadians(120.0F), 1.0F, 0.05F, 10.0F)

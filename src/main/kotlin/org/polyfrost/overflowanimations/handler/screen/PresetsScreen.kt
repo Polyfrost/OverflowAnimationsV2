@@ -50,7 +50,6 @@ class PresetsScreen(private val original: Screen?) :
 
     private var presetVersion = PresetVersion.VANILLA
 
-
     override fun init() {
         this.original?.init(this.width, this.height)
         this.presetVersion = GeneralConfigUtil.getEnum(GeneralConfigUtil.PRESET_VERSION_KEY, PresetVersion.VANILLA)
@@ -110,10 +109,9 @@ class PresetsScreen(private val original: Screen?) :
                 )
                 .build()
         )
-        this.v18Button = this.addRenderableWidget(
-            Button.builder(Component.literal("1.8")) { _: Button -> this.presetVersion = PresetVersion.V1_8 }
-                .bounds((this.width / 2) - (BUTTON_WIDTH / 2), this.height / 2, BUTTON_WIDTH, Button.DEFAULT_HEIGHT)
-                .build())
+        this.v18Button = this.addRenderableWidget(Button.builder(Component.literal("1.8")) { _: Button -> this.presetVersion = PresetVersion.V1_8 }
+            .bounds((this.width / 2) - (BUTTON_WIDTH / 2), this.height / 2, BUTTON_WIDTH, Button.DEFAULT_HEIGHT)
+            .build())
         this.modernButton = this.addRenderableWidget(
             Button.builder(Component.literal("Modern")) { _: Button -> this.presetVersion = PresetVersion.VANILLA }
                 .bounds(

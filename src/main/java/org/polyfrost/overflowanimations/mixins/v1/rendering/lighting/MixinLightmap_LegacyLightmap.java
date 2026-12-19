@@ -73,10 +73,10 @@ public abstract class MixinLightmap_LegacyLightmap {
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @Inject(method = "close", at = @At("TAIL"))
     private void overflowanimations$legacyLightmap$close(final CallbackInfo ci) {
         this.overflowanimations$renderer.close();
     }
 }
-//?}
+    //?}

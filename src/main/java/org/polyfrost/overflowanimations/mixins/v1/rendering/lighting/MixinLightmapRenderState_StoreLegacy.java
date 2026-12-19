@@ -47,10 +47,10 @@ public abstract class MixinLightmapRenderState_StoreLegacy implements LightmapSt
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @Override
     public void overflowanimations$setState(final LegacyLightmapState state) {
         this.overflowanimations$legacyState = state;
     }
 }
-//?}
+    //?}

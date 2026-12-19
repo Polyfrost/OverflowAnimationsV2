@@ -76,9 +76,9 @@ public abstract class MixinCustomHeadLayer_DamageTintArmor<S extends LivingEntit
             //? if >=1.21.9 <26.1 {
             /*modelState.yRot = rotation;
             *///?}
-            //? if >=1.21.9 <26.3 {
-            /*submitNodeCollector.submitModel(model, modelState, poseStack, renderType, lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), outlineColor, breakProgress);
-            *///?}
+               //? if >=1.21.9 <26.3 {
+               /*submitNodeCollector.submitModel(model, modelState, poseStack, renderType, lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), outlineColor, breakProgress);
+               *///?}
             //? if <26.1 {
             /*poseStack.popPose();
             *///?} elif >=26.3 {

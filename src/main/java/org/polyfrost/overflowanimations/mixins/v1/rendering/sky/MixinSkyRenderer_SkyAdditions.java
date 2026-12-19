@@ -74,12 +74,12 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     private void overflowanimations$voidBox(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && state.overflowanimations$getHorizonHeight() < 0.0 && !Minecraft.getInstance().player.isUnderWater()) {
     //?}
-    //? if >=26.3 {
+            //? if >=26.3 {
             LegacySkyRenderer.renderVoidBox(pass, state.overflowanimations$getHorizonHeight());
         }
     }
 
-    //?}
+            //?}
     //? if 26.3 {
     /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;close()V"))
     private static void overflowanimations$blueVoid(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci, @Local(name = "renderPass") final RenderPass pass) {
@@ -88,7 +88,7 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     @Inject(method = "render", at = @At("TAIL"))
     private static void overflowanimations$blueVoid(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
     //?}
-    //? if >=26.3 {
+        //? if >=26.3 {
         // TODO/NOTE: Ignore the intellij warning for 'state.skyColor' here as it is wrong, it can be null
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky && state.skybox == DimensionType.Skybox.OVERWORLD && state.skyColor != null) {
             LegacySkyRenderer.renderBlueVoid(pass, ARGB.colorFromVector3f(state.skyColor), state.overflowanimations$getHorizonHeight());
@@ -99,5 +99,5 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     private void overflowanimations$closeSkyRenderUtility(final CallbackInfo ci) {
         LegacySkyRenderer.close();
     }
-    //?}
+        //?}
 }
