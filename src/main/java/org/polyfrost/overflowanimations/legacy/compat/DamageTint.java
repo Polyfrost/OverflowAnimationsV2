@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,7 @@
 package org.polyfrost.overflowanimations.legacy.compat;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.entity.living.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import org.apache.logging.log4j.LogManager;
 import org.polyfrost.compose.render.PolyColor;
 
@@ -89,13 +89,13 @@ public final class DamageTint {
             float alpha = (argb >>> 24) / 255.0F;
             if ((boolean) FADE.invokeExact()) {
                 final float duration = (float) FADE_DURATION.invokeExact();
-                if (entity.deathTicks > 0 && (boolean) FADE_DEATH.invokeExact()) {
-                    alpha *= Math.clamp(1.0F - entity.deathTicks / duration, 0.0F, 1.0F);
-                } else if (entity.deathTicks == 0) {
-                    alpha *= Math.clamp(entity.damagedTimer / duration, 0.0F, 1.0F);
+                if (entity.deathTime > 0 && (boolean) FADE_DEATH.invokeExact()) {
+                    alpha *= Math.clamp(1.0F - entity.deathTime / duration, 0.0F, 1.0F);
+                } else if (entity.deathTime == 0) {
+                    alpha *= Math.clamp(entity.hurtTime / duration, 0.0F, 1.0F);
                 }
             }
-            return (int) (alpha * 255.0F) << 24 | argb & 0xFFFFFF;
+            return ((int) (alpha * 255.0F) << 24) | (argb & 0xFFFFFF);
         } catch (final Throwable e) {
             throw new RuntimeException(e);
         }

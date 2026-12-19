@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,15 +25,16 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.entity;
 
+import org.polyfrost.lint.annotations.AllowInjector;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.entity.EntityRenderDispatcher;
-import net.minecraft.client.render.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.render.entity.ProjectileRenderer;
-import net.minecraft.client.render.platform.GlStateManager;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.resource.model.ModelTransformations;
 import net.minecraft.entity.projectile.ProjectileEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -50,7 +51,8 @@ public abstract class MixinProjectileRenderer_FireballModel extends EntityRender
         super(dispatcher);
     }
 
-    @Inject(method = "render(Lnet/minecraft/entity/projectile/ProjectileEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;scalef(FFF)V", shift = At.Shift.AFTER), cancellable = true)
+    @AllowInjector.CancellableInject(reason = "Draws its own model after vanilla's transform setup and must skip the rest of vanilla's render")
+    @Inject(method = "render(Lnet/minecraft/entity/projectile/ProjectileEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;scalef(FFF)V", shift = At.Shift.AFTER), cancellable = true)
     private void overflowanimations$fireballModel(final ProjectileEntity entity, final double dx, final double dy, final double dz, final float yaw, final float tickDelta, final CallbackInfo ci) {
         if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.fireballModel) {
             return;
@@ -68,7 +70,7 @@ public abstract class MixinProjectileRenderer_FireballModel extends EntityRender
         ci.cancel();
     }
 
-    @Inject(method = "render(Lnet/minecraft/entity/projectile/ProjectileEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/BufferBuilder;begin(ILnet/minecraft/client/render/vertex/VertexFormat;)V"))
+    @Inject(method = "render(Lnet/minecraft/entity/projectile/ProjectileEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;begin(ILnet/minecraft/client/render/vertex/VertexFormat;)V"))
     private void overflowanimations$fireballSpriteTransforms(final CallbackInfo ci) {
         if (!OverflowAnimations.isEnabled()) {
             return;

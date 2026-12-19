@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -116,7 +116,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
     }
 
     @WrapOperation(method = "setupAttackAnimation", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/model/geom/ModelPart;xRot:F", ordinal = 0))
-    public void overflowanimations$fixMirrorArmSwing$field(final ModelPart instance, final float value, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final T state) {
+    public void overflowanimations$fixMirrorArmSwing$field(final ModelPart instance, final float value, final Operation<Void> original, final T state) {
         //? if <26.3 {
         /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixMirrorArmSwing && state.attackArm == HumanoidArm.LEFT) {
         *///?} else {
@@ -129,7 +129,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
     }
 
     @ModifyExpressionValue(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;sin(D)F", ordinal = 5))
-    public float overflowanimations$fixMirrorArmSwing$sin(final float original, @Local(argsOnly = true, ordinal = 0) final T state) {
+    public float overflowanimations$fixMirrorArmSwing$sin(final float original, final T state) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixMirrorArmSwing) {
             //? if <26.3 {
             /*return original * EntityUtilKt.getArmMultiplier(state.attackArm);
@@ -179,7 +179,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
     }
 
     @WrapOperation(method = {"poseLeftArm", "poseRightArm"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/HumanoidModel;poseBlockingArm(Lnet/minecraft/client/model/geom/ModelPart;Z)V"))
-    private void overflowanimations$oldSwordBlockArm(final HumanoidModel<?> instance, final ModelPart arm, final boolean right, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final T state) {
+    private void overflowanimations$oldSwordBlockArm(final HumanoidModel<?> instance, final ModelPart arm, final boolean right, final Operation<Void> original, final T state) {
         original.call(instance, arm, right);
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.thirdPersonBlockAnimation.isOld()) {
             final ItemStack stack = state.overflowanimations$getItemHeldByArm(right ? HumanoidArm.RIGHT : HumanoidArm.LEFT);

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,20 +28,20 @@ package org.polyfrost.overflowanimations.mixins.legacy.firstperson;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.block.Block;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.block.CarpetBlock;
 import net.minecraft.block.SnowLayerBlock;
 import net.minecraft.client.render.ItemInHandRenderer;
 import net.minecraft.client.render.entity.ItemRenderer;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.BowItem;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BowItem;
 import net.minecraft.item.CarrotOnAStickItem;
 import net.minecraft.item.FishingRodItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.item.PotionItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.item.SwordItem;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -96,7 +96,9 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     }
 
     // Offsets and scales around the item's resting position before any animation runs, so the swing, block-hit and eating motion shrinks and moves with the item.
-    @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;pushMatrix()V", shift = At.Shift.AFTER))
+    // items, materials and generator types are singletons, so identity is their equality
+    @SuppressWarnings("ReferenceEquality")
+    @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;pushMatrix()V", shift = At.Shift.AFTER))
     private void overflowanimations$scaleAnimationsWithItem(final float tickDelta, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
         if (!items.scaleAnimationsWithItem || !this.overflowanimations$customizesItem() || this.itemInHand.getItem() == Items.FILLED_MAP) {
@@ -136,7 +138,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
         GlStateManager.translatef(-0.56F, 0.52F, 0.71999997F);
     }
 
-    @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;render(Lnet/minecraft/entity/living/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/ModelTransformations$Type;)V"))
+    @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;render(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/resource/model/ModelTransformations$Type;)V"))
     private void overflowanimations$itemCustomization(final float tickDelta, final CallbackInfo ci) {
         if (!this.overflowanimations$customizesItem()) {
             return;
@@ -171,8 +173,8 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
             GlStateManager.scalef(0.95F, 1.0F, 1.0F);
         } else if (item instanceof BowItem) {
             GlStateManager.rotatef(0.9F, 0.0F, 0.001F, 0.0F);
-        } else if (item instanceof BlockItem) {
-            final Block block = ((BlockItem) item).getBlock();
+        } else if (item instanceof BlockItem blockItem) {
+            final Block block = blockItem.getBlock();
             if (block instanceof CarpetBlock || block instanceof SnowLayerBlock) {
                 GlStateManager.translatef(0.0F, -0.25F, 0.0F);
             }
@@ -188,7 +190,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
         GlStateManager.translatef(items.consumePositionX, items.consumePositionY, items.consumePositionZ);
     }
 
-    @WrapOperation(method = "applyConsuming", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 0))
+    @WrapOperation(method = "applyConsuming", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;translatef(FFF)V", ordinal = 0))
     private void overflowanimations$consumeIntensity(final float x, final float y, final float z, final Operation<Void> original) {
         if (!OverflowAnimations.isEnabled()) {
             original.call(x, y, z);
@@ -204,7 +206,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
         return OverflowAnimations.isEnabled() ? exponent * (1.0F + LegacyFirstPerson.items().consumeSpeed) : exponent;
     }
 
-    @WrapOperation(method = "applyConsuming", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 1))
+    @WrapOperation(method = "applyConsuming", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;translatef(FFF)V", ordinal = 1))
     private void overflowanimations$consumeRotation(final float x, final float y, final float z, final Operation<Void> original) {
         if (!OverflowAnimations.isEnabled()) {
             original.call(x, y, z);
@@ -264,7 +266,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
         return OverflowAnimations.isEnabled() && LegacyFirstPerson.items().lunarBlockHitPosition ? 0.2F : equipProgress;
     }
 
-    @WrapOperation(method = "applySwordBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V"))
+    @WrapOperation(method = "applySwordBlocking", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;translatef(FFF)V"))
     private void overflowanimations$blockingPosition(final float x, final float y, final float z, final Operation<Void> original) {
         if (!OverflowAnimations.isEnabled()) {
             original.call(x, y, z);
@@ -302,7 +304,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
         }
     }
 
-    @WrapOperation(method = "applyBowNocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;scalef(FFF)V"))
+    @WrapOperation(method = "applyBowNocking", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;scalef(FFF)V"))
     private void overflowanimations$legacyBowPull(final float x, final float y, final float z, final Operation<Void> original) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
         final boolean legacy = OverflowAnimations.isEnabled() && ItemTransformOverrides.usesLegacyFirstPerson(this.renderer.getModelShaper().getModel(this.itemInHand)) && !items.lunarItemPositions;

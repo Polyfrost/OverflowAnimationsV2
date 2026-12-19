@@ -1,7 +1,9 @@
 {
 	"required": true,
+	"minVersion": "0.8",
 	"package": "org.polyfrost.overflowanimations.mixins",
-	"compatibilityLevel": "JAVA_21",
+	"plugin": "com.moulberry.mixinconstraints.ConstraintsMixinPlugin",
+	"compatibilityLevel": "${java}",
 	"injectors": {
 		"defaultRequire": 1
 	},

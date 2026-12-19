@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.fog;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.environment.WaterFogEnvironment;
@@ -50,11 +49,11 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinWaterFogEnvironment_OldWaterColor {
     @ModifyReturnValue(method = "getBaseColor", at = @At("RETURN"))
     //? if <26.1 {
-    /*private int overflowanimations$oldWaterFogColor(final int original, @Local(argsOnly = true, ordinal = 0) final Camera camera, @Local(argsOnly = true, ordinal = 0) final ClientLevel level) {
+    /*private int overflowanimations$oldWaterFogColor(final int original, final ClientLevel level, final Camera camera) {
     *///?} elif >=26.1 <26.3 {
-    /*private int overflowanimations$oldWaterFogColor(final int original, @Local(argsOnly = true, name = "camera") final Camera camera, @Local(argsOnly = true, name = "level") final ClientLevel level) {
+    /*private int overflowanimations$oldWaterFogColor(final int original, final ClientLevel level, final Camera camera) {
     *///?} else {
-    private Vector3fc overflowanimations$oldWaterFogColor(final Vector3fc original, @Local(argsOnly = true, name = "camera") final Camera camera, @Local(argsOnly = true, name = "level") final ClientLevel level) {
+    private Vector3fc overflowanimations$oldWaterFogColor(final Vector3fc original, final ClientLevel level, final Camera camera) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterColorFog) {
             float value = 0.0F;

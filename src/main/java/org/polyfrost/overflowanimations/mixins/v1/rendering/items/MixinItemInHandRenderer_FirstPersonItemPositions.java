@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -61,7 +61,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -222,7 +221,7 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
 
     //? if <26.3 {
     /*@WrapOperation(method = "applyEatTransform", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V", ordinal = 1))
-    private void overflowanimations$consumeRotation(final PoseStack instance, final float x, final float y, final float z, final Operation<Void> original, @Local(argsOnly = true) final HumanoidArm arm) {
+    private void overflowanimations$consumeRotation(final PoseStack instance, final float x, final float y, final float z, final Operation<Void> original, final PoseStack poseStack, final float frameInterp, final HumanoidArm arm) {
         if (OverflowAnimations.isEnabled()) {
             final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
             if (items.scaleConsumeWithItem && !items.scaleAnimationsWithItem) {
@@ -327,12 +326,12 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
     /*@WrapOperation(method = "renderArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V", ordinal = 1))
     *///?}
     //? if <26.1 {
-    /*private void overflowanimations$postBowTransform(final PoseStack instance, final float xScale, final float yScale, final float zScale, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final AbstractClientPlayer player, @Local(argsOnly = true, ordinal = 0) final InteractionHand hand, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack) {
+    /*private void overflowanimations$postBowTransform(final PoseStack instance, final float xScale, final float yScale, final float zScale, final Operation<Void> original, final AbstractClientPlayer player, final float frameInterp, final float xRot, final InteractionHand hand, final float attack, final ItemStack itemStack) {
     *///?} elif 26.2 {
     /*@WrapOperation(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V", ordinal = 1))
     *///?}
     //? if >=26.1 <26.3 {
-    /*private void overflowanimations$postBowTransform(final PoseStack instance, final float xScale, final float yScale, final float zScale, final Operation<Void> original, @Local(argsOnly = true, name = "player") final AbstractClientPlayer player, @Local(argsOnly = true, name = "hand") final InteractionHand hand, @Local(argsOnly = true, name = "itemStack") final ItemStack itemStack) {
+    /*private void overflowanimations$postBowTransform(final PoseStack instance, final float xScale, final float yScale, final float zScale, final Operation<Void> original, final AbstractClientPlayer player, final float frameInterp, final float xRot, final InteractionHand hand, final float attack, final ItemStack itemStack) {
     *///?}
         //? if <26.3 {
         /*final int direction = EntityUtilKt.getHandMultiplier(player, hand);
@@ -362,12 +361,12 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
     /*@ModifyExpressionValue(method = "renderArmWithItem", at = @At("MIXINEXTRAS:EXPRESSION"))
     *///?}
     //? if <26.1 {
-    /*private boolean overflowanimations$oldFirstPersonSwordBlock(final boolean original, @Local(argsOnly = true, ordinal = 0) final AbstractClientPlayer player, @Local(argsOnly = true, ordinal = 0) final InteractionHand hand, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack, @Local(argsOnly = true, ordinal = 0) final PoseStack poseStack, @Local(argsOnly = true, ordinal = 3) final float inverseArmHeight) {
+    /*private boolean overflowanimations$oldFirstPersonSwordBlock(final boolean original, final AbstractClientPlayer player, final float frameInterp, final float xRot, final InteractionHand hand, final float attack, final ItemStack itemStack, final float inverseArmHeight, final PoseStack poseStack) {
     *///?} elif 26.2 {
     /*@ModifyExpressionValue(method = "submitArmWithItem", at = @At("MIXINEXTRAS:EXPRESSION"))
     *///?}
     //? if >=26.1 <26.3 {
-    /*private boolean overflowanimations$oldFirstPersonSwordBlock(final boolean original, @Local(argsOnly = true, name = "player") final AbstractClientPlayer player, @Local(argsOnly = true, name = "hand") final InteractionHand hand, @Local(argsOnly = true, name = "itemStack") final ItemStack itemStack, @Local(argsOnly = true, name = "poseStack") final PoseStack poseStack, @Local(argsOnly = true, name = "inverseArmHeight") final float inverseArmHeight) {
+    /*private boolean overflowanimations$oldFirstPersonSwordBlock(final boolean original, final AbstractClientPlayer player, final float frameInterp, final float xRot, final InteractionHand hand, final float attack, final ItemStack itemStack, final float inverseArmHeight, final PoseStack poseStack) {
     *///?}
     //? if <26.3 {
         /*final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
@@ -487,7 +486,7 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
 
         final boolean isNotBlock3d = !ItemUtilKt.isBlock3d(itemStack, itemStackRenderState.usesBlockLight());
         if (ItemUtilKt.usesLegacyFirstPersonPositions(itemStack) && !items.lunarItemPositions && !(items.lunarBlockHitPosition && ItemUtilKt.isSwordItem(itemStack)) && isNotBlock3d && !ItemUtilKt.isItemBlacklisted(itemStack)) {
-            final float radians = 0.4363323129985824F;
+            final float radians = 0.43633232F;
             poseStack.scale(0.6F, 0.6F, 0.6F);
             poseStack.mulPose(Axis.YP.rotationDegrees(direction * 275.0F));
             poseStack.mulPose(Axis.ZP.rotationDegrees(direction * 25.0F));
@@ -603,16 +602,16 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
     *///?}
 
     //? if <26.3 {
-    /*@Inject(method = "shouldInstantlyReplaceVisibleItem", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$skipEquipAnimation(final ItemStack currentlyVisibleItem, final ItemStack expectedItem, final CallbackInfoReturnable<Boolean> cir) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion == EquipAnimationVersionSetting.DISABLED && this.minecraft.player != null) {
-            cir.setReturnValue(true);
-        }
+    /*@WrapMethod(method = "shouldInstantlyReplaceVisibleItem")
+    private boolean overflowanimations$skipEquipAnimation(final ItemStack currentlyVisibleItem, final ItemStack expectedItem, final Operation<Boolean> original) {
+        return (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion == EquipAnimationVersionSetting.DISABLED && this.minecraft.player != null) || original.call(currentlyVisibleItem, expectedItem);
     }
     *///?}
 
     //? if <26.3 {
     /*// Fixes MC-262560
+    // the exact held stack instance matters, not a stack with equal contents
+    @SuppressWarnings("ReferenceEquality")
     @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F", ordinal = 2), index = 0)
     *///?}
     //? if <26.1 {

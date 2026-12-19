@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "${id}",
-	"version": "${version}",
-	"name": "${name}",
-	"description": "${description}",
+	"id": "${mod_id}",
+	"version": "${mod_version}",
+	"name": "${mod_name}",
+	"description": "${mod_description}",
 	"authors": [
 		"Mixces",
 		"lowercasebtw"
@@ -14,35 +14,28 @@
 		"Wyvest"
 	],
 	"contact": {
-		"sources": "${source}",
-		"issues": "${issues}"
+		"sources": "https://github.com/Polyfrost/OverflowAnimationsV2",
+		"issues": "https://github.com/Polyfrost/OverflowAnimationsV2/issues"
 	},
-	"license": "${license}",
-	"icon": "assets/${id}/icon.png",
-	"accessWidener": "overflowanimations.accesswidener",
+	"license": "GPL-3.0-with-linking-exception",
+	"icon": "assets/${mod_id}/icon.png",
+	"accessWidener": "overflowanimations.ct",
+	"mixins": [
+		"overflowanimations.mixins.json"
+	],
 	"environment": "client",
 	"provides": ["animatium"],
 	"depends": {
-		"fabricloader": ">=${fabric_loader_version}",
+		"fabricloader": ">=${loader_version}",
 		"minecraft": "${minecraft_version_range}",
-		"fabric-networking-api-v1": "*",
-		"fabric-command-api-v2": "*",
-		"fabric-resource-loader-v0": "*",
 		"fabric-language-kotlin": "*",
 		"oneconfigv1": ">=${oneconfig_version}"
 	},
 	"custom": {
-		"loom:injected_interfaces": {
-			"net/minecraft/client/renderer/state/CameraRenderState": ["org/polyfrost/overflowanimations/util/states/CameraUtilityRenderState"],
-			"net/minecraft/client/renderer/state/level/CameraRenderState": ["org/polyfrost/overflowanimations/util/states/CameraUtilityRenderState"],
-			"net/minecraft/client/renderer/item/ItemStackRenderState": ["org/polyfrost/overflowanimations/util/states/ItemUtilityRenderState"],
-			"net/minecraft/client/renderer/entity/state/ArmedEntityRenderState": ["org/polyfrost/overflowanimations/util/states/UtilityRenderState"],
-			"net/minecraft/world/entity/Entity": ["org/polyfrost/overflowanimations/util/states/ViewBobbingStorage"]
-		},
 		"modmenu": {
 			"links": {
-				"modmenu.discord": "${discord}",
-				"modmenu.modrinth": "${modrinth}"
+				"modmenu.discord": "https://polyfrost.org/discord",
+				"modmenu.modrinth": "https://modrinth.com/mod/overflowanimations"
 			},
 			"update_checker": true
 		}

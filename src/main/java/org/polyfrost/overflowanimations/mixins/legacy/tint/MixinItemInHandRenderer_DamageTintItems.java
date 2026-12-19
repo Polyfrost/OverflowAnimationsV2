@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,13 +27,13 @@ package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.ItemInHandRenderer;
-import net.minecraft.client.render.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resource.model.ModelTransformations;
-import net.minecraft.entity.living.LivingEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyDamageTint;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,19 +41,19 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ItemInHandRenderer.class)
 public abstract class MixinItemInHandRenderer_DamageTintItems {
-    @WrapOperation(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;render(Lnet/minecraft/entity/living/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/ModelTransformations$Type;)V"))
-    private void overflowanimations$tintFirstPersonItem(final ItemInHandRenderer instance, final LivingEntity entity, final ItemStack item, final ModelTransformations.Type transform, final Operation<Void> original, @Local(argsOnly = true) final float tickDelta) {
-        MixinLivingEntityRenderer_DamageTintInvoker renderer = null;
+    @WrapOperation(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;render(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/resource/model/ModelTransformations$Type;)V"))
+    private void overflowanimations$tintFirstPersonItem(final ItemInHandRenderer instance, final LivingEntity entity, final ItemStack item, final ModelTransformations.Type transform, final Operation<Void> original, final float tickDelta) {
+        LivingEntityRenderer<LivingEntity> renderer = null;
         if (OverflowAnimations.isEnabled() && LegacyDamageTint.config().damageTintHeldItems.hasFirstPerson()) {
-            final EntityRenderer<?> entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity);
-            if (entityRenderer instanceof MixinLivingEntityRenderer_DamageTintInvoker invoker && invoker.overflowanimations$tint$setupOverlayColor(entity, tickDelta, true)) {
-                renderer = invoker;
+            final EntityRenderer<LivingEntity> entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity);
+            if (entityRenderer instanceof LivingEntityRenderer<LivingEntity> livingRenderer && livingRenderer.setupOverlayColor(entity, tickDelta, true)) {
+                renderer = livingRenderer;
             }
         }
 
         original.call(instance, entity, item, transform);
         if (renderer != null) {
-            renderer.overflowanimations$tint$tearDownOverlayColor();
+            renderer.tearDownOverlayColor();
         }
     }
 }

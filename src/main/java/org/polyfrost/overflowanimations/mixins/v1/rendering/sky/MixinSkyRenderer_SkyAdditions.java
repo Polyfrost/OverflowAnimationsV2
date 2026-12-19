@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -56,13 +56,12 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 //?}
 import org.polyfrost.overflowanimations.handler.rendering.LegacySkyRenderer;
-import org.polyfrost.overflowanimations.util.states.SkyUtilityState;
 
 @Mixin(SkyRenderer.class)
 public abstract class MixinSkyRenderer_SkyAdditions {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void overflowanimations$extractHorizonHeight(final ClientLevel level, final float tickDelta, final Camera camera, final SkyRenderState state, final CallbackInfo ci) {
-        ((SkyUtilityState) state).overflowanimations$setHorizonHeight(LegacySkyRenderer.getHorizonEyeHeight(level, tickDelta));
+        state.overflowanimations$setHorizonHeight(LegacySkyRenderer.getHorizonEyeHeight(level, tickDelta));
     }
 
     //? if 26.3 {
@@ -73,10 +72,10 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     // the sky occluder replaced the dark disc, which was only drawn below the horizon and above water
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderSkyOccluder(Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector4f;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && ((SkyUtilityState) state).overflowanimations$getHorizonHeight() < 0.0 && !Minecraft.getInstance().player.isUnderWater()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && state.overflowanimations$getHorizonHeight() < 0.0 && !Minecraft.getInstance().player.isUnderWater()) {
     //?}
     //? if >=26.3 {
-            LegacySkyRenderer.renderVoidBox(pass, ((SkyUtilityState) state).overflowanimations$getHorizonHeight());
+            LegacySkyRenderer.renderVoidBox(pass, state.overflowanimations$getHorizonHeight());
         }
     }
 
@@ -92,7 +91,7 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     //? if >=26.3 {
         // TODO/NOTE: Ignore the intellij warning for 'state.skyColor' here as it is wrong, it can be null
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky && state.skybox == DimensionType.Skybox.OVERWORLD && state.skyColor != null) {
-            LegacySkyRenderer.renderBlueVoid(pass, ARGB.colorFromVector3f(state.skyColor), ((SkyUtilityState) state).overflowanimations$getHorizonHeight());
+            LegacySkyRenderer.renderBlueVoid(pass, ARGB.colorFromVector3f(state.skyColor), state.overflowanimations$getHorizonHeight());
         }
     }
 

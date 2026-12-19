@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -67,7 +67,6 @@ import org.polyfrost.overflowanimations.renderer.impl.DeferredRenderer
 import org.polyfrost.overflowanimations.renderer.vertex.VertexLayouts
 import org.polyfrost.overflowanimations.util.profile
 import org.polyfrost.overflowanimations.util.toRadians
-import java.util.*
 
 // Ported code of the old <=1.12.2 panorama renderer (w/ blur)
 class LegacyPanoramaRenderer : AutoCloseable {
@@ -128,9 +127,9 @@ class LegacyPanoramaRenderer : AutoCloseable {
         )
         this.backgroundTextureView = device.createTextureView(this.backgroundTexture)
         device.createCommandEncoder().clearColorAndDepthTextures(
-            this.panoramaTarget.getColorTexture()!!,
+            checkNotNull(this.panoramaTarget.getColorTexture()),
             CLEAR_COLOR,
-            this.panoramaTarget.getDepthTexture()!!,
+            checkNotNull(this.panoramaTarget.getDepthTexture()),
             0.0
         )
         device.createCommandEncoder().clearColorTexture(this.backgroundTexture, CLEAR_COLOR)
@@ -202,9 +201,9 @@ class LegacyPanoramaRenderer : AutoCloseable {
     }
 
     private fun rotateAndBlurCubeMap(pose: Matrix3x2f, width: Int, height: Int) {
-        for (pass in 0..<7) {
+        repeat(7) {
             copyTextureToTexture(
-                Objects.requireNonNull(this.panoramaTarget.getColorTexture())!!,
+                checkNotNull(this.panoramaTarget.getColorTexture()),
                 this.backgroundTexture
             )
 

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -34,7 +34,6 @@ import net.minecraft.world.phys.shapes.BooleanOp
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 import org.polyfrost.overflowanimations.OverflowAnimationsConstants
-import org.polyfrost.overflowanimations.mixins.accessor.PlayerAccessor
 
 fun toRadians(angle: Float) = angle * Mth.DEG_TO_RAD
 
@@ -55,12 +54,10 @@ fun reinitializeInventorySlots() {
     val player = Minecraft.getInstance().player
     if (player != null && player.gameMode() != GameType.CREATIVE) {
         // Re-initialize the inventory, to reset the slot positions modified by "Old Crafting Slots Position"
-        (player as PlayerAccessor).`overflowanimations$setInventoryMenu`(
-            InventoryMenu(
-                player.inventory,
-                !player.level().isClientSide,
-                player
-            )
+        player.inventoryMenu = InventoryMenu(
+            player.inventory,
+            !player.level().isClientSide,
+            player
         )
     }
 }

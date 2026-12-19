@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -38,7 +38,7 @@ import org.polyfrost.overflowanimations.util.enums.UnsneakSetting;
 import org.polyfrost.overflowanimations.util.enums.SlimArmPositionSetting;
 import org.polyfrost.overflowanimations.util.enums.SneakEyeHeightSetting;
 
-public final class MovementConfigCategory extends Category {
+public final class MovementConfigCategory implements Category {
     // (Movement) Cape
     public CapeMovementSetting capeMovement = LEGACY ? CapeMovementSetting.V1_12 : CapeMovementSetting.V1_13;
     public boolean disableCapeLean = false;

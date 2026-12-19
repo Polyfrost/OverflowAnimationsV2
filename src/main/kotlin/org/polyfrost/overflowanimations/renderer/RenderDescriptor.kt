@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -37,7 +37,8 @@ import com.mojang.blaze3d.systems.RenderSystem
 /*import com.mojang.blaze3d.textures.GpuTextureView
 *///?}
 //? if <26.2 {
-/*import java.util.*
+/*import java.util.OptionalDouble
+import java.util.OptionalInt
 *///?} elif >=26.3 {
 import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.commands.RenderPassDescriptor
@@ -152,7 +153,7 @@ data class RenderDescriptor(
         }
 
         fun build(): RenderDescriptor {
-            val colorTexture = this.colorTexture ?: throw RuntimeException("Color texture target must not be null!")
+            val colorTexture = this.colorTexture ?: error("Color texture target must not be null!")
             val area = this.area ?: Area(0, 0, colorTexture.getWidth(0), colorTexture.getHeight(0))
             return RenderDescriptor(this.name, colorTexture, this.depthTexture, area)
         }

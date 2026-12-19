@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -22,6 +22,9 @@
  * <p>
  * "MINECRAFT" LINKING EXCEPTION TO THE GPL
  */
+
+// shares its package name with the Java mixins that implement these features
+@file:Suppress("PackageNaming")
 
 package org.polyfrost.overflowanimations.handler.server_features
 

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -42,7 +42,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.polyfrost.overflowanimations.mixins.accessor.CameraAccessor;
 
 @Mixin(GameRenderer.class)
 public abstract class MixinGameRenderer {
@@ -64,8 +63,8 @@ public abstract class MixinGameRenderer {
     private void overflowanimations$setupCameraState(final CallbackInfo ci, @Local(name = "cameraState") final CameraRenderState cameraState) {
         cameraState.overflowanimations$setPartialTickTime(this.mainCamera.getCameraEntityPartialTicks(this.minecraft.getDeltaTracker()));
     //?}
-        cameraState.overflowanimations$setOldEyeHeight(((CameraAccessor) this.mainCamera).overflowanimations$getOldEyeHeight());
-        cameraState.overflowanimations$setEyeHeight(((CameraAccessor) this.mainCamera).overflowanimations$getEyeHeight());
+        cameraState.overflowanimations$setOldEyeHeight(this.mainCamera.eyeHeightOld);
+        cameraState.overflowanimations$setEyeHeight(this.mainCamera.eyeHeight);
         cameraState.overflowanimations$setYRot(this.mainCamera.yRot());
         cameraState.overflowanimations$setXRot(this.mainCamera.xRot());
     }

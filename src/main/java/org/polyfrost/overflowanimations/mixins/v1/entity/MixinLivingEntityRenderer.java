@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -92,7 +92,7 @@ public abstract class MixinLivingEntityRenderer<S extends LivingEntityRenderStat
     }
 
     @ModifyExpressionValue(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;isEntityUpsideDown(Lnet/minecraft/world/entity/LivingEntity;)Z"))
-    private boolean overflowanimations$dinnerboneMode(final boolean original, @Local(argsOnly = true) final LivingEntity entity) {
+    private boolean overflowanimations$dinnerboneMode(final boolean original, final LivingEntity entity) {
         if (OverflowAnimations.isEnabled()) {
             final MovementConfigCategory movement = OverflowAnimationsConfig.instance().movement;
             return original || movement.dinnerboneModeEntities || (movement.dinnerboneMode && entity instanceof Player);

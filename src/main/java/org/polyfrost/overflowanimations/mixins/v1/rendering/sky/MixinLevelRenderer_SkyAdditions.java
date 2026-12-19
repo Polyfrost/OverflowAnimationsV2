@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -46,7 +46,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.handler.rendering.LegacySkyRenderer;
-import org.polyfrost.overflowanimations.util.states.SkyUtilityState;
 *///?}
 
 //? if <26.3 {
@@ -66,7 +65,7 @@ public abstract class MixinLevelRenderer_SkyAdditions {
     *///?}
     //? if <26.3 {
         /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox) {
-            LegacySkyRenderer.renderVoidBox(((SkyUtilityState) state).overflowanimations$getHorizonHeight());
+            LegacySkyRenderer.renderVoidBox(state.overflowanimations$getHorizonHeight());
         }
     }
     *///?}
@@ -86,7 +85,7 @@ public abstract class MixinLevelRenderer_SkyAdditions {
         /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky && state.skybox == DimensionType.Skybox.OVERWORLD) {
         *///?}
     //? if <26.3 {
-            /*LegacySkyRenderer.renderBlueVoid(state.skyColor, ((SkyUtilityState) state).overflowanimations$getHorizonHeight());
+            /*LegacySkyRenderer.renderBlueVoid(state.skyColor, state.overflowanimations$getHorizonHeight());
         }
     }
     *///?}

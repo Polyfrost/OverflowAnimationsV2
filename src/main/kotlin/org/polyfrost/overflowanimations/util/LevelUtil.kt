@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -32,18 +32,16 @@ import net.minecraft.world.level.Level
 import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 //?}
-import org.polyfrost.overflowanimations.mixins.accessor.ClientLevelDataAccessor
 import kotlin.math.cos
 
 fun ClientLevel.hasVoidFog(): Boolean {
-    val levelDataAccessor = this.getLevelData() as ClientLevelDataAccessor
-    return !levelDataAccessor.`overflowanimations$isFlatWorld`() &&
+    return !this.getLevelData().isFlat &&
             !this.dimensionType().hasCeiling() // "isDark" method from 1.7/1.8
 }
 
 //? if >=26.4 {
 // vanilla has no horizon height of its own from 26.4 onwards
-fun ClientLevel.getHorizonHeight(): Double = if ((this.getLevelData() as ClientLevelDataAccessor).`overflowanimations$isFlatWorld`()) {
+fun ClientLevel.getHorizonHeight(): Double = if (this.getLevelData().isFlat) {
     (if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height) 0 else this.minY).toDouble()
 } else {
     63.0

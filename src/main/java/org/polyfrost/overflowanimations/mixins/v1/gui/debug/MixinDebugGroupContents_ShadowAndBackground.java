@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -59,7 +59,7 @@ public abstract class MixinDebugGroupContents_ShadowAndBackground {
 
     @Unique
     private static boolean overflowanimations$addDebugShadow(final boolean dropShadow) {
-        return dropShadow || OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow;
+        return dropShadow || (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow);
     }
 }
 //?}

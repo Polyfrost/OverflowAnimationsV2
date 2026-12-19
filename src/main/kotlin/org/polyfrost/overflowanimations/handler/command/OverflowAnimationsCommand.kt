@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -37,8 +37,15 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
-import org.polyfrost.overflowanimations.handler.command.subcommands.*
-import java.util.*
+import org.polyfrost.overflowanimations.handler.command.subcommands.BirthdaySubCommand
+import org.polyfrost.overflowanimations.handler.command.subcommands.DebugSubCommand
+import org.polyfrost.overflowanimations.handler.command.subcommands.OffSubCommand
+import org.polyfrost.overflowanimations.handler.command.subcommands.OnSubCommand
+import org.polyfrost.overflowanimations.handler.command.subcommands.PresetsSubCommand
+import org.polyfrost.overflowanimations.handler.command.subcommands.ReloadSubCommand
+import java.util.Calendar
+import java.util.Random
+import java.util.UUID
 
 class OverflowAnimationsCommand : Command<FabricClientCommandSource> {
     companion object {

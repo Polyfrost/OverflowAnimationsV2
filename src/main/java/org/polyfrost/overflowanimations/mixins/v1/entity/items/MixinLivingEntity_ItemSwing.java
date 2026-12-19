@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -40,8 +40,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.mixins.accessor.LivingEntityAccessor;
-import org.polyfrost.overflowanimations.mixins.accessor.LivingEntity_SwingStateAccessor;
 import org.polyfrost.overflowanimations.util.enums.SwapSwingAnimationSetting;
 //?}
 import org.polyfrost.overflowanimations.util.SwingUtilKt;
@@ -70,6 +68,8 @@ public abstract class MixinLivingEntity_ItemSwing {
     @Unique
     private Function<ItemStack, SwingAnimation> overflowanimations$swingSource;
 
+    // tracks whether vanilla replaced this exact swing object
+    @SuppressWarnings("ReferenceEquality")
     @Inject(method = "baseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity$SwingState;tick()V"))
     private void overflowanimations$swapSwingAnimation(final CallbackInfo ci) {
         final LivingEntity self = (LivingEntity) (Object) this;
@@ -77,8 +77,8 @@ public abstract class MixinLivingEntity_ItemSwing {
             return;
         }
 
-        final LivingEntity_SwingStateAccessor swingState = (LivingEntity_SwingStateAccessor) ((LivingEntityAccessor) this).overflowanimations$getSwingState();
-        final LivingEntity.SwingDescription swing = swingState.overflowanimations$getCurrentSwing();
+        final LivingEntity.SwingState swingState = self.swingState;
+        final LivingEntity.SwingDescription swing = swingState.currentSwing;
         if (swing == null) {
             return;
         }
@@ -97,8 +97,8 @@ public abstract class MixinLivingEntity_ItemSwing {
 
         final SwingAnimation animation = this.overflowanimations$swingSource.apply(stack);
         if (!animation.equals(swing.animation())) {
-            this.overflowanimations$trackedSwing = new LivingEntity.SwingDescription(swing.hand(), animation, ((LivingEntityAccessor) this).overflowanimations$getModifiedSwingDuration(animation));
-            swingState.overflowanimations$setCurrentSwing(this.overflowanimations$trackedSwing);
+            this.overflowanimations$trackedSwing = new LivingEntity.SwingDescription(swing.hand(), animation, self.getModifiedSwingDuration(animation));
+            swingState.currentSwing = this.overflowanimations$trackedSwing;
         }
     }
     //?}

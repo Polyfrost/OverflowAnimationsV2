@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,10 +27,9 @@ package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.client.render.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.render.model.Model;
-import net.minecraft.entity.living.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyDamageTint;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -48,20 +47,20 @@ public abstract class MixinLivingEntityRenderer_DamageTint {
     @Shadow
     protected FloatBuffer tintBuffer;
 
-    @Inject(method = "setupOverlayColor(Lnet/minecraft/entity/living/LivingEntity;FZ)Z", at = @At(value = "INVOKE", target = "Ljava/nio/FloatBuffer;flip()Ljava/nio/Buffer;"))
+    @Inject(method = "setupOverlayColor(Lnet/minecraft/world/entity/LivingEntity;FZ)Z", at = @At(value = "INVOKE", target = "Ljava/nio/FloatBuffer;flip()Ljava/nio/Buffer;"))
     private void overflowanimations$applyTintStyle(final LivingEntity entity, final float tickDelta, final boolean alwaysRender, final CallbackInfoReturnable<Boolean> cir) {
         if (LegacyDamageTint.isHurt(entity)) {
             LegacyDamageTint.putCombinerTint(this.tintBuffer, entity.getBrightness(tickDelta));
         }
     }
 
-    @WrapOperation(method = "render(Lnet/minecraft/entity/living/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;setupOverlayColor(Lnet/minecraft/entity/living/LivingEntity;F)Z"))
+    @WrapOperation(method = "render(Lnet/minecraft/world/entity/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;setupOverlayColor(Lnet/minecraft/world/entity/LivingEntity;F)Z"))
     private boolean overflowanimations$skipCombinerTint(final LivingEntityRenderer<?> instance, final LivingEntity entity, final float tickDelta, final Operation<Boolean> original) {
         return !LegacyDamageTint.usesFlatPass(entity) && original.call(instance, entity, tickDelta);
     }
 
-    @WrapOperation(method = "render(Lnet/minecraft/entity/living/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;renderModel(Lnet/minecraft/entity/living/LivingEntity;FFFFFF)V", ordinal = 1))
-    private void overflowanimations$renderFlatTint(final LivingEntityRenderer<?> instance, final LivingEntity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, @Local(argsOnly = true, ordinal = 1) final float tickDelta) {
+    @WrapOperation(method = "render(Lnet/minecraft/world/entity/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;renderModel(Lnet/minecraft/world/entity/LivingEntity;FFFFFF)V", ordinal = 1))
+    private void overflowanimations$renderFlatTint(final LivingEntityRenderer<?> instance, final LivingEntity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, final LivingEntity livingEntity, final double x, final double y, final double z, final float entityYaw, final float tickDelta) {
         original.call(instance, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
         if (!entity.isInvisible() && LegacyDamageTint.beginFlatPass(entity, tickDelta)) {
             this.model.render(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);

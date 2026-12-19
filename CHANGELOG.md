@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated to OneConfig 1.12.1
+- Every patch release of Minecraft 26.1, 26.2 and 26.3 is now accepted
+
+### Removed
+
+- Removed the commit hash from the debug screen and the debug command
+
+### Fixed
+
+- Fixed the armor damage tint, Apollo channel and strikethrough fixes still applying alongside Ichor or ViaFabricPlus
 
 ## [5.1.14] - 2026-12-09
 

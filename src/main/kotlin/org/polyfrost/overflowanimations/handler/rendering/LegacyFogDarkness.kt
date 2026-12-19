@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -34,6 +34,8 @@ object LegacyFogDarkness {
 
     @JvmStatic
     fun tick(entity: Entity, renderDistance: Int) {
+        // deprecated without a replacement, and it's the brightness curve the 1.8 fog darkness uses
+        @Suppress("DEPRECATION")
         val brightness = entity.level().getLightLevelDependentMagicValue(entity.blockPosition())
         this.prevDarkness = this.darkness
         this.darkness = Mth.lerp(0.1F, this.darkness, Mth.lerp(renderDistance / 32.0F, brightness, 1.0F))

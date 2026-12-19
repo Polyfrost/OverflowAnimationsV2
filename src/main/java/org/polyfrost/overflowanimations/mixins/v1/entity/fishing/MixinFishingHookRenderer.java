@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,6 +29,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
@@ -40,15 +41,11 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
-import org.polyfrost.overflowanimations.mixins.accessor.CameraAccessor;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
@@ -58,18 +55,14 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
         super(context);
     }
 
-    @ModifyArgs(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera$NearPlane;getPointOnPlane(FF)Lnet/minecraft/world/phys/Vec3;"))
-    private void overflowanimations$moveCastLineY(final Args args) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.fishingRodVersion != FishingRodVersionSetting.VANILLA) {
-            final FishingRodVersionSetting version = OverflowAnimationsConfig.instance().items.fishingRodVersion;
-            if (version == FishingRodVersionSetting.V1_8) {
-                overflowanimations$modifyPlanarScale(args, 0);
-            }
+    @ModifyArg(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera$NearPlane;getPointOnPlane(FF)Lnet/minecraft/world/phys/Vec3;"), index = 0)
+    private float overflowanimations$moveCastLineX(final float x) {
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.fishingRodVersion == FishingRodVersionSetting.V1_8 ? x + 0.15F : x;
+    }
 
-            if (version.ordinal() <= FishingRodVersionSetting.V1_8.ordinal()) {
-                overflowanimations$modifyPlanarScale(args, 1);
-            }
-        }
+    @ModifyArg(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera$NearPlane;getPointOnPlane(FF)Lnet/minecraft/world/phys/Vec3;"), index = 1)
+    private float overflowanimations$moveCastLineY(final float y) {
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_8) <= 0 ? y + 0.15F : y;
     }
 
     //? if >=1.21.11 <26.1 {
@@ -80,7 +73,7 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
     private static float overflowanimations$fishingRodLineThickness(final float lineWidth) {
         if (OverflowAnimationsConfig.instance().items.thinFishingRodLineThickness) {
             return 1.0F;
-        } else if (OverflowAnimationsConfig.instance().items.fishingRodVersion.ordinal() <= FishingRodVersionSetting.V1_13.ordinal()) {
+        } else if (OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_13) <= 0) {
             return 2.0F;
         } else {
             return lineWidth;
@@ -89,7 +82,7 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
 
 
     @ModifyExpressionValue(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;scale(D)Lnet/minecraft/world/phys/Vec3;"))
-    private Vec3 overflowanimations$customRodLine(final Vec3 original, @Local(argsOnly = true) final Player player, @Local(argsOnly = true, ordinal = 1) final float partialTicks, @Local final int invert) {
+    private Vec3 overflowanimations$customRodLine(final Vec3 original, final Player player, final float swing, final float partialTicks, @Local final int invert) {
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
         if (OverflowAnimations.isEnabled() && items.customRodLine) {
             return original.add(new Vec3(items.rodLinePositionX * invert, items.rodLinePositionY, items.rodLinePositionZ).xRot(-player.getViewXRot(partialTicks) * Mth.DEG_TO_RAD).yRot(-player.getViewYRot(partialTicks) * Mth.DEG_TO_RAD));
@@ -102,13 +95,13 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
     private Vec3 overflowanimations$fishingRodLineInterpolation(final Player instance, final float tickDelta, final Operation<Vec3> original) {
         final Vec3 originalPos = original.call(instance, tickDelta);
         if (OverflowAnimations.isEnabled()) {
-            CameraAccessor cameraAccessor = (CameraAccessor) entityRenderDispatcher.camera;
+            final Camera camera = entityRenderDispatcher.camera;
             float eyeHeight;
-            if (OverflowAnimationsConfig.instance().items.fishingRodVersion.ordinal() <= FishingRodVersionSetting.V1_13.ordinal()) {
-                eyeHeight = Mth.lerp(tickDelta, cameraAccessor.overflowanimations$getOldEyeHeight(), cameraAccessor.overflowanimations$getEyeHeight());
+            if (OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_13) <= 0) {
+                eyeHeight = Mth.lerp(tickDelta, camera.eyeHeightOld, camera.eyeHeight);
             } else if (OverflowAnimationsConfig.instance().movement.sneakEyeHeight.isLegacy()) {
                 // Non-lerped eyeheight trick
-                eyeHeight = cameraAccessor.overflowanimations$getEyeHeight();
+                eyeHeight = camera.eyeHeight;
             } else {
                 return originalPos;
             }
@@ -155,10 +148,5 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
         } else {
             return original;
         }
-    }
-
-    @Unique
-    private void overflowanimations$modifyPlanarScale(final Args args, final int ordinal) {
-        args.set(ordinal, ((float) args.get(ordinal)) + 0.15F);
     }
 }

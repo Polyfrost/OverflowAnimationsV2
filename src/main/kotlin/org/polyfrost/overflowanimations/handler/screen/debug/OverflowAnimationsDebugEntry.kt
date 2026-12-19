@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -55,7 +55,7 @@ class OverflowAnimationsDebugEntry : DebugScreenEntry {
         serverChunk: LevelChunk?
     ) {
         val list = arrayListOf<String>()
-        list.add("OverflowAnimations " + OverflowAnimationsConstants.VERSION + (if (OverflowAnimationsConstants.IS_DEVELOPMENT) " - Development Version (" + OverflowAnimationsConstants.DEVELOPMENT_VERSION + ")" else ""))
+        list.add("OverflowAnimations " + OverflowAnimationsConstants.VERSION + (if (OverflowAnimationsConstants.IS_DEVELOPMENT) " - Development Version" else ""))
         if (!ServerFeatureManager.ENABLED_SERVER_FEATURES.isEmpty()) {
             list.add("Enabled Server Features:")
             for (feature in ServerFeatures.allFeatures()) {

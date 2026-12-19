@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,9 +26,9 @@
 package org.polyfrost.overflowanimations.legacy.tint;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.living.LivingEntity;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import org.lwjgl.opengl.GL11;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -48,7 +48,7 @@ public final class LegacyDamageTint {
     }
 
     public static boolean isHurt(final Entity entity) {
-        return entity instanceof LivingEntity living && (living.damagedTimer > 0 || living.deathTicks > 0);
+        return entity instanceof LivingEntity living && (living.hurtTime > 0 || living.deathTime > 0);
     }
 
     public static boolean flatTint() {
@@ -92,7 +92,7 @@ public final class LegacyDamageTint {
         final int r = (int) ((argb >> 16 & 0xFF) * brightness);
         final int g = (int) ((argb >> 8 & 0xFF) * brightness);
         final int b = (int) ((argb & 0xFF) * brightness);
-        return 255 - (argb >>> 24) << 24 | r << 16 | g << 8 | b;
+        return ((255 - (argb >>> 24)) << 24) | (r << 16) | (g << 8) | b;
     }
 
     public static void endFlatPass() {

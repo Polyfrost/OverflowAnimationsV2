@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -37,8 +37,8 @@ import com.mojang.renderpearl.api.textures.GpuTexture;
 //?}
 import com.moulberry.mixinconstraints.annotations.IfModAbsent;
 import net.minecraft.client.Minecraft;
-//? if >=26.3 {
 import net.minecraft.client.model.Model;
+//? if >=26.3 {
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 //?}
@@ -46,6 +46,7 @@ import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
 //? if <26.3 {
 /*import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 *///?} else {
@@ -53,6 +54,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.UvMapping;
 //?}
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.equipment.EquipmentAsset;
 //? if >=26.3 {
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -85,7 +88,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     //?}
 
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCull(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$renderLayerArmorTint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
+    private <S> RenderType overflowanimations$renderLayerArmorTint(final Identifier texture, final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
         if (this.overflowanimations$isArmorHurt(state) && this.overflowanimations$isVanillaProportions(texture)) {
             //? if <26.1 {
             /*return RenderTypes.entityCutoutNoCullZOffset(texture);
@@ -101,12 +104,12 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     /*@WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;armorTrimsSheet(Z)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
     *///?}
     //? if <26.1 {
-    /*private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final boolean decal, final Operation<RenderType> original, @Local(ordinal = 0) final TextureAtlasSprite sprite, @Local(argsOnly = true, ordinal = 0) final S state) {
+    /*private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final boolean decal, final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state, @Local(ordinal = 0) final TextureAtlasSprite sprite) {
     *///?} elif >=26.1 <26.3 {
-    /*private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final boolean decal, final Operation<RenderType> original, @Local(name = "sprite") final TextureAtlasSprite sprite, @Local(argsOnly = true, ordinal = 0) final S state) {
+    /*private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final boolean decal, final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state, @Local(name = "sprite") final TextureAtlasSprite sprite) {
     *///?} else {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorTrim(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final Identifier texture, final boolean decal, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
+    private <S> RenderType overflowanimations$renderLayerArmorTrimTint(final Identifier texture, final boolean decal, final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
     //?}
         if (this.overflowanimations$isArmorHurt(state) && !decal) {
             //? if <26.1 {
@@ -129,7 +132,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     /*@WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorEntityGlint()Lnet/minecraft/client/renderer/rendertype/RenderType;"))
     *///?}
     //? if <26.3 {
-    /*private <S> RenderType overflowanimations$useOverlayArmorGlint(final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
+    /*private <S> RenderType overflowanimations$useOverlayArmorGlint(final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
     *///?}
     //? if <26.3 {
     /*if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get()) {
@@ -138,7 +141,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
             /*return OverflowAnimationsRenderTypes.ARMOR_GLINT;
     *///?} else {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCullGlint(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$disableVanillaGlint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
+    private <S> RenderType overflowanimations$disableVanillaGlint(final Identifier texture, final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
         if (this.overflowanimations$isArmorHurt(state) && this.overflowanimations$isVanillaProportions(texture)) {
             this.overflowanimations$glintSwapped = true;
             return RenderTypes.entityCutoutZOffset(texture);
@@ -154,12 +157,12 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
 
     //? if >=26.3 {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V", ordinal = 0))
-    private <S> void overflowanimations$useOverlayArmorGlint(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final @Nullable UvMapping uvMapping, final int outlineColor, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack, @Local(argsOnly = true, ordinal = 0) final SubmitNodeCollector submitNodeCollector, @Local(name = "nextOrder") final int nextOrder) {
+    private <S> void overflowanimations$useOverlayArmorGlint(final OrderedSubmitNodeCollector instance, final Model<? super S> model, final S state, final PoseStack poseStack, final RenderType renderType, final int lightCoords, final int overlayCoords, final int color, final @Nullable UvMapping uvMapping, final int outlineColor, final Operation<Void> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> layerModel, final S layerState, final ItemStack itemStack, final PoseStack layerPoseStack, final SubmitNodeCollector submitNodeCollector, @Local(name = "nextOrder") final int nextOrder) {
         original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, uvMapping, outlineColor);
         final boolean glintSwapped = this.overflowanimations$glintSwapped;
         this.overflowanimations$glintSwapped = false;
         if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty()) {
-            original.call(instance, model, state, poseStack, OverflowAnimationsRenderTypes.ARMOR_GLINT, lightCoords, overlayCoords, color, uvMapping, outlineColor);
+            instance.submitModel(model, state, poseStack, OverflowAnimationsRenderTypes.ARMOR_GLINT, lightCoords, overlayCoords, color, uvMapping, outlineColor);
         } else if (glintSwapped) {
             submitNodeCollector.order(nextOrder).submitModel(model, state, poseStack, RenderTypes.trimmedArmorGlint(), lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
     //?}
@@ -167,7 +170,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     }
 
     @ModifyExpressionValue(method = RENDER_LAYERS_TARGET, at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/texture/OverlayTexture;NO_OVERLAY:I", opcode = Opcodes.GETSTATIC))
-    private <S> int overflowanimations$applyOverlayUV(final int original, @Local(argsOnly = true, ordinal = 0) final S state) {
+    private <S> int overflowanimations$applyOverlayUV(final int original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
         return this.overflowanimations$isArmorHurt(state) ? overflowanimations$DAMAGE_UV : original;
     }
 

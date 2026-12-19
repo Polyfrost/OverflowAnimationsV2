@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,13 +28,12 @@ package org.polyfrost.overflowanimations.mixins.legacy.hud;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screen.game.inventory.PlayerInventoryScreen;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.client.resource.language.I18n;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.entity.living.effect.StatusEffect;
-import net.minecraft.entity.living.effect.StatusEffectInstance;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.inventory.menu.InventoryMenu;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -48,7 +47,9 @@ import java.util.Arrays;
 import java.util.List;
 
 @Mixin(PlayerInventoryScreen.class)
-public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends InventoryMenuScreen {
+public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends AbstractContainerScreen {
+    // never called, javac needs it because the target's superclass has no no-argument constructor
+    @SuppressWarnings("UnusedMethod")
     private MixinPlayerInventoryScreen_ModernInventoryEffects(final InventoryMenu menu) {
         super(menu);
     }
@@ -59,7 +60,7 @@ public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends 
     }
 
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/game/inventory/PlayerInventoryScreen;drawStatusEffects()V"))
-    private void overflowanimations$drawEffectsOnRight(final PlayerInventoryScreen instance, final Operation<Void> original, @Local(argsOnly = true, ordinal = 0) final int mouseX, @Local(argsOnly = true, ordinal = 1) final int mouseY) {
+    private void overflowanimations$drawEffectsOnRight(final PlayerInventoryScreen instance, final Operation<Void> original, final int mouseX, final int mouseY) {
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.inventoryEffects != InventoryEffectsSetting.V1_21_10) {
             original.call(instance);
             return;
@@ -67,7 +68,7 @@ public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends 
 
         final int left = this.x + this.backgroundWidth + 2;
         final int available = this.width - left;
-        final List<StatusEffectInstance> effects = new ArrayList<>(this.minecraft.player.getStatusEffects());
+        final List<MobEffectInstance> effects = new ArrayList<>(this.minecraft.player.getActiveEffects());
         if (effects.isEmpty() || available < 32) {
             return;
         }
@@ -76,11 +77,11 @@ public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends 
 
         final boolean wide = available >= 120;
         final int spacing = effects.size() > 5 ? 132 / (effects.size() - 1) : 33;
-        StatusEffectInstance hovered = null;
+        MobEffectInstance hovered = null;
         int top = this.y;
 
         GlStateManager.disableLighting();
-        for (final StatusEffectInstance instanceEffect : effects) {
+        for (final MobEffectInstance instanceEffect : effects) {
             final StatusEffect effect = StatusEffect.BY_ID[instanceEffect.getId()];
             GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F);
             this.minecraft.getTextureManager().bind(MENU_LOCATION);
@@ -94,8 +95,8 @@ public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends 
             }
 
             if (wide) {
-                this.textRenderer.drawWithShadow(overflowanimations$effectName(instanceEffect, effect), left + 10 + 18, top + 6, 0xFFFFFF);
-                this.textRenderer.drawWithShadow(StatusEffect.getDurationString(instanceEffect), left + 10 + 18, top + 6 + 10, 0x7F7F7F);
+                this.font.drawWithShadow(overflowanimations$effectName(instanceEffect, effect), left + 10 + 18, top + 6, 0xFFFFFF);
+                this.font.drawWithShadow(StatusEffect.getDurationString(instanceEffect), left + 10 + 18, top + 6 + 10, 0x7F7F7F);
             } else if (mouseX >= left && mouseX <= left + 33 && mouseY >= top && mouseY <= top + spacing) {
                 hovered = instanceEffect;
             }
@@ -110,7 +111,7 @@ public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends 
     }
 
     @Unique
-    private static int overflowanimations$compareEffects(final StatusEffectInstance a, final StatusEffectInstance b) {
+    private static int overflowanimations$compareEffects(final MobEffectInstance a, final MobEffectInstance b) {
         final int color = Integer.compare(StatusEffect.BY_ID[a.getId()].getPotionColor(), StatusEffect.BY_ID[b.getId()].getPotionColor());
         final int ambient = Boolean.compare(a.isAmbient(), b.isAmbient());
         if ((a.getDuration() > 32147 && b.getDuration() > 32147) || (a.isAmbient() && b.isAmbient())) {
@@ -122,9 +123,9 @@ public abstract class MixinPlayerInventoryScreen_ModernInventoryEffects extends 
     }
 
     @Unique
-    private static String overflowanimations$effectName(final StatusEffectInstance instance, final StatusEffect effect) {
-        final String name = I18n.translate(effect.getTranslationKey());
+    private static String overflowanimations$effectName(final MobEffectInstance instance, final StatusEffect effect) {
+        final String name = I18n.get(effect.getTranslationKey());
         final int amplifier = instance.getAmplifier();
-        return amplifier >= 1 && amplifier <= 3 ? name + " " + I18n.translate("enchantment.level." + (amplifier + 1)) : name;
+        return amplifier >= 1 && amplifier <= 3 ? name + " " + I18n.get("enchantment.level." + (amplifier + 1)) : name;
     }
 }

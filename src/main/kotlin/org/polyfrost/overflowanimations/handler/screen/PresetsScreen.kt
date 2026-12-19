@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -44,13 +44,12 @@ import org.polyfrost.overflowanimations.util.config.PresetVersion
 
 class PresetsScreen(private val original: Screen?) :
     Screen(Component.literal("Presets")) {
-    private var v1_7Button: Button? = null
-    private var v1_8Button: Button? = null
+    private var v17Button: Button? = null
+    private var v18Button: Button? = null
     private var modernButton: Button? = null
 
     private var presetVersion = PresetVersion.VANILLA
 
-    private val BUTTON_WIDTH = 100
 
     override fun init() {
         this.original?.init(this.width, this.height)
@@ -63,7 +62,7 @@ class PresetsScreen(private val original: Screen?) :
                 GeneralConfigUtil.put(GeneralConfigUtil.PRESET_VERSION_KEY, this.presetVersion)
                 this.presetVersion.apply()
                 //? if <26.1 {
-                /*this.minecraft!!.gui.chat.addMessage(
+                /*this.minecraft.gui.chat.addMessage(
                 *///?} elif 26.1 {
                 /*this.minecraft.gui.chat.addClientSystemMessage(
                 *///?} else {
@@ -73,7 +72,7 @@ class PresetsScreen(private val original: Screen?) :
                 )
             } else {
                 //? if <26.1 {
-                /*this.minecraft!!.gui.chat.addMessage(
+                /*this.minecraft.gui.chat.addMessage(
                 *///?} elif 26.1 {
                 /*this.minecraft.gui.chat.addClientSystemMessage(
                 *///?} else {
@@ -84,7 +83,7 @@ class PresetsScreen(private val original: Screen?) :
             }
 
             //? if <26.2 {
-            /*this.minecraft!!.setScreen(this.original)
+            /*this.minecraft.setScreen(this.original)
             *///?} else {
             this.minecraft.gui.setScreen(this.original)
             //?}
@@ -101,7 +100,7 @@ class PresetsScreen(private val original: Screen?) :
     }
 
     private fun setupVersionButtons() {
-        this.v1_7Button = this.addRenderableWidget(
+        this.v17Button = this.addRenderableWidget(
             Button.builder(Component.literal("1.7")) { _: Button -> this.presetVersion = PresetVersion.V1_7 }
                 .bounds(
                     ((this.width / 2) - (BUTTON_WIDTH / 2) - (BUTTON_WIDTH + Button.DEFAULT_SPACING)),
@@ -111,7 +110,7 @@ class PresetsScreen(private val original: Screen?) :
                 )
                 .build()
         )
-        this.v1_8Button = this.addRenderableWidget(
+        this.v18Button = this.addRenderableWidget(
             Button.builder(Component.literal("1.8")) { _: Button -> this.presetVersion = PresetVersion.V1_8 }
                 .bounds((this.width / 2) - (BUTTON_WIDTH / 2), this.height / 2, BUTTON_WIDTH, Button.DEFAULT_HEIGHT)
                 .build())
@@ -193,9 +192,9 @@ class PresetsScreen(private val original: Screen?) :
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean =
-        if (this.v1_7Button!!.mouseClicked(event, doubleClick) ||
-            this.v1_8Button!!.mouseClicked(event, doubleClick) ||
-            this.modernButton!!.mouseClicked(event, doubleClick)
+        if (checkNotNull(this.v17Button).mouseClicked(event, doubleClick) ||
+            checkNotNull(this.v18Button).mouseClicked(event, doubleClick) ||
+            checkNotNull(this.modernButton).mouseClicked(event, doubleClick)
         ) {
             this.updateVersionButtonState()
             true
@@ -204,8 +203,12 @@ class PresetsScreen(private val original: Screen?) :
         }
 
     private fun updateVersionButtonState() {
-        this.v1_7Button?.active = this.presetVersion != PresetVersion.V1_7
-        this.v1_8Button?.active = this.presetVersion != PresetVersion.V1_8
+        this.v17Button?.active = this.presetVersion != PresetVersion.V1_7
+        this.v18Button?.active = this.presetVersion != PresetVersion.V1_8
         this.modernButton?.active = this.presetVersion != PresetVersion.VANILLA
+    }
+
+    private companion object {
+        const val BUTTON_WIDTH = 100
     }
 }

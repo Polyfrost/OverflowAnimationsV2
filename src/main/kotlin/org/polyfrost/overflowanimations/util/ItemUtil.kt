@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -30,8 +30,28 @@ import com.mojang.math.Axis
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
 import net.minecraft.client.renderer.entity.state.AvatarRenderState
 import net.minecraft.tags.ItemTags
-import net.minecraft.world.item.*
-import net.minecraft.world.level.block.*
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.BucketItem
+import net.minecraft.world.item.EnderpearlItem
+import net.minecraft.world.item.FishingRodItem
+import net.minecraft.world.item.FoodOnAStickItem
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.ProjectileItem
+import net.minecraft.world.item.ProjectileWeaponItem
+import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.ShearsItem
+import net.minecraft.world.item.ShieldItem
+import net.minecraft.world.level.block.BannerBlock
+import net.minecraft.world.level.block.BedBlock
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.CarpetBlock
+import net.minecraft.world.level.block.DaylightDetectorBlock
+import net.minecraft.world.level.block.PressurePlateBlock
+import net.minecraft.world.level.block.RodBlock
+import net.minecraft.world.level.block.SkullBlock
+import net.minecraft.world.level.block.SnowLayerBlock
+import net.minecraft.world.level.block.TrapDoorBlock
 import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.util.enums.FirstPersonItemPositionsSetting
@@ -169,7 +189,7 @@ fun getLegacyItemRarity(stack: ItemStack) =
     }
 
 // TODO/NOTE: Might need rework? as vanilla now has the fix as of 1.21.11+ but doesn't seem fully the same/accurate
-fun shouldInstantlyReplaceVisibleItem1_8(prevStack: ItemStack, currentStack: ItemStack): Boolean {
+fun shouldInstantlyReplaceVisibleItemLegacy(prevStack: ItemStack, currentStack: ItemStack): Boolean {
     // TODO/NOTE: Apparently 1.7 doesn't do any special checks inside the inventory
     val itemsMatch = ItemStack.isSameItem(prevStack, currentStack)
     val durabilityMatch = prevStack.damageValue == currentStack.damageValue

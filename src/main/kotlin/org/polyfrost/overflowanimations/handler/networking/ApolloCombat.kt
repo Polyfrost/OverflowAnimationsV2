@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -121,7 +121,9 @@ object ApolloCombat {
             //? if >1.8.9 {
             val packet = JsonParser.parseString(String(data, Charsets.UTF_8)).asJsonObject
             //?} else {
-            /*val packet = JsonParser().parse(String(data, Charsets.UTF_8)).asJsonObject
+            /*// 1.8.9 ships Gson 2.2.4, which has no static JsonParser.parseString
+            @Suppress("DEPRECATION")
+            val packet = JsonParser().parse(String(data, Charsets.UTF_8)).asJsonObject
             *///?}
             val type = packet.get("@type")?.asString ?: return
             val modules = when {

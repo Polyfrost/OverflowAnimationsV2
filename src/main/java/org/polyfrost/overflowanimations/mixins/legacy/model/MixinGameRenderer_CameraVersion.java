@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,7 +28,7 @@ package org.polyfrost.overflowanimations.mixins.legacy.model;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.renderer.GameRenderer;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.CameraVersionSetting;
@@ -41,7 +41,7 @@ public abstract class MixinGameRenderer_CameraVersion {
     @Unique
     private boolean overflowanimations$renderingAxisIndicators;
 
-    @WrapOperation(method = "renderAxisIndicators", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;transformCamera(F)V"))
+    @WrapOperation(method = "renderAxisIndicators", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;transformCamera(F)V"))
     private void overflowanimations$keepAxisIndicatorsOffset(final GameRenderer instance, final float tickDelta, final Operation<Void> original) {
         this.overflowanimations$renderingAxisIndicators = true;
         try {

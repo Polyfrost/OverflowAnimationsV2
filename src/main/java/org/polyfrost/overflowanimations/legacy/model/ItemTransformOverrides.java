@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -30,7 +30,7 @@ import net.minecraft.client.resource.model.BlockModel;
 import net.minecraft.client.resource.model.ModelIdentifier;
 import net.minecraft.client.resource.model.ModelTransformations;
 import net.minecraft.client.resource.pack.ResourcePack;
-import net.minecraft.resource.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.registry.MappedRegistry;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
@@ -41,12 +41,10 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.IdentityHashMap;
-import java.util.Map;
 
 public final class ItemTransformOverrides {
-    private static Map<BakedModel, ModelTransformations> vanillaTransforms = Collections.emptyMap();
+    private static IdentityHashMap<BakedModel, ModelTransformations> vanillaTransforms = new IdentityHashMap<>();
 
     private ItemTransformOverrides() {
     }
@@ -69,15 +67,16 @@ public final class ItemTransformOverrides {
     }
 
     public static void load(final MappedRegistry<ModelIdentifier, BakedModel> models, final ResourcePack defaultPack) {
-        final Map<BakedModel, ModelTransformations> loaded = new IdentityHashMap<>();
+        final IdentityHashMap<BakedModel, ModelTransformations> loaded = new IdentityHashMap<>();
         for (final ModelIdentifier id : models.keySet()) {
             if (!"inventory".equals(id.getVariant())) {
                 continue;
             }
-            final Identifier location = new Identifier(id.getNamespace(), "models/item/" + id.getPath() + ".json");
+            final ResourceLocation location = new ResourceLocation(id.getNamespace(), "models/item/" + id.getPath() + ".json");
             try (Reader reader = new InputStreamReader(defaultPack.getResource(location), StandardCharsets.UTF_8)) {
                 loaded.put(models.get(id), BlockModel.fromJson(reader).getTransformations());
             } catch (final IOException ignored) {
+                // vanilla has no item model for this id, so it has no transforms to compare against
             }
         }
         vanillaTransforms = loaded;

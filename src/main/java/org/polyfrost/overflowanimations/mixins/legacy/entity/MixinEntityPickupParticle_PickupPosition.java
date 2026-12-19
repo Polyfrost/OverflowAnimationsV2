@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,7 +28,7 @@ package org.polyfrost.overflowanimations.mixins.legacy.entity;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.particle.EntityPickupParticle;
-import net.minecraft.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import org.objectweb.asm.Opcodes;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -42,6 +42,8 @@ public abstract class MixinEntityPickupParticle_PickupPosition {
     @Shadow
     private Entity collector;
 
+    // the local player is compared by identity, Entity.equals compares network IDs
+    @SuppressWarnings("ReferenceEquality")
     @ModifyExpressionValue(method = "render", at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/particle/EntityPickupParticle;offsetY:F", opcode = Opcodes.GETFIELD))
     private float overflowanimations$pickupTarget(final float offsetY) {
         if (!OverflowAnimations.isEnabled()) {

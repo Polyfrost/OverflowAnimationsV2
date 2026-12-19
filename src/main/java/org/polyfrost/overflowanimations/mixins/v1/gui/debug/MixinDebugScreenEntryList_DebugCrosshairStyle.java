@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -45,7 +45,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinDebugScreenEntryList_DebugCrosshairStyle {
     @ModifyReturnValue(method = "isCurrentlyEnabled", at = @At("RETURN"))
     //~ if >=26.4 'final Identifier' -> 'final ResourceKey<DebugScreenEntry>'
-    private boolean overflowanimations$debugCrosshairStyle(final boolean enabled, @Local(argsOnly = true) final ResourceKey<DebugScreenEntry> location) {
+    private boolean overflowanimations$debugCrosshairStyle(final boolean enabled, final ResourceKey<DebugScreenEntry> location) {
         return enabled && !(location.equals(DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR) && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugCrosshairStyle == DebugCrosshairSetting.V1_7);
     }
 }

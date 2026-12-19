@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -36,9 +36,9 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(PlayerModel.class)
 public abstract class MixinPlayerModel_CapeSneakPosition {
-    @ModifyExpressionValue(method = "setupAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isSneaking()Z"))
+    @ModifyExpressionValue(method = "setupAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isSneaking()Z"))
     private boolean overflowanimations$capeSneakPosition(final boolean original) {
         final MovementConfigCategory movement = OverflowAnimationsConfig.instance().movement;
-        return original && (!OverflowAnimations.isEnabled() || !movement.capeSneakPosition && movement.capeMovement != CapeMovementSetting.V1_13);
+        return original && (!OverflowAnimations.isEnabled() || (!movement.capeSneakPosition && movement.capeMovement != CapeMovementSetting.V1_13));
     }
 }

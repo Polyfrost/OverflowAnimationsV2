@@ -340,10 +340,8 @@
 	"overflowanimations.fixDoubleUsageVisual.description": "Fixes items appearing to be used twice on high ping.",
 	"overflowanimations.oldSkyRenderingCheck": "[*] Hide Sky at Low Render Distance",
 	"overflowanimations.oldSkyRenderingCheck.description": "Hides the sky at a render distance of 4 or less.",
-	//? if >=26.1 {
 	"overflowanimations.smoothParticles": "[1.13] Smooth Particles",
 	"overflowanimations.smoothParticles.description": "Animated particles change texture smoothly.",
-	//?}
 
 	"overflowanimations.category.other": "Other",
 

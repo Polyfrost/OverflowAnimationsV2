@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,8 +27,11 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.flame;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+//? if <26.1
+//import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.FlameFeatureRenderer;
@@ -47,7 +50,7 @@ public abstract class MixinFlameFeatureRenderer_OldFlameDimensions {
     /*@ModifyExpressionValue(method = "renderFlame", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/EntityRenderState;boundingBoxWidth:F", opcode = Opcodes.GETFIELD))
     *///?}
     //? if <26.1 {
-    /*private float overflowanimations$flameWidth(final float original, @Local(ordinal = 0, argsOnly = true) final EntityRenderState state) {
+    /*private float overflowanimations$flameWidth(final float original, final PoseStack.Pose pose, final MultiBufferSource bufferSource, final EntityRenderState state) {
     *///?} elif >=26.2 {
     @ModifyExpressionValue(method = "prepare", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/EntityRenderState;boundingBoxWidth:F", opcode = Opcodes.GETFIELD))
     //?}
@@ -65,7 +68,7 @@ public abstract class MixinFlameFeatureRenderer_OldFlameDimensions {
     /*@ModifyExpressionValue(method = "renderFlame", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/EntityRenderState;boundingBoxHeight:F", opcode = Opcodes.GETFIELD))
     *///?}
     //? if <26.1 {
-    /*private float overflowanimations$flameHeight(final float original, @Local(ordinal = 0, argsOnly = true) final EntityRenderState state) {
+    /*private float overflowanimations$flameHeight(final float original, final PoseStack.Pose pose, final MultiBufferSource bufferSource, final EntityRenderState state) {
     *///?} elif >=26.2 {
     @ModifyExpressionValue(method = "prepare", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/EntityRenderState;boundingBoxHeight:F", opcode = Opcodes.GETFIELD))
     //?}

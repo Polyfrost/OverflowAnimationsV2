@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,21 +27,21 @@ package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.render.entity.layer.PigSaddleLayer;
+import net.minecraft.entity.living.mob.passive.animal.PigEntity;
 import net.minecraft.client.render.model.entity.PigModel;
-import net.minecraft.entity.Entity;
+import net.minecraft.world.entity.Entity;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyDamageTint;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(PigSaddleLayer.class)
 public abstract class MixinPigSaddleLayer_DamageTint {
-    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/entity/PigModel;render(Lnet/minecraft/entity/Entity;FFFFFF)V"))
-    private void overflowanimations$flatTint(final PigModel model, final Entity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, @Local(argsOnly = true, ordinal = 2) final float tickDelta) {
+    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/entity/PigModel;render(Lnet/minecraft/world/entity/Entity;FFFFFF)V"))
+    private void overflowanimations$flatTint(final PigModel model, final Entity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, final PigEntity pig, final float handSwing, final float handSwingAmount, final float tickDelta) {
         original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
         if (LegacyDamageTint.beginFlatPass(entity, tickDelta)) {
-            original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
+            model.render(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
             LegacyDamageTint.endFlatPass();
         }
     }

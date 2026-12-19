@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,6 +26,8 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.blocks;
 
 //? if >=26.1 {
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -34,8 +36,6 @@ import net.minecraft.world.level.block.GrassBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.OverflowAnimationsConstants;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -44,10 +44,12 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 //? if >=26.1 {
 @Mixin(BlockStateModelSet.class)
 public abstract class MixinBlockStateModelSet_FastGrassSide {
-    @Inject(method = "get", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$fastGrass(final BlockState state, final CallbackInfoReturnable<BlockStateModel> cir) {
+    @WrapMethod(method = "get")
+    private BlockStateModel overflowanimations$inline$fastGrass(final BlockState state, final Operation<BlockStateModel> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
-            cir.setReturnValue(Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY));
+            return Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
+        } else {
+            return original.call(state);
         }
     }
 }

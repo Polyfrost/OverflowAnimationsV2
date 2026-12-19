@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,9 +26,9 @@
 package org.polyfrost.overflowanimations.legacy.model;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.living.player.PlayerEntity;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.util.Mth;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.MovementConfigCategory;
@@ -56,16 +56,18 @@ public final class LegacyEyeHeight {
     }
 
     public static float target(final Entity entity) {
-        if (OverflowAnimations.isEnabled() && !config().sneakEyeHeight.isLegacy() && entity instanceof PlayerEntity && entity.isSneaking() && !((PlayerEntity) entity).isSleeping() && !((PlayerEntity) entity).abilities.flying) {
+        if (OverflowAnimations.isEnabled() && !config().sneakEyeHeight.isLegacy() && entity instanceof Player player && player.isSneaking() && !player.isSleeping() && !player.abilities.flying) {
             return 1.27F;
         }
 
         return entity.getEyeHeight();
     }
 
+    // the local player is compared by identity, Entity.equals compares network IDs
+    @SuppressWarnings("ReferenceEquality")
     public static void tick(final Entity camera) {
         final float target = target(camera);
-        final boolean sleeping = camera instanceof PlayerEntity && ((PlayerEntity) camera).isSleeping();
+        final boolean sleeping = camera instanceof Player player && player.isSleeping();
         if (Float.isNaN(lastEyeHeight) || camera != lastCamera || sleeping != lastSleeping) {
             eyeHeight = target;
         }
@@ -95,16 +97,20 @@ public final class LegacyEyeHeight {
         return OverflowAnimations.isEnabled() && config().sneakAnimation == SneakAnimationSetting.V1_7;
     }
 
+    // the local player is compared by identity, Entity.equals compares network IDs
+    @SuppressWarnings("ReferenceEquality")
     public static boolean isV1_13LocalSneak(final Entity entity) {
         return OverflowAnimations.isEnabled() && config().sneakAnimation == SneakAnimationSetting.V1_13 && entity == Minecraft.getInstance().player && entity.isSneaking();
     }
 
+    // the local player is compared by identity, Entity.equals compares network IDs
+    @SuppressWarnings("ReferenceEquality")
     public static float modelOffset(final Entity entity, final float tickDelta) {
         final Minecraft minecraft = Minecraft.getInstance();
-        if (!isOldSneakModel() || entity != minecraft.player || minecraft.getCamera() != entity || minecraft.player.isSleeping()) {
+        if (!isOldSneakModel() || entity != minecraft.player || minecraft.getCameraEntity() != entity || minecraft.player.isSleeping()) {
             return 0.0F;
         }
 
-        return MathHelper.clamp(STANDING_EYE_HEIGHT - get(entity, STANDING_EYE_HEIGHT, tickDelta), 0.0F, OLD_SNEAK_OFFSET);
+        return Mth.clamp(STANDING_EYE_HEIGHT - get(entity, STANDING_EYE_HEIGHT, tickDelta), 0.0F, OLD_SNEAK_OFFSET);
     }
 }

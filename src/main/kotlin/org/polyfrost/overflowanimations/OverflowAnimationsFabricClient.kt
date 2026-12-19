@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations
 
-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin
@@ -39,7 +38,6 @@ import org.polyfrost.overflowanimations.handler.command.OverflowAnimationsComman
 import org.polyfrost.overflowanimations.handler.networking.OverflowAnimationsNetworking
 import org.polyfrost.overflowanimations.handler.rendering.updateOverlayTint
 
-@Entrypoint
 class OverflowAnimationsFabricClient : ClientModInitializer {
     override fun onInitializeClient() {
         OverflowAnimations.initialize()
