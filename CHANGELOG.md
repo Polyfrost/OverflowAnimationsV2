@@ -128,6 +128,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.1.0] - 2026-10-21
 
+### Added
+
+- Added an option to scale animations with item scaling
+- Added an option to scale the empty hand with item scaling
+
 ### Changed
 
 - Reorganized the config into Position, Interaction, Item Visual and HUD tabs, with less common options moved to an Advanced section
@@ -403,6 +408,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The new animations are much more accurate, don't need the old "Mixces Animations" toggle, and work with other mods and resource packs that change the position of items, such as DulkirMod
 - Overhauled the settings menu, so old configs may not migrate over properly
 - Changed the enchantment glint rendering
+- Made Mixces Animations not apply on non-players
 
 ### Removed
 
@@ -414,3 +420,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed toggling the mod not doing anything
 - Fixed glitches with the block punch setting
 - Fixed the tab overlay not working
+- Fixed Sk1er OAM detection
