@@ -38,25 +38,25 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 /*@Mixin(ScreenEffectRenderer.class)
 public abstract class MixinScreenEffectRenderer_TextureOverlays {
 *///?}
-	//? if <26.2 {
-    /*@ModifyExpressionValue(method = "renderWater", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
-    private static float overflowanimations$useOldWaterOverlayOpacity(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterOverlayOpacity) {
-            return 0.5F;
-        } else {
-            return original;
-        }
-    }
-	*///?} elif 26.2 {
-	/*@ModifyExpressionValue(method = "submitWater", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
-	private static float overflowanimations$useOldWaterOverlayOpacity(final float original) {
-		if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterOverlayOpacity) {
-			return 0.5F;
-		} else {
-			return original;
-		}
-	}
-	*///?}
+   //? if <26.2 {
+   /*@ModifyExpressionValue(method = "renderWater", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
+   private static float overflowanimations$useOldWaterOverlayOpacity(final float original) {
+       if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterOverlayOpacity) {
+           return 0.5F;
+       } else {
+           return original;
+       }
+   }
+   *///?} elif 26.2 {
+   /*@ModifyExpressionValue(method = "submitWater", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
+   private static float overflowanimations$useOldWaterOverlayOpacity(final float original) {
+   	if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterOverlayOpacity) {
+   		return 0.5F;
+   	} else {
+   		return original;
+   	}
+   }
+   *///?}
 //? if <26.3 {
 /*}
 *///?}

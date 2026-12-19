@@ -48,10 +48,10 @@ public abstract class MixinFirstPersonHandsAndItemsRenderState implements FirstP
     }
     //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     @Override
     public void overflowanimations$setMainHandItem(final @NotNull ItemStack stack) {
         this.overflowanimations$mainHandItem = stack;
     }
 }
-//?}
+    //?}

@@ -49,7 +49,7 @@ public abstract class MixinParticleResources$MutableSpriteSet_Interpolate {
     private List<TextureAtlasSprite> sprites;
 //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @WrapMethod(method = "get(II)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;")
     private TextureAtlasSprite overflowanimations$interpolateSpriteIndex(final int age, final int lifetime, final Operation<TextureAtlasSprite> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.smoothParticles) {
@@ -62,4 +62,4 @@ public abstract class MixinParticleResources$MutableSpriteSet_Interpolate {
         }
     }
 }
-//?}
+    //?}

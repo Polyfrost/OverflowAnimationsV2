@@ -64,7 +64,7 @@ data class CloudPipelineSet(
         fun create(name: String, snippet: RenderPipeline.Snippet): CloudPipelineSet {
             val defaultPipeline = registerPipeline(
                 RenderPipeline.builder(snippet)
-                    .withLocation(location("pipeline/${name}"))
+                    .withLocation(location("pipeline/$name"))
                     .build()
             )
 
@@ -82,11 +82,11 @@ data class CloudPipelineSet(
                             //? if >=26.2 <26.4 {
                             /*GpuFormat.RGBA8_UNORM,
                             *///?}
-                    //? if >=26.1 {
+                            //? if >=26.1 {
                             ColorTargetState.WRITE_NONE
                         )
                     )
-                    //?}
+                            //?}
                     .build()
             )
 

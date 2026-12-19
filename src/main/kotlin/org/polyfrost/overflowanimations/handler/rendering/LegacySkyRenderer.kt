@@ -149,7 +149,7 @@ object LegacySkyRenderer {
             /*DeferredRenderer.of("Lower Sky Disc").use { renderer ->
             *///?}
             //? if <26.2 {
-                /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
+            /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
             *///?} elif >=26.3 {
             WrappedRenderer.of(pass).use { renderer ->
                 pass.pushDebugGroup({ "Lower Sky Disc" })

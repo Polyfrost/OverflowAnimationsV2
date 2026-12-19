@@ -31,11 +31,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
 *///?}
-//? if <26.1 {
-/*import net.minecraft.client.gui.GuiGraphics;
-*///?} elif 26.3 {
-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-*///?}
+   //? if <26.1 {
+   /*import net.minecraft.client.gui.GuiGraphics;
+   *///?} elif 26.3 {
+   /*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+   *///?}
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}

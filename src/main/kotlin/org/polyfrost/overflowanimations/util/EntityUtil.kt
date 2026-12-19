@@ -66,7 +66,7 @@ fun Player.getPosWithEyeHeight(tickDelta: Float, eyeHeight: Double) =
 
 fun isBlockingArm(arm: HumanoidArm, armedEntityState: ArmedEntityRenderState) =
     (arm == HumanoidArm.LEFT && armedEntityState.leftArmPose == HumanoidModel.ArmPose.BLOCK) ||
-            (arm == HumanoidArm.RIGHT && armedEntityState.rightArmPose == HumanoidModel.ArmPose.BLOCK)
+        (arm == HumanoidArm.RIGHT && armedEntityState.rightArmPose == HumanoidModel.ArmPose.BLOCK)
 
 fun applySwingWhilstMining(level: ClientLevel?, player: Player, hitResult: HitResult?) {
     val activeHand = player.usedItemHand

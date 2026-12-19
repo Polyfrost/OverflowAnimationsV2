@@ -81,7 +81,7 @@ public abstract class MixinLightmapRenderStateExtractor_LegacyLightmap {
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @WrapMethod(method = "extract")
     private void overflowanimations$legacyLightmap$extract(final LightmapRenderState renderState, final float tickDelta, final Operation<Void> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
@@ -93,4 +93,4 @@ public abstract class MixinLightmapRenderStateExtractor_LegacyLightmap {
         }
     }
 }
-//?}
+    //?}

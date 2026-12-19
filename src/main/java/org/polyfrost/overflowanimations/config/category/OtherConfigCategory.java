@@ -42,7 +42,6 @@ import org.polyfrost.overflowanimations.util.enums.HitColorArmorSetting;
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonBlockAnimationSetting;
 import org.polyfrost.overflowanimations.util.enums.BlockMiningProgressSetting;
 
-
 public final class OtherConfigCategory implements Category {
     // Sky
     public boolean blueVoidSky = LEGACY;

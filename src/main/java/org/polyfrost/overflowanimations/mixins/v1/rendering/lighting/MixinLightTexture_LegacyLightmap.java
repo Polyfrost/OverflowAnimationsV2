@@ -54,62 +54,62 @@ public abstract class MixinLightTexture_LegacyLightmap {
     private GpuTextureView textureView;
 *///?}
 
-    //? if <26.1 {
-    /*@Shadow
-    @Final
-    private Minecraft minecraft;
-    *///?}
-
-    //? if <26.1 {
-    /*@Shadow
-    private float blockLightRedFlicker;
-    *///?}
-
-    //? if <26.1 {
-    /*@Unique
-    private final LegacyLightmapExtractor overflowanimations$extractor = new LegacyLightmapExtractor();
-    *///?}
-
-    //? if <26.1 {
-    /*@Unique
-    private final LegacyLightmapRenderer overflowanimations$renderer = new LegacyLightmapRenderer();
-    *///?}
-
-    //? if <26.1 {
-    /*@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
-    private float overflowanimations$legacyLightmap$changeFlickerDifference(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
-            return 1.0F;
-        } else {
-            return original;
-        }
-    }
-    *///?}
-
-    //? if <26.1 {
-    /*@Inject(method = "tick", at = @At("TAIL"))
-    private void overflowanimations$legacyLightmap$tick(final CallbackInfo ci) {
-        this.overflowanimations$extractor.tick(this.blockLightRedFlicker);
-    }
-    *///?}
-
-    //? if <26.1 {
-    /*@WrapMethod(method = "updateLightTexture")
-    private void overflowanimations$legacyLightmap(final float tickDelta, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
-            final LegacyLightmapState state = new LegacyLightmapState();
-            this.overflowanimations$extractor.extract(this.minecraft, state, tickDelta);
-            this.overflowanimations$renderer.render(state, this.textureView);
-        } else {
-            original.call(tickDelta);
-        }
-    }
-    *///?}
+//? if <26.1 {
+/*@Shadow
+@Final
+private Minecraft minecraft;
+*///?}
 
 //? if <26.1 {
-    /*@Inject(method = "close", at = @At("TAIL"))
-    private void overflowanimations$legacyLightmap$close(final CallbackInfo ci) {
-        this.overflowanimations$renderer.close();
+/*@Shadow
+private float blockLightRedFlicker;
+*///?}
+
+//? if <26.1 {
+/*@Unique
+private final LegacyLightmapExtractor overflowanimations$extractor = new LegacyLightmapExtractor();
+*///?}
+
+//? if <26.1 {
+/*@Unique
+private final LegacyLightmapRenderer overflowanimations$renderer = new LegacyLightmapRenderer();
+*///?}
+
+//? if <26.1 {
+/*@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
+private float overflowanimations$legacyLightmap$changeFlickerDifference(final float original) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
+        return 1.0F;
+    } else {
+        return original;
     }
+}
+*///?}
+
+//? if <26.1 {
+/*@Inject(method = "tick", at = @At("TAIL"))
+private void overflowanimations$legacyLightmap$tick(final CallbackInfo ci) {
+    this.overflowanimations$extractor.tick(this.blockLightRedFlicker);
+}
+*///?}
+
+//? if <26.1 {
+/*@WrapMethod(method = "updateLightTexture")
+private void overflowanimations$legacyLightmap(final float tickDelta, final Operation<Void> original) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
+        final LegacyLightmapState state = new LegacyLightmapState();
+        this.overflowanimations$extractor.extract(this.minecraft, state, tickDelta);
+        this.overflowanimations$renderer.render(state, this.textureView);
+    } else {
+        original.call(tickDelta);
+    }
+}
+*///?}
+
+//? if <26.1 {
+/*@Inject(method = "close", at = @At("TAIL"))
+private void overflowanimations$legacyLightmap$close(final CallbackInfo ci) {
+    this.overflowanimations$renderer.close();
+}
 }
 *///?}

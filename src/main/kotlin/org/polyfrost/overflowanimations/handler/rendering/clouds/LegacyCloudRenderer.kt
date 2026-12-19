@@ -283,7 +283,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             if (offsetTop < 0.0F) RelativeCameraPos.ABOVE_CLOUDS else (if (offsetBottom > 0.0F) RelativeCameraPos.BELOW_CLOUDS else RelativeCameraPos.INSIDE_CLOUDS)
         //?}
 
-    //? if >=26.3 {
+        //? if >=26.3 {
         if (this.needsRebuild || cellX != this.prevCellX || cellZ != this.prevCellZ || relativeCameraPos != this.prevRelativeCameraPos || cloudStatus != this.prevType) {
             this.needsRebuild = false
             this.prevRelativeCameraPos = relativeCameraPos
@@ -293,7 +293,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             this.setupMesh(cellX, cellZ, cloudStatus, relativeCameraPos)
         }
     }
-    //?}
+        //?}
 
     //? if >=26.3 {
     fun render(pass: RenderPass) {
@@ -351,7 +351,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             *///?}
 
             //? if <26.3 {
-                    /*this.draw(pipeline, offset, cloudColor)
+            /*this.draw(pipeline, offset, cloudColor)
                 }
             }
             *///?} else {
@@ -363,25 +363,25 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
     //? if <26.3 {
     /*private fun draw(pipeline: RenderPipeline, offset: Vector3f, color: Int) {
     *///?}
-        //? if <26.2 {
-        /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget
-        *///?} elif 26.2 {
-        /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget()
-        *///?}
-        //? if <26.3 {
-        /*if (cloudsTarget == null) {
-        *///?}
-            //? if <26.2 {
-            /*cloudsTarget = Minecraft.getInstance().mainRenderTarget
-            *///?} elif 26.2 {
-            /*cloudsTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget()
-            *///?}
-        //? if <26.3 {
-        /*}
-        *///?}
+    //? if <26.2 {
+    /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget
+    *///?} elif 26.2 {
+    /*var cloudsTarget = Minecraft.getInstance().levelRenderer.cloudsTarget()
+    *///?}
+    //? if <26.3 {
+    /*if (cloudsTarget == null) {
+    *///?}
+    //? if <26.2 {
+    /*cloudsTarget = Minecraft.getInstance().mainRenderTarget
+    *///?} elif 26.2 {
+    /*cloudsTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget()
+    *///?}
+    //? if <26.3 {
+    /*}
+    *///?}
 
     //? if <26.3 {
-        /*DeferredRenderer.of("Legacy Clouds (${pipeline.location})", cloudsTarget).use { renderer ->
+    /*DeferredRenderer.of("Legacy Clouds (${pipeline.location})", cloudsTarget).use { renderer ->
     *///?} else {
     private fun draw(pass: RenderPass, pipeline: RenderPipeline, offset: Vector3f, color: Int) {
         WrappedRenderer.of(pass).use { renderer ->

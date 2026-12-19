@@ -39,27 +39,27 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 *///?}
-//? if <26.3 {
-/*import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-*///?}
+   //? if <26.3 {
+   /*import net.minecraft.client.renderer.SubmitNodeCollector;
+   import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+   *///?}
 
 //? if <26.3 {
 /*@Mixin(ItemInHandRenderer.class)
 public abstract class MixinItemInHandRenderer_HeldItemArmLogic {
 *///?}
-    //? if <26.1 {
-    /*@Inject(method = "renderPlayerArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/ClientAsset$Texture;texturePath()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
-    private void overflowanimations$extractArmState(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final float inverseArmHeight, final float attackValue, final HumanoidArm arm, final CallbackInfo ci, @Local(ordinal = 0) final AvatarRenderer<AbstractClientPlayer> avatarRenderer) {
-    *///?} elif >=26.1 <26.3 {
-    /*@Inject(method = "renderPlayerArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/ClientAsset$Texture;texturePath()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
-    private void overflowanimations$extractArmState(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final float inverseArmHeight, final float attackValue, final HumanoidArm arm, final CallbackInfo ci, @Local(name = "avatarRenderer") final AvatarRenderer<AbstractClientPlayer> avatarRenderer) {
-    *///?}
+   //? if <26.1 {
+   /*@Inject(method = "renderPlayerArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/ClientAsset$Texture;texturePath()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
+   private void overflowanimations$extractArmState(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final float inverseArmHeight, final float attackValue, final HumanoidArm arm, final CallbackInfo ci, @Local(ordinal = 0) final AvatarRenderer<AbstractClientPlayer> avatarRenderer) {
+   *///?} elif >=26.1 <26.3 {
+   /*@Inject(method = "renderPlayerArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/ClientAsset$Texture;texturePath()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
+   private void overflowanimations$extractArmState(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final float inverseArmHeight, final float attackValue, final HumanoidArm arm, final CallbackInfo ci, @Local(name = "avatarRenderer") final AvatarRenderer<AbstractClientPlayer> avatarRenderer) {
+   *///?}
 //? if <26.3 {
-        /*final Minecraft minecraft = Minecraft.getInstance();
-        if (OverflowAnimations.isEnabled() && (OverflowAnimationsConfig.instance().other.heldItemArmLogic || OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson()) && minecraft.player != null) {
-            avatarRenderer.extractRenderState(minecraft.player, avatarRenderer.createRenderState(), minecraft.getDeltaTracker().getGameTimeDeltaTicks());
-        }
-    }
+/*final Minecraft minecraft = Minecraft.getInstance();
+if (OverflowAnimations.isEnabled() && (OverflowAnimationsConfig.instance().other.heldItemArmLogic || OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson()) && minecraft.player != null) {
+    avatarRenderer.extractRenderState(minecraft.player, avatarRenderer.createRenderState(), minecraft.getDeltaTracker().getGameTimeDeltaTicks());
+}
+}
 }
 *///?}

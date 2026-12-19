@@ -80,7 +80,6 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
         }
     }
 
-
     @ModifyExpressionValue(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;scale(D)Lnet/minecraft/world/phys/Vec3;"))
     private Vec3 overflowanimations$customRodLine(final Vec3 original, final Player player, final float swing, final float partialTicks, @Local final int invert) {
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
