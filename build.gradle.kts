@@ -45,12 +45,7 @@ dependencies {
     if (isOrnithe) {
         val argentum = "dev.rdh:argentum:${polyfrost.prop("deps.argentum")}"
         modCompileOnly(argentum) { isTransitive = false }
-        modLocalRuntime(argentum) {
-            // dev-only mods its POM leaks, which the production smoke test would otherwise pull in
-            exclude(group = "me.djtheredstoner")
-            exclude(group = "com.terraformersmc")
-            isTransitive = false
-        }
+        modLocalRuntime(argentum) { isTransitive = false }
         // Minecraft bundles JSpecify from 1.21.11 and JOML from 1.19.3
         compileOnly("org.jspecify:jspecify:1.0.0")
         compileOnly("org.joml:joml:1.10.5")
