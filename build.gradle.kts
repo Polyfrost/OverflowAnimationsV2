@@ -50,8 +50,10 @@ dependencies {
         compileOnly("org.jspecify:jspecify:1.0.0")
         compileOnly("org.joml:joml:1.10.5")
         localRuntime("org.joml:joml:1.10.5")
-        // Argentum's jar-in-jar isn't loaded from dev dependencies
-        localRuntime("org.embeddedt.celeritas:celeritas-common:${polyfrost.prop("deps.celeritas")}")
+        // Argentum's jar-in-jar isn't loaded from dev dependencies, and Loom only puts localRuntime on the client run
+        val celeritas = "org.embeddedt.celeritas:celeritas-common:${polyfrost.prop("deps.celeritas")}"
+        localRuntime(celeritas)
+        testRuntimeOnly(celeritas)
     }
 }
 
