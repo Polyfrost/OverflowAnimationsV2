@@ -151,15 +151,22 @@ object LegacyFirstPerson {
             return false
         }
 
-        if (items.lunarItemPositions) {
+        if (item.isFlippedWhenWielded) {
+            when (items.fishingRodVersion) {
+                FishingRodVersionSetting.V1_7 -> {
+                    GlStateManager.rotatef(180.0F, 0.0F, 1.0F, 0.0F)
+                    if (!items.lunarItemPositions) {
+                        applyLegacyItemTransform()
+                        return true
+                    }
+                }
+                // 1.9+ handheld_rod first-person pose at half scale, since 1.8.9 keeps ItemRenderer's extra 0.5 scale
+                FishingRodVersionSetting.V1_13, FishingRodVersionSetting.V1_17 -> GlStateManager.translatef(-0.04419417F, -0.125F, -0.08080583F)
+                else -> {}
+            }
             return false
         }
-        if (item.isFlippedWhenWielded) {
-            if (items.fishingRodVersion != FishingRodVersionSetting.V1_7) {
-                return false
-            }
-            GlStateManager.rotatef(180.0F, 0.0F, 1.0F, 0.0F)
-        } else if (!ItemTransformOverrides.usesLegacyFirstPerson(model) || (items.lunarBlockHitPosition && item is SwordItem)) {
+        if (items.lunarItemPositions || !ItemTransformOverrides.usesLegacyFirstPerson(model) || (items.lunarBlockHitPosition && item is SwordItem)) {
             return false
         }
         applyLegacyItemTransform()
