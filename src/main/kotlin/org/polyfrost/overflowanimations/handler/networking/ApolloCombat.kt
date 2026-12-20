@@ -77,8 +77,8 @@ object ApolloCombat {
     private var enabled = false
     private val options = hashSetOf<String>()
 
-    // PolyPlus reads Apollo itself and also takes combat options from OneClient's server API.
-    fun isPresent(option: String?) = if (PolyPlusCombat.AVAILABLE) PolyPlusCombat.isOn(option) else enabled && option in options
+    // PolyPlus also takes combat options from OneClient's server API.
+    fun isPresent(option: String?) = (enabled && option in options) || PolyPlusCombat.isOn(option)
 
     //? if >1.8.9
     fun isPresent(feature: ServerFeature) = isPresent(OPTIONS[feature])
