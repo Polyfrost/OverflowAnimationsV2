@@ -42,5 +42,8 @@ object PolyPlusCombat {
         ).mapValues { (_, field) -> MethodHandles.publicLookup().findStaticGetter(bindings, field, Boolean::class.javaPrimitiveType) }
     }.getOrDefault(emptyMap())
 
+    @JvmField
+    val AVAILABLE = flags.isNotEmpty()
+
     fun isOn(option: String?) = flags[option]?.invoke() as? Boolean ?: false
 }
