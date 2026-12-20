@@ -72,7 +72,7 @@ public abstract class MixinMinecraft_MissPenalty {
 
     @ModifyExpressionValue(method = "startAttack", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;missTime:I", ordinal = 0, opcode = Opcodes.GETFIELD))
     private int overflowanimations$disableSwingMissPenalty(final int original) {
-        if (this.hitResult != null && ServerFeatureManager.isPresent(this.hitResult.getType() == HitResult.Type.BLOCK ? ServerFeatures.BLOCK_MISS_PENALTY : ServerFeatures.MISS_PENALTY)) {
+        if (original <= 10 && this.hitResult != null && ServerFeatureManager.isPresent(this.hitResult.getType() == HitResult.Type.BLOCK ? ServerFeatures.BLOCK_MISS_PENALTY : ServerFeatures.MISS_PENALTY)) {
             this.missTime = 0;
             return 0;
         } else {
