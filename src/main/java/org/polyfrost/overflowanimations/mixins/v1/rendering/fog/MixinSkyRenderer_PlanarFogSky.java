@@ -33,10 +33,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 /*import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 *///?}
-   //? if <26.3 {
-   /*import com.mojang.blaze3d.pipeline.RenderPipeline;
-   import com.mojang.blaze3d.systems.RenderPass;
-   *///?}
+//? if <26.3 {
+/*import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.systems.RenderPass;
+*///?}
 import com.mojang.blaze3d.systems.RenderSystem;
 //? if <26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormat;
@@ -63,12 +63,12 @@ import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnima
 //? if >=26.1 <26.3 {
 /*import org.polyfrost.overflowanimations.handler.rendering.LegacySkyRenderer;
 *///?}
-   //? if <26.2 {
-   /*import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines;
-   *///?}
-   //? if <26.1 {
-   /*import org.polyfrost.overflowanimations.handler.rendering.LegacySkyRenderer;
-   *///?}
+//? if <26.2 {
+/*import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines;
+*///?}
+//? if <26.1 {
+/*import org.polyfrost.overflowanimations.handler.rendering.LegacySkyRenderer;
+*///?}
 
 @Mixin(SkyRenderer.class)
 public abstract class MixinSkyRenderer_PlanarFogSky {
