@@ -37,6 +37,7 @@ import org.polyfrost.overflowanimations.handler.server_features.ServerFeatures
 //?} else {
 /*import org.apache.logging.log4j.LogManager
 *///?}
+import org.polyfrost.overflowanimations.handler.compatibility.PolyPlusCombat
 import java.nio.ByteBuffer
 //? if >1.8.9
 import java.util.concurrent.Executor
@@ -76,7 +77,8 @@ object ApolloCombat {
     private var enabled = false
     private val options = hashSetOf<String>()
 
-    fun isPresent(option: String?) = enabled && option in options
+    // PolyPlus reads Apollo itself and also takes combat options from OneClient's server API.
+    fun isPresent(option: String?) = if (PolyPlusCombat.AVAILABLE) PolyPlusCombat.isOn(option) else enabled && option in options
 
     //? if >1.8.9
     fun isPresent(feature: ServerFeature) = isPresent(OPTIONS[feature])
