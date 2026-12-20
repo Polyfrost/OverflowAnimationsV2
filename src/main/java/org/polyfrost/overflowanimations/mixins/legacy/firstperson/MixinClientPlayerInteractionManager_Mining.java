@@ -26,7 +26,7 @@
 package org.polyfrost.overflowanimations.mixins.legacy.firstperson;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.minecraft.client.ClientPlayerInteractionManager;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import org.polyfrost.overflowanimations.OverflowAnimations;
@@ -40,7 +40,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ClientPlayerInteractionManager.class)
+@Mixin(MultiPlayerGameMode.class)
 public abstract class MixinClientPlayerInteractionManager_Mining {
     @Shadow
     @Final
@@ -63,7 +63,7 @@ public abstract class MixinClientPlayerInteractionManager_Mining {
         return progress;
     }
 
-    @ModifyExpressionValue(method = "tickBlockMining", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;isMiningBlock(Lnet/minecraft/core/BlockPos;)Z"))
+    @ModifyExpressionValue(method = "tickBlockMining", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;isMiningBlock(Lnet/minecraft/core/BlockPos;)Z"))
     private boolean overflowanimations$requireMiningState(final boolean original) {
         return original && (this.isMiningBlock || !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().resetMiningOnUse));
     }

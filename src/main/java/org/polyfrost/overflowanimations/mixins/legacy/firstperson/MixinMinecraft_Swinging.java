@@ -32,7 +32,7 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.client.ClientPlayerInteractionManager;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.player.LocalPlayer;
@@ -66,13 +66,13 @@ public abstract class MixinMinecraft_Swinging {
     public ParticleEngine particleEngine;
 
     @Shadow
-    public ClientPlayerInteractionManager interactionManager;
+    public MultiPlayerGameMode gameMode;
 
     @Shadow
     public GameRenderer gameRenderer;
 
     @Shadow
-    private int attackCooldown;
+    private int missTime;
 
     // items, materials and generator types are singletons, so identity is their equality
     @SuppressWarnings("ReferenceEquality")
@@ -88,7 +88,7 @@ public abstract class MixinMinecraft_Swinging {
     @Inject(method = "continueAttack", at = @At("HEAD"))
     private void overflowanimations$usageSwinging(final boolean holdingAttack, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (!OverflowAnimations.isEnabled() || !items.punchingDuringUsage.isOld() || !holdingAttack || this.attackCooldown > 0 || !this.player.hasItemInUse()) {
+        if (!OverflowAnimations.isEnabled() || !items.punchingDuringUsage.isOld() || !holdingAttack || this.missTime > 0 || !this.player.hasItemInUse()) {
             return;
         }
         final Block block = this.overflowanimations$targetedBlock();
@@ -108,7 +108,7 @@ public abstract class MixinMinecraft_Swinging {
     @Inject(method = "startAttack", at = @At("HEAD"))
     private void overflowanimations$fakeMissPenaltySwing(final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (!OverflowAnimations.isEnabled() || this.attackCooldown <= 0 || this.attackCooldown > 10 || this.hitResult == null || !this.interactionManager.hasAttackCooldown()) {
+        if (!OverflowAnimations.isEnabled() || this.missTime <= 0 || this.missTime > 10 || this.hitResult == null || !this.gameMode.hasAttackCooldown()) {
             return;
         }
         if (this.hitResult.type == HitResult.Type.BLOCK && this.overflowanimations$targetedBlock() == null) {
@@ -132,7 +132,7 @@ public abstract class MixinMinecraft_Swinging {
         }
     }
 
-    @ModifyExpressionValue(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientPlayerInteractionManager;isMiningBlock()Z"))
+    @ModifyExpressionValue(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;isMiningBlock()Z"))
     private boolean overflowanimations$blockHitWhileMining(final boolean original) {
         return original && (!OverflowAnimations.isEnabled() || !LegacyFirstPerson.items().blockHitWhileMining);
     }

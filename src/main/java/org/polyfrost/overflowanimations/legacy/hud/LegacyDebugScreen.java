@@ -28,13 +28,13 @@ package org.polyfrost.overflowanimations.legacy.hud;
 import java.util.regex.Pattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiElement;
-import net.minecraft.client.entity.living.player.ClientPlayerEntity;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.render.Window;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.LightType;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.chunk.LevelChunk;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ScreenConfigCategory;
 
@@ -56,7 +56,7 @@ public final class LegacyDebugScreen {
         draw(textRenderer, "P: " + minecraft.particleEngine.getDebugInfo() + ". T: " + minecraft.level.getDebugInfo(), 2, 32, WHITE);
         draw(textRenderer, minecraft.level.getChunkSourceDebugInfo(), 2, 42, WHITE);
 
-        final ClientPlayerEntity player = minecraft.player;
+        final AbstractClientPlayer player = minecraft.player;
         if (player.isReducedDebugInfo() || minecraft.options.reducedDebugInfo) {
             return;
         }
@@ -72,11 +72,11 @@ public final class LegacyDebugScreen {
         draw(textRenderer, "f: " + facing + " (" + FACINGS[facing] + ") / " + Mth.wrapDegrees(player.yRot), 2, 88, GRAY);
         final BlockPos pos = new BlockPos(x, y, z);
         if (minecraft.level.isChunkLoaded(pos)) {
-            final WorldChunk chunk = minecraft.level.getChunk(pos);
+            final LevelChunk chunk = minecraft.level.getChunk(pos);
             draw(textRenderer, "lc: " + (chunk.getHighestSectionOffset() + 15)
                     + " b: " + chunk.getBiome(pos, minecraft.level.getBiomeSource()).name
-                    + " bl: " + chunk.getLight(LightType.BLOCK, pos)
-                    + " sl: " + chunk.getLight(LightType.SKY, pos)
+                    + " bl: " + chunk.getLight(LightLayer.BLOCK, pos)
+                    + " sl: " + chunk.getLight(LightLayer.SKY, pos)
                     + " rl: " + chunk.getLight(pos, 0), 2, 96, GRAY);
         }
         draw(textRenderer, String.format("ws: %.3f, fs: %.3f, g: %b, fl: %d", player.abilities.getWalkSpeed(), player.abilities.getFlySpeed(), player.onGround, minecraft.level.getHeight(pos).getY()), 2, 104, GRAY);
