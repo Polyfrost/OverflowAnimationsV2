@@ -23,18 +23,17 @@
  * "MINECRAFT" LINKING EXCEPTION TO THE GPL
  */
 
-package org.polyfrost.overflowanimations.legacy.hud;
+package org.polyfrost.overflowanimations.legacy.compat
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.gen.WorldGeneratorType;
+import dev.rdh.argentum.impl.render.entity.instancing.EntityCapture
+import dev.rdh.argentum.impl.render.gui.hud.item.GuiItemIcons
+import net.fabricmc.loader.api.FabricLoader
 
-public final class VoidFog {
-    private VoidFog() {
-    }
+object Argentum {
+    private val LOADED = FabricLoader.getInstance().isModLoaded("argentum")
 
-    // items, materials and generator types are singletons, so identity is their equality
-    @SuppressWarnings("ReferenceEquality")
-    public static boolean hasVoidFog(final Level world) {
-        return world.getData().getGeneratorType() != WorldGeneratorType.FLAT && !world.dimension.hasNoSky();
-    }
+    fun capturingEntity(): Boolean = LOADED && EntityCapture.current() != null
+
+    @JvmStatic
+    fun bakingGuiItem(): Boolean = LOADED && GuiItemIcons.baking()
 }

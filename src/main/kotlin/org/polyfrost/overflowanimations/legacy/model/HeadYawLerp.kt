@@ -23,14 +23,14 @@
  * "MINECRAFT" LINKING EXCEPTION TO THE GPL
  */
 
-package org.polyfrost.overflowanimations.legacy.model;
+package org.polyfrost.overflowanimations.legacy.model
 
-public interface HeadYawLerp {
-    default void overflowanimations$lerpHeadTo(float headYaw, int steps) {
-        throw new UnsupportedOperationException();
+interface HeadYawLerp {
+    fun `overflowanimations$lerpHeadTo`(headYaw: Float, steps: Int) {
+        throw UnsupportedOperationException()
     }
 
-    default void overflowanimations$tickHeadLerp() {
-        throw new UnsupportedOperationException();
+    fun `overflowanimations$tickHeadLerp`() {
+        throw UnsupportedOperationException()
     }
 }

@@ -23,23 +23,12 @@
  * "MINECRAFT" LINKING EXCEPTION TO THE GPL
  */
 
-package org.polyfrost.overflowanimations.legacy.compat;
+package org.polyfrost.overflowanimations.legacy.hud
 
-import dev.rdh.argentum.impl.render.entity.instancing.EntityCapture;
-import dev.rdh.argentum.impl.render.gui.hud.item.GuiItemIcons;
-import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.world.gen.WorldGeneratorType
+import net.minecraft.world.level.Level
 
-public final class Argentum {
-    private static final boolean LOADED = FabricLoader.getInstance().isModLoaded("argentum");
-
-    private Argentum() {
-    }
-
-    public static boolean capturingEntity() {
-        return LOADED && EntityCapture.current() != null;
-    }
-
-    public static boolean bakingGuiItem() {
-        return LOADED && GuiItemIcons.baking();
-    }
+object VoidFog {
+    @JvmStatic
+    fun hasVoidFog(world: Level): Boolean = world.data.generatorType !== WorldGeneratorType.FLAT && !world.dimension.hasNoSky()
 }
