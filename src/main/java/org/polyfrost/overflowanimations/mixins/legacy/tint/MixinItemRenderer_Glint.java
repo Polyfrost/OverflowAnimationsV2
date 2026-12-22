@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.render.entity.ItemRenderer;
@@ -96,12 +95,11 @@ public abstract class MixinItemRenderer_Glint {
         }
     }
 
-    @WrapMethod(method = "renderEnchantmentGlint")
-    private void overflowanimations$inline$customGlint(final BakedModel model, final Operation<Void> original) {
+    @Inject(method = "renderEnchantmentGlint", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$customGlint(final BakedModel model, final CallbackInfo ci) {
         if (overflowanimations$style != null) {
             this.overflowanimations$renderGlint(model, overflowanimations$style == ItemGlintSetting.V1_15);
-        } else {
-            original.call(model);
+            ci.cancel();
         }
     }
 

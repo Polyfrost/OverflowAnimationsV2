@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.hud;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.google.common.collect.Ordering;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiElement;
@@ -46,7 +44,9 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
@@ -66,12 +66,12 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     @Shadow
     protected abstract void renderPing(int width, int x, int y, PlayerInfo player);
 
-    @WrapMethod(method = "render")
-    private void overflowanimations$inline$legacyTabList(final int width, final Scoreboard scoreboard, final @Nullable Objective objective, final Operation<Void> original) {
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$legacyTabList(final int width, final Scoreboard scoreboard, final @Nullable Objective objective, final CallbackInfo ci) {
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.V1_7) {
-            original.call(width, scoreboard, objective);
             return;
         }
+        ci.cancel();
         final ClientPacketListener networkHandler = this.minecraft.player.networkHandler;
         final List<PlayerInfo> players = PLAYER_ORDERING.sortedCopy(networkHandler.getOnlinePlayers());
         final Font textRenderer = this.minecraft.font;

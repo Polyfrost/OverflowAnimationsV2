@@ -26,8 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.lighting;
 
 //? if >=26.1 {
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //?}
 //? if >=26.1 <26.3 {
 /*import com.mojang.blaze3d.textures.GpuTextureView;
@@ -64,14 +62,13 @@ public abstract class MixinLightmap_LegacyLightmap {
     //?}
 
     //? if >=26.1 {
-    @WrapMethod(method = "render")
-    private void overflowanimations$legacyLightmap(final LightmapRenderState renderState, final Operation<Void> original) {
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$legacyLightmap(final LightmapRenderState renderState, final CallbackInfo ci) {
         final LegacyLightmapState state = renderState.overflowanimations$getState();
         // null until the first extraction with the option turned on
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap && state != null) {
             this.overflowanimations$renderer.render(state, this.textureView);
-        } else {
-            original.call(renderState);
+            ci.cancel();
         }
     }
     //?}

@@ -27,8 +27,6 @@ package org.polyfrost.overflowanimations.mixins.v1.rendering.lighting;
 
 //? if >=26.1 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightmapRenderStateExtractor;
 import net.minecraft.client.renderer.state.LightmapRenderState;
@@ -82,14 +80,13 @@ public abstract class MixinLightmapRenderStateExtractor_LegacyLightmap {
     //?}
 
     //? if >=26.1 {
-    @WrapMethod(method = "extract")
-    private void overflowanimations$legacyLightmap$extract(final LightmapRenderState renderState, final float tickDelta, final Operation<Void> original) {
+    @Inject(method = "extract", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$legacyLightmap$extract(final LightmapRenderState renderState, final float tickDelta, final CallbackInfo ci) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
             final LegacyLightmapState state = new LegacyLightmapState();
             this.overflowanimations$extractor.extract(this.minecraft, state, tickDelta);
             renderState.overflowanimations$setState(state);
-        } else {
-            original.call(renderState, tickDelta);
+            ci.cancel();
         }
     }
 }

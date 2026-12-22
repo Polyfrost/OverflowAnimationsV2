@@ -26,14 +26,15 @@
 package org.polyfrost.overflowanimations.mixins.v1.entity.particles.smooth;
 
 //? if >=26.1 {
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 //?}
@@ -50,15 +51,13 @@ public abstract class MixinParticleResources$MutableSpriteSet_Interpolate {
 //?}
 
     //? if >=26.1 {
-    @WrapMethod(method = "get(II)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;")
-    private TextureAtlasSprite overflowanimations$interpolateSpriteIndex(final int age, final int lifetime, final Operation<TextureAtlasSprite> original) {
+    @Inject(method = "get(II)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$interpolateSpriteIndex(final int age, final int lifetime, final CallbackInfoReturnable<TextureAtlasSprite> cir) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.smoothParticles) {
             final int frames = this.sprites.size() - 1;
             final float tickDelta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false); // TODO/NOTE: Find better way to do this?
             //~ if >=26.4 'Mth.clamp' -> 'Math.clamp'
-            return this.sprites.get(Math.clamp((int) ((age + tickDelta) * ((float) frames) / lifetime), 0, frames)); // TODO/NOTE: Why do I need to clamp? Figure it out.
-        } else {
-            return original.call(age, lifetime);
+            cir.setReturnValue(this.sprites.get(Math.clamp((int) ((age + tickDelta) * ((float) frames) / lifetime), 0, frames))); // TODO/NOTE: Why do I need to clamp? Figure it out.
         }
     }
 }

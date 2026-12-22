@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 //? if <26.1 {
@@ -53,7 +51,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
@@ -79,20 +79,20 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     /*@Shadow
     protected abstract void renderPingIcon(final GuiGraphics graphics, final int slotWidth, final int xo, final int yo, final PlayerInfo info);
 
-    @WrapMethod(method = "render")
-    private void overflowanimations$inline$legacyTabList(final GuiGraphics graphics, final int screenWidth, final Scoreboard scoreboard, final @Nullable Objective objective, final Operation<Void> original) {
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$legacyTabList(final GuiGraphics graphics, final int screenWidth, final Scoreboard scoreboard, final @Nullable Objective objective, final CallbackInfo ci) {
     *///?} else {
     @Shadow
     protected abstract void extractPingIcon(final GuiGraphicsExtractor graphics, final int slotWidth, final int xo, final int yo, final PlayerInfo info);
 
     //~ if >=26.4 'extractRenderState' -> 'extractContents'
-    @WrapMethod(method = "extractContents")
-    private void overflowanimations$inline$legacyTabList(final GuiGraphicsExtractor graphics, final int screenWidth, final Scoreboard scoreboard, final @Nullable Objective objective, final Operation<Void> original) {
+    @Inject(method = "extractContents", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$legacyTabList(final GuiGraphicsExtractor graphics, final int screenWidth, final Scoreboard scoreboard, final @Nullable Objective objective, final CallbackInfo ci) {
     //?}
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.V1_7) {
-            original.call(graphics, screenWidth, scoreboard, objective);
             return;
         }
+        ci.cancel();
         final Font font = this.minecraft.font;
         final List<PlayerInfo> players = this.getPlayerInfos();
         final int slots = players.size();
