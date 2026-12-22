@@ -25,7 +25,8 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.hud;
 
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockState;
@@ -43,15 +44,14 @@ import java.util.Random;
 
 @Mixin(ClientWorld.class)
 public abstract class MixinClientWorld_VoidParticles {
-    @WrapWithCondition(method = "doRandomDisplayTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;randomDisplayTick(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Ljava/util/Random;)V"))
-    private boolean overflowanimations$voidParticles(final Block instance, final World world, final BlockPos pos, final BlockState state, final Random random) {
+    @WrapOperation(method = "doRandomDisplayTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;randomDisplayTick(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Ljava/util/Random;)V"))
+    private void overflowanimations$voidParticles(final Block instance, final World world, final BlockPos pos, final BlockState state, final Random random, final Operation<Void> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.voidFog.hasParticles() && instance.getMaterial() == Material.AIR) {
             if (world.random.nextInt(8) > pos.getY() && VoidFog.hasVoidFog(world)) {
                 world.addParticle(ParticleType.SUSPENDED_DEPTH, pos.getX() + world.random.nextFloat(), pos.getY() + world.random.nextFloat(), pos.getZ() + world.random.nextFloat(), 0.0, 0.0, 0.0);
             }
-            return false;
         } else {
-            return true;
+            original.call(instance, world, pos, state, random);
         }
     }
 }
