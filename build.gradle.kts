@@ -33,13 +33,6 @@ polyfrost {
     }
 }
 
-repositories {
-    exclusiveContent {
-        forRepository { maven("https://maven.taumc.org/releases") { name = "TauMCCeleritas" } }
-        filter { includeGroup("org.embeddedt.celeritas") }
-    }
-}
-
 dependencies {
     modCompileOnly("maven.modrinth:overflowparticles:${polyfrost.prop("deps.overflowparticles")}") { isTransitive = false }
     if (isOrnithe) {
