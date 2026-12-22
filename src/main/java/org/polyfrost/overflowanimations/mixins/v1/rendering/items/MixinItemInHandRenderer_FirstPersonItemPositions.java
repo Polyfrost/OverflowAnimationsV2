@@ -638,9 +638,12 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
             //? if <26.3 {
             /*if (!stackCopy.isEmpty() && !this.overflowanimations$mainHandItem.isEmpty() &&
                     stackCopy != this.overflowanimations$mainHandItem && stackCopy.getItem() == this.overflowanimations$mainHandItem.getItem() &&
-                    (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND)) {
+                    (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || this.overflowanimations$currentSlot == player.getInventory().getSelectedSlot() && player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND)) {
                 this.overflowanimations$mainHandItem = stackCopy;
                 this.mainHandItem = player.getInventory().getSelectedItem();
+                if (setting != EquipAnimationVersionSetting.V1_7) {
+                    this.overflowanimations$currentSlot = player.getInventory().getSelectedSlot();
+                }
                 mainHandTargetHeight = scale;
             }
             *///?}
