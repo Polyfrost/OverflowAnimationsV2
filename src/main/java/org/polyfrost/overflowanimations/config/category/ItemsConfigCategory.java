@@ -174,6 +174,10 @@ public final class ItemsConfigCategory extends Category {
     public float fireballRotationZ = 0.0F;
     public float fireballScale = 0.0F;
 
+    public boolean customizesItemOffsetOrScale() {
+        return itemOffsetX != 0.0F || itemOffsetY != 0.0F || itemOffsetZ != 0.0F || itemScaleX != 1.0F || itemScaleY != 1.0F || itemScaleZ != 1.0F;
+    }
+
     @Override
     public @NonNull EntryBundle bundle() {
         final EntryBundle bundle = new EntryBundle(this, "items");

@@ -325,7 +325,7 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
     // Offsets and scales around the item's resting position before any animation runs, so the swing, block-hit and eating motion shrinks and moves with the item.
     @Inject(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", ordinal = 0, shift = At.Shift.AFTER))
     private void overflowanimations$scaleAnimationsWithItem(final PlayerRenderState playerState, final FirstPersonHandsAndItemsRenderState state, final float tickDelta, final float xRot, final InteractionHand hand, final float attack, final ItemStack itemStack, final float inverseArmHeight, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem && playerState.avatarRenderState != null && !itemStack.isEmpty() && !itemStack.has(DataComponents.MAP_ID)) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem && OverflowAnimationsConfig.instance().items.customizesItemOffsetOrScale() && playerState.avatarRenderState != null && !itemStack.isEmpty() && !itemStack.has(DataComponents.MAP_ID)) {
             final int direction = EntityUtilKt.getHandMultiplier(playerState.avatarRenderState, hand);
             final ItemStackRenderState itemStackRenderState = hand == InteractionHand.MAIN_HAND ? state.mainHandRenderState : state.offHandRenderState;
             final PoseStack rest = overflowanimations$restingPose(itemStack, itemStackRenderState, direction, false);

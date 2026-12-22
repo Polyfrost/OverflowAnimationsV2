@@ -99,7 +99,7 @@ public abstract class MixinItemInHandRenderer_ItemPositions {
     @Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;pushMatrix()V", shift = At.Shift.AFTER))
     private void overflowanimations$scaleAnimationsWithItem(final float tickDelta, final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (!items.scaleAnimationsWithItem || !this.overflowanimations$customizesItem() || this.itemInHand.getItem() == Items.FILLED_MAP) {
+        if (!items.scaleAnimationsWithItem || !items.customizesItemOffsetOrScale() || !this.overflowanimations$customizesItem() || this.itemInHand.getItem() == Items.FILLED_MAP) {
             return;
         }
         GlStateManager.pushMatrix();

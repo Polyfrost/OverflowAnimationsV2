@@ -62,7 +62,10 @@ fun isHandheldItem(stack: ItemStack) =
     isDiggerItem(stack) ||
             isSwordItem(stack) ||
             isFishingRodItem(stack) ||
-            listOf(Items.MACE, Items.TRIDENT, Items.STICK, Items.BREEZE_ROD, Items.BLAZE_ROD).contains(stack.item)
+            when (stack.item) {
+                Items.MACE, Items.TRIDENT, Items.STICK, Items.BREEZE_ROD, Items.BLAZE_ROD -> true
+                else -> false
+            }
 
 fun isThinBlockItem(stack: ItemStack): Boolean {
     val block = Block.byItem(stack.item)

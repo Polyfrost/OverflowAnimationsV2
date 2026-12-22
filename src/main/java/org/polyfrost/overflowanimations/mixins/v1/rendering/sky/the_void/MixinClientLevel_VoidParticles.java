@@ -25,8 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.sky.the_void;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,8 +42,8 @@ import org.polyfrost.overflowanimations.util.LevelUtilKt;
 @Mixin(ClientLevel.class)
 public abstract class MixinClientLevel_VoidParticles {
     // TODO: Fix minY
-    @WrapOperation(method = "doAnimateTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;animateTick(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
-    private void overflowanimations$voidParticles(final Block instance, final BlockState state, final Level level, final BlockPos pos, final RandomSource random, final Operation<Void> original) {
+    @WrapWithCondition(method = "doAnimateTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;animateTick(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
+    private boolean overflowanimations$voidParticles(final Block instance, final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.voidFog.hasParticles() && state.isAir() && random.nextInt(8) > pos.getY() && LevelUtilKt.hasVoidFog((ClientLevel) level)) {
             // NOTE: Depth Suspend particle as a thing doesn't exist anymore
             // But its class still does as it's used by HappyVillager/Composter/Etc
@@ -59,8 +58,9 @@ public abstract class MixinClientLevel_VoidParticles {
                     0.0,
                     0.0
             );
+            return false;
         } else {
-            original.call(instance, state, level, pos, random);
+            return true;
         }
     }
 }

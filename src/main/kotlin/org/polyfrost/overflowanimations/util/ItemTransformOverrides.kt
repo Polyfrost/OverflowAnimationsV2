@@ -29,24 +29,35 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.item.ItemModel
 import net.minecraft.core.component.DataComponents
 import net.minecraft.resources.FileToIdConverter
 import net.minecraft.resources.Identifier
 import net.minecraft.server.packs.resources.ResourceProvider
 import net.minecraft.world.item.ItemStack
+import java.lang.ref.WeakReference
 
 object ItemTransformOverrides {
     private val ITEM_DEFINITIONS = FileToIdConverter.json("items")
     private val MODELS = FileToIdConverter.json("models")
-    private val cache = HashMap<Pair<Identifier, String>, Pair<ItemModel, Boolean>>()
+    private val cache = HashMap<String, HashMap<Identifier, CachedOverride>>()
+
+    // A resource reload replaces every model, which invalidates the result. Weak so the old models can be collected.
+    private class CachedOverride(model: Any, val overridden: Boolean) : WeakReference<Any>(model)
+
+    internal fun cached(item: Identifier, context: String, model: Any): Boolean? {
+        val entry = cache[context]?.get(item) ?: return null
+        return if (entry.get() === model) entry.overridden else null
+    }
+
+    internal fun store(item: Identifier, context: String, model: Any, overridden: Boolean) {
+        cache.getOrPut(context) { HashMap() }[item] = CachedOverride(model, overridden)
+    }
 
     fun isOverridden(stack: ItemStack, context: String): Boolean {
         val id = stack.get(DataComponents.ITEM_MODEL) ?: return false
         val minecraft = Minecraft.getInstance()
         val model = minecraft.modelManager.getItemModel(id)
-        val key = id to context
-        cache[key]?.takeIf { it.first === model }?.let { return it.second }
+        cached(id, context, model)?.let { return it }
 
         val overridden = runCatching {
             differsFromVanilla(
@@ -60,7 +71,7 @@ object ItemTransformOverrides {
                 //?}
             )
         }.getOrDefault(false)
-        cache[key] = model to overridden
+        store(id, context, model, overridden)
         return overridden
     }
 
