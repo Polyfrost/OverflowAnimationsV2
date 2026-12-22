@@ -94,7 +94,7 @@ public abstract class MixinFlameFeatureRenderer_OldFlameDimensions {
     private float overflowanimations$flameOffset(final float original, @Local(name = "state") final EntityRenderState state) {
     //?}
         final Camera camera = Minecraft.getInstance().getEntityRenderDispatcher().camera;
-        if (OverflowAnimations.isEnabled() && state instanceof AvatarRenderState avatarRenderState && camera != null && camera.entity().getId() == avatarRenderState.id) {
+        if (OverflowAnimations.isEnabled() && state instanceof AvatarRenderState avatarRenderState && camera != null && camera.entity() != null && camera.entity().getId() == avatarRenderState.id) {
             final boolean shouldSyncPlayerModelWithEyeHeight = OverflowAnimationsConfig.instance().movement.sneakAnimation == SneakAnimationSetting.V1_7;
 
             float value = original;

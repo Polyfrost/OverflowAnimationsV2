@@ -27,6 +27,7 @@ package org.polyfrost.overflowanimations.mixins.v1.rendering.lighting;
 
 //? if >=26.1 {
 import net.minecraft.client.renderer.state.LightmapRenderState;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapState;
@@ -37,12 +38,12 @@ import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.Ligh
 @Mixin(LightmapRenderState.class)
 public abstract class MixinLightmapRenderState_StoreLegacy implements LightmapStateExtension {
     @Unique
-    private LegacyLightmapState overflowanimations$legacyState;
+    private @Nullable LegacyLightmapState overflowanimations$legacyState;
 //?}
 
     //? if >=26.1 {
     @Override
-    public LegacyLightmapState overflowanimations$getState() {
+    public @Nullable LegacyLightmapState overflowanimations$getState() {
         return this.overflowanimations$legacyState;
     }
     //?}

@@ -72,6 +72,8 @@ import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnima
 
 @Mixin(SkyRenderer.class)
 public abstract class MixinSkyRenderer_PlanarFogSky {
+    // set at the end of SkyRenderer's constructor, before any of the injectors that read it can run
+    @SuppressWarnings("NullAway.Init")
     @Unique
     private static RenderSystem.AutoStorageIndexBuffer overflowanimations$skyIndexBuffer;
 

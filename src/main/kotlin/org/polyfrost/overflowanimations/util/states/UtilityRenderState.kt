@@ -54,7 +54,7 @@ interface UtilityRenderState {
         throw UnsupportedOperationException()
     }
 
-    fun `overflowanimations$getStandingDimensions`(): EntityDimensions {
+    fun `overflowanimations$getStandingDimensions`(): EntityDimensions? {
         throw UnsupportedOperationException()
     }
 

@@ -51,6 +51,7 @@ import com.mojang.blaze3d.vertex.MeshData;
 *///?} else {
 import net.minecraft.client.renderer.DebugCrosshairRenderer;
 //?}
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.DebugCrosshairSetting;
@@ -67,7 +68,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 //?}
 public abstract class MixinDebugCrosshairRenderer_LegacyStyle {
     @Unique
-    private static GpuBuffer overflowanimations$legacyBuffer;
+    private static @Nullable GpuBuffer overflowanimations$legacyBuffer;
 
     //? if <26.2 {
     /*@ModifyVariable(method = "render3dCrosshair", at = @At("STORE"), ordinal = 0)
@@ -101,7 +102,8 @@ public abstract class MixinDebugCrosshairRenderer_LegacyStyle {
 
     @Unique
     private static GpuBuffer overflowanimations$legacyBuffer() {
-        if (overflowanimations$legacyBuffer == null) {
+        GpuBuffer buffer = overflowanimations$legacyBuffer;
+        if (buffer == null) {
             try (ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH.getVertexSize() * 12 * 2)) {
                 //? if <26.2 {
                 /*final BufferBuilder builder = new BufferBuilder(bytes, VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
@@ -111,11 +113,12 @@ public abstract class MixinDebugCrosshairRenderer_LegacyStyle {
                 overflowanimations$axes(builder);
                 overflowanimations$axes(builder);
                 try (MeshData mesh = builder.buildOrThrow()) {
-                    overflowanimations$legacyBuffer = RenderSystem.getDevice().createBuffer(() -> "Legacy crosshair vertex buffer", 32, mesh.vertexBuffer());
+                    buffer = RenderSystem.getDevice().createBuffer(() -> "Legacy crosshair vertex buffer", 32, mesh.vertexBuffer());
                 }
             }
+            overflowanimations$legacyBuffer = buffer;
         }
-        return overflowanimations$legacyBuffer;
+        return buffer;
     }
 
     @Unique

@@ -47,6 +47,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapRenderer;
+import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapState;
 //?}
 
 //? if >=26.1 {
@@ -65,8 +66,10 @@ public abstract class MixinLightmap_LegacyLightmap {
     //? if >=26.1 {
     @WrapMethod(method = "render")
     private void overflowanimations$legacyLightmap(final LightmapRenderState renderState, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
-            this.overflowanimations$renderer.render(renderState.overflowanimations$getState(), this.textureView);
+        final LegacyLightmapState state = renderState.overflowanimations$getState();
+        // null until the first extraction with the option turned on
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap && state != null) {
+            this.overflowanimations$renderer.render(state, this.textureView);
         } else {
             original.call(renderState);
         }

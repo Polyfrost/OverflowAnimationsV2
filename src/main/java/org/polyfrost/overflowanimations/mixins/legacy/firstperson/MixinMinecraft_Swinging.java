@@ -40,6 +40,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.packet.c2s.play.ArmSwingC2SPacket;
 import net.minecraft.world.phys.HitResult;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -60,7 +61,7 @@ public abstract class MixinMinecraft_Swinging {
     public ClientLevel level;
 
     @Shadow
-    public HitResult hitResult;
+    public @Nullable HitResult hitResult;
 
     @Shadow
     public ParticleEngine particleEngine;
@@ -77,7 +78,7 @@ public abstract class MixinMinecraft_Swinging {
     // items, materials and generator types are singletons, so identity is their equality
     @SuppressWarnings("ReferenceEquality")
     @Unique
-    private Block overflowanimations$targetedBlock() {
+    private @Nullable Block overflowanimations$targetedBlock() {
         if (this.hitResult == null || this.hitResult.type != HitResult.Type.BLOCK) {
             return null;
         }
@@ -93,7 +94,7 @@ public abstract class MixinMinecraft_Swinging {
         }
         final Block block = this.overflowanimations$targetedBlock();
         final boolean adventure = LegacyFirstPerson.cannotMine(this.player, block);
-        if (block != null) {
+        if (block != null && this.hitResult != null) {
             if (items.punchingDuringUsageParticles.isOld() && !(adventure && items.disableAdventureUsageParticles)) {
                 this.particleEngine.addBlockMiningParticles(this.hitResult.getPos(), this.hitResult.face);
             }
@@ -108,17 +109,18 @@ public abstract class MixinMinecraft_Swinging {
     @Inject(method = "startAttack", at = @At("HEAD"))
     private void overflowanimations$fakeMissPenaltySwing(final CallbackInfo ci) {
         final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (!OverflowAnimations.isEnabled() || this.missTime <= 0 || this.missTime > 10 || this.hitResult == null || !this.gameMode.hasAttackCooldown()) {
+        final HitResult hitResult = this.hitResult;
+        if (!OverflowAnimations.isEnabled() || this.missTime <= 0 || this.missTime > 10 || hitResult == null || !this.gameMode.hasAttackCooldown()) {
             return;
         }
-        if (this.hitResult.type == HitResult.Type.BLOCK && this.overflowanimations$targetedBlock() == null) {
+        if (hitResult.type == HitResult.Type.BLOCK && this.overflowanimations$targetedBlock() == null) {
             return;
         }
         if (items.fakeMissPenaltySwing) {
             LegacyFirstPerson.fakeSwing(this.player);
         }
-        if (items.fakeMissPenaltyParticles && this.hitResult.type == HitResult.Type.ENTITY) {
-            LegacyFirstPerson.fakeAttackParticles(this.player, this.hitResult.entity);
+        if (items.fakeMissPenaltyParticles && hitResult.type == HitResult.Type.ENTITY) {
+            LegacyFirstPerson.fakeAttackParticles(this.player, hitResult.entity);
         }
     }
 

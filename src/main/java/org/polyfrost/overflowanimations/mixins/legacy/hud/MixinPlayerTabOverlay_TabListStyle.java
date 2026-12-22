@@ -38,6 +38,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.ChatFormatting;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.TabListSetting;
@@ -66,7 +67,7 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     protected abstract void renderPing(int width, int x, int y, PlayerInfo player);
 
     @WrapMethod(method = "render")
-    private void overflowanimations$inline$legacyTabList(final int width, final Scoreboard scoreboard, final Objective objective, final Operation<Void> original) {
+    private void overflowanimations$inline$legacyTabList(final int width, final Scoreboard scoreboard, final @Nullable Objective objective, final Operation<Void> original) {
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.V1_7) {
             original.call(width, scoreboard, objective);
             return;

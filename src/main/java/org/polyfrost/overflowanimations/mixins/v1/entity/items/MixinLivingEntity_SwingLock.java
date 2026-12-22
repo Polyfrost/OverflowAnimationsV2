@@ -32,7 +32,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.SwingAnimation;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -51,7 +51,7 @@ public abstract class MixinLivingEntity_SwingLock implements SwingLockExt {
     public boolean swinging;
 
     @Unique
-    private SwingAnimation overflowanimations$lockedSwing;
+    private @Nullable SwingAnimation overflowanimations$lockedSwing;
 
     @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/LivingEntity;swingingArm:Lnet/minecraft/world/InteractionHand;", opcode = Opcodes.PUTFIELD))
     private void overflowanimations$lockSwingAnimation(final InteractionHand hand, final boolean sendToSwingingEntity, final CallbackInfo ci) {
@@ -59,7 +59,7 @@ public abstract class MixinLivingEntity_SwingLock implements SwingLockExt {
     }
 
     @Override
-    public void overflowanimations$lockSwing(final @NotNull InteractionHand hand) {
+    public void overflowanimations$lockSwing(final InteractionHand hand) {
         this.overflowanimations$lockedSwing = ((LivingEntity) (Object) this).getItemInHand(hand).getSwingAnimation();
     }
 
@@ -69,13 +69,14 @@ public abstract class MixinLivingEntity_SwingLock implements SwingLockExt {
     }
 
     @Override
-    public @NotNull SwingAnimation overflowanimations$swingAnimation(final @NotNull SwingAnimation held) {
-        final boolean locked = this.swinging
-                && this.overflowanimations$lockedSwing != null
+    public SwingAnimation overflowanimations$swingAnimation(final SwingAnimation held) {
+        final SwingAnimation locked = this.overflowanimations$lockedSwing;
+        return this.swinging
+                && locked != null
                 && ((LivingEntity) (Object) this).level().isClientSide()
                 && OverflowAnimations.isEnabled()
-                && OverflowAnimationsConfig.instance().items.swapSwingAnimation == SwapSwingAnimationSetting.V26_3;
-        return locked ? this.overflowanimations$lockedSwing : held;
+                && OverflowAnimationsConfig.instance().items.swapSwingAnimation == SwapSwingAnimationSetting.V26_3
+                        ? locked : held;
     }
 }
 *///?}

@@ -28,7 +28,6 @@ package org.polyfrost.overflowanimations.mixins.v1.rendering.states;
 //? if >=26.3 {
 import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.polyfrost.overflowanimations.util.duck.FirstPersonHandsAndItemsRenderStateExt;
@@ -43,14 +42,14 @@ public abstract class MixinFirstPersonHandsAndItemsRenderState implements FirstP
 
     //? if >=26.3 {
     @Override
-    public @NotNull ItemStack overflowanimations$getMainHandItem() {
+    public ItemStack overflowanimations$getMainHandItem() {
         return this.overflowanimations$mainHandItem;
     }
     //?}
 
     //? if >=26.3 {
     @Override
-    public void overflowanimations$setMainHandItem(final @NotNull ItemStack stack) {
+    public void overflowanimations$setMainHandItem(final ItemStack stack) {
         this.overflowanimations$mainHandItem = stack;
     }
 }

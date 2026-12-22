@@ -31,6 +31,7 @@ import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.client.resource.model.ModelIdentifier;
 import net.minecraft.client.resource.model.ModelManager;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -42,7 +43,7 @@ public abstract class MixinItemModelShaper_ItemUseAnimationInGUI {
     public abstract ModelManager getManager();
 
     @ModifyReturnValue(method = "getModel(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/client/render/model/block/BakedModel;", at = @At("RETURN"))
-    private BakedModel overflowanimations$useModel(final BakedModel original, final ItemStack item) {
+    private BakedModel overflowanimations$useModel(final BakedModel original, final @Nullable ItemStack item) {
         final String model = item == null ? null : LegacyItemRendering.guiUseModel(item);
         return model == null ? original : this.getManager().getModel(new ModelIdentifier(model, "inventory"));
     }

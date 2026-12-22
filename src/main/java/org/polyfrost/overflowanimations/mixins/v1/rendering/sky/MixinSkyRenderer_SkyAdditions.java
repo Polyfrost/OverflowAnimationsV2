@@ -35,6 +35,8 @@ import net.minecraft.client.Camera;
 //? if >=26.4
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+//? if >=26.4
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SkyRenderer;
 //? if >=1.21.9 <26.1 {
 /*import net.minecraft.client.renderer.state.SkyRenderState;
@@ -72,7 +74,8 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     // the sky occluder replaced the dark disc, which was only drawn below the horizon and above water
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderSkyOccluder(Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector4f;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && state.overflowanimations$getHorizonHeight() < 0.0 && !Minecraft.getInstance().player.isUnderWater()) {
+        final LocalPlayer player = Minecraft.getInstance().player;
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && state.overflowanimations$getHorizonHeight() < 0.0 && player != null && !player.isUnderWater()) {
     //?}
             //? if >=26.3 {
             LegacySkyRenderer.renderVoidBox(pass, state.overflowanimations$getHorizonHeight());

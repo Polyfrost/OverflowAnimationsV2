@@ -32,6 +32,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.ItemInHandRenderer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.legacy.firstperson.LegacyFirstPerson;
 import org.polyfrost.overflowanimations.util.enums.EquipAnimationVersionSetting;
@@ -48,7 +49,7 @@ public abstract class MixinItemInHandRenderer_EquipAnimation {
     private Minecraft minecraft;
 
     @Shadow
-    private ItemStack itemInHand;
+    private @Nullable ItemStack itemInHand;
 
     @Shadow
     private int selectedSlot;

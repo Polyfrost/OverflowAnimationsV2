@@ -34,6 +34,7 @@ import net.minecraft.world.item.component.SwingAnimation;
 //?}
 import org.spongepowered.asm.mixin.Mixin;
 //? if >=26.3 {
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -63,10 +64,10 @@ public abstract class MixinLivingEntity_ItemSwing {
 
     //? if >=26.3 {
     @Unique
-    private LivingEntity.SwingDescription overflowanimations$trackedSwing;
+    private LivingEntity.@Nullable SwingDescription overflowanimations$trackedSwing;
 
     @Unique
-    private Function<ItemStack, SwingAnimation> overflowanimations$swingSource;
+    private @Nullable Function<ItemStack, SwingAnimation> overflowanimations$swingSource;
 
     // tracks whether vanilla replaced this exact swing object
     @SuppressWarnings("ReferenceEquality")

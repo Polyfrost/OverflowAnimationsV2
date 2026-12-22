@@ -47,6 +47,7 @@ import net.minecraft.world.scores.Scoreboard;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.TabListSetting;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -63,10 +64,10 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     private Minecraft minecraft;
 
     @Shadow
-    private Component header;
+    private @Nullable Component header;
 
     @Shadow
-    private Component footer;
+    private @Nullable Component footer;
 
     @Shadow
     protected abstract List<PlayerInfo> getPlayerInfos();
@@ -79,14 +80,14 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     protected abstract void renderPingIcon(final GuiGraphics graphics, final int slotWidth, final int xo, final int yo, final PlayerInfo info);
 
     @WrapMethod(method = "render")
-    private void overflowanimations$inline$legacyTabList(final GuiGraphics graphics, final int screenWidth, final Scoreboard scoreboard, final Objective objective, final Operation<Void> original) {
+    private void overflowanimations$inline$legacyTabList(final GuiGraphics graphics, final int screenWidth, final Scoreboard scoreboard, final @Nullable Objective objective, final Operation<Void> original) {
     *///?} else {
     @Shadow
     protected abstract void extractPingIcon(final GuiGraphicsExtractor graphics, final int slotWidth, final int xo, final int yo, final PlayerInfo info);
 
     //~ if >=26.4 'extractRenderState' -> 'extractContents'
     @WrapMethod(method = "extractContents")
-    private void overflowanimations$inline$legacyTabList(final GuiGraphicsExtractor graphics, final int screenWidth, final Scoreboard scoreboard, final Objective objective, final Operation<Void> original) {
+    private void overflowanimations$inline$legacyTabList(final GuiGraphicsExtractor graphics, final int screenWidth, final Scoreboard scoreboard, final @Nullable Objective objective, final Operation<Void> original) {
     //?}
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.V1_7) {
             original.call(graphics, screenWidth, scoreboard, objective);
@@ -150,7 +151,7 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     }
 
     @Unique
-    private int overflowanimations$maxWidth(final Font font, final List<FormattedCharSequence> lines, int width) {
+    private int overflowanimations$maxWidth(final Font font, final @Nullable List<FormattedCharSequence> lines, int width) {
         if (lines != null) {
             for (final FormattedCharSequence line : lines) {
                 width = Math.max(width, font.width(line));

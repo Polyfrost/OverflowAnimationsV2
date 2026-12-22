@@ -34,7 +34,6 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -51,11 +50,9 @@ public abstract class MixinFogRenderer_VoidFog {
     @Expression("(float) (renderDistance * 16)")
     @ModifyExpressionValue(method = "setupFog", at = @At("MIXINEXTRAS:EXPRESSION"))
     private float overflowanimations$voidFog(final float original, final Camera camera, final int renderDistanceInChunks, final DeltaTracker deltaTracker, final float darkenWorldAmount, final ClientLevel level) {
-        final Entity entity = camera.entity();
-        final boolean isVoidFogAllowed = entity instanceof Player player && !(player.isCreative() || player.isSpectator());
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.voidFog.hasFog() && LevelUtilKt.hasVoidFog(level) && isVoidFogAllowed) {
-            final double light = level.getLightEngine().getLayerListener(LightLayer.SKY).getLightValue(entity.blockPosition()) / 16.0;
-            final double yOffset = (Mth.lerp(deltaTracker.getGameTimeDeltaPartialTick(true), entity.yo, entity.getY()) + 4.0) / 32.0;
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.voidFog.hasFog() && LevelUtilKt.hasVoidFog(level) && camera.entity() instanceof Player player && !(player.isCreative() || player.isSpectator())) {
+            final double light = level.getLightEngine().getLayerListener(LightLayer.SKY).getLightValue(player.blockPosition()) / 16.0;
+            final double yOffset = (Mth.lerp(deltaTracker.getGameTimeDeltaPartialTick(true), player.yo, player.getY()) + 4.0) / 32.0;
             if (light + yOffset < 1.0) {
                 return Math.min(original, Math.max(100.0F * (float) Math.pow(Math.max(light, 0.0), 2), 5.0F));
             }

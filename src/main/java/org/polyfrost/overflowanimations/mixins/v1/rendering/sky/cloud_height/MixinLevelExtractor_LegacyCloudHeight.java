@@ -50,7 +50,7 @@ public abstract class MixinLevelExtractor_LegacyCloudHeight {
     //? if >=26.2 {
     @WrapOperation(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;", ordinal = 1))
     private Object overflowanimations$cloudHeight(final EnvironmentAttributeProbe instance, final EnvironmentAttribute<?> attribute, final float partialTicks, final Operation<Object> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.cloudHeight && !this.level.dimensionType().hasCeiling()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.cloudHeight && this.level != null && !this.level.dimensionType().hasCeiling()) {
             return 128.0F;
         } else {
             return original.call(instance, attribute, partialTicks);

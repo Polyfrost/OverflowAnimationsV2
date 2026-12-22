@@ -47,10 +47,12 @@ public abstract class MixinBlockStateModelSet_FastGrassSide {
     @WrapMethod(method = "get")
     private BlockStateModel overflowanimations$inline$fastGrass(final BlockState state, final Operation<BlockStateModel> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
-            return Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
-        } else {
-            return original.call(state);
+            final BlockStateModel model = Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
+            if (model != null) {
+                return model;
+            }
         }
+        return original.call(state);
     }
 }
 //?}

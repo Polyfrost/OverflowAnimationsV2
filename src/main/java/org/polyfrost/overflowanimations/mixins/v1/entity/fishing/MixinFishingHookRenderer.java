@@ -93,8 +93,8 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
     @WrapOperation(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getEyePosition(F)Lnet/minecraft/world/phys/Vec3;"))
     private Vec3 overflowanimations$fishingRodLineInterpolation(final Player instance, final float tickDelta, final Operation<Vec3> original) {
         final Vec3 originalPos = original.call(instance, tickDelta);
-        if (OverflowAnimations.isEnabled()) {
-            final Camera camera = entityRenderDispatcher.camera;
+        final Camera camera = entityRenderDispatcher.camera;
+        if (OverflowAnimations.isEnabled() && camera != null) {
             float eyeHeight;
             if (OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_13) <= 0) {
                 eyeHeight = Mth.lerp(tickDelta, camera.eyeHeightOld, camera.eyeHeight);
