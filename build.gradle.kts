@@ -34,9 +34,9 @@ polyfrost {
 }
 
 repositories {
-    maven("https://maven.taumc.org/releases") {
-        name = "TauMCCeleritas"
-        content { includeGroup("org.embeddedt.celeritas") }
+    exclusiveContent {
+        forRepository { maven("https://maven.taumc.org/releases") { name = "TauMCCeleritas" } }
+        filter { includeGroup("org.embeddedt.celeritas") }
     }
 }
 
