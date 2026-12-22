@@ -586,8 +586,7 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
     //? if <26.3 {
     /*private ItemStack overflowanimations$useCopyStackFieldForRender(final ItemStack original) {
         // TODO/NOTE: 26.2 makes the item persist in hand even when empty (temp check added)
-        final LocalPlayer player = this.minecraft.player;
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion.useStackForRendering() && !original.isEmpty() && !ItemStack.isSameItemSameComponents(original, this.overflowanimations$mainHandItem) && (player == null || player.getUseItem() != original)) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion.useStackForRendering() && !original.isEmpty() && !ItemStack.isSameItemSameComponents(original, this.overflowanimations$mainHandItem)) {
             // Use our copied stack field for hand animations
             return this.overflowanimations$mainHandItem;
         } else {
@@ -639,7 +638,7 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
             //? if <26.3 {
             /*if (!stackCopy.isEmpty() && !this.overflowanimations$mainHandItem.isEmpty() &&
                     stackCopy != this.overflowanimations$mainHandItem && stackCopy.getItem() == this.overflowanimations$mainHandItem.getItem() &&
-                    stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue()) {
+                    (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND)) {
                 this.overflowanimations$mainHandItem = stackCopy;
                 this.mainHandItem = player.getInventory().getSelectedItem();
                 mainHandTargetHeight = scale;
