@@ -22,6 +22,8 @@ polyfrost {
         }
         onlyOn("ornithe") {
             entrypoint("client", "org.polyfrost.overflowanimations.legacy.OverflowAnimationsLegacy", adapter = "kotlin")
+            depends("osl-keybinds", ">=0.3.0")
+            depends("osl-lifecycle-events")
         }
     }
     publishing {
