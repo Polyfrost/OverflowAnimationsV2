@@ -6,6 +6,7 @@ mod.description = "Visual Tweaks/QOL Settings For Modern Minecraft Versions, Aim
 
 publish.modrinth = "4Hfmgaef"
 publish.curseforge = "1147257"
+publish.github = "Polyfrost/OverflowAnimationsV2"
 
 ["1.8.9"]
 deps.osl = "0.21.0"
