@@ -17,7 +17,7 @@
 		"sources": "https://github.com/Polyfrost/OverflowAnimationsV2",
 		"issues": "https://github.com/Polyfrost/OverflowAnimationsV2/issues"
 	},
-	"license": "GPL-3.0-with-linking-exception",
+	"license": "LicenseRef-GPL-3.0-with-Minecraft-Linking-Exception",
 	"icon": "assets/${mod_id}/icon.png",
 	"accessWidener": "overflowanimations.ct",
 	"mixins": [
