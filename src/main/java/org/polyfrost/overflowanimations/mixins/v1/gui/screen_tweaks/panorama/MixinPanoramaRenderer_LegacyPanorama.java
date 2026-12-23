@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.screen_tweaks.panorama;
 
-// Needs the 1.21.5 GPU API / 1.21.6 rendering changes; compiled out on older versions
-//? if >=1.21.6 {
 //? if <26.1 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -70,4 +68,3 @@ public abstract class MixinPanoramaRenderer_LegacyPanorama {
     }
 }
 *///?}
-//?}

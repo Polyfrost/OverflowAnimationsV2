@@ -25,7 +25,9 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.sky.horizon_height;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+// 26.4 removed the horizon height, so LevelUtil reimplements it with this check
+//? if <26.4 {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -45,3 +47,4 @@ public abstract class MixinClientLevel_ClientLevelData_OldMinY {
         }
     }
 }
+*///?}

@@ -34,7 +34,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.screens.Screen
-//? if >=1.21.9
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
@@ -54,11 +53,7 @@ class PresetsScreen(private val original: Screen?) :
     private val BUTTON_WIDTH = 100
 
     override fun init() {
-        //? if <1.21.11 {
-        /*this.original?.init(this.minecraft!!, this.width, this.height)
-        *///?} else {
         this.original?.init(this.width, this.height)
-        //?}
         this.presetVersion = GeneralConfigUtil.getEnum(GeneralConfigUtil.PRESET_VERSION_KEY, PresetVersion.VANILLA)
 
         this.setupVersionButtons()
@@ -136,17 +131,21 @@ class PresetsScreen(private val original: Screen?) :
     //? if <26.1 {
     /*override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, tickDelta: Float) {
         this.original?.render(graphics, -999, -999, tickDelta)
-    *///?} else {
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, tickDelta: Float) {
+    *///?} elif <26.4 {
+    /*override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, tickDelta: Float) {
         this.original?.extractRenderState(graphics, -999, -999, tickDelta)
+    *///?} else {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        graphics.extractWithoutMouse { this.original?.extractRenderState(graphics) }
     //?}
 
         graphics.fill(0, 0, this.width, this.height, ARGB.color((0.35F * 255).toInt(), 0))
         //? if <26.1 {
         /*super.render(graphics, mouseX, mouseY, tickDelta)
-        *///?} else {
-        super.extractRenderState(graphics, mouseX, mouseY, tickDelta)
-        //?}
+        *///?} elif <26.4 {
+        /*super.extractRenderState(graphics, mouseX, mouseY, tickDelta)
+        *///?} else
+        super.extractRenderState(graphics)
 
         graphics.drawScaledText(
             this.font,
@@ -193,18 +192,6 @@ class PresetsScreen(private val original: Screen?) :
         )
     }
 
-    //? if <1.21.9 {
-    /*override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean =
-        if (this.v1_7Button!!.mouseClicked(mouseX, mouseY, button) ||
-            this.v1_8Button!!.mouseClicked(mouseX, mouseY, button) ||
-            this.modernButton!!.mouseClicked(mouseX, mouseY, button)
-        ) {
-            this.updateVersionButtonState()
-            true
-        } else {
-            super.mouseClicked(mouseX, mouseY, button)
-        }
-    *///?} else {
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean =
         if (this.v1_7Button!!.mouseClicked(event, doubleClick) ||
             this.v1_8Button!!.mouseClicked(event, doubleClick) ||
@@ -215,7 +202,6 @@ class PresetsScreen(private val original: Screen?) :
         } else {
             super.mouseClicked(event, doubleClick)
         }
-    //?}
 
     private fun updateVersionButtonState() {
         this.v1_7Button?.active = this.presetVersion != PresetVersion.V1_7

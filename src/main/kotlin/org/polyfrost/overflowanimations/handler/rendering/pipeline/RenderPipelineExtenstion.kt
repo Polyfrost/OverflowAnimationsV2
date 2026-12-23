@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.pipeline
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if 26.2 {
 /*import com.mojang.blaze3d.pipeline.BindGroupLayout
 *///?}
@@ -35,25 +33,36 @@ package org.polyfrost.overflowanimations.handler.rendering.pipeline
 *///?}
 //? if 26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormat
-*///?} elif 26.4 {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline
+*///?} elif >=26.4 {
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.VertexFormat
-*///?}
+//?}
 //? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
-//?}
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+*///?}
 //? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.ShaderType
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.vertex.VertexFormat
-//?}
+/*import com.mojang.renderpearl.api.vertex.VertexFormat
+*///?}
+//? if <26.4
+//import net.minecraft.client.renderer.pipeline.RenderPipelines
 //? if >=26.1 {
 import java.util.*
 //?}
+
+/**
+ * Registers [pipeline] for precompilation on versions that allow it, and otherwise returns it as is.
+ */
+fun registerPipeline(pipeline: RenderPipeline): RenderPipeline =
+    //? if <26.4 {
+    /*RenderPipelines.register(pipeline)
+    *///?} else
+    pipeline // vanilla closes its precompile list during class init, so the pipeline compiles on first use
 
 //? if >=26.2 {
 fun RenderPipeline.Builder.withVertexFormat(vertexFormat: VertexFormat) = withVertexBinding(0, vertexFormat)
@@ -160,4 +169,3 @@ fun RenderPipeline.builderIgnoreDefines(vararg ignoreDefines: String) = RenderPi
     //?}
     }
 }
-//?}

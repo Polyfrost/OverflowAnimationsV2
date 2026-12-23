@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.renderer
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 import com.mojang.blaze3d.pipeline.RenderTarget
 //? if <26.3 {
 /*import com.mojang.blaze3d.systems.RenderPass
@@ -45,6 +43,8 @@ import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.commands.RenderPassDescriptor
 import com.mojang.renderpearl.api.textures.GpuTextureView
 //?}
+//? if >=26.4
+import net.minecraft.client.renderer.RenderPassLayouts
 import java.util.function.Supplier
 
 data class RenderDescriptor(
@@ -64,24 +64,29 @@ data class RenderDescriptor(
             .createRenderPass(this.name, this.colorTexture, OptionalInt.empty(), this.depthTexture, OptionalDouble.empty())
         *///?} elif 26.2 {
         /*val descriptor = RenderPassDescriptor.create(this.name)
+        *///?} elif 26.3 {
+        /*val descriptor = RenderPassDescriptor.builder(this.name)
         *///?} else {
-        val descriptor = RenderPassDescriptor.builder(this.name)
+        val descriptor = RenderPassDescriptor.builder(this.name, if (this.depthTexture != null) RenderPassLayouts.COLOR_DEPTH else RenderPassLayouts.COLOR_ONLY)
+        descriptor.withAttachment(this.colorTexture)
+        if (this.depthTexture != null) {
+            descriptor.withAttachment(this.depthTexture)
+        }
+        return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build(this.area.vanilla()))
         //?}
-        //? if >=26.2 {
-        descriptor.withColorAttachment(this.colorTexture)
+        //? if >=26.2 <26.4 {
+        /*descriptor.withColorAttachment(this.colorTexture)
         if (this.depthTexture != null) {
             descriptor.withDepthAttachment(this.depthTexture)
         }
-        //?}
 
-        //? if >=26.2 {
         descriptor.withRenderArea(this.area.vanilla())
-        //?}
+        *///?}
         //? if 26.2 {
         /*return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor)
-        *///?} elif >=26.3 {
-        return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build())
-        //?}
+        *///?} elif 26.3 {
+        /*return RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build())
+        *///?}
     }
 
     data class Area(val x: Int, val y: Int, val width: Int, val height: Int) {
@@ -153,4 +158,3 @@ data class RenderDescriptor(
         }
     }
 }
-//?}

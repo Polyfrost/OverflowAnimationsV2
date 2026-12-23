@@ -128,11 +128,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
         }
     }
 
-    //? if <1.21.11 {
-    /*@ModifyExpressionValue(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;sin(F)F", ordinal = 5))
-    *///?} else {
     @ModifyExpressionValue(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;sin(D)F", ordinal = 5))
-    //?}
     public float overflowanimations$fixMirrorArmSwing$sin(final float original, @Local(argsOnly = true, ordinal = 0) final T state) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixMirrorArmSwing) {
             //? if <26.3 {
@@ -145,7 +141,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
         }
     }
 
-    @WrapOperation(method = "poseBlockingArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F"))
+    @WrapOperation(method = "poseBlockingArm", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
     private float overflowanimations$lockBlockingArmRotation(final float value, final float min, final float max, final Operation<Float> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.lockBlockingArmRotation) {
             return 0.0F;

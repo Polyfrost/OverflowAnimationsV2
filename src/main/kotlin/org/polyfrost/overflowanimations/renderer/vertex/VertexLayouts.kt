@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.renderer.vertex
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if 26.2 {
 /*import com.mojang.blaze3d.PrimitiveTopology
 *///?}
@@ -36,15 +34,15 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 *///?}
 //? if <26.2 {
 /*import com.mojang.blaze3d.vertex.VertexFormat.Mode
-*///?} elif 26.4 {
-/*import com.mojang.blaze3d.vertex.VertexFormat
-*///?}
+*///?} elif >=26.4 {
+import com.mojang.blaze3d.vertex.VertexFormat
+//?}
 //? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.vertex.VertexFormat
-//?}
+/*import com.mojang.renderpearl.api.vertex.VertexFormat
+*///?}
 
 object VertexLayouts {
     @JvmField
@@ -62,4 +60,3 @@ object VertexLayouts {
     private fun quads(vertexFormat: VertexFormat) = VertexLayout(vertexFormat, PrimitiveTopology.QUADS)
     //?}
 }
-//?}

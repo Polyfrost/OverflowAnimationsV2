@@ -25,15 +25,16 @@
 
 package org.polyfrost.overflowanimations.handler.screen.debug
 
-// The debug screen entry API was added in 1.21.9
-//? if >=1.21.9 {
 import net.minecraft.client.gui.components.debug.DebugEntryCategory
+//? if >=26.4
+import net.minecraft.client.gui.components.debug.DebugGroup
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer
 import net.minecraft.client.gui.components.debug.DebugScreenEntry
 import net.minecraft.network.chat.Component
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.chunk.LevelChunk
-import org.polyfrost.overflowanimations.OverflowAnimations
+//? if <26.4
+//import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.OverflowAnimationsConstants
 import org.polyfrost.overflowanimations.handler.server_features.ServerFeatureManager
 import org.polyfrost.overflowanimations.handler.server_features.ServerFeatures
@@ -41,7 +42,10 @@ import org.polyfrost.overflowanimations.handler.server_features.ServerFeatures
 class OverflowAnimationsDebugEntry : DebugScreenEntry {
     companion object {
         val CATEGORY = DebugEntryCategory(Component.translatable("overflowanimations.category.debug"), Float.MAX_VALUE)
-        val GROUP = OverflowAnimations.location("debug")
+        //? if <26.4 {
+        /*val GROUP = OverflowAnimations.location("debug")
+        *///?} else
+        val GROUP: DebugGroup = DebugGroup.Builder.titleless().build()
     }
 
     override fun display(
@@ -68,4 +72,3 @@ class OverflowAnimationsDebugEntry : DebugScreenEntry {
 
     override fun category() = CATEGORY
 }
-//?}

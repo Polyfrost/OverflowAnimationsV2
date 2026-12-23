@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.renderer.impl
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 import com.mojang.blaze3d.ProjectionType
 import com.mojang.blaze3d.pipeline.RenderTarget
 import com.mojang.blaze3d.systems.RenderSystem
@@ -174,4 +172,3 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
         }
     }
 }
-//?}

@@ -71,11 +71,16 @@ repositories {
     google()
     maven("https://repo.polyfrost.org/releases") { name = "Polyfrost Releases" }
     maven("https://repo.polyfrost.org/snapshots") { name = "Polyfrost Snapshots" }
+    // OneConfig on 26.4 depends on an adventure-platform-fabric snapshot
+    maven("https://central.sonatype.com/repository/maven-snapshots") {
+        name = "Sonatype Snapshots"
+        content { includeGroup("net.kyori") }
+    }
     strictMaven("https://maven.cloverclient.com/releases", "CloverClient", "pl.tomgirl")
     strictMaven("https://maven.taumc.org/releases", "TauMC", "dev.rdh", "org.embeddedt.celeritas")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     strictMaven("https://maven.bawnorton.com/releases", "Bawnorton", "com.github.bawnorton.mixinsquared")
-    strictMaven("https://maven.pkg.jetbrains.space/public/p/compose/dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
+    strictMaven("https://redirector.kotlinlang.org/maven/compose-dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
 }
 
 dependencies {
@@ -95,9 +100,6 @@ dependencies {
     if (!isOrnithe) modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get<String>("deps.fabric_api")}")
     val oneconfig: String = sc.properties["deps.oneconfig"]
     modImplementation("org.polyfrost.oneconfig:${sc.properties.getOrNull<String>("deps.oneconfig_platform") ?: sc.current.version}-${if (isOrnithe) "ornithe" else "fabric"}:$oneconfig")
-    for (module in arrayOf("config", "config-impl", "internal", "ui", "utils")) {
-        implementation("org.polyfrost.oneconfig:$module:$oneconfig")
-    }
     modImplementation("net.fabricmc:fabric-language-kotlin:${sc.properties.get<String>("deps.fabric_language_kotlin")}")
 
     compileOnly("org.jspecify:jspecify:1.0.0") // Bundled by Minecraft from 1.21.11
@@ -145,7 +147,6 @@ sourceSets.main {
                 "org/polyfrost/overflowanimations/handler/config/**",
                 "org/polyfrost/overflowanimations/handler/compatibility/Mods.kt",
                 "org/polyfrost/overflowanimations/handler/compatibility/OverflowParticlesCompat.kt",
-                "org/polyfrost/overflowanimations/handler/networking/ApolloCombat.kt",
                 "org/polyfrost/overflowanimations/util/enums/**",
                 "org/polyfrost/overflowanimations/util/config/GeneralConfigUtil.kt",
                 "org/polyfrost/overflowanimations/OverflowAnimations.kt",
@@ -282,14 +283,6 @@ tasks {
         } else {
             // Copies of the modern vanilla glint for 1.8.9
             exclude("assets/$modid/textures/misc/enchanted_glint_item.png*", "assets/$modid/textures/misc/enchanted_glint_armor.png*")
-        }
-
-        // The custom renderer is compiled out before 1.21.6, and older shader loaders choke on its includes
-        if (sc.current.parsed < "1.21.6" && !isOrnithe) exclude("assets/$modid/shaders/**")
-
-        // The player head special model was split out of "head" in 1.21.5
-        if (sc.current.parsed < "1.21.5") filesMatching("**/items/player_skull.json") {
-            filter { it.replace("\"type\": \"minecraft:player_head\"", "\"type\": \"minecraft:head\", \"kind\": \"player\"") }
         }
     }
 

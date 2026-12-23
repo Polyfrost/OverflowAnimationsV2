@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.lighting;
 
-// Needs the 1.21.5 GPU API / 1.21.6 rendering changes; compiled out on older versions
-//? if >=1.21.6 {
 //? if <26.1 {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -77,16 +75,7 @@ public abstract class MixinLightTexture_LegacyLightmap {
     private final LegacyLightmapRenderer overflowanimations$renderer = new LegacyLightmapRenderer();
     *///?}
 
-    //? if <1.21.11 {
-    /*@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "doubleValue=0.1"))
-    private double overflowanimations$legacyLightmap$changeFlickerDifference(final double original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
-            return 1.0D;
-        } else {
-            return original;
-        }
-    }
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
     private float overflowanimations$legacyLightmap$changeFlickerDifference(final float original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
@@ -124,4 +113,3 @@ public abstract class MixinLightTexture_LegacyLightmap {
     }
 }
 *///?}
-//?}

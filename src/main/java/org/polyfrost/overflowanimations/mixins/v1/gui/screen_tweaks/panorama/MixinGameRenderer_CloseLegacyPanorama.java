@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.screen_tweaks.panorama;
 
-//? if >=1.21.6 {
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,4 +40,3 @@ public abstract class MixinGameRenderer_CloseLegacyPanorama {
         LegacyPanoramaRenderer.INSTANCE.close();
     }
 }
-//?}

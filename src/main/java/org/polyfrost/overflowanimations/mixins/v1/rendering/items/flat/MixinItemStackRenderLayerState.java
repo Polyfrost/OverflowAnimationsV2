@@ -27,14 +27,7 @@ package org.polyfrost.overflowanimations.mixins.v1.rendering.items.flat;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-//? if <1.21.5 {
-/*import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.model.ItemTransform;
-*///?} elif <1.21.9 {
-/*import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemTransform;
-*///?} elif <26.1 {
+//? if <26.1 {
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemTransform;
@@ -65,17 +58,12 @@ import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 import org.joml.Quaternionf;
 import org.joml.Vector3fc;
 
-//? if >=1.21.5 {
 import java.util.List;
 import java.util.stream.Collectors;
-//?}
 
 @Mixin(ItemStackRenderState.LayerRenderState.class)
 public abstract class MixinItemStackRenderLayerState {
-    //? if <1.21.5 {
-    /*@Shadow
-    abstract ItemTransform transform();
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@Shadow
     ItemTransform transform;
     *///?} else {
@@ -91,7 +79,6 @@ public abstract class MixinItemStackRenderLayerState {
     @Final
     ItemStackRenderState itemStackRenderState;
 
-    //? if >=1.21.5 {
     @Shadow
     //? if <26.1 {
     /*boolean usesBlockLight;
@@ -99,9 +86,7 @@ public abstract class MixinItemStackRenderLayerState {
     private boolean usesBlockLight;
     //?}
 
-    //? if <1.21.9 {
-    /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderItem(Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II[ILjava/util/List;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 6)
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 6)
     *///?} elif >=26.1 <26.3 {
     /*@ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 6)
@@ -122,13 +107,8 @@ public abstract class MixinItemStackRenderLayerState {
             return quads;
         }
     }
-    //?}
 
-    //? if <1.21.5 {
-    /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderItem(Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II[ILnet/minecraft/client/resources/model/BakedModel;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 8)
-    *///?} elif <1.21.9 {
-    /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderItem(Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II[ILjava/util/List;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 8)
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 8)
     *///?} elif >=26.1 <26.3 {
     /*@ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 7)
@@ -155,14 +135,7 @@ public abstract class MixinItemStackRenderLayerState {
     }
 
     // TODO/MOVE
-    //? if <1.21.5 {
-    /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/model/ItemTransform;apply(ZLcom/mojang/blaze3d/vertex/PoseStack;)V"))
-    *///?} elif <1.21.9 {
-    /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/model/ItemTransform;apply(ZLcom/mojang/blaze3d/vertex/PoseStack$Pose;)V"))
-    *///?}
-    //? if <1.21.9 {
-    /*private void overflowanimations$itemPositions(final PoseStack poseStack, final MultiBufferSource bufferSource, final int packedLight, final int packedOverlay, final CallbackInfo ci) {
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@Inject(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/model/ItemTransform;apply(ZLcom/mojang/blaze3d/vertex/PoseStack$Pose;)V"))
     private void overflowanimations$itemPositions(final PoseStack poseStack, final SubmitNodeCollector nodeCollector, final int packedLight, final int packedOverlay, final int outlineColor, final CallbackInfo ci) {
     *///?} else {
@@ -172,26 +145,19 @@ public abstract class MixinItemStackRenderLayerState {
         if (OverflowAnimations.isEnabled()) {
             final ItemStack stack = this.itemStackRenderState.overflowanimations$getItemStack();
             if (!stack.isEmpty()) {
-                //? if <1.21.5 {
-                /*final PoseStack localPose = poseStack;
-                *///?} elif <26.1 {
+                //? if <26.1 {
                 /*final PoseStack.Pose localPose = poseStack.last();
                 *///?}
                 final ItemDisplayContext itemDisplayContext = this.itemStackRenderState.displayContext;
                 final boolean isGui = itemDisplayContext == ItemDisplayContext.GUI;
                 final boolean isFirstPerson = itemDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || itemDisplayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
                 final boolean isThirdPerson = itemDisplayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || itemDisplayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
-                //? if <1.21.5 {
-                /*final ItemTransform transform = this.transform();
-                final Vector3fc translation = transform.translation, rotation = transform.rotation, scale = transform.scale;
-                *///?} elif <26.1 {
+                //? if <26.1 {
                 /*final ItemTransform transform = this.transform;
                 *///?} else {
                 final ItemTransform transform = this.itemTransform;
                 //?}
-                //? if >=1.21.5 {
                 final Vector3fc translation = transform.translation(), rotation = transform.rotation(), scale = transform.scale();
-                //?}
                 final float x = translation.x();
                 final float y = translation.y();
                 final float z = translation.z();
@@ -231,15 +197,6 @@ public abstract class MixinItemStackRenderLayerState {
         }
     }
 
-    //? if <1.21.5 {
-    /*@Unique
-    private static void overflowanimations$rotate(final PoseStack localPose, final Quaternionf rotation) {
-        localPose.mulPose(rotation);
-    }
-
-    @Unique
-    private static void overflowanimations$doInverseTransformations(final PoseStack localPose, final Vector3fc translation, final Vector3fc rotation, final Vector3fc scale) {
-    *///?} else {
     @Unique
     private static void overflowanimations$rotate(final PoseStack.Pose localPose, final Quaternionf rotation) {
         localPose.rotate(rotation);
@@ -247,7 +204,6 @@ public abstract class MixinItemStackRenderLayerState {
 
     @Unique
     private static void overflowanimations$doInverseTransformations(final PoseStack.Pose localPose, final Vector3fc translation, final Vector3fc rotation, final Vector3fc scale) {
-    //?}
         localPose.scale(1 / scale.x(), 1 / scale.y(), 1 / scale.z());
         overflowanimations$rotate(localPose, Axis.ZP.rotationDegrees(-rotation.x()));
         overflowanimations$rotate(localPose, Axis.YP.rotationDegrees(-rotation.y()));

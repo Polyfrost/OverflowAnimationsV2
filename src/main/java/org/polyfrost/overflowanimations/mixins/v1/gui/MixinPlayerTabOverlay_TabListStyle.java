@@ -84,7 +84,8 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     @Shadow
     protected abstract void extractPingIcon(final GuiGraphicsExtractor graphics, final int slotWidth, final int xo, final int yo, final PlayerInfo info);
 
-    @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+    //~ if >=26.4 'extractRenderState' -> 'extractContents'
+    @Inject(method = "extractContents", at = @At("HEAD"), cancellable = true)
     private void overflowanimations$legacyTabList(final GuiGraphicsExtractor graphics, final int screenWidth, final Scoreboard scoreboard, final Objective objective, final CallbackInfo ci) {
     //?}
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.V1_7) {
@@ -141,7 +142,8 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     //? if <26.1 {
     /*@ModifyVariable(method = "render", at = @At("STORE"), ordinal = 0)
     *///?} else {
-    @ModifyVariable(method = "extractRenderState", at = @At("STORE"), ordinal = 0)
+    //~ if >=26.4 'extractRenderState' -> 'extractContents'
+    @ModifyVariable(method = "extractContents", at = @At("STORE"), ordinal = 0)
     //?}
     private boolean overflowanimations$disablePlayerHeads(final boolean showHead) {
         return showHead && !(OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.tabListStyle == TabListSetting.NO_HEADS);

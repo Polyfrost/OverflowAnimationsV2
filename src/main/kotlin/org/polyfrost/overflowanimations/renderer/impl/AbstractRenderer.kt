@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.renderer.impl
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if <26.3 {
 /*import com.mojang.blaze3d.buffers.GpuBuffer
 import com.mojang.blaze3d.buffers.GpuBufferSlice
@@ -42,13 +40,11 @@ import com.mojang.blaze3d.buffers.GpuBufferSlice
 *///?}
 //? if <26.3 {
 /*import com.mojang.blaze3d.systems.RenderPass
-*///?} elif 26.4 {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?}
+*///?} elif >=26.4 {
+import com.mojang.blaze3d.pipeline.RenderPipeline
+//?}
 import com.mojang.blaze3d.systems.RenderSystem
-//? if <1.21.11 {
-/*import com.mojang.blaze3d.textures.GpuTextureView
-*///?} elif <26.3 {
+//? if <26.3 {
 /*import com.mojang.blaze3d.textures.GpuSampler
 import com.mojang.blaze3d.textures.GpuTextureView
 *///?} else {
@@ -58,8 +54,8 @@ import com.mojang.renderpearl.api.commands.RenderPass
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
-//?}
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+*///?}
 //? if >=26.3 {
 import com.mojang.renderpearl.api.pipeline.UniformType
 import com.mojang.renderpearl.api.textures.GpuSampler
@@ -119,11 +115,7 @@ abstract class AbstractRenderer : AutoCloseable {
         return this
     }
 
-    //? if <1.21.11 {
-    /*fun setTexture(name: String, textureView: GpuTextureView) = this.setTexture(name, TextureAndSampler(textureView))
-    *///?} else {
     fun setTexture(name: String, textureView: GpuTextureView, sampler: GpuSampler) = this.setTexture(name, TextureAndSampler(textureView, sampler))
-    //?}
 
     fun setTexture(name: String, location: Identifier) = this.setTexture(name, TextureAndSampler.get(location))
 
@@ -144,7 +136,8 @@ abstract class AbstractRenderer : AutoCloseable {
             //? if <26.3 {
             /*pass.setPipeline(pipeline)
             *///?} else {
-            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline))
+            //~ if >=26.4 '(pipeline)' -> '(pipeline, pass.activeSubpass())'
+            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()))
             //?}
 
             //? if <26.2 {
@@ -192,9 +185,7 @@ abstract class AbstractRenderer : AutoCloseable {
             for (entry in this.textures) {
                 val name = entry.key
                 if (samplers.contains(name)) {
-                    //? if <1.21.11 {
-                    /*pass.bindSampler(name, entry.value.textureView)
-                    *///?} elif <26.3 {
+                    //? if <26.3 {
                     /*pass.bindTexture(name, entry.value.textureView, entry.value.sampler)
                     *///?} else {
                     pass.setUniform(name, entry.value.textureView, entry.value.sampler)
@@ -212,4 +203,3 @@ abstract class AbstractRenderer : AutoCloseable {
         this.uniforms.clear()
     }
 }
-//?}

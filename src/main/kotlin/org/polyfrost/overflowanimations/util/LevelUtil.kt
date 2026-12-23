@@ -28,6 +28,10 @@ package org.polyfrost.overflowanimations.util
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.util.Mth
 import net.minecraft.world.level.Level
+//? if >=26.4 {
+import org.polyfrost.overflowanimations.OverflowAnimations
+import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
+//?}
 import org.polyfrost.overflowanimations.mixins.accessor.ClientLevelDataAccessor
 import kotlin.math.cos
 
@@ -37,13 +41,19 @@ fun ClientLevel.hasVoidFog(): Boolean {
             !this.dimensionType().hasCeiling() // "isDark" method from 1.7/1.8
 }
 
+//? if >=26.4 {
+// vanilla has no horizon height of its own from 26.4 onwards
+fun ClientLevel.getHorizonHeight(): Double = if ((this.getLevelData() as ClientLevelDataAccessor).`overflowanimations$isFlatWorld`()) {
+    (if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height) 0 else this.minY).toDouble()
+} else {
+    63.0
+}
+//?}
+
 fun ClientLevel.getLegacySkyDarken(): Float {
-    //? if <1.21.11 {
-    /*var value = 1.0F - (Mth.cos(this.getTimeOfDay(1.0F) * (Math.PI * 2).toFloat()) * 2.0F + 0.2F)
-    *///?} else {
     var value = 1.0F - (Mth.cos((this.getTimeOfDay(1.0F) * (Math.PI * 2).toFloat()).toDouble()) * 2.0F + 0.2F)
-    //?}
-    value = Mth.clamp(value, 0.0F, 1.0F)
+    //~ if >=26.4 'Mth.clamp' -> 'Math.clamp'
+    value = Math.clamp(value, 0.0F, 1.0F)
     value = 1.0F - value
     value *= 1.0F - this.getRainLevel(1.0F) * 5.0F / 16.0F
     value *= 1.0F - this.getThunderLevel(1.0F) * 5.0F / 16.0F

@@ -28,7 +28,7 @@ package org.polyfrost.overflowanimations.handler.rendering
 import com.mojang.blaze3d.systems.RenderSystem
 //? if >=1.21.6 <26.3 {
 /*import com.mojang.blaze3d.textures.GpuTexture
-*///?} elif >=26.3 {
+*///?} else {
 import com.mojang.renderpearl.api.textures.GpuTexture
 //?}
 import com.mojang.blaze3d.vertex.VertexConsumer
@@ -40,17 +40,13 @@ import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 //?}
 import net.minecraft.client.renderer.texture.OverlayTexture
-//? if <1.21.9 {
-/*import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
-import net.minecraft.resources.Identifier
-*///?}
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.mixins.accessor.GameRendererAccessor
-import org.polyfrost.overflowanimations.mixins.accessor.OverlayTextureAccessor
+//? if <26.4
+//import org.polyfrost.overflowanimations.mixins.accessor.OverlayTextureAccessor
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.joml.Matrix3x2f
 
-//? if >=1.21.6 {
 fun copyTextureToTexture(source: GpuTexture, destination: GpuTexture) =
     RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(
         source,
@@ -60,7 +56,6 @@ fun copyTextureToTexture(source: GpuTexture, destination: GpuTexture) =
         0, 0,
         source.getWidth(0), source.getHeight(0)
     )
-//?}
 
 //? if <26.1 {
 /*fun GuiGraphics.fillVerticalLine(
@@ -127,27 +122,18 @@ fun GuiGraphicsExtractor.fillFrameGradient(
 fun GuiGraphicsExtractor.drawScaledText(font: Font, text: String, x: Int, y: Int, scale: Float) {
 //?}
     val stack = this.pose()
-    //? if <1.21.6 {
-    /*stack.pushPose()
-    stack.scale(scale, scale, 1.0F)
-    *///?} else {
     stack.pushMatrix()
     val originX = stack.m20
     val originY = stack.m21
     stack.setTranslation(0.0F, 0.0F)
     stack.scale(scale, scale)
     stack.setTranslation(originX, originY)
-    //?}
     //? if <26.1 {
     /*this.drawCenteredString(font, text, (x / scale).toInt(), (y / scale).toInt(), 0xFFFFFFFF.toInt())
     *///?} else {
     this.centeredText(font, text, (x / scale).toInt(), (y / scale).toInt(), 0xFFFFFFFF.toInt())
     //?}
-    //? if <1.21.6 {
-    /*stack.popPose()
-    *///?} else {
     stack.popMatrix()
-    //?}
 }
 
 /**
@@ -159,8 +145,23 @@ fun resetOverlayTexture() {
     (gameRenderer as GameRendererAccessor).`overflowanimations$setOverlayTexture`(OverlayTexture())
 }
 
+//? if >=26.4 {
+// the hurt tint the next OverlayTexture is built with, or null for vanilla's
+@JvmField
+var overlayTintOverride: Int? = null
+//?}
+
 fun setOverlayColor(color: Int) {
-    val overlayTexture = Minecraft.getInstance().gameRenderer.overlayTexture()
+    //? if >=26.4 {
+    // OverlayTexture closes its texture right after uploading it, so a new one is built with the tint instead
+    overlayTintOverride = color
+    try {
+        resetOverlayTexture()
+    } finally {
+        overlayTintOverride = null
+    }
+    //?} else {
+    /*val overlayTexture = Minecraft.getInstance().gameRenderer.overlayTexture()
     val dynamicTexture = (overlayTexture as OverlayTextureAccessor).`overflowanimations$getDynamicTexture`()
     val pixels = dynamicTexture.pixels
     //? if <26.1 {
@@ -188,6 +189,7 @@ fun setOverlayColor(color: Int) {
     *///?} else {
     dynamicTexture.upload()
     //?}
+    *///?}
 }
 
 fun updateOverlayTint(style: DamageTintSetting = OverflowAnimationsConfig.instance().other.damageTintStyle) {
@@ -198,27 +200,5 @@ fun updateOverlayTint(style: DamageTintSetting = OverflowAnimationsConfig.instan
     }
 }
 
-// GUI vertices lost their z coordinate in 1.21.9
-//? if >=1.21.6 {
 fun VertexConsumer.addVertex2D(pose: Matrix3x2f, x: Float, y: Float): VertexConsumer =
-    //? if <1.21.9 {
-    /*this.addVertexWith2DPose(pose, x, y, 0.0F)
-    *///?} else {
     this.addVertexWith2DPose(pose, x, y)
-    //?}
-//?}
-
-// Before 1.21.9 equipment layers don't get the entity render state, so the armor layers store it here while rendering
-//? if <1.21.9 {
-/*@JvmField
-var currentArmorRenderState: LivingEntityRenderState? = null
-
-fun isVanillaArmorProportions(location: Identifier): Boolean {
-    //? if <1.21.5 {
-    /*return true // ponytail: no texture size query before the 1.21.5 GPU API; non-2:1 armor textures may show a broken overlay
-    *///?} else {
-    val texture = Minecraft.getInstance().textureManager.getTexture(location).texture
-    return texture.getWidth(0) == texture.getHeight(0) * 2
-    //?}
-}
-*///?}

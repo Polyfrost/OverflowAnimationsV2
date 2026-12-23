@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.renderer.impl
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if <26.3 {
 /*import com.mojang.blaze3d.systems.RenderPass
 *///?} else {
@@ -49,4 +47,3 @@ class WrappedRenderer(private val pass: RenderPass) : AbstractRenderer() {
         }
     }
 }
-//?}

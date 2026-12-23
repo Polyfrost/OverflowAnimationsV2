@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.handler.rendering
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexConsumer
 //? if >=26.3 {
@@ -50,6 +48,8 @@ import org.polyfrost.overflowanimations.renderer.buffer.IndexedGeometry
 import org.polyfrost.overflowanimations.renderer.impl.WrappedRenderer
 //?}
 import org.polyfrost.overflowanimations.renderer.vertex.VertexLayouts
+//? if >=26.4
+import org.polyfrost.overflowanimations.util.getHorizonHeight
 import org.polyfrost.overflowanimations.util.profile
 
 object LegacySkyRenderer {
@@ -192,7 +192,8 @@ object LegacySkyRenderer {
 
     @JvmStatic
     fun getHorizonEyeHeight(level: ClientLevel, tickDelta: Float) =
-        Minecraft.getInstance().player!!.getEyePosition(tickDelta).y - level.getLevelData().getHorizonHeight(level)
+        //~ if >=26.4 'getLevelData().getHorizonHeight(level)' -> 'getHorizonHeight()'
+        Minecraft.getInstance().player!!.getEyePosition(tickDelta).y - level.getHorizonHeight()
 
     // TODO/NOTE: Figure out why its rendering differently than in 18w07a (last snapshot to have it)
     @JvmStatic
@@ -244,4 +245,3 @@ object LegacySkyRenderer {
         BOTTOM_GEOMETRY.close()
     }
 }
-//?}

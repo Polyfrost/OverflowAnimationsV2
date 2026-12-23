@@ -25,14 +25,12 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.clouds
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if <26.3 {
 /*import com.mojang.blaze3d.buffers.GpuBuffer
 import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?} elif 26.4 {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?}
+*///?} elif >=26.4 {
+import com.mojang.blaze3d.pipeline.RenderPipeline
+//?}
 import com.mojang.blaze3d.platform.NativeImage
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.ByteBufferBuilder
@@ -43,8 +41,8 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer
 import com.mojang.renderpearl.api.commands.RenderPass
 //?}
 //? if 26.3 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
-//?}
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+*///?}
 import net.minecraft.client.CloudStatus
 //? if <26.3 {
 /*import net.minecraft.client.Minecraft
@@ -459,4 +457,3 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
         }
     }
 }
-//?}

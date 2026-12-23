@@ -1,2 +1,2 @@
-## 5.1.13
-- block-hit while mining now works with fists
+## 5.1.15
+- Removed the Apollo integration. It has been moved to Poly+

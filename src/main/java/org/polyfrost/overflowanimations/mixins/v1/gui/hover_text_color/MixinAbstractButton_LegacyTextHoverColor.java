@@ -32,8 +32,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-//? if <1.21.11
-//import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
@@ -43,25 +41,6 @@ public abstract class MixinAbstractButton_LegacyTextHoverColor extends AbstractW
         super(x, y, width, height, message);
     }
 
-    //? if <1.21.5 {
-    /*@ModifyExpressionValue(method = "renderWidget", at = @At(value = "CONSTANT", args = "intValue=16777215"))
-    private int overflowanimations$renderWidget$old$textColor(final int constant) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyWidgetHoverTextColor) {
-            return this.isHoveredOrFocused() ? 0xFFFFA0 : 0xE0E0E0;
-        } else {
-            return constant;
-        }
-    }
-    *///?} elif <1.21.11 {
-    /*@ModifyExpressionValue(method = "renderWidget", at = @At(value = "CONSTANT", args = "intValue=-1"))
-    private int overflowanimations$renderWidget$old$textColor(final int constant) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyWidgetHoverTextColor) {
-            return this.isHoveredOrFocused() ? 0xFFFFFFA0 : 0xFFE0E0E0;
-        } else {
-            return constant;
-        }
-    }
-    *///?} else {
     //? if >=1.21.11 <26.1 {
     /*@WrapOperation(method = "renderDefaultLabel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractButton;getMessage()Lnet/minecraft/network/chat/Component;"))
     *///?} else {
@@ -70,10 +49,10 @@ public abstract class MixinAbstractButton_LegacyTextHoverColor extends AbstractW
     private Component overflowanimations$renderWidget$old$textColor(final AbstractButton instance, final Operation<Component> original) {
         final Component component = original.call(instance);
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyWidgetHoverTextColor) {
-            return component.copy().withColor(!this.active ? 0xA0A0A0 : (this.isHoveredOrFocused() ? 0xFFFFA0 : 0xE0E0E0));
+            //~ if >=26.4 'isHoveredOrFocused' -> 'isHighlighted'
+            return component.copy().withColor(!this.active ? 0xA0A0A0 : (this.isHighlighted() ? 0xFFFFA0 : 0xE0E0E0));
         } else {
             return component;
         }
     }
-    //?}
 }

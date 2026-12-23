@@ -3,7 +3,7 @@ plugins {
     id("com.diffplug.spotless") version "8.2.1"
 }
 
-stonecutter active "26.3" /* [SC] DO NOT EDIT */
+stonecutter active "26.4" /* [SC] DO NOT EDIT */
 
 stonecutter tasks {
     order("publishMods")
@@ -30,11 +30,10 @@ stonecutter parameters {
             }
         }
 
-        // 1.21.5 renamed some mob effects and made the selected inventory slot private
-        string(current.parsed < "1.21.5" && current.parsed > "1.8.9") {
-            replace("MobEffects.MINING_FATIGUE", "MobEffects.DIG_SLOWDOWN")
-            replace("getInventory().getSelectedSlot()", "getInventory().selected")
-            replace("getInventory().getSelectedItem()", "getInventory().getSelected()")
+        string(current.parsed >= "26.4") {
+            replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
+            // vanilla calls Java's clamp instead of Mth's, which no longer exists
+            replace("Lnet/minecraft/util/Mth;clamp(FFF)F", "Ljava/lang/Math;clamp(FFF)F")
         }
 
         // Mojang mappings are the official names from 26.1 onwards

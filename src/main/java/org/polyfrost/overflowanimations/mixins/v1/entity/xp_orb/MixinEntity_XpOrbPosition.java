@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.xp_orb;
 
-//? if >=1.21.5 {
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.phys.Vec3;
@@ -35,20 +34,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-//?}
 //? if >=1.21.9 <26.3 {
 /*import java.util.Optional;
-*///?} elif >=26.3 {
+*///?} else {
 import net.minecraft.world.entity.PositionPath;
 //?}
 
-//? if >=1.21.5 {
 @Mixin(Entity.class)
 public abstract class MixinEntity_XpOrbPosition {
-    //? if <1.21.9 {
-    /*@Inject(method = "moveOrInterpolateTo(Lnet/minecraft/world/phys/Vec3;FF)V", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$snapLegacyXpOrb(final Vec3 position, final float yRot, final float xRot, final CallbackInfo ci) {
-    *///?} elif <26.3 {
+    //? if <26.3 {
     /*@Inject(method = "moveOrInterpolateTo(Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V", at = @At("HEAD"), cancellable = true)
     private void overflowanimations$snapLegacyXpOrb(final Optional<Vec3> target, final Optional<Float> yRot, final Optional<Float> xRot, final CallbackInfo ci) {
         final Vec3 position = target.orElse(null);
@@ -63,4 +57,3 @@ public abstract class MixinEntity_XpOrbPosition {
         }
     }
 }
-//?}

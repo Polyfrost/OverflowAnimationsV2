@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.cape.movement;
 
-//? if >=1.21.9 {
 import net.minecraft.client.entity.ClientAvatarState;
 import net.minecraft.client.player.AbstractClientPlayer;
 import org.spongepowered.asm.mixin.Final;
@@ -81,4 +80,3 @@ public abstract class MixinAbstractClientPlayer_CapeTickOrder {
         this.clientAvatarState.zCloak += z * 0.25;
     }
 }
-//?}

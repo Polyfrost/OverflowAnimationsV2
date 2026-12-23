@@ -25,27 +25,28 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.sky;
 
-// Needs the 1.21.5 GPU API / 1.21.6 rendering changes; compiled out on older versions
-//? if >=1.21.6 {
-//? if >=26.3 {
-import com.llamalad7.mixinextras.sugar.Local;
+//? if 26.3 {
+/*import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+*///?}
+//? if >=26.3
 import com.mojang.renderpearl.api.commands.RenderPass;
-//?}
 import net.minecraft.client.Camera;
+//? if >=26.4
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SkyRenderer;
 //? if >=1.21.9 <26.1 {
 /*import net.minecraft.client.renderer.state.SkyRenderState;
-*///?} elif >=26.1 {
+*///?} else {
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 //?}
 //? if >=26.3 {
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.dimension.DimensionType;
 //?}
-//? if <1.21.11
-//import net.minecraft.world.phys.Vec3;
+//? if >=26.4
+import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -59,28 +60,36 @@ import org.polyfrost.overflowanimations.util.states.SkyUtilityState;
 
 @Mixin(SkyRenderer.class)
 public abstract class MixinSkyRenderer_SkyAdditions {
-    //? if >=1.21.9
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    //? if >=1.21.9 <1.21.11 {
-    /*private void overflowanimations$extractHorizonHeight(final ClientLevel level, final float tickDelta, final Vec3 cameraPosition, final SkyRenderState state, final CallbackInfo ci) {
-    *///?} elif >=1.21.11 {
     private void overflowanimations$extractHorizonHeight(final ClientLevel level, final float tickDelta, final Camera camera, final SkyRenderState state, final CallbackInfo ci) {
-    //?}
-    //? if >=1.21.9 {
         ((SkyUtilityState) state).overflowanimations$setHorizonHeight(LegacySkyRenderer.getHorizonEyeHeight(level, tickDelta));
     }
-    //?}
 
-    //? if >=26.3 {
-    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderDarkDisc(Lcom/mojang/renderpearl/api/commands/RenderPass;)V", shift = At.Shift.AFTER))
+    //? if 26.3 {
+    /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderDarkDisc(Lcom/mojang/renderpearl/api/commands/RenderPass;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci, @Local(name = "renderPass") final RenderPass pass) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox) {
+    *///?} elif >=26.4 {
+    // the sky occluder replaced the dark disc, which was only drawn below the horizon and above water
+    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderSkyOccluder(Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector4f;)V", shift = At.Shift.AFTER))
+    private void overflowanimations$voidBox(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && ((SkyUtilityState) state).overflowanimations$getHorizonHeight() < 0.0 && !Minecraft.getInstance().player.isUnderWater()) {
+    //?}
+    //? if >=26.3 {
             LegacySkyRenderer.renderVoidBox(pass, ((SkyUtilityState) state).overflowanimations$getHorizonHeight());
         }
     }
 
-    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;close()V"))
+    //?}
+    //? if 26.3 {
+    /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;close()V"))
     private static void overflowanimations$blueVoid(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci, @Local(name = "renderPass") final RenderPass pass) {
+    *///?} elif >=26.4 {
+    // the sky is drawn into a pass owned by the caller from 26.4 onwards
+    @Inject(method = "render", at = @At("TAIL"))
+    private static void overflowanimations$blueVoid(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
+    //?}
+    //? if >=26.3 {
         // TODO/NOTE: Ignore the intellij warning for 'state.skyColor' here as it is wrong, it can be null
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky && state.skybox == DimensionType.Skybox.OVERWORLD && state.skyColor != null) {
             LegacySkyRenderer.renderBlueVoid(pass, ARGB.colorFromVector3f(state.skyColor), ((SkyUtilityState) state).overflowanimations$getHorizonHeight());
@@ -93,4 +102,3 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     }
     //?}
 }
-//?}

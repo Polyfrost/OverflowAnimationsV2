@@ -28,11 +28,7 @@ package org.polyfrost.overflowanimations.util
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
-//? if <1.21.9 {
-/*import net.minecraft.client.renderer.entity.state.PlayerRenderState
-*///?} else {
 import net.minecraft.client.renderer.entity.state.AvatarRenderState
-//?}
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.*
 import net.minecraft.world.level.block.*
@@ -90,12 +86,8 @@ fun isBlockItemBlacklisted(stack: ItemStack): Boolean {
 fun isItemBlacklisted(stack: ItemStack) =
     isShieldItem(stack) ||
             isBlockItemBlacklisted(stack) ||
-            //? if <1.21.11 {
-            /*stack.`is`(Items.CROSSBOW)
-            *///?} else {
             stack.`is`(Items.CROSSBOW) ||
             stack.`is`(ItemTags.SPEARS)
-            //?}
 
 fun isItemBlacklistedInThirdPerson(stack: ItemStack) =
     isItemBlacklisted(stack) || stack.`is`(Items.SPYGLASS)
@@ -136,11 +128,7 @@ fun usesLegacyThirdPersonPositions(stack: ItemStack): Boolean {
 
 fun shouldApplyItemPositionsInThirdPerson(armedEntityRenderState: ArmedEntityRenderState, stack: ItemStack, useBlockLight: Boolean) =
     if (usesLegacyThirdPersonPositions(stack) &&
-        //? if <1.21.9 {
-        /*(OverflowAnimationsConfig.instance().items.entityItemPositions || armedEntityRenderState is PlayerRenderState)
-        *///?} else {
         (OverflowAnimationsConfig.instance().items.entityItemPositions || armedEntityRenderState is AvatarRenderState)
-        //?}
     ) {
         hasLegacyThirdPersonTransform(stack, useBlockLight)
     } else if (OverflowAnimationsConfig.instance().items.fishingRodVersion == FishingRodVersionSetting.V1_7) {

@@ -25,15 +25,13 @@
 
 package org.polyfrost.overflowanimations.handler.compatibility
 
-// Built on the GPU device API (1.21.5) and dynamic uniforms / GUI render states (1.21.6)
-//? if >=1.21.6 {
 //? if <26.3 {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline
 *///?} elif 26.3 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
-//?} else {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline
-*///?}
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+*///?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline
+//?}
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
 import java.lang.reflect.Method
 import java.util.*
@@ -71,4 +69,3 @@ object IrisUtil {
         }
     }
 }
-//?}

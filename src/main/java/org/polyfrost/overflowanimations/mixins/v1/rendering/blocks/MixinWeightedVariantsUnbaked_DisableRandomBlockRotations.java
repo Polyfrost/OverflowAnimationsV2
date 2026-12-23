@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.blocks;
 
-// Targets the block model system added in 1.21.5
-//? if >=1.21.5 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if <26.1 {
@@ -61,4 +59,3 @@ public abstract class MixinWeightedVariantsUnbaked_DisableRandomBlockRotations {
         }
     }
 }
-//?}

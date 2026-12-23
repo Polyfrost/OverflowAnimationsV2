@@ -39,10 +39,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 *///?}
-//? if <1.21.9 {
-/*import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-*///?} elif <26.3 {
+//? if <26.3 {
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 *///?}
@@ -51,10 +48,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 /*@Mixin(ItemInHandRenderer.class)
 public abstract class MixinItemInHandRenderer_HeldItemArmLogic {
 *///?}
-    //? if <1.21.9 {
-    /*@Inject(method = "renderPlayerArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/PlayerSkin;texture()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
-    private void overflowanimations$extractArmState(final PoseStack poseStack, final MultiBufferSource bufferSource, final int lightCoords, final float inverseArmHeight, final float attackValue, final HumanoidArm arm, final CallbackInfo ci, @Local(ordinal = 0) final PlayerRenderer avatarRenderer) {
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@Inject(method = "renderPlayerArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/ClientAsset$Texture;texturePath()Lnet/minecraft/resources/Identifier;", shift = At.Shift.AFTER))
     private void overflowanimations$extractArmState(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final float inverseArmHeight, final float attackValue, final HumanoidArm arm, final CallbackInfo ci, @Local(ordinal = 0) final AvatarRenderer<AbstractClientPlayer> avatarRenderer) {
     *///?} elif >=26.1 <26.3 {

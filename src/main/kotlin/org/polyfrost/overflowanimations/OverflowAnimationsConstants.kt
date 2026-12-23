@@ -55,12 +55,9 @@ object OverflowAnimationsConstants {
     @JvmField
     val FAST_GRASS_MODEL_LOCATION = OverflowAnimations.location("block/fast_grass_block")
 
-    // Block state models and extra model keys arrived in 1.21.5
-    //? if >=1.21.5 {
     @JvmField
     val FAST_GRASS_MODEL_KEY: ExtraModelKey<BlockStateModel> =
         ExtraModelKey.create(FAST_GRASS_MODEL_LOCATION::toString)
-    //?}
 
     @JvmField
     val INFO_PAYLOAD =

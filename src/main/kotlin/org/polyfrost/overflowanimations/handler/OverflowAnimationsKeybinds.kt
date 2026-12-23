@@ -41,11 +41,7 @@ import java.util.function.Consumer
 
 object OverflowAnimationsKeybinds {
     private val REGISTRY = arrayListOf<Binding>()
-    //? if <1.21.9 {
-    /*private const val OVERFLOWANIMATIONS_CATEGORY = "key.category.overflowanimations.common"
-    *///?} else {
     private val OVERFLOWANIMATIONS_CATEGORY = KeyMapping.Category(location("common"))
-    //?}
 
     val CONFIG_SCREEN = create(
         "Open Mod Configuration",

@@ -25,21 +25,21 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.sky;
 
-// Needs the 1.21.5 GPU API / 1.21.6 rendering changes; compiled out on older versions
-//? if >=1.21.6 {
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-//? if >=26.3 {
+//? if >=26.3
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
-//?}
+//? if 26.3
+//import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.renderer.CloudRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
-//? if >=26.3 {
-import net.minecraft.client.renderer.oit.OitRenderPassProvider;
+//? if 26.3 {
+/*import net.minecraft.client.renderer.oit.OitRenderPassProvider;
 import net.minecraft.client.renderer.oit.OitStage;
+*///?}
+//? if >=26.3 {
 import net.minecraft.client.renderer.state.OptionsRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 //?}
@@ -90,17 +90,16 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
         }
     }
 
-    //? if <1.21.11 {
-    /*@WrapOperation(method = "method_62205", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;render(ILnet/minecraft/client/CloudStatus;FLnet/minecraft/world/phys/Vec3;F)V"))
-    private void overflowanimations$renderLegacyClouds(final CloudRenderer instance, final int color, final CloudStatus cloudStatus, final float bottomY, final Vec3 cameraPosition, final float tickDelta, final Operation<Void> original) {
-    *///?} elif <26.1 {
+    //? if <26.1 {
     /*@WrapOperation(method = "method_62205", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;render(ILnet/minecraft/client/CloudStatus;FLnet/minecraft/world/phys/Vec3;JF)V"))
     private void overflowanimations$renderLegacyClouds(final CloudRenderer instance, final int color, final CloudStatus cloudStatus, final float bottomY, final Vec3 cameraPosition, final long gameTime, final float tickDelta, final Operation<Void> original) {
     *///?} elif >=26.1 <26.3 {
     /*@WrapOperation(method = "lambda$addCloudsPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;render(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"))
     private void overflowanimations$renderLegacyClouds(final CloudRenderer instance, final int color, final CloudStatus cloudStatus, final float bottomY, final int range, final Vec3 cameraPosition, final long gameTime, final float tickDelta, final Operation<Void> original) {
     *///?} else {
-    @WrapOperation(method = "prepareTranslucents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"))
+    // 26.4 prepares and draws the clouds in their own pass with improved transparency
+    //~ if >=26.4 'method = "prepareTranslucents"' -> 'method = {"prepareTranslucents", "lambda$addCloudsPass$0"}'
+    @WrapOperation(method = {"prepareTranslucents", "lambda$addCloudsPass$0"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"))
     private void overflowanimations$prepareLegacyClouds(final CloudRenderer instance, final int color, final CloudStatus cloudStatus, final float bottomY, final int range, final Vec3 cameraPosition, final long gameTime, final float tickDelta, final Operation<Void> original) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
@@ -110,9 +109,7 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
             LegacyCloudRenderer.INSTANCE.prepare(color, cloudStatus, bottomY, cameraPosition, tickDelta);
             //?}
         } else {
-            //? if <1.21.11 {
-            /*original.call(instance, color, cloudStatus, bottomY, cameraPosition, tickDelta);
-            *///?} elif <26.1 {
+            //? if <26.1 {
             /*original.call(instance, color, cloudStatus, bottomY, cameraPosition, gameTime, tickDelta);
             *///?} else {
             original.call(instance, color, cloudStatus, bottomY, range, cameraPosition, gameTime, tickDelta);
@@ -121,7 +118,8 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     }
 
     //? if >=26.3 {
-    @WrapOperation(method = "executeClassicTransparency", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;render(Lnet/minecraft/client/CloudStatus;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
+    //~ if >=26.4 'method = "executeClassicTransparency"' -> 'method = {"executeClassicTransparency", "lambda$addCloudsPass$0"}'
+    @WrapOperation(method = {"executeClassicTransparency", "lambda$addCloudsPass$0"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;render(Lnet/minecraft/client/CloudStatus;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
     private void overflowanimations$disableVanillaCloudRendering$normal(final CloudRenderer instance, final CloudStatus cloudStatus, final RenderPass renderPass, final Operation<Void> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
             LegacyCloudRenderer.INSTANCE.render(renderPass);
@@ -131,16 +129,15 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     }
     //?}
 
-    //? if >=26.3 {
-    @WrapWithCondition(method = "executeOit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;renderOit(Lnet/minecraft/client/CloudStatus;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/oit/OitRenderPassProvider$Parameters;)V"))
+    //? if 26.3 {
+    /*@WrapWithCondition(method = "executeOit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;renderOit(Lnet/minecraft/client/CloudStatus;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/oit/OitRenderPassProvider$Parameters;)V"))
     private boolean overflowanimations$disableVanillaCloudRendering$oit(final CloudRenderer instance, final CloudStatus cloudStatus, final OitStage stage, final GpuTextureView mainDepthTextureView, final OitRenderPassProvider.Parameters params) {
         return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering;
     }
-    //?}
+    *///?}
 
     @WrapWithCondition(method = "endFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;endFrame()V"))
     private boolean overflowanimations$endLegacyCloudsFrame(final CloudRenderer instance) {
         return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering;
     }
 }
-//?}
