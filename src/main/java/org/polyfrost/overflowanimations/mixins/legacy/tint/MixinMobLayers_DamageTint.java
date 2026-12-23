@@ -49,11 +49,12 @@ public abstract class MixinMobLayers_DamageTint {
     }
 
     @AllowInjector.LocalArgument(reason = "The targets' first parameter types differ, so no trailing parameter list matches them all")
+    @AllowInjector.OriginalCall(reason = "Mods that hide the layer by wrapping this call have to catch the extra pass too")
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/Model;render(Lnet/minecraft/world/entity/Entity;FFFFFF)V"))
     private void overflowanimations$flatTint(final Model model, final Entity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, @Local(argsOnly = true, ordinal = 2) final float tickDelta) {
         original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
         if (LegacyDamageTint.beginFlatPass(entity, tickDelta)) {
-            model.render(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
+            original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
             LegacyDamageTint.endFlatPass();
         }
     }

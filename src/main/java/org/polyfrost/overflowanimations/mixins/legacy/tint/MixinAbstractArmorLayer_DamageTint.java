@@ -35,6 +35,7 @@ import net.minecraft.client.render.model.Model;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import org.polyfrost.lint.annotations.AllowInjector;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.category.OtherConfigCategory;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyDamageTint;
@@ -59,13 +60,14 @@ public abstract class MixinAbstractArmorLayer_DamageTint {
         return original || (OverflowAnimations.isEnabled() && config.hitColorArmor.isOld() && !LegacyDamageTint.flatTint());
     }
 
+    @AllowInjector.OriginalCall(reason = "Mods that hide the layer by wrapping this call have to catch the extra pass too")
     @WrapOperation(method = "renderArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/Model;render(Lnet/minecraft/world/entity/Entity;FFFFFF)V", ordinal = 1))
     private void overflowanimations$flatTintArmor(final Model model, final Entity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, final LivingEntity armorEntity, final float handSwing, final float handSwingAmount, final float tickDelta, @Local(ordinal = 0) final ItemStack stack) {
         original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
         final OtherConfigCategory config = LegacyDamageTint.config();
         final boolean tintAfterGlint = config.glintAffectsArmorTint && !this.hasColor && stack.isEnchanted();
         if (config.hitColorArmor.isOld() && !tintAfterGlint && LegacyDamageTint.beginFlatPass(entity, tickDelta)) {
-            model.render(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
+            original.call(model, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
             LegacyDamageTint.endFlatPass();
         }
     }
