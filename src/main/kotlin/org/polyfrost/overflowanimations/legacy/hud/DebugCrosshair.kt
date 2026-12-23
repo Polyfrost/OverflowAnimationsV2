@@ -43,7 +43,7 @@ object DebugCrosshair {
     fun render(minecraft: Minecraft, window: Window, tickDelta: Float) {
         val camera = minecraft.cameraEntity
         GlStateManager.pushMatrix()
-        GlStateManager.translatef(window.width / 2.0F, window.height / 2.0F, 0.0F)
+        GlStateManager.translatef((window.width / 2).toFloat(), (window.height / 2).toFloat(), 0.0F)
         GlStateManager.rotatef(camera.xRotO + (camera.xRot - camera.xRotO) * tickDelta, -1.0F, 0.0F, 0.0F)
         GlStateManager.rotatef(camera.yRotO + (camera.yRot - camera.yRotO) * tickDelta, 0.0F, 1.0F, 0.0F)
         GlStateManager.scalef(-1.0F, -1.0F, -1.0F)
