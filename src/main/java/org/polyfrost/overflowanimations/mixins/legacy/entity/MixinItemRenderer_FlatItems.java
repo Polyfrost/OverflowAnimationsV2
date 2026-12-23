@@ -28,12 +28,10 @@ package org.polyfrost.overflowanimations.mixins.legacy.entity;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.render.entity.ItemRenderer;
 import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.client.render.model.block.BakedQuad;
-import net.minecraft.client.render.vertex.BufferBuilder;
 import net.minecraft.client.resource.model.ModelTransformations;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Direction;
@@ -88,13 +86,9 @@ public abstract class MixinItemRenderer_FlatItems {
         return front;
     }
 
-    @WrapOperation(method = "applyNormal", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/BufferBuilder;postNormal(FFF)V"))
-    private void overflowanimations$legacySpriteNormal(final BufferBuilder instance, final float x, final float y, final float z, final Operation<Void> original) {
-        if (LegacyItemRendering.flat && OverflowAnimationsConfig.instance().items.itemDrops2DColors) {
-            original.call(instance, x, z, y);
-        } else {
-            original.call(instance, x, y, z);
-        }
+    @ModifyExpressionValue(method = "applyNormal", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/block/BakedQuad;getFace()Lnet/minecraft/util/math/Direction;"))
+    private Direction overflowanimations$legacySpriteNormal(final Direction original) {
+        return LegacyItemRendering.flat && OverflowAnimationsConfig.instance().items.itemDrops2DColors ? Direction.UP : original;
     }
 
     @ModifyExpressionValue(method = "renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/BakedModel;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;hasEnchantmentGlint()Z"))
