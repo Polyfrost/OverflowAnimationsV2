@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.legacy
 
 import net.fabricmc.api.ClientModInitializer
-import net.minecraft.client.KeyMapping
 import net.ornithemc.osl.keybinds.api.KeybindEvents
 import net.ornithemc.osl.keybinds.api.KeybindRegistry
 import net.ornithemc.osl.lifecycle.api.client.MinecraftClientEvents
@@ -37,25 +36,23 @@ import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 
 class OverflowAnimationsLegacy : ClientModInitializer {
-    private lateinit var configKey: KeyMapping
-    private lateinit var reloadKey: KeyMapping
     private var openConfig = false
 
     override fun onInitializeClient() {
         OverflowAnimations.initialize()
 
         KeybindEvents.REGISTER_KEYBINDS.register {
-            configKey = KeybindRegistry.register("Open Mod Configuration", Keyboard.KEY_BACKSLASH, "key.category.overflowanimations.common")
-            reloadKey = KeybindRegistry.register("Reload Mod", Keyboard.KEY_END, "key.category.overflowanimations.common")
-        }
-        MinecraftClientEvents.TICK_END.register { minecraft ->
-            var pressed = openConfig
-            openConfig = false
-            while (configKey.consumeClick()) pressed = true
-            if (pressed && minecraft.screen == null) OverflowAnimationsConfig.openScreen()
-            var reload = false
-            while (reloadKey.consumeClick()) reload = true
-            if (reload) OverflowAnimations.reload()
+            val configKey = KeybindRegistry.register("Open Mod Configuration", Keyboard.KEY_BACKSLASH, "key.category.overflowanimations.common")
+            val reloadKey = KeybindRegistry.register("Reload Mod", Keyboard.KEY_END, "key.category.overflowanimations.common")
+            MinecraftClientEvents.TICK_END.register { minecraft ->
+                var pressed = openConfig
+                openConfig = false
+                while (configKey.consumeClick()) pressed = true
+                if (pressed && minecraft.screen == null) OverflowAnimationsConfig.openScreen()
+                var reload = false
+                while (reloadKey.consumeClick()) reload = true
+                if (reload) OverflowAnimations.reload()
+            }
         }
 
         CommandManager.register(

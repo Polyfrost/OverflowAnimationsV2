@@ -100,7 +100,8 @@ object LegacySkyRenderer {
         )
     }
     *///?} else {
-    lateinit var TOP_GEOMETRY: IndexedGeometry
+    @JvmField
+    var TOP_GEOMETRY: IndexedGeometry? = null
     //?}
 
     //? if <26.3 {
@@ -112,7 +113,8 @@ object LegacySkyRenderer {
             true
         )
     *///?} else {
-    lateinit var BOTTOM_GEOMETRY: IndexedGeometry
+    @JvmField
+    var BOTTOM_GEOMETRY: IndexedGeometry? = null
     //?}
 
     //? if >=26.3 {
@@ -141,8 +143,10 @@ object LegacySkyRenderer {
     @JvmStatic
     //? if <26.3 {
     /*fun renderBlueVoid(skyColor: Int, depth: Double) {
+        val geometry = BOTTOM_GEOMETRY
     *///?} else {
     fun renderBlueVoid(pass: RenderPass, skyColor: Int, depth: Double) {
+        val geometry = BOTTOM_GEOMETRY ?: return
     //?}
         profile("blue_void") {
             //? if <26.3 {
@@ -182,7 +186,7 @@ object LegacySkyRenderer {
                         .build()
                 )
 
-                renderer.draw(BOTTOM_GEOMETRY)
+                renderer.draw(geometry)
                 //? if >=26.3 {
                 pass.popDebugGroup()
                 //?}
@@ -241,7 +245,12 @@ object LegacySkyRenderer {
 
     @JvmStatic
     fun close() {
-        TOP_GEOMETRY.close()
+        //? if <26.3 {
+        /*TOP_GEOMETRY.close()
         BOTTOM_GEOMETRY.close()
+        *///?} else {
+        TOP_GEOMETRY?.close()
+        BOTTOM_GEOMETRY?.close()
+        //?}
     }
 }

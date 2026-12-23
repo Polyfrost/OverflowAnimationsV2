@@ -86,7 +86,7 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
 
     private var needsRebuild = true
     private var prevRelativeCameraPos = RelativeCameraPos.INSIDE_CLOUDS
-    private lateinit var prevType: CloudStatus
+    private var prevType: CloudStatus? = null
     private var prevCellX = Integer.MIN_VALUE
     private var prevCellZ = Integer.MIN_VALUE
     private var textureData: TextureData? = null
