@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.screen_tweaks;
 
-import com.moulberry.mixinconstraints.annotations.IfModAbsent;
 import net.minecraft.client.gui.Font;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -34,7 +33,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
-@IfModAbsent(value = "viafabricplus")
 @Mixin(Font.PreparedTextBuilder.class)
 public abstract class MixinFontPreparedTextBuilder_FixStrikethroughStyle {
     @Unique

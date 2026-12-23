@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed the armor damage tint and strikethrough fixes still applying alongside Ichor or ViaFabricPlus
+- Fixed the armor damage tint still applying alongside Ichor
 
 ## [5.1.15] - 2026-12-21
 
