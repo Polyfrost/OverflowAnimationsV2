@@ -26,6 +26,7 @@ polyfrost {
     }
     publishing {
         displayName = "Release {version} for {minecraft}"
+        versionNumber = "{version}"
         if (!isOrnithe) {
             modrinth { optional("modmenu") }
             curseforge { optional("modmenu") }
