@@ -373,6 +373,48 @@ object OverflowAnimationsPipelines {
     @JvmField
     val FULL_STRENGTH_ARMOR_GLINT = armorGlint("full_strength_armor_glint").withShaderDefine("FULL_GLINT_STRENGTH").build()
 
+    @JvmField
+    //? if <26.2 {
+    /*val POSITION_OVERLAY_LIGHT = VertexFormat.builder()
+        .add("Position", VertexFormatElement.POSITION)
+        .add("UV1", VertexFormatElement.UV1)
+        .add("UV2", VertexFormatElement.UV2)
+    *///?} else {
+    val POSITION_OVERLAY_LIGHT = VertexFormat.builder(0)
+        .addAttribute("Position", GpuFormat.RGB32_FLOAT)
+        .addAttribute("UV1", GpuFormat.RG16_SINT)
+        .addAttribute("UV2", GpuFormat.RG16_SINT)
+    //?}
+        .build()
+
+    @JvmField
+    val ARMOR_HURT_OVERLAY = registerPipeline(
+        RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+            .withLocation(location("pipeline/armor_hurt_overlay"))
+            .withVertexShader(location("core/armor_hurt_overlay"))
+            .withFragmentShader(location("core/armor_hurt_overlay"))
+            //? if <26.2 {
+            /*.withSampler("Sampler1")
+            .withSampler("Sampler2")
+            .withVertexFormat(POSITION_OVERLAY_LIGHT, VertexFormat.Mode.QUADS)
+            *///?} else {
+            .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+            .withBindGroupLayout(BindGroupLayouts.SAMPLER2)
+            .withVertexFormat(POSITION_OVERLAY_LIGHT)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            //?}
+            //? if <26.1 {
+            /*.withBlend(BlendFunction.TRANSLUCENT)
+            .withDepthTestFunction(DepthTestFunction.EQUAL_DEPTH_TEST)
+            .withDepthWrite(false)
+            *///?} else {
+            .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+            .withDepthStencilState(DepthStencilState(CompareOp.EQUAL, false))
+            //?}
+            .withCull(false)
+            .build()
+    )
+
     private fun armorGlint(name: String) = RenderPipelines.GLINT.builder()
         .withLocation(location("pipeline/$name"))
         .withVertexShader(location("core/armor_glint"))

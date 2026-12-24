@@ -52,4 +52,15 @@ object OverflowAnimationsRenderTypes {
             .useOverlay()
             .createRenderSetup()
     )
+
+    @JvmField
+    val ARMOR_HURT_OVERLAY = RenderType.create(
+        "overflowanimations_armor_hurt_overlay",
+        //~ if >=26.4 'builder(' -> 'nonOitBuilder('
+        RenderSetup.nonOitBuilder(OverflowAnimationsPipelines.ARMOR_HURT_OVERLAY)
+            .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+            .useLightmap()
+            .useOverlay()
+            .createRenderSetup()
+    )
 }
