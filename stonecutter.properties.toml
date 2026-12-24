@@ -7,7 +7,7 @@ mod.source = "https://github.com/Polyfrost/OverflowAnimationsV2"
 mod.issues = "https://github.com/Polyfrost/OverflowAnimationsV2/issues"
 mod.license = "GPL-3.0-with-linking-exception"
 mod.modrinth = "https://modrinth.com/mod/overflowanimations"
-mod.discord = "https://polyfrost.org/discord"
+mod.discord = "https://discord.gg/polyfrost"
 mod.development = false
 
 deps.fabric_loader = "0.19.5"
