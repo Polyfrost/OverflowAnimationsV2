@@ -29,7 +29,9 @@ package org.polyfrost.overflowanimations.test
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import net.minecraft.resources.Identifier
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.polyfrost.overflowanimations.util.ItemTransformOverrides
@@ -47,6 +49,15 @@ class ItemTransformOverridesTest {
 
     private fun overridden(changes: Map<String, String>, context: String = "firstperson") =
         ItemTransformOverrides.differsFromVanilla(sword, context, reader(vanilla + changes), reader(vanilla))
+
+    @Test
+    fun `cached result only applies to the same model and context`() {
+        val model = Any()
+        ItemTransformOverrides.store(sword, "firstperson", model, true)
+        assertEquals(true, ItemTransformOverrides.cached(sword, "firstperson", model))
+        assertNull(ItemTransformOverrides.cached(sword, "thirdperson", model))
+        assertNull(ItemTransformOverrides.cached(sword, "firstperson", Any()))
+    }
 
     @Test
     fun `texture changes are not overrides`() {

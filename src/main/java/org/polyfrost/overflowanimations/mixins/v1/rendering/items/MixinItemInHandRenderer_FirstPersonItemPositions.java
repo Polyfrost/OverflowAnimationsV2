@@ -407,7 +407,7 @@ public abstract class MixinItemInHandRenderer_FirstPersonItemPositions {
     /*private void overflowanimations$scaleAnimationsWithItem(final AbstractClientPlayer player, final float tickDelta, final float pitch, final InteractionHand hand, final float swingProgress, final ItemStack itemStack, final float equippedProgress, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final CallbackInfo ci) {
     *///?}
     //? if <26.3 {
-        /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem && !itemStack.isEmpty() && !itemStack.has(DataComponents.MAP_ID)) {
+        /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem && OverflowAnimationsConfig.instance().items.customizesItemOffsetOrScale() && !itemStack.isEmpty() && !itemStack.has(DataComponents.MAP_ID)) {
             final int direction = EntityUtilKt.getHandMultiplier(player, hand);
             final ItemStackRenderState itemStackRenderState = this.overflowanimations$resolveRenderState(player, hand, itemStack, lightCoords);
             final PoseStack rest = overflowanimations$restingPose(itemStack, itemStackRenderState, direction, false);
