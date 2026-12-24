@@ -43,7 +43,8 @@ import org.polyfrost.overflowanimations.util.enums.ArmorGlintSetting
 import java.util.WeakHashMap
 import java.util.function.Function
 
-// GlintColorizer's mixins hook itemColor, armorColor, replacesArmorGlint and renderGuiGlint, which have to stay static
+// Other mods reach into this object, so its functions have to stay static. GlintColorizer's mixins hook itemColor, armorColor,
+// replacesArmorGlint, and renderGuiGlint.
 object LegacyGlint {
     const val ITEM_COLOR = 0xFF61309B.toInt()
     const val GUI_ITEM_COLOR = 0xFF8040CC.toInt()
@@ -86,6 +87,7 @@ object LegacyGlint {
     @JvmStatic
     fun potionLiquid(model: BakedModel): BakedModel = POTION_LIQUID_MODELS.computeIfAbsent(model) { key -> transform(key) { quad -> if (quad.tintIndex == 0) quad else null } }
 
+    @JvmStatic
     fun transform(model: BakedModel, mapper: Function<BakedQuad, BakedQuad?>): BakedModel {
         val quads = ArrayList<BakedQuad>()
         for (direction in Direction.entries) {
