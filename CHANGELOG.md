@@ -7,11 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added a Disable Swing Rotation option (#66)
+
 ### Changed
 
 - Updated to OneConfig 1.12.1
 - Every patch release of Minecraft 26.1, 26.2 and 26.3 is now accepted
 - Slightly better performance when holding items, and on 1.21.11 and newer when seeing other players hold items
+- The held item options now show up when searching for "viewmodel" (#67)
+- The 1.7 hurt tilt offset now holds the tilt until the next tick like 1.7 did, instead of shifting it a tick earlier (#71)
 
 ### Removed
 
@@ -20,6 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the armor damage tint still applying alongside Ichor
+- Fixed an empty hand flashing when equipping armor or an elytra from the hand (#58)
+- Fixed enchanted items looking see-through on the HUD with the 1.7 item glint on 1.8.9 (#59)
+- Fixed the drop swing playing on 1.8.9 when a server replaces a menu while an item is on the cursor (#69)
+- Fixed "Equip Animation When Using Items" doing nothing with the 1.7 or 1.8 equip animation (#72)
+- Fixed the missing arrow on a drawn bow and the lowered shield with the 1.7 or 1.8 equip animation on 1.21.11 to 26.2 (#73)
+- Fixed armor losing its resource pack shaders while hurt when "Armor When Hit" is on (#70)
+- Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3 and newer (#56)
 
 ## [5.1.15] - 2026-12-21
 
