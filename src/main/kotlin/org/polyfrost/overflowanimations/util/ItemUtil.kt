@@ -92,11 +92,11 @@ fun isItemBlacklisted(stack: ItemStack) =
 fun isItemBlacklistedInThirdPerson(stack: ItemStack) =
     isItemBlacklisted(stack) || stack.`is`(Items.SPYGLASS)
 
-fun isSwingItemBlacklisted(stack: ItemStack) =
-    stack.item is ProjectileItem ||
-            stack.item is BucketItem ||
-            stack.item is ShearsItem ||
-            stack.item is EnderpearlItem
+fun isSwingItemBlacklisted(item: Item) =
+    item is ProjectileItem ||
+            item is BucketItem ||
+            item is ShearsItem ||
+            item is EnderpearlItem
 
 fun isBlock3d(stack: ItemStack, usesBlockLight: Boolean) = stack.item is BlockItem && usesBlockLight
 
