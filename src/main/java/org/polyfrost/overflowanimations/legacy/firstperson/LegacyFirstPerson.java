@@ -57,6 +57,8 @@ import org.polyfrost.overflowanimations.mixins.legacy.firstperson.MixinLivingEnt
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
 public final class LegacyFirstPerson {
+    public static boolean closingMenu = false;
+
     private LegacyFirstPerson() {
     }
 
