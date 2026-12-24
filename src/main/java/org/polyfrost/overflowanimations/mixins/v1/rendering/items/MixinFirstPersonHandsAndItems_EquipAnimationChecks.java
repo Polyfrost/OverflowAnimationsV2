@@ -33,6 +33,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.player.FirstPersonHandsAndItems;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -131,9 +132,12 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
             //? if >=26.3 {
             if (!stackCopy.isEmpty() && !this.overflowanimations$mainHandItem.isEmpty() &&
                     stackCopy != this.overflowanimations$mainHandItem && stackCopy.getItem() == this.overflowanimations$mainHandItem.getItem() &&
-                    stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue()) {
+                    (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || this.overflowanimations$currentSlot == player.getInventory().getSelectedSlot() && player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND)) {
                 this.overflowanimations$mainHandItem = stackCopy;
                 this.mainHandItem = player.getInventory().getSelectedItem();
+                if (setting != EquipAnimationVersionSetting.V1_7) {
+                    this.overflowanimations$currentSlot = player.getInventory().getSelectedSlot();
+                }
                 mainHandTargetHeight = scale;
             }
             //?}
