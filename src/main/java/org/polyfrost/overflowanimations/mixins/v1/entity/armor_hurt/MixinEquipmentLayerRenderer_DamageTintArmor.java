@@ -56,9 +56,7 @@ import net.minecraft.client.renderer.texture.UvMapping;
 //?}
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.Identifier;
-//? if >=26.3 {
 import net.minecraft.world.item.ItemStack;
-//?}
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
@@ -67,6 +65,9 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
+//? if >=26.3 {
+import org.polyfrost.overflowanimations.handler.compatibility.IrisUtil;
+//?}
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorGlint;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorShaderOverride;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsRenderTypes;
@@ -93,7 +94,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     //?}
 
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCull(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$renderLayerArmorTint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state, @Local final EquipmentClientInfo.Layer layer, @Local final List<EquipmentClientInfo.Layer> layers) {
+    private <S> RenderType overflowanimations$renderLayerArmorTint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack, @Local final EquipmentClientInfo.Layer layer, @Local final List<EquipmentClientInfo.Layer> layers) {
         if (this.overflowanimations$isArmorHurt(state)) {
             if (this.overflowanimations$isVanillaProportions(texture) && !ArmorShaderOverride.isOverridden()) {
                 //? if <26.1 {
@@ -103,6 +104,11 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
                 //?}
             }
             if (layer == layers.getFirst()) {
+                //? if >=26.3 {
+                if (this.overflowanimations$canShareHurtDraw(itemStack)) {
+                    return OverflowAnimationsRenderTypes.hurtArmor(texture);
+                }
+                //?}
                 this.overflowanimations$hurtOverlay = true;
             }
         }
@@ -164,11 +170,14 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
             /*return OverflowAnimationsRenderTypes.ARMOR_GLINT;
     *///?} else {
     @WrapOperation(method = RENDER_LAYERS_TARGET, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCullGlint(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-    private <S> RenderType overflowanimations$disableVanillaGlint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state) {
+    private <S> RenderType overflowanimations$disableVanillaGlint(final Identifier texture, final Operation<RenderType> original, @Local(argsOnly = true, ordinal = 0) final S state, @Local(argsOnly = true, ordinal = 0) final ItemStack itemStack) {
         if (this.overflowanimations$isArmorHurt(state)) {
             this.overflowanimations$glintSwapped = true;
             if (this.overflowanimations$isVanillaProportions(texture) && !ArmorShaderOverride.isOverridden()) {
                 return RenderTypes.entityCutoutZOffset(texture);
+            }
+            if (this.overflowanimations$canShareHurtDraw(itemStack)) {
+                return OverflowAnimationsRenderTypes.hurtArmor(texture);
             }
             this.overflowanimations$hurtOverlay = true;
             return RenderTypes.armorCutoutNoCull(texture);
@@ -192,7 +201,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
         }
         final boolean glintSwapped = this.overflowanimations$glintSwapped;
         this.overflowanimations$glintSwapped = false;
-        if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty()) {
+        if (this.overflowanimations$isArmorHurt(state) && this.overflowanimations$usesTintedGlint(itemStack)) {
             original.call(instance, model, state, poseStack, OverflowAnimationsRenderTypes.ARMOR_GLINT, lightCoords, overlayCoords, color, uvMapping, outlineColor);
         } else if (glintSwapped) {
             submitNodeCollector.order(nextOrder).submitModel(model, state, poseStack, RenderTypes.trimmedArmorGlint(), lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
@@ -204,6 +213,20 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     private <S> int overflowanimations$applyOverlayUV(final int original, @Local(argsOnly = true, ordinal = 0) final S state) {
         return this.overflowanimations$isArmorHurt(state) ? overflowanimations$DAMAGE_UV : original;
     }
+
+    //? if >=26.3 {
+    @Unique
+    private boolean overflowanimations$usesTintedGlint(final ItemStack itemStack) {
+        return OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty();
+    }
+
+    // Polydium's instancing leaves no vertices to draw again unless a pack overrides the entity shader, and Iris changes the vertex format.
+    // The tinted glint is translucent, so a tint in the solid pass would end up under it
+    @Unique
+    private boolean overflowanimations$canShareHurtDraw(final ItemStack itemStack) {
+        return ArmorShaderOverride.isOverridden() && !IrisUtil.isShaderPackInUse() && !this.overflowanimations$usesTintedGlint(itemStack);
+    }
+    //?}
 
     @Unique
     private <S> boolean overflowanimations$isArmorHurt(final S state) {
