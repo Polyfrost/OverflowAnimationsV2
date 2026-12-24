@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -125,8 +125,7 @@ public abstract class MixinItemStackRenderLayerState {
     private ItemStackRenderState.FoilType overflowanimations$disableGlintOn2DItems(final ItemStackRenderState.FoilType foilType) {
         final boolean glintDropped = !OverflowAnimationsConfig.instance().items.glintOnItemDrops2D;
         final boolean glintFramed = !OverflowAnimationsConfig.instance().items.glintOnItemFramed2D;
-        if (OverflowAnimations.isEnabled() && this.overflowanimations$isTransformationModeValid() && (
-                (glintDropped && this.itemStackRenderState.displayContext == ItemDisplayContext.GROUND) ||
+        if (OverflowAnimations.isEnabled() && this.overflowanimations$isTransformationModeValid() && ((glintDropped && this.itemStackRenderState.displayContext == ItemDisplayContext.GROUND) ||
                 (glintFramed && this.itemStackRenderState.displayContext == ItemDisplayContext.FIXED))) {
             return ItemStackRenderState.FoilType.NONE;
         } else {
@@ -162,13 +161,13 @@ public abstract class MixinItemStackRenderLayerState {
                 final float y = translation.y();
                 final float z = translation.z();
                 if (OverflowAnimationsConfig.instance().items.fishingRodVersion != FishingRodVersionSetting.VANILLA && ItemUtilKt.isFishingRodItem(stack) && isFirstPerson) {
-                    final int ordinal = OverflowAnimationsConfig.instance().items.fishingRodVersion.ordinal();
-                    if (ordinal <= FishingRodVersionSetting.V1_8.ordinal()) {
+                    final FishingRodVersionSetting version = OverflowAnimationsConfig.instance().items.fishingRodVersion;
+                    if (version.compareTo(FishingRodVersionSetting.V1_8) <= 0) {
                         localPose.translate(0.070625F, 0.1F, 0.020625F);
                     }
 
                     localPose.translate(x, y, z);
-                    if (ordinal == FishingRodVersionSetting.V1_7.ordinal()) {
+                    if (version == FishingRodVersionSetting.V1_7) {
                         overflowanimations$rotate(localPose, Axis.YP.rotationDegrees(180));
                     }
 

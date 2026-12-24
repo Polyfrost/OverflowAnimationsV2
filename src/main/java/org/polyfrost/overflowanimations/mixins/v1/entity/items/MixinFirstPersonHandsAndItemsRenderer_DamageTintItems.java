@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,7 +27,6 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.items;
 
 //? if >=26.3 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -42,7 +41,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class MixinFirstPersonHandsAndItemsRenderer_DamageTintItems {
     @ModifyExpressionValue(method = "submitArmWithItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/texture/OverlayTexture;NO_OVERLAY:I", opcode = Opcodes.GETSTATIC))
-    private int overflowanimations$damageTintItems(final int original, @Local(argsOnly = true, name = "playerState") final PlayerRenderState playerState) {
+    private int overflowanimations$damageTintItems(final int original, final PlayerRenderState playerState) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson() && playerState.avatarRenderState != null) {
             return OverlayTexture.pack(0, OverlayTexture.v(playerState.avatarRenderState.hasRedOverlay));
         } else {

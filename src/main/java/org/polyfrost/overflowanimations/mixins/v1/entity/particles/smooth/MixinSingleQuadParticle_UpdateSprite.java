@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -54,7 +54,7 @@ public abstract class MixinSingleQuadParticle_UpdateSprite extends Particle {
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @Inject(method = "extract", at = @At("HEAD"))
     public void overflowanimations$extractSprite(final QuadParticleRenderState quadParticleRenderState, final Camera camera, final float tickDelta, final CallbackInfo ci) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.smoothParticles && this instanceof SpritesAccessor spritesAccessor) {
@@ -62,4 +62,4 @@ public abstract class MixinSingleQuadParticle_UpdateSprite extends Particle {
         }
     }
 }
-//?}
+    //?}

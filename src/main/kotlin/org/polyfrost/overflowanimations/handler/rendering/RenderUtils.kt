@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -41,9 +41,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 //?}
 import net.minecraft.client.renderer.texture.OverlayTexture
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
-import org.polyfrost.overflowanimations.mixins.accessor.GameRendererAccessor
-//? if <26.4
-//import org.polyfrost.overflowanimations.mixins.accessor.OverlayTextureAccessor
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.joml.Matrix3x2f
 
@@ -142,7 +139,7 @@ fun GuiGraphicsExtractor.drawScaledText(font: Font, text: String, x: Int, y: Int
 fun resetOverlayTexture() {
     val gameRenderer = Minecraft.getInstance().gameRenderer
     gameRenderer.overlayTexture().close()
-    (gameRenderer as GameRendererAccessor).`overflowanimations$setOverlayTexture`(OverlayTexture())
+    gameRenderer.overlayTexture = OverlayTexture()
 }
 
 //? if >=26.4 {
@@ -162,7 +159,7 @@ fun setOverlayColor(color: Int) {
     }
     //?} else {
     /*val overlayTexture = Minecraft.getInstance().gameRenderer.overlayTexture()
-    val dynamicTexture = (overlayTexture as OverlayTextureAccessor).`overflowanimations$getDynamicTexture`()
+    val dynamicTexture = overlayTexture.texture
     val pixels = dynamicTexture.pixels
     //? if <26.1 {
     /*if (pixels != null) {

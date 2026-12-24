@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -100,7 +100,8 @@ object LegacySkyRenderer {
         )
     }
     *///?} else {
-    lateinit var TOP_GEOMETRY: IndexedGeometry
+    @JvmField
+    var TOP_GEOMETRY: IndexedGeometry? = null
     //?}
 
     //? if <26.3 {
@@ -112,7 +113,8 @@ object LegacySkyRenderer {
             true
         )
     *///?} else {
-    lateinit var BOTTOM_GEOMETRY: IndexedGeometry
+    @JvmField
+    var BOTTOM_GEOMETRY: IndexedGeometry? = null
     //?}
 
     //? if >=26.3 {
@@ -141,15 +143,17 @@ object LegacySkyRenderer {
     @JvmStatic
     //? if <26.3 {
     /*fun renderBlueVoid(skyColor: Int, depth: Double) {
+        val geometry = BOTTOM_GEOMETRY
     *///?} else {
     fun renderBlueVoid(pass: RenderPass, skyColor: Int, depth: Double) {
+        val geometry = BOTTOM_GEOMETRY ?: return
     //?}
         profile("blue_void") {
             //? if <26.3 {
             /*DeferredRenderer.of("Lower Sky Disc").use { renderer ->
             *///?}
             //? if <26.2 {
-                /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
+            /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
             *///?} elif >=26.3 {
             WrappedRenderer.of(pass).use { renderer ->
                 pass.pushDebugGroup({ "Lower Sky Disc" })
@@ -182,7 +186,7 @@ object LegacySkyRenderer {
                         .build()
                 )
 
-                renderer.draw(BOTTOM_GEOMETRY)
+                renderer.draw(geometry)
                 //? if >=26.3 {
                 pass.popDebugGroup()
                 //?}
@@ -193,7 +197,7 @@ object LegacySkyRenderer {
     @JvmStatic
     fun getHorizonEyeHeight(level: ClientLevel, tickDelta: Float) =
         //~ if >=26.4 'getLevelData().getHorizonHeight(level)' -> 'getHorizonHeight()'
-        Minecraft.getInstance().player!!.getEyePosition(tickDelta).y - level.getHorizonHeight()
+        checkNotNull(Minecraft.getInstance().player).getEyePosition(tickDelta).y - level.getHorizonHeight()
 
     // TODO/NOTE: Figure out why its rendering differently than in 18w07a (last snapshot to have it)
     @JvmStatic
@@ -241,7 +245,12 @@ object LegacySkyRenderer {
 
     @JvmStatic
     fun close() {
-        TOP_GEOMETRY.close()
+        //? if <26.3 {
+        /*TOP_GEOMETRY.close()
         BOTTOM_GEOMETRY.close()
+        *///?} else {
+        TOP_GEOMETRY?.close()
+        BOTTOM_GEOMETRY?.close()
+        //?}
     }
 }

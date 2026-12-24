@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,8 +28,8 @@ package org.polyfrost.overflowanimations.mixins.legacy.compat;
 import dev.rdh.argentum.impl.render.entity.instancing.EntityCapture;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.client.render.model.block.BakedModel;
-import net.minecraft.entity.living.LivingEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyGlint;
 import org.spongepowered.asm.mixin.Mixin;

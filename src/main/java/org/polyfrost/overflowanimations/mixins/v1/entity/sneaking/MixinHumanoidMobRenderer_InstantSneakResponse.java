@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -36,7 +36,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.mixins.accessor.PlayerAccessor;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
 
 @Mixin(HumanoidMobRenderer.class)
@@ -47,7 +46,7 @@ public abstract class MixinHumanoidMobRenderer_InstantSneakResponse {
                 && OverflowAnimationsConfig.instance().movement.sneakAnimation.isInstantResponse()
                 && !instance.isSwimming()
                 && EntityUtilKt.isSelf(instance)) {
-            return Minecraft.getInstance().options.keyShift.isDown() || (instance instanceof Player player && !((PlayerAccessor) player).overflowanimations$canChangeIntoPose(Pose.STANDING));
+            return Minecraft.getInstance().options.keyShift.isDown() || (instance instanceof Player player && !player.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.STANDING));
         } else {
             return original.call(instance);
         }

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -52,13 +52,15 @@ public abstract class MixinBlockRenderDispatcher_FastGrassSide {
 *///?}
 
 //? if <26.1 {
-    /*@WrapOperation(method = "getBlockModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getBlockModel(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/model/BlockStateModel;"))
-    private BlockStateModel overflowanimations$fastGrass(final BlockModelShaper instance, final BlockState state, final Operation<BlockStateModel> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
-            return this.blockModelShaper.getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
-        } else {
-            return original.call(instance, state);
+/*@WrapOperation(method = "getBlockModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getBlockModel(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/model/BlockStateModel;"))
+private BlockStateModel overflowanimations$fastGrass(final BlockModelShaper instance, final BlockState state, final Operation<BlockStateModel> original) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
+        final BlockStateModel model = this.blockModelShaper.getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
+        if (model != null) {
+            return model;
         }
     }
+    return original.call(instance, state);
+}
 }
 *///?}

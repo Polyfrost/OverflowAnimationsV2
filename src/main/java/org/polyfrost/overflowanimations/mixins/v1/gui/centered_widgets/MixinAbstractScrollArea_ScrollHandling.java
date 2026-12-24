@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -36,10 +36,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.mixins.accessor.AbstractSelectionListAccessor;
 
 @Mixin(AbstractScrollArea.class)
 public abstract class MixinAbstractScrollArea_ScrollHandling {
+    // only written, vanilla reads it
+    @SuppressWarnings("UnusedVariable")
     @Shadow
     private double scrollAmount;
 
@@ -58,7 +59,7 @@ public abstract class MixinAbstractScrollArea_ScrollHandling {
                 maxScrollY /= 2;
             }
 
-            if (!((AbstractSelectionListAccessor) abstractSelectionList).overflowanimations$shouldCenterVertically() && maxScrollY < 0) {
+            if (!abstractSelectionList.centerListVertically && maxScrollY < 0) {
                 maxScrollY = 0;
             }
 

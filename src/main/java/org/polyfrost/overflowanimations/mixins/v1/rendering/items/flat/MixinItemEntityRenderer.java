@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,7 +27,6 @@ package org.polyfrost.overflowanimations.mixins.v1.rendering.items.flat;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
@@ -53,10 +52,10 @@ import org.polyfrost.overflowanimations.util.UtilsKt;
 public abstract class MixinItemEntityRenderer {
     //? if <26.1 {
     /*@WrapOperation(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(FF)F"))
-    private float overflowanimations$itemDropsFaceCamera(final float ageInTicks, final float bobOffset, final Operation<Float> original, @Local(argsOnly = true, ordinal = 0) final ItemEntityRenderState state, @Local(argsOnly = true, ordinal = 0) final CameraRenderState camera) {
+    private float overflowanimations$itemDropsFaceCamera(final float ageInTicks, final float bobOffset, final Operation<Float> original, final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
     *///?} else {
     @WrapOperation(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(FF)F"))
-    private float overflowanimations$itemDropsFaceCamera(final float ageInTicks, final float bobOffset, final Operation<Float> original, @Local(argsOnly = true, name = "state") final ItemEntityRenderState state, @Local(argsOnly = true, name = "camera") final CameraRenderState camera) {
+    private float overflowanimations$itemDropsFaceCamera(final float ageInTicks, final float bobOffset, final Operation<Float> original, final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.itemDropsFaceCamera && !state.item.usesBlockLight()) {
             return UtilsKt.toRadians(180.0F - camera.overflowanimations$getYRot());

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,7 +27,6 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.fishing;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.core.component.DataComponentType;
@@ -59,21 +58,17 @@ public abstract class MixinItemModelResolver {
             final ItemStack instance,
             final DataComponentType<?> dataComponentType,
             final Operation<Object> original,
-            //? if <26.1 {
-            /*@Local(argsOnly = true, ordinal = 0) final ItemDisplayContext displayContext,
-            @Local(argsOnly = true, ordinal = 0) final ItemOwner owner,
-            @Local(argsOnly = true, ordinal = 0) final ItemStack item
-            *///?} else {
-            @Local(argsOnly = true, name = "displayContext") final ItemDisplayContext displayContext,
-            @Local(argsOnly = true, name = "owner") final ItemOwner owner,
-            @Local(argsOnly = true, name = "item") final ItemStack item
-            //?}
+            final ItemStackRenderState output,
+            final ItemStack item,
+            final ItemDisplayContext displayContext,
+            final Level level,
+            final ItemOwner owner
     ) {
         final LivingEntity livingEntity = owner == null ? null : owner.asLivingEntity();
         // TODO/FIX
         if (OverflowAnimations.isEnabled() &&
                 OverflowAnimationsConfig.instance().items.fishingRodVersion == FishingRodVersionSetting.V1_7 &&
-                item.getItem() == Items.FISHING_ROD &&
+                item.is(Items.FISHING_ROD) &&
                 (livingEntity instanceof Player player && player.fishing != null) &&
                 ((displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND && livingEntity.getOffhandItem() == item) ||
                         (displayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && livingEntity.getMainHandItem() == item))) {

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -47,7 +47,10 @@ public abstract class MixinBlockStateModelSet_FastGrassSide {
     @Inject(method = "get", at = @At("HEAD"), cancellable = true)
     private void overflowanimations$fastGrass(final BlockState state, final CallbackInfoReturnable<BlockStateModel> cir) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
-            cir.setReturnValue(Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY));
+            final BlockStateModel model = Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
+            if (model != null) {
+                cir.setReturnValue(model);
+            }
         }
     }
 }

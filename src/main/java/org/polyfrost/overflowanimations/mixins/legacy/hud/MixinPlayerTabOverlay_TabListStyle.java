@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,14 +28,15 @@ package org.polyfrost.overflowanimations.mixins.legacy.hud;
 import com.google.common.collect.Ordering;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiElement;
-import net.minecraft.client.gui.overlay.PlayerTabOverlay;
-import net.minecraft.client.network.PlayerInfo;
-import net.minecraft.client.network.handler.ClientPlayNetworkHandler;
-import net.minecraft.client.render.TextRenderer;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.scoreboard.Scoreboard;
-import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.text.Formatting;
+import net.minecraft.client.gui.components.PlayerTabOverlay;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.gui.Font;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.ChatFormatting;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.TabListSetting;
@@ -66,14 +67,14 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
     protected abstract void renderPing(int width, int x, int y, PlayerInfo player);
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$legacyTabList(final int width, final Scoreboard scoreboard, final ScoreboardObjective objective, final CallbackInfo ci) {
+    private void overflowanimations$legacyTabList(final int width, final Scoreboard scoreboard, final @Nullable Objective objective, final CallbackInfo ci) {
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.V1_7) {
             return;
         }
         ci.cancel();
-        final ClientPlayNetworkHandler networkHandler = this.minecraft.player.networkHandler;
+        final ClientPacketListener networkHandler = this.minecraft.player.networkHandler;
         final List<PlayerInfo> players = PLAYER_ORDERING.sortedCopy(networkHandler.getOnlinePlayers());
-        final TextRenderer textRenderer = this.minecraft.textRenderer;
+        final Font textRenderer = this.minecraft.font;
         final int slots = Math.min(networkHandler.maxPlayerCount, 100);
         int rows = slots;
         int columns;
@@ -95,11 +96,11 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
                 final String name = this.getDisplayName(player);
                 textRenderer.drawWithShadow(name, x, y, 16777215);
                 if (objective != null) {
-                    final int scoreLeft = x + textRenderer.getWidth(name) + 5;
+                    final int scoreLeft = x + textRenderer.width(name) + 5;
                     final int scoreRight = x + slotWidth - 12 - 5;
                     if (scoreRight - scoreLeft > 5) {
-                        final String score = Formatting.YELLOW + "" + scoreboard.getScore(player.getProfile().getName(), objective).get();
-                        textRenderer.drawWithShadow(score, scoreRight - textRenderer.getWidth(score), y, 16777215);
+                        final String score = ChatFormatting.YELLOW + "" + scoreboard.getScore(player.getProfile().getName(), objective).get();
+                        textRenderer.drawWithShadow(score, scoreRight - textRenderer.width(score), y, 16777215);
                     }
                 }
                 this.renderPing(slotWidth - 1, x, y, player);

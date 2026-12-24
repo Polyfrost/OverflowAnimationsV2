@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -52,20 +52,20 @@ object LegacyDiffuseLighting {
     fun refresh() {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting) {
             val lights = Lights(
-                item3dPose!!.transformDirection(DIFFUSE_LIGHT_0, Vector3f()),
-                item3dPose!!.transformDirection(DIFFUSE_LIGHT_1, Vector3f())
+                checkNotNull(item3dPose).transformDirection(DIFFUSE_LIGHT_0, Vector3f()),
+                checkNotNull(item3dPose).transformDirection(DIFFUSE_LIGHT_1, Vector3f())
             )
-            updateLightingInvoker!!.accept(Lighting.Entry.ENTITY_IN_UI, lights)
-            updateLightingInvoker!!.accept(Lighting.Entry.PLAYER_SKIN, lights)
+            checkNotNull(updateLightingInvoker).accept(Lighting.Entry.ENTITY_IN_UI, lights)
+            checkNotNull(updateLightingInvoker).accept(Lighting.Entry.PLAYER_SKIN, lights)
         } else {
             // Vanilla Values (TODO/NOTE, Possibly a nicer way to do this?)
-            updateLightingInvoker!!.accept(
+            checkNotNull(updateLightingInvoker).accept(
                 Lighting.Entry.ENTITY_IN_UI,
                 Lights(INVENTORY_DIFFUSE_LIGHT_0, INVENTORY_DIFFUSE_LIGHT_1)
             )
 
             val playerSkinPose = Matrix4f()
-            updateLightingInvoker!!.accept(
+            checkNotNull(updateLightingInvoker).accept(
                 Lighting.Entry.PLAYER_SKIN,
                 Lights(
                     playerSkinPose.transformDirection(INVENTORY_DIFFUSE_LIGHT_0, Vector3f()),

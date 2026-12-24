@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -29,10 +29,16 @@ package org.polyfrost.overflowanimations.handler.rendering.pipeline
 import com.mojang.renderpearl.api.commands.RenderPass
 import net.minecraft.client.renderer.StagedVertexBuffer
 
-/** Hurt armor draws staged this frame, drawn a second time with the tint instead of building every model twice. */
+/**
+ * Hurt armor draws staged this frame, drawn a second time with the tint instead of building every model twice.
+ */
 interface HurtArmorDraws {
-    fun `overflowanimations$addHurtArmor`(draw: StagedVertexBuffer.Draw)
+    fun `overflowanimations$addHurtArmor`(draw: StagedVertexBuffer.Draw) {
+        throw UnsupportedOperationException()
+    }
 
-    fun `overflowanimations$drawHurtOverlays`(renderPass: RenderPass)
+    fun `overflowanimations$drawHurtOverlays`(renderPass: RenderPass) {
+        throw UnsupportedOperationException()
+    }
 }
 //?}

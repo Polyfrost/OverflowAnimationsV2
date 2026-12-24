@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -27,8 +27,8 @@ package org.polyfrost.overflowanimations.handler.config.category
 
 import org.polyfrost.overflowanimations.handler.config.bundle.EntryBundle
 
-abstract class Category {
-    abstract fun bundle(): EntryBundle
+interface Category {
+    fun bundle(): EntryBundle
 
     companion object {
         //? if <=1.8.9 {

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -72,6 +72,8 @@ import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnima
 
 @Mixin(SkyRenderer.class)
 public abstract class MixinSkyRenderer_PlanarFogSky {
+    // set at the end of SkyRenderer's constructor, before any of the injectors that read it can run
+    @SuppressWarnings("NullAway.Init")
     @Unique
     private static RenderSystem.AutoStorageIndexBuffer overflowanimations$skyIndexBuffer;
 
@@ -101,7 +103,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     private void overflowanimations$planarFogPipeline$skyDisc(final RenderPass instance, final CompiledRenderPipeline renderPipeline, final Operation<Void> original) {
         CompiledRenderPipeline pipeline = renderPipeline;
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog && LegacySkyRenderer.TOP_GEOMETRY != null) {
             //? if <26.3 {
             /*pipeline = OverflowAnimationsPipelines.LEGACY_SKY_PLANAR_FOG;
             *///?} else {
@@ -124,7 +126,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     //? if >=26.2 {
     private void overflowanimations$planarFogPipeline$skyDisc$vertexBuffer(final RenderPass instance, final int slot, final GpuBufferSlice vertexBuffer, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog && LegacySkyRenderer.TOP_GEOMETRY != null) {
             LegacySkyRenderer.TOP_GEOMETRY.bind(instance, overflowanimations$skyIndexBuffer);
         } else {
             original.call(instance, slot, vertexBuffer);
@@ -142,7 +144,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     private void overflowanimations$planarFogPipeline$darkSkyDisc(final RenderPass instance, final CompiledRenderPipeline renderPipeline, final Operation<Void> original) {
         CompiledRenderPipeline pipeline = renderPipeline;
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog && LegacySkyRenderer.BOTTOM_GEOMETRY != null) {
             //? if <26.3 {
             /^pipeline = OverflowAnimationsPipelines.LEGACY_SKY_PLANAR_FOG;
             ^///?} else {
@@ -165,7 +167,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     //? if >=26.2 {
     private void overflowanimations$planarFogPipeline$skyDisc$draw(final RenderPass instance, final int vertexCount, final int instanceCount, final int firstVertex, final int firstInstance, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog && LegacySkyRenderer.TOP_GEOMETRY != null) {
             LegacySkyRenderer.TOP_GEOMETRY.draw(instance);
         } else {
             //? if <26.2 {
@@ -189,7 +191,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     //? if >=26.2 {
     private void overflowanimations$planarFogPipeline$darkSkyDisc$vertexBuffer(final RenderPass instance, final int slot, final GpuBufferSlice vertexBuffer, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog && LegacySkyRenderer.BOTTOM_GEOMETRY != null) {
             LegacySkyRenderer.BOTTOM_GEOMETRY.bind(instance, overflowanimations$skyIndexBuffer);
         } else {
             original.call(instance, slot, vertexBuffer);
@@ -207,7 +209,7 @@ public abstract class MixinSkyRenderer_PlanarFogSky {
     //? if >=26.2 {
     private void overflowanimations$planarFogPipeline$darkSkyDisc$draw(final RenderPass instance, final int vertexCount, final int instanceCount, final int firstVertex, final int firstInstance, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog && LegacySkyRenderer.BOTTOM_GEOMETRY != null) {
             LegacySkyRenderer.BOTTOM_GEOMETRY.draw(instance);
         } else {
             //? if <26.2 {

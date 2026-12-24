@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,8 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.lighting;
 
 //? if >=26.1 {
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //?}
 //? if >=26.1 <26.3 {
 /*import com.mojang.blaze3d.textures.GpuTextureView;
@@ -47,7 +45,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapRenderer;
-import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LightmapStateExtension;
+import org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap.LegacyLightmapState;
 //?}
 
 //? if >=26.1 {
@@ -64,20 +62,21 @@ public abstract class MixinLightmap_LegacyLightmap {
     //?}
 
     //? if >=26.1 {
-    @WrapMethod(method = "render")
-    private void overflowanimations$legacyLightmap(final LightmapRenderState renderState, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
-            this.overflowanimations$renderer.render(((LightmapStateExtension) renderState).overflowanimations$getState(), this.textureView);
-        } else {
-            original.call(renderState);
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+    private void overflowanimations$legacyLightmap(final LightmapRenderState renderState, final CallbackInfo ci) {
+        final LegacyLightmapState state = renderState.overflowanimations$getState();
+        // null until the first extraction with the option turned on
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap && state != null) {
+            this.overflowanimations$renderer.render(state, this.textureView);
+            ci.cancel();
         }
     }
     //?}
 
-//? if >=26.1 {
+    //? if >=26.1 {
     @Inject(method = "close", at = @At("TAIL"))
     private void overflowanimations$legacyLightmap$close(final CallbackInfo ci) {
         this.overflowanimations$renderer.close();
     }
 }
-//?}
+    //?}

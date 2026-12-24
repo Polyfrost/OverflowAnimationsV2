@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -76,7 +76,9 @@ object OverflowAnimationsRenderTypes {
 
     private val HURT_ARMOR = HashBiMap.create<Identifier, RenderType>()
 
-    /** Vanilla's armor type under its own name, so hurt armor never shares a draw with unhurt armor. */
+    /**
+     * Vanilla's armor type under its own name, so hurt armor never shares a draw with unhurt armor.
+     */
     @JvmStatic
     fun hurtArmor(texture: Identifier): RenderType = HURT_ARMOR.getOrPut(texture) {
         RenderType.create("overflowanimations_hurt_armor", RenderTypes.armorCutoutNoCull(texture).state)

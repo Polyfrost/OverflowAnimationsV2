@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -41,7 +41,7 @@ public abstract class MixinItemStack_PotionGlint {
     @ModifyReturnValue(method = "hasFoil", at = @At("RETURN"))
     private boolean overflowanimations$potionGlint(final boolean original) {
         final PotionGlintSetting setting = OverflowAnimationsConfig.instance().items.potionGlint;
-        if (original || !OverflowAnimations.isEnabled() || setting != PotionGlintSetting.V1_7 && setting != PotionGlintSetting.V1_8) {
+        if (original || !OverflowAnimations.isEnabled() || (setting != PotionGlintSetting.V1_7 && setting != PotionGlintSetting.V1_8)) {
             return original;
         }
 

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -45,7 +45,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.util.duck.FirstPersonHandsAndItemsRenderStateExt;
 import org.polyfrost.overflowanimations.util.enums.EquipAnimationVersionSetting;
 //?}
 
@@ -114,6 +113,8 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
 
     //? if >=26.3 {
     // Fixes MC-262560
+    // the exact held stack instance matters, not a stack with equal contents
+    @SuppressWarnings("ReferenceEquality")
     @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F", ordinal = 2), index = 0)
     private float overflowanimations$handleEquipLogic(final float value, @Local(argsOnly = true, name = "player") final LocalPlayer player, @Local(name = "attackAnim") float attackAnim) {
         final EquipAnimationVersionSetting setting = OverflowAnimationsConfig.instance().items.equipAnimationVersion;
@@ -132,7 +133,7 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
             //? if >=26.3 {
             if (!stackCopy.isEmpty() && !this.overflowanimations$mainHandItem.isEmpty() &&
                     stackCopy != this.overflowanimations$mainHandItem && stackCopy.getItem() == this.overflowanimations$mainHandItem.getItem() &&
-                    (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || this.overflowanimations$currentSlot == player.getInventory().getSelectedSlot() && player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND)) {
+                    (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || (this.overflowanimations$currentSlot == player.getInventory().getSelectedSlot() && player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND))) {
                 this.overflowanimations$mainHandItem = stackCopy;
                 this.mainHandItem = player.getInventory().getSelectedItem();
                 if (setting != EquipAnimationVersionSetting.V1_7) {
@@ -148,13 +149,13 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
             }
             //?}
 
-    //? if >=26.3 {
+            //? if >=26.3 {
             return mainHandTargetHeight - this.mainHandHeight;
         } else {
             return value;
         }
     }
-    //?}
+            //?}
 
     //? if >=26.3 {
     @Inject(method = "tick", at = @At("TAIL"))
@@ -166,14 +167,14 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
     }
     //?}
 
-//? if >=26.3 {
+    //? if >=26.3 {
     /**
-     * @Mixces TODO/NOTE: Should we just override mainHandItem in the vanilla state instead or?
+     * Mixces: TODO/NOTE: Should we just override mainHandItem in the vanilla state instead or?
      * Me (lowercasebtw) tried porting what we had prior to the new code, might be possible to cleanup/make better
      */
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void overflowanimations$injectMainHandItem(final LocalPlayer player, final float partialTicks, final FirstPersonHandsAndItemsRenderState state, final CallbackInfo ci) {
-        ((FirstPersonHandsAndItemsRenderStateExt) state).overflowanimations$setMainHandItem(this.overflowanimations$mainHandItem);
+        state.overflowanimations$setMainHandItem(this.overflowanimations$mainHandItem);
     }
 }
-//?}
+    //?}

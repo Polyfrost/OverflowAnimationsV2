@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -59,42 +59,42 @@ public abstract class MixinItemInHandRenderer_ArmorSwapHand {
     private ItemStack overflowanimations$offHandSnapshot = ItemStack.EMPTY;
 *///?}
 
-    //? if <26.2 {
-    /*@Inject(method = {"tick", "renderHandsWithItems"}, at = @At("HEAD"))
-    *///?} elif 26.2 {
-    /*@Inject(method = {"tick", "submitHandsWithItems"}, at = @At("HEAD"))
-    *///?}
-    //? if <26.3 {
-    /*private void overflowanimations$restoreEquippedStacks(final CallbackInfo ci) {
-        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().fixes.fixArmorSwapEmptyHand) {
-            return;
-        }
-
-        if (overflowanimations$wasEquipped(this.mainHandItem, this.overflowanimations$mainHandSource, this.overflowanimations$mainHandSnapshot)) {
-            this.mainHandItem = this.overflowanimations$mainHandSnapshot;
-        }
-
-        if (overflowanimations$wasEquipped(this.offHandItem, this.overflowanimations$offHandSource, this.overflowanimations$offHandSnapshot)) {
-            this.offHandItem = this.overflowanimations$offHandSnapshot;
-        }
+//? if <26.2 {
+/*@Inject(method = {"tick", "renderHandsWithItems"}, at = @At("HEAD"))
+*///?} elif 26.2 {
+/*@Inject(method = {"tick", "submitHandsWithItems"}, at = @At("HEAD"))
+*///?}
+//? if <26.3 {
+/*private void overflowanimations$restoreEquippedStacks(final CallbackInfo ci) {
+    if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().fixes.fixArmorSwapEmptyHand) {
+        return;
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
-    private void overflowanimations$snapshotVisibleStacks(final CallbackInfo ci) {
-        if (this.mainHandItem != this.overflowanimations$mainHandSource) {
-            this.overflowanimations$mainHandSource = this.mainHandItem;
-            this.overflowanimations$mainHandSnapshot = this.mainHandItem.copy();
-        }
-
-        if (this.offHandItem != this.overflowanimations$offHandSource) {
-            this.overflowanimations$offHandSource = this.offHandItem;
-            this.overflowanimations$offHandSnapshot = this.offHandItem.copy();
-        }
+    if (overflowanimations$wasEquipped(this.mainHandItem, this.overflowanimations$mainHandSource, this.overflowanimations$mainHandSnapshot)) {
+        this.mainHandItem = this.overflowanimations$mainHandSnapshot;
     }
 
-    @Unique
-    private static boolean overflowanimations$wasEquipped(final ItemStack visible, final ItemStack source, final ItemStack snapshot) {
-        return visible == source && visible.isEmpty() && snapshot.has(DataComponents.EQUIPPABLE);
+    if (overflowanimations$wasEquipped(this.offHandItem, this.overflowanimations$offHandSource, this.overflowanimations$offHandSnapshot)) {
+        this.offHandItem = this.overflowanimations$offHandSnapshot;
     }
+}
+
+@Inject(method = "tick", at = @At("TAIL"))
+private void overflowanimations$snapshotVisibleStacks(final CallbackInfo ci) {
+    if (this.mainHandItem != this.overflowanimations$mainHandSource) {
+        this.overflowanimations$mainHandSource = this.mainHandItem;
+        this.overflowanimations$mainHandSnapshot = this.mainHandItem.copy();
+    }
+
+    if (this.offHandItem != this.overflowanimations$offHandSource) {
+        this.overflowanimations$offHandSource = this.offHandItem;
+        this.overflowanimations$offHandSnapshot = this.offHandItem.copy();
+    }
+}
+
+@Unique
+private static boolean overflowanimations$wasEquipped(final ItemStack visible, final ItemStack source, final ItemStack snapshot) {
+    return visible == source && visible.isEmpty() && snapshot.has(DataComponents.EQUIPPABLE);
+}
 }
 *///?}

@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,6 +26,7 @@
 package org.polyfrost.overflowanimations.util
 
 import net.minecraft.client.player.LocalPlayer
+import net.minecraft.core.registries.BuiltInRegistries
 //? if >=26.3 {
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState
 //?}
@@ -51,15 +52,6 @@ import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.handler.compatibility.HAS_OVERFLOW_PARTICLES
 import org.polyfrost.overflowanimations.handler.compatibility.OverflowParticlesCompat
-import org.polyfrost.overflowanimations.mixins.accessor.LivingEntityAccessor
-//? if >=26.3 {
-import org.polyfrost.overflowanimations.mixins.accessor.LivingEntity_SwingStateAccessor
-import org.polyfrost.overflowanimations.util.duck.SwingStateExt
-//?}
-//? if >=1.21.11 <26.3 {
-/*import org.polyfrost.overflowanimations.util.duck.SwingLockExt
-*///?}
-import java.util.*
 import kotlin.math.exp
 import kotlin.math.max
 
@@ -70,12 +62,12 @@ fun Player.fakeHandSwing(hand: InteractionHand) {
         this.swingTime = -1
         this.swinging = true
         this.swingingArm = hand
-        (this as SwingLockExt).`overflowanimations$lockSwing`(hand)
+        this.`overflowanimations$lockSwing`(hand)
     }
 }
 
 fun Player.isNotSwinging() =
-    !this.swinging || this.swingTime >= (this as LivingEntityAccessor).`overflowanimations$getSwingDuration`() / 2 || this.swingTime < 0
+    !this.swinging || this.swingTime >= this.currentSwingDuration / 2 || this.swingTime < 0
 
 // Sends necessary swing packets, without playing the player hand swing animation
 fun LocalPlayer.sendSwingPacket(hand: InteractionHand) {
@@ -91,25 +83,25 @@ fun LocalPlayer.sendSwingPacket(hand: InteractionHand) {
 *///?} else {
 fun attackArm(state: HumanoidRenderState) = state.currentSwing?.hand()?.asArm(state.mainArm) ?: state.mainArm
 
-fun swingState(livingEntity: LivingEntity) = (livingEntity as LivingEntityAccessor).`overflowanimations$getSwingState`()
+fun swingState(livingEntity: LivingEntity) = livingEntity.swingState
 
-fun activeSwing(livingEntity: LivingEntity) = (swingState(livingEntity) as LivingEntity_SwingStateAccessor).`overflowanimations$getCurrentSwing`()
+fun activeSwing(livingEntity: LivingEntity) = swingState(livingEntity).currentSwing
 
 fun swingingArm(livingEntity: LivingEntity) = activeSwing(livingEntity)?.hand
 
 // Fake Swinging, Doesn't Send A Packet
 fun Player.fakeHandSwing(hand: InteractionHand) {
     val animation = SwingAnimation.DEFAULT
-    (swingState(this) as SwingStateExt).`overflowanimations$forceSwing`(
+    swingState(this).`overflowanimations$forceSwing`(
         hand,
         animation,
-        (this as LivingEntityAccessor).`overflowanimations$getModifiedSwingDuration`(animation)
+        this.getModifiedSwingDuration(animation)
     )
 }
 
 // Sends necessary swing packets, without playing the player hand swing animation
 fun LocalPlayer.sendSwingPacket(hand: InteractionHand, animation: SwingAnimation): Boolean {
-    return if ((swingState(this) as SwingStateExt).`overflowanimations$canStartSwing`()) {
+    return if (swingState(this).`overflowanimations$canStartSwing`()) {
         val level = this.level()
         if (level is ServerLevel) {
             level.chunkSource.sendToTrackingPlayers(this, ClientboundSwingAnimationPacket(this, hand, animation))
@@ -133,9 +125,9 @@ fun LivingEntity.getItemSwingSpeed(animation: SwingAnimation, fallback: Int): In
     val items = OverflowAnimationsConfig.instance().items
     if (OverflowAnimations.isEnabled() && items.customSwingSpeed) {
         //? if <26.3 {
-        /*val swingingHand = if (this.swingingArm != null) this.swingingArm!! else InteractionHand.MAIN_HAND
+        /*val swingingHand = this.swingingArm ?: InteractionHand.MAIN_HAND
         val stack = this.getItemInHand(swingingHand)
-        val swingDuration = (this as SwingLockExt).`overflowanimations$swingAnimation`(stack.swingAnimation).duration()
+        val swingDuration = this.`overflowanimations$swingAnimation`(stack.swingAnimation).duration()
         *///?}
 
         //? if >=26.3 {
@@ -151,7 +143,7 @@ fun LivingEntity.getItemSwingSpeed(animation: SwingAnimation, fallback: Int): In
                 return max((durationOffset * exp(-hasteSwingSpeed)).toInt(), 1)
             } else if (this.hasEffect(MobEffects.MINING_FATIGUE) && !items.ignoreMiningFatigueSpeed) {
                 val durationOffset =
-                    swingDuration + (1 + Objects.requireNonNull(this.getEffect(MobEffects.MINING_FATIGUE))!!.amplifier) * 2
+                    swingDuration + (1 + checkNotNull(this.getEffect(MobEffects.MINING_FATIGUE)).amplifier) * 2
                 return max((durationOffset * exp(-miningFatigueSwingSpeed)).toInt(), 1)
             } else {
                 return max((swingDuration * exp(-itemSwingSpeed)).toInt(), 1)
@@ -175,7 +167,7 @@ fun LocalPlayer.fakeAttackParticles(target: Entity) {
     if (this.fallDistance > 0.0F && !this.onGround() && !this.onClimbable() && !this.isInWater && !this.hasEffect(MobEffects.BLINDNESS) && !this.isPassenger && target is LivingEntity) {
         this.crit(target)
     }
-    val type = target.type.builtInRegistryHolder()
+    val type = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target.type)
     if (this.mainHandItem.enchantments.keySet().any { enchantment -> enchantment.`is`(Enchantments.SHARPNESS) || CONDITIONAL_DAMAGE_ENCHANTMENTS.any { (key, tag) -> enchantment.`is`(key) && type.`is`(tag) } }) {
         this.magicCrit(target)
     }

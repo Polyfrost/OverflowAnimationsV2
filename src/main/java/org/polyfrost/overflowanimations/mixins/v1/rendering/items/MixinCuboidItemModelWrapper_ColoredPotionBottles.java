@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.items;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import java.util.List;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.color.item.Potion;
@@ -35,6 +34,7 @@ import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 //?} else {
 /*import net.minecraft.client.renderer.item.BlockModelWrapper;
 *///?}
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PotionItem;
 import org.objectweb.asm.Opcodes;
@@ -54,7 +54,7 @@ public abstract class MixinCuboidItemModelWrapper_ColoredPotionBottles {
     //?} else {
     /*@ModifyExpressionValue(method = "update", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/item/BlockModelWrapper;tints:Ljava/util/List;", opcode = Opcodes.GETFIELD))
     *///?}
-    private List<ItemTintSource> overflowanimations$tintBottle(final List<ItemTintSource> original, @Local(argsOnly = true) final ItemStack stack) {
+    private List<ItemTintSource> overflowanimations$tintBottle(final List<ItemTintSource> original, final ItemStackRenderState renderState, final ItemStack stack) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.coloredPotionBottles && original.size() == 1 && original.getFirst() instanceof Potion && stack.getItem() instanceof PotionItem) {
             return List.of(original.getFirst(), original.getFirst());
         } else {

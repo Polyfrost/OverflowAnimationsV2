@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,9 +25,7 @@
 
 package org.polyfrost.overflowanimations.legacy
 
-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint
 import net.fabricmc.api.ClientModInitializer
-import net.minecraft.client.options.KeyBinding
 import net.ornithemc.osl.keybinds.api.KeybindEvents
 import net.ornithemc.osl.keybinds.api.KeybindRegistry
 import net.ornithemc.osl.lifecycle.api.client.MinecraftClientEvents
@@ -37,27 +35,24 @@ import org.polyfrost.oneconfig.api.platform.v1.Platform
 import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 
-@Entrypoint
 class OverflowAnimationsLegacy : ClientModInitializer {
-    private lateinit var configKey: KeyBinding
-    private lateinit var reloadKey: KeyBinding
     private var openConfig = false
 
     override fun onInitializeClient() {
         OverflowAnimations.initialize()
 
         KeybindEvents.REGISTER_KEYBINDS.register {
-            configKey = KeybindRegistry.register("Open Mod Configuration", Keyboard.KEY_BACKSLASH, "key.category.overflowanimations.common")
-            reloadKey = KeybindRegistry.register("Reload Mod", Keyboard.KEY_END, "key.category.overflowanimations.common")
-        }
-        MinecraftClientEvents.TICK_END.register { minecraft ->
-            var pressed = openConfig
-            openConfig = false
-            while (configKey.consumeClick()) pressed = true
-            if (pressed && minecraft.screen == null) OverflowAnimationsConfig.openScreen()
-            var reload = false
-            while (reloadKey.consumeClick()) reload = true
-            if (reload) OverflowAnimations.reload()
+            val configKey = KeybindRegistry.register("Open Mod Configuration", Keyboard.KEY_BACKSLASH, "key.category.overflowanimations.common")
+            val reloadKey = KeybindRegistry.register("Reload Mod", Keyboard.KEY_END, "key.category.overflowanimations.common")
+            MinecraftClientEvents.TICK_END.register { minecraft ->
+                var pressed = openConfig
+                openConfig = false
+                while (configKey.consumeClick()) pressed = true
+                if (pressed && minecraft.screen == null) OverflowAnimationsConfig.openScreen()
+                var reload = false
+                while (reloadKey.consumeClick()) reload = true
+                if (reload) OverflowAnimations.reload()
+            }
         }
 
         CommandManager.register(

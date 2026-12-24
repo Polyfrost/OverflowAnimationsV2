@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -28,8 +28,9 @@ package org.polyfrost.overflowanimations.mixins.legacy.firstperson;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.ItemInHandRenderer;
-import net.minecraft.entity.living.player.PlayerInventory;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.legacy.firstperson.LegacyFirstPerson;
 import org.polyfrost.overflowanimations.util.enums.EquipAnimationVersionSetting;
@@ -48,7 +49,7 @@ public abstract class MixinItemInHandRenderer_EquipAnimation {
     private Minecraft minecraft;
 
     @Shadow
-    private ItemStack itemInHand;
+    private @Nullable ItemStack itemInHand;
 
     @Shadow
     private int selectedSlot;
@@ -58,13 +59,15 @@ public abstract class MixinItemInHandRenderer_EquipAnimation {
         return OverflowAnimations.isEnabled() ? LegacyFirstPerson.items().reequipSpeed : original;
     }
 
+    // items, materials and generator types are singletons, so identity is their equality
+    @SuppressWarnings("ReferenceEquality")
     @ModifyVariable(method = "tick", at = @At("LOAD"))
     private boolean overflowanimations$equipLogic(final boolean reequip) {
         if (!OverflowAnimations.isEnabled()) {
             return reequip;
         }
         final EquipAnimationVersionSetting setting = LegacyFirstPerson.items().equipAnimationVersion;
-        final PlayerInventory inventory = this.minecraft.player.inventory;
+        final Inventory inventory = this.minecraft.player.inventory;
         final ItemStack stack = inventory.getSelectedItem();
         if (setting == EquipAnimationVersionSetting.DISABLED) {
             this.itemInHand = stack;

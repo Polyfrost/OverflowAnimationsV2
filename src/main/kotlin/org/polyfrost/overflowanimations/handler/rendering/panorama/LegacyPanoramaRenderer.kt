@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -67,17 +67,18 @@ import org.polyfrost.overflowanimations.renderer.impl.DeferredRenderer
 import org.polyfrost.overflowanimations.renderer.vertex.VertexLayouts
 import org.polyfrost.overflowanimations.util.profile
 import org.polyfrost.overflowanimations.util.toRadians
-import java.util.*
 
 // Ported code of the old <=1.12.2 panorama renderer (w/ blur)
 class LegacyPanoramaRenderer : AutoCloseable {
     companion object {
         private const val SAMPLES = 64
         private val VIEWPORT = RenderDescriptor.Area(256, 256)
+
         //? if <26.2 {
         /*private val CLEAR_COLOR = ARGB.colorFromFloat(1.0F, 0.0F, 0.0F, 0.0F)
         *///?} else {
         private val CLEAR_COLOR = Vector4f(0.0F, 0.0F, 0.0F, 1.0F)
+
         //?}
         private val CUBE_MAP_LOCATION = Identifier.withDefaultNamespace("textures/gui/title/background/panorama")
         private val CUBE_MAP_PROJECTION = Matrix4f().setPerspective(toRadians(120.0F), 1.0F, 0.05F, 10.0F)
@@ -128,9 +129,9 @@ class LegacyPanoramaRenderer : AutoCloseable {
         )
         this.backgroundTextureView = device.createTextureView(this.backgroundTexture)
         device.createCommandEncoder().clearColorAndDepthTextures(
-            this.panoramaTarget.getColorTexture()!!,
+            checkNotNull(this.panoramaTarget.getColorTexture()),
             CLEAR_COLOR,
-            this.panoramaTarget.getDepthTexture()!!,
+            checkNotNull(this.panoramaTarget.getDepthTexture()),
             0.0
         )
         device.createCommandEncoder().clearColorTexture(this.backgroundTexture, CLEAR_COLOR)
@@ -202,9 +203,9 @@ class LegacyPanoramaRenderer : AutoCloseable {
     }
 
     private fun rotateAndBlurCubeMap(pose: Matrix3x2f, width: Int, height: Int) {
-        for (pass in 0..<7) {
+        repeat(7) {
             copyTextureToTexture(
-                Objects.requireNonNull(this.panoramaTarget.getColorTexture())!!,
+                checkNotNull(this.panoramaTarget.getColorTexture()),
                 this.backgroundTexture
             )
 

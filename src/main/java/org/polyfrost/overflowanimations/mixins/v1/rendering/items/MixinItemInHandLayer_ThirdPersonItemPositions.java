@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -26,7 +26,8 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.items;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
@@ -43,9 +44,7 @@ import net.minecraft.world.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
@@ -54,23 +53,11 @@ import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
 @Mixin(ItemInHandLayer.class)
 public abstract class MixinItemInHandLayer_ThirdPersonItemPositions<S extends ArmedEntityRenderState> {
-    @ModifyArgs(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
-    private void overflowanimations$oldTransformTranslation(
-            final Args args,
-            //? if <26.1 {
-            /*@Local(argsOnly = true, ordinal = 0) final S state,
-            @Local(argsOnly = true, ordinal = 0) final ItemStackRenderState item,
-            @Local(argsOnly = true, ordinal = 0) final HumanoidArm arm
-            *///?} else {
-            @Local(argsOnly = true, name = "state") final S state,
-            @Local(argsOnly = true, name = "item") final ItemStackRenderState item,
-            @Local(argsOnly = true, name = "arm") final HumanoidArm arm
-            //?}
-    ) {
+    @WrapOperation(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
+    private void overflowanimations$inline$oldTransformTranslation(final PoseStack instance, final float x, final float y, final float z, final Operation<Void> original, final S state, final ItemStackRenderState item, final ItemStack itemStack, final HumanoidArm arm) {
         final ItemStack stack = state.overflowanimations$getItemHeldByArm(arm);
-        if (OverflowAnimations.isEnabled() && ItemUtilKt.shouldApplyItemPositionsInThirdPerson(state, stack, item.usesBlockLight()) && !ItemUtilKt.isItemBlacklistedInThirdPerson(stack)) {
-            args.setAll((float) args.get(0) * -1.0F, 0.4375F, (float) args.get(2) / 10 * -1.0F);
-        }
+        final boolean legacy = OverflowAnimations.isEnabled() && ItemUtilKt.shouldApplyItemPositionsInThirdPerson(state, stack, item.usesBlockLight()) && !ItemUtilKt.isItemBlacklistedInThirdPerson(stack);
+        original.call(instance, legacy ? -x : x, legacy ? 0.4375F : y, legacy ? z / -10.0F : z);
     }
 
     //? if <26.3 {
@@ -82,20 +69,14 @@ public abstract class MixinItemInHandLayer_ThirdPersonItemPositions<S extends Ar
             final PoseStack instance,
             //? if <26.3 {
             /*final Quaternionfc by,
-            *///?}
-            //? if <26.1 {
-            /*@Local(argsOnly = true, ordinal = 0) final S state,
-            @Local(argsOnly = true, ordinal = 0) final ItemStackRenderState item,
-            @Local(argsOnly = true, ordinal = 0) final HumanoidArm arm
-            *///?} elif >=26.3 {
+            *///?} else {
             final Axis axis,
             final float angle,
             //?}
-            //? if >=26.1 {
-            @Local(argsOnly = true, name = "state") final S state,
-            @Local(argsOnly = true, name = "item") final ItemStackRenderState item,
-            @Local(argsOnly = true, name = "arm") final HumanoidArm arm
-            //?}
+            final S state,
+            final ItemStackRenderState item,
+            final ItemStack itemStack,
+            final HumanoidArm arm
     ) {
         final ItemStack stack = state.overflowanimations$getItemHeldByArm(arm);
         return !OverflowAnimations.isEnabled() || !ItemUtilKt.shouldApplyItemPositionsInThirdPerson(state, stack, item.usesBlockLight()) || ItemUtilKt.isItemBlacklistedInThirdPerson(stack);

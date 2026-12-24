@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -36,6 +36,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinCapeLayer_DamageTintCape {
     @ModifyReturnValue(method = "colorsWhenDamaged", at = @At("RETURN"))
     private boolean overflowanimations$tintCape(final boolean original) {
-        return original || OverflowAnimations.isEnabled() && LegacyDamageTint.config().damageTintCape;
+        return original || (OverflowAnimations.isEnabled() && LegacyDamageTint.config().damageTintCape);
     }
 }

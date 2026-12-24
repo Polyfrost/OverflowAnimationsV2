@@ -1,4 +1,4 @@
-/**
+/*
  * OverflowAnimations
  * The all-you-could-want legacy animations mod for modern minecraft versions.
  * Brings back animations from the 1.7/1.8 era and more.
@@ -25,12 +25,12 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
-import net.minecraft.client.render.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.client.render.model.Model;
 import net.minecraft.client.render.platform.GLX;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.entity.living.LivingEntity;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.world.entity.LivingEntity;
 import org.lwjgl.opengl.GL11;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyGlint;
@@ -54,9 +54,9 @@ public abstract class MixinAbstractArmorLayer_ModernArmorGlint {
             return;
         }
 
+        ci.cancel();
         final boolean modern = OverflowAnimationsConfig.instance().items.armorGlint == ArmorGlintSetting.V1_19_4;
         final float strength = modern ? LegacyGlint.modernStrength() : 1.0F;
-        ci.cancel();
         this.parent.bindTexture(modern ? LegacyGlint.MODERN_ARMOR_TEXTURE : LegacyGlint.MODERN_ITEM_TEXTURE);
         GlStateManager.enableBlend();
         GlStateManager.depthFunc(GL11.GL_EQUAL);
@@ -75,7 +75,7 @@ public abstract class MixinAbstractArmorLayer_ModernArmorGlint {
         GlStateManager.loadIdentity();
         GlStateManager.matrixMode(GL11.GL_MODELVIEW);
         final int light = entity.isOnFire() ? 15728880 : entity.getLightLevel(tickDelta);
-        GLX.multiTexCoord2f(GLX.GL_TEXTURE1, light % 65536, light / 65536);
+        GLX.multiTexCoord2f(GLX.GL_TEXTURE1, light % 65536, light >> 16);
         GlStateManager.enableLighting();
         GlStateManager.depthMask(true);
         GlStateManager.depthFunc(GL11.GL_LEQUAL);
