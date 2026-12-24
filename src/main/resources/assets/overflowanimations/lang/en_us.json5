@@ -72,7 +72,7 @@
 	"overflowanimations.enum.DamageTiltSetting.VANILLA": "Vanilla",
 	"overflowanimations.enum.DamageTiltSetting.V1_19_4": "1.19.4+",
   	"overflowanimations.offsetHurtTiltTime": "[1.7] Offset Hurt Tilt Time",
-	"overflowanimations.offsetHurtTiltTime.description": "Starts the damage tilt one tick earlier.",
+	"overflowanimations.offsetHurtTiltTime.description": "Holds the damage tilt until the next tick, then starts it one tick in, like 1.7.",
 	"overflowanimations.slimArmPosition": "[*] Slim Arm Position",
 	"overflowanimations.slimArmPosition.description": "1.8 places slim (Alex) arms half a pixel lower than wide arms. 1.15 puts them at the same height. Reload resources (F3+T) to apply, or restart on 1.8.9.",
 	"overflowanimations.enum.SlimArmPositionSetting.V1_8": "1.8",
