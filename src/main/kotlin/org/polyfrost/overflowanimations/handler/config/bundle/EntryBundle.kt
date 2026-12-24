@@ -72,7 +72,7 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             "scaleHandWithItem" to listOf("viewmodel", "view model", "item position", "hand position"),
             "itemGlint" to listOf("enchant", "enchantment glint", "shiny"),
             "armorGlint" to listOf("enchant", "enchantment glint", "shiny armor"),
-            "droppedItems2D" to listOf("2d items", "flat items", "dropped items"),
+            "droppedItems2D" to listOf("2d items", "flat items", "dropped items", "face camera"),
             "itemFramed2D" to listOf("2d items", "flat items", "item frame"),
             "hitColorArmor" to listOf("red armor", "hurt color", "hit color"),
             "damageTintStyle" to listOf("red armor", "hurt color", "hit color", "red tint"),

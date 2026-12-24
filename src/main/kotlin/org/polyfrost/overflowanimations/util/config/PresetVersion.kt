@@ -104,7 +104,6 @@ enum class PresetVersion(private val applier: Runnable) {
         items.potionGlint = PotionGlintSetting.V1_7
         items.glintOnItemDrops2D = false
         items.glintOnItemFramed2D = false
-        items.itemDropsFaceCamera = true
         items.itemDropsFaceCameraRotationFix = false
         items.droppedItems2D = DroppedItemsSetting.FLAT
         items.itemFramed2D = true
@@ -204,7 +203,6 @@ enum class PresetVersion(private val applier: Runnable) {
         items.potionGlint = PotionGlintSetting.V1_8
         items.glintOnItemDrops2D = true
         items.glintOnItemFramed2D = true
-        items.itemDropsFaceCamera = false
         items.itemDropsFaceCameraRotationFix = false
         items.droppedItems2D = DroppedItemsSetting.MODEL
         items.itemFramed2D = false
@@ -308,7 +306,6 @@ enum class PresetVersion(private val applier: Runnable) {
         items.potionGlint = PotionGlintSetting.VANILLA
         items.glintOnItemDrops2D = true
         items.glintOnItemFramed2D = true
-        items.itemDropsFaceCamera = false
         items.itemDropsFaceCameraRotationFix = false
         items.droppedItems2D = DroppedItemsSetting.MODEL
         items.itemFramed2D = false

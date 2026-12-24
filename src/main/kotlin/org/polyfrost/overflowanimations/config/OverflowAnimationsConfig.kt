@@ -100,7 +100,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         *///?} else
         private const val ID = SHARED_ID
         private val CONFIG_DIR = FabricLoader.getInstance().configDir
-        private const val CONFIG_VERSION = 15
+        private const val CONFIG_VERSION = 16
 
         private var savedConfig = readSavedConfig()
         private var legacyConfig = takeLegacyConfig()
@@ -152,6 +152,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             migrateVersionToggles(root)
             migrateDamageTintItems(root)
             migrateRenamedLegacyToggles(root)
+            migrateDropsFaceCamera(root)
             return root
         }
 
@@ -236,6 +237,13 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
                 val category = root.get(categoryName) as? JsonObject ?: continue
                 val value = category.remove(oldName) as? JsonPrimitive ?: continue
                 category.addProperty(newName, if (value.asBoolean) enabledValue else disabledValue)
+            }
+        }
+
+        private fun migrateDropsFaceCamera(root: JsonObject) {
+            val items = root.get("items") as? JsonObject ?: return
+            if ((items.remove("item_drops_face_camera") as? JsonPrimitive)?.asBoolean == true && (items.get("dropped_items2_d") as? JsonPrimitive)?.asString != "FLAT") {
+                items.addProperty("dropped_items2_d", "MODEL_FACING_CAMERA")
             }
         }
 
@@ -436,6 +444,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
                 this.other.fastGrass = false
             }
             //?}
+
+            if (this.configVersion < 16 && saved != null && isTrue(saved, "itemDropsFaceCamera") && this.items.droppedItems2D == DroppedItemsSetting.MODEL) {
+                this.items.droppedItems2D = DroppedItemsSetting.MODEL_FACING_CAMERA
+            }
 
             this.configVersion = CONFIG_VERSION
             this.save()
