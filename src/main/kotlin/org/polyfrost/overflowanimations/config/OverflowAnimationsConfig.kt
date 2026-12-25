@@ -33,6 +33,7 @@ import net.fabricmc.loader.api.FabricLoader
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
+import org.polyfrost.oneconfig.api.config.v1.ConfigManager
 import org.polyfrost.oneconfig.api.config.v1.Properties
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Tree
@@ -102,8 +103,6 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         private val CONFIG_DIR = FabricLoader.getInstance().configDir
         private const val CONFIG_VERSION = 15
 
-        private var savedConfig = readSavedConfig()
-        private var legacyConfig = takeLegacyConfig()
         private var loaded = false
 
         // a plain static field, so instance() needs no synthetic accessor
@@ -128,7 +127,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
 
         private fun takeLegacyConfig(): JsonObject? {
             val filePath = CONFIG_DIR.resolve(ID)
-            var root = readObject(filePath)
+            var root = readSavedConfig(CONFIG_DIR)
             if (root != null) {
                 if (root.get("movement") !is JsonObject) {
                     return null
@@ -156,10 +155,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             return root
         }
 
-        private fun readSavedConfig(): JsonObject? {
-            val filePath = CONFIG_DIR.resolve(ID)
+        private fun readSavedConfig(folder: Path): JsonObject? {
+            val filePath = folder.resolve(ID)
             //? if <=1.8.9 {
-            /*val sharedPath = CONFIG_DIR.resolve(SHARED_ID)
+            /*val sharedPath = folder.resolve(SHARED_ID)
             val shared = if (Files.exists(filePath)) null else readObject(sharedPath)
             if (shared != null && shared.get("movement") !is JsonObject) {
                 try {
@@ -351,13 +350,18 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
     }
 
     override fun initialize(byConfigManager: Boolean) {
+        // read before super, which writes the file when the profile has none
+        val stored = readSavedConfig(ConfigManager.active().folder)
+        // the YACL config belongs to the default profile, or to the one active at launch if that has no config yet
+        val importLegacy = ConfigManager.activeProfile().isEmpty() || (stored == null && !ConfigManager.isRebindingProfiles())
+        val legacy = if (importLegacy) takeLegacyConfig() else null
+        val saved = if (legacy == null) stored else null
         super.initialize(byConfigManager)
         if (this.tree != null) {
+            this.resetMissingOptions(saved)
             this.disableAllUnless("modEnabled")
             this.migrateDropsFaceCamera()
         }
-        val saved = savedConfig
-        val legacy = legacyConfig
         if (saved == null && legacy == null) {
             this.configVersion = CONFIG_VERSION
             this.save()
@@ -366,7 +370,6 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
 
         if (legacy != null && this.tree != null) {
             this.importLegacyConfig(legacy)
-            legacyConfig = null
             this.save()
         }
 
@@ -451,11 +454,18 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             this.configVersion = CONFIG_VERSION
             this.save()
         }
-
-        savedConfig = null
     }
 
-    // read from the tree instead of savedConfig, which only covers the default profile
+    // OneConfig loads every profile into the same fields, so options a profile has not stored still hold the last profile's values
+    private fun resetMissingOptions(saved: JsonObject?) {
+        val missing = Tree.tree(ID)
+        this.tree.onAllProps { id, property ->
+            if (id != "modEnabled" && saved?.has(id) != true) missing.put(property)
+        }
+        restoreCapturedDefaults(missing)
+    }
+
+    // removed from the tree, as OneConfig would keep storing it otherwise
     private fun migrateDropsFaceCamera() {
         val facesCamera = this.tree.remove("itemDropsFaceCamera") as? Property<*> ?: return
         if (facesCamera.get() == true && this.items.droppedItems2D == DroppedItemsSetting.MODEL) {
