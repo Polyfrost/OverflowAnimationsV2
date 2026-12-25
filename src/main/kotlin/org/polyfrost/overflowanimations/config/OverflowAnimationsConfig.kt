@@ -100,7 +100,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         *///?} else
         private const val ID = SHARED_ID
         private val CONFIG_DIR = FabricLoader.getInstance().configDir
-        private const val CONFIG_VERSION = 16
+        private const val CONFIG_VERSION = 15
 
         private var savedConfig = readSavedConfig()
         private var legacyConfig = takeLegacyConfig()
@@ -352,7 +352,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
 
     override fun initialize(byConfigManager: Boolean) {
         super.initialize(byConfigManager)
-        if (this.tree != null) this.disableAllUnless("modEnabled")
+        if (this.tree != null) {
+            this.disableAllUnless("modEnabled")
+            this.migrateDropsFaceCamera()
+        }
         val saved = savedConfig
         val legacy = legacyConfig
         if (saved == null && legacy == null) {
@@ -445,15 +448,20 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             }
             //?}
 
-            if (this.configVersion < 16 && saved != null && isTrue(saved, "itemDropsFaceCamera") && this.items.droppedItems2D == DroppedItemsSetting.MODEL) {
-                this.items.droppedItems2D = DroppedItemsSetting.MODEL_FACING_CAMERA
-            }
-
             this.configVersion = CONFIG_VERSION
             this.save()
         }
 
         savedConfig = null
+    }
+
+    // read from the tree instead of savedConfig, which only covers the default profile
+    private fun migrateDropsFaceCamera() {
+        val facesCamera = this.tree.remove("itemDropsFaceCamera") as? Property<*> ?: return
+        if (facesCamera.get() == true && this.items.droppedItems2D == DroppedItemsSetting.MODEL) {
+            this.items.droppedItems2D = DroppedItemsSetting.MODEL_FACING_CAMERA
+        }
+        this.save()
     }
 
     private fun migrateLegacyToggles(saved: JsonObject?) {
@@ -465,7 +473,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         if (saved.has("itemPositionsInThirdPerson")) this.items.thirdPersonItemPositions = legacyToggle(saved, "itemPositionsInThirdPerson", ThirdPersonItemPositionsSetting::class.java)
         if (saved.has("itemUsageSwinging")) this.items.punchingDuringUsage = legacyToggle(saved, "itemUsageSwinging", BlockHittingSetting::class.java)
         if (saved.has("usageSwingingParticles")) this.items.punchingDuringUsageParticles = legacyToggle(saved, "usageSwingingParticles", BlockHittingParticlesSetting::class.java)
-        if (saved.has("itemDrops2D")) this.items.droppedItems2D = legacyToggle(saved, "itemDrops2D", DroppedItemsSetting::class.java)
+        if (isTrue(saved, "itemDrops2D")) this.items.droppedItems2D = DroppedItemsSetting.FLAT
         if (saved.has("longUnsneak")) this.movement.longerUnsneak = legacyToggle(saved, "longUnsneak", UnsneakSetting::class.java)
         if (saved.has("disableHeartFlash")) this.screen.healthBarFlashing = legacyToggle(saved, "disableHeartFlash", HeartFlashingSetting::class.java)
         if (saved.has("damageTintArmor")) this.other.hitColorArmor = legacyToggle(saved, "damageTintArmor", HitColorArmorSetting::class.java)

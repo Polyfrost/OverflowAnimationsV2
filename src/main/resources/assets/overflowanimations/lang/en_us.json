@@ -186,7 +186,7 @@
 	"overflowanimations.itemDropsFaceCameraRotationFix": "[*] Dropped Items Also Tilt Up and Down",
 	"overflowanimations.itemDropsFaceCameraRotationFix.description": "Dropped items that face the camera also tilt up and down toward it. Turn off to match 1.7.",
 	"overflowanimations.droppedItems2D": "Dropped Items",
-	"overflowanimations.droppedItems2D.description": "2D shows flat sprites that face the camera, like 1.7 on Fast graphics. 3D shows spinning models. 3D Facing Camera shows models that face the camera. Blocks always stay 3D and spin.",
+	"overflowanimations.droppedItems2D.description": "2D shows flat sprites that face the camera, like 1.7 on Fast graphics. 3D shows spinning models. 3D Facing Camera shows models that face the camera. Blocks stay 3D.",
 	"overflowanimations.itemFramed2D": "[1.7] 2D Items in Item Frames",
 	"overflowanimations.itemFramed2D.description": "Shows items in item frames as flat sprites. Blocks stay 3D.",
 	"overflowanimations.category.items.group.transformations": "Held Item Positions",
