@@ -50,23 +50,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = RenderType.class, priority = 900)
 public abstract class MixinRenderType_HurtArmorDraws {
 *///?}
-    //? if <26.1 {
-    /*@WrapOperation(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;drawIndexed(IIII)V"))
-    private void overflowanimations$drawHurtOverlay(final RenderPass renderPass, final int baseVertex, final int firstIndex, final int indexCount, final int instanceCount, final Operation<Void> original) {
-        original.call(renderPass, baseVertex, firstIndex, indexCount, instanceCount);
-        if (OverflowAnimationsRenderTypes.isHurtArmor((RenderType) (Object) this)) {
-            renderPass.setPipeline(OverflowAnimationsPipelines.SHARED_ARMOR_HURT_OVERLAY);
-            renderPass.drawIndexed(baseVertex, firstIndex, indexCount, instanceCount);
-        }
+//? if <26.1 {
+/*@WrapOperation(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;drawIndexed(IIII)V"))
+private void overflowanimations$drawHurtOverlay(final RenderPass renderPass, final int baseVertex, final int firstIndex, final int indexCount, final int instanceCount, final Operation<Void> original) {
+    original.call(renderPass, baseVertex, firstIndex, indexCount, instanceCount);
+    if (OverflowAnimationsRenderTypes.isHurtArmor((RenderType) (Object) this)) {
+        renderPass.setPipeline(OverflowAnimationsPipelines.SHARED_ARMOR_HURT_OVERLAY);
+        renderPass.drawIndexed(baseVertex, firstIndex, indexCount, instanceCount);
     }
-    *///?} elif 26.1 {
-    /*@Inject(method = "draw", at = @At("HEAD"))
-    private void overflowanimations$addHurtArmor(final MeshData mesh, final CallbackInfo ci) {
-        if (OverflowAnimationsRenderTypes.isHurtArmor((RenderType) (Object) this)) {
-            HurtArmorMeshes.add(mesh);
-        }
+}
+*///?} elif 26.1 {
+/*@Inject(method = "draw", at = @At("HEAD"))
+private void overflowanimations$addHurtArmor(final MeshData mesh, final CallbackInfo ci) {
+    if (OverflowAnimationsRenderTypes.isHurtArmor((RenderType) (Object) this)) {
+        HurtArmorMeshes.add(mesh);
     }
-    *///?}
+}
+*///?}
 //? if <26.2 {
 /*}
 *///?}
