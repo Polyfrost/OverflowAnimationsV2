@@ -68,9 +68,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.lint.annotations.AllowInjector;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-//? if >=26.3 {
-import org.polyfrost.overflowanimations.handler.compatibility.IrisUtil;
-//?}
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorGlint;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.ArmorShaderOverride;
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsRenderTypes;
@@ -109,11 +106,13 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
                 //?}
             }
             if (layer == layers.getFirst()) {
-                //? if >=26.3 {
+                //? if <26.3 {
+                /*if (ArmorShaderOverride.isOverridden()) {
+                *///?} else {
                 if (this.overflowanimations$canShareHurtDraw(itemStack)) {
+                //?}
                     return OverflowAnimationsRenderTypes.hurtArmor(texture);
                 }
-                //?}
                 this.overflowanimations$hurtOverlay = true;
             }
         }
@@ -226,11 +225,11 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
         return OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty();
     }
 
-    // Polydium's instancing leaves no vertices to draw again unless a pack overrides the entity shader, and Iris changes the vertex format.
+    // Polydium's instancing leaves no vertices to draw again unless a pack overrides the entity shader.
     // The tinted glint is translucent, so a tint in the solid pass would end up under it
     @Unique
     private boolean overflowanimations$canShareHurtDraw(final ItemStack itemStack) {
-        return ArmorShaderOverride.isOverridden() && !IrisUtil.isShaderPackInUse() && !this.overflowanimations$usesTintedGlint(itemStack);
+        return ArmorShaderOverride.isOverridden() && !this.overflowanimations$usesTintedGlint(itemStack);
     }
     //?}
 

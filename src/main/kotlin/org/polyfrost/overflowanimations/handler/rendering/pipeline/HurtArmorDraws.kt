@@ -25,8 +25,9 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.pipeline
 
-//? if >=26.3 {
+//? if >=26.3
 import com.mojang.renderpearl.api.commands.RenderPass
+//? if >=26.2 {
 import net.minecraft.client.renderer.StagedVertexBuffer
 
 /**
@@ -37,7 +38,7 @@ interface HurtArmorDraws {
         throw UnsupportedOperationException()
     }
 
-    fun `overflowanimations$drawHurtOverlays`(renderPass: RenderPass) {
+    fun `overflowanimations$drawHurtOverlays`(/*? if >=26.3 {*/renderPass: RenderPass/*?}*/) {
         throw UnsupportedOperationException()
     }
 }

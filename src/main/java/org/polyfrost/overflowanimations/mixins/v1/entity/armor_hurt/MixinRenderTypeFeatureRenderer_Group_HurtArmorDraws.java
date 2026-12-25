@@ -25,7 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.armor_hurt;
 
-//? if >=26.3 {
+//? if >=26.2 {
 import com.moulberry.mixinconstraints.annotations.IfModAbsent;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
