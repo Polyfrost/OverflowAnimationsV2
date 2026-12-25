@@ -66,13 +66,13 @@ public abstract class MixinItemEntityRenderer_DroppedItems extends EntityRendere
 
     @ModifyArg(method = "applyItemBobbing", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V"), index = 0)
     private float overflowanimations$itemDropsFaceCamera(final float angle, @Local(ordinal = 0) final boolean gui3d) {
-        return OverflowAnimations.isEnabled() && !gui3d && OverflowAnimationsConfig.instance().items.itemDropsFaceCamera ? 180.0F - this.dispatcher.cameraYaw : angle;
+        return OverflowAnimations.isEnabled() && !gui3d && OverflowAnimationsConfig.instance().items.droppedItems2D.getFacesCamera() ? 180.0F - this.dispatcher.cameraYaw : angle;
     }
 
     @Inject(method = "applyItemBobbing", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", shift = At.Shift.AFTER))
     private void overflowanimations$itemDropsFaceCameraPitch(final ItemEntity entity, final double dx, final double dy, final double dz, final float tickDelta, final BakedModel model, final CallbackInfoReturnable<Integer> cir) {
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        if (OverflowAnimations.isEnabled() && !model.isGui3d() && items.itemDropsFaceCamera && items.itemDropsFaceCameraRotationFix) {
+        if (OverflowAnimations.isEnabled() && !model.isGui3d() && items.droppedItems2D.getFacesCamera() && items.itemDropsFaceCameraRotationFix) {
             GlStateManager.rotatef(-this.dispatcher.cameraPitch, 1.0F, 0.0F, 0.0F);
         }
     }

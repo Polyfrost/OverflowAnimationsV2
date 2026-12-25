@@ -62,9 +62,6 @@ class ItemsConfigCategory : Category {
 
     // (Items) 2D Drops
     @JvmField
-    var itemDropsFaceCamera = false
-
-    @JvmField
     var itemDropsFaceCameraRotationFix = false
 
     @JvmField
@@ -497,7 +494,6 @@ class ItemsConfigCategory : Category {
             .booleanEntry("disableSwingRotation")
 
         bundle.group("drops2d")
-            .booleanEntry("itemDropsFaceCamera")
             .booleanEntry("itemDropsFaceCameraRotationFix")
             .booleanEntry("glintOnItemDrops2D")
             .booleanEntry("itemDrops2DColors")

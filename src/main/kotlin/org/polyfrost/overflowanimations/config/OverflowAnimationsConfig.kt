@@ -152,6 +152,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             migrateVersionToggles(root)
             migrateDamageTintItems(root)
             migrateRenamedLegacyToggles(root)
+            migrateDropsFaceCamera(root)
             return root
         }
 
@@ -236,6 +237,13 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
                 val category = root.get(categoryName) as? JsonObject ?: continue
                 val value = category.remove(oldName) as? JsonPrimitive ?: continue
                 category.addProperty(newName, if (value.asBoolean) enabledValue else disabledValue)
+            }
+        }
+
+        private fun migrateDropsFaceCamera(root: JsonObject) {
+            val items = root.get("items") as? JsonObject ?: return
+            if ((items.remove("item_drops_face_camera") as? JsonPrimitive)?.asBoolean == true && (items.get("dropped_items2_d") as? JsonPrimitive)?.asString != "FLAT") {
+                items.addProperty("dropped_items2_d", "MODEL_FACING_CAMERA")
             }
         }
 
@@ -344,7 +352,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
 
     override fun initialize(byConfigManager: Boolean) {
         super.initialize(byConfigManager)
-        if (this.tree != null) this.disableAllUnless("modEnabled")
+        if (this.tree != null) {
+            this.disableAllUnless("modEnabled")
+            this.migrateDropsFaceCamera()
+        }
         val saved = savedConfig
         val legacy = legacyConfig
         if (saved == null && legacy == null) {
@@ -444,6 +455,15 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         savedConfig = null
     }
 
+    // read from the tree instead of savedConfig, which only covers the default profile
+    private fun migrateDropsFaceCamera() {
+        val facesCamera = this.tree.remove("itemDropsFaceCamera") as? Property<*> ?: return
+        if (facesCamera.get() == true && this.items.droppedItems2D == DroppedItemsSetting.MODEL) {
+            this.items.droppedItems2D = DroppedItemsSetting.MODEL_FACING_CAMERA
+        }
+        this.save()
+    }
+
     private fun migrateLegacyToggles(saved: JsonObject?) {
         if (saved == null) {
             return
@@ -453,7 +473,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         if (saved.has("itemPositionsInThirdPerson")) this.items.thirdPersonItemPositions = legacyToggle(saved, "itemPositionsInThirdPerson", ThirdPersonItemPositionsSetting::class.java)
         if (saved.has("itemUsageSwinging")) this.items.punchingDuringUsage = legacyToggle(saved, "itemUsageSwinging", BlockHittingSetting::class.java)
         if (saved.has("usageSwingingParticles")) this.items.punchingDuringUsageParticles = legacyToggle(saved, "usageSwingingParticles", BlockHittingParticlesSetting::class.java)
-        if (saved.has("itemDrops2D")) this.items.droppedItems2D = legacyToggle(saved, "itemDrops2D", DroppedItemsSetting::class.java)
+        if (isTrue(saved, "itemDrops2D")) this.items.droppedItems2D = DroppedItemsSetting.FLAT
         if (saved.has("longUnsneak")) this.movement.longerUnsneak = legacyToggle(saved, "longUnsneak", UnsneakSetting::class.java)
         if (saved.has("disableHeartFlash")) this.screen.healthBarFlashing = legacyToggle(saved, "disableHeartFlash", HeartFlashingSetting::class.java)
         if (saved.has("damageTintArmor")) this.other.hitColorArmor = legacyToggle(saved, "damageTintArmor", HitColorArmorSetting::class.java)

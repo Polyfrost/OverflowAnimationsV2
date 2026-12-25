@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Merged "Dropped Items Face the Camera" into the Dropped Items dropdown, as 2D and 3D Facing Camera. 2D dropped items now always face the camera
 - Updated to OneConfig 1.12.1
 - Every patch release of Minecraft 26.1, 26.2 and 26.3 is now accepted
 - Slightly better performance when holding items, and on 1.21.11 and newer when seeing other players hold items
@@ -25,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed 2D dropped items vanishing for half of every spin
 - Fixed the armor damage tint still applying alongside Ichor
 - Fixed an empty hand flashing when equipping armor or an elytra from the hand (#58)
 - Fixed enchanted items looking see-through on the HUD with the 1.7 item glint on 1.8.9 (#59)
