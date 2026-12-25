@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3 and newer (#56)
 - Fixed log warnings about compatible mods that aren't installed
 - Fixed the strikethrough line sitting too high with ViaFabricPlus on servers up to 1.12.2
+- Fixed stripes on hurt mobs with the 1.7 hit color on 1.8.9
 
 ## [5.1.15] - 2026-12-21
 
