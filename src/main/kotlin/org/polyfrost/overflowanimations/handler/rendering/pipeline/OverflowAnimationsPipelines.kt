@@ -428,15 +428,19 @@ object OverflowAnimationsPipelines {
             .build()
     )
 
-    //? if >=26.3 {
     @JvmField
     val SHARED_ARMOR_HURT_OVERLAY = registerPipeline(
         ARMOR_HURT_OVERLAY.builder()
             .withLocation(location("pipeline/shared_armor_hurt_overlay"))
+            //? if <26.1 {
+            /*.withVertexFormat(DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS)
+            *///?} elif 26.1 {
+            /*.withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
+            *///?} else {
             .withVertexFormat(DefaultVertexFormat.ENTITY)
+            //?}
             .build()
     )
-    //?}
 
     private fun armorGlint(name: String) = RenderPipelines.GLINT.builder()
         .withLocation(location("pipeline/$name"))

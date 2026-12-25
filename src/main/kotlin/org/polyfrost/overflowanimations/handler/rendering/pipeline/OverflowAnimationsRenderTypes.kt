@@ -25,29 +25,27 @@
 
 package org.polyfrost.overflowanimations.handler.rendering.pipeline
 
-//? if >=26.3 {
 import com.google.common.collect.HashBiMap
-//?}
 //? if 26.3 {
 /*import com.mojang.renderpearl.api.pipeline.RenderPipeline
 *///?} else {
 import com.mojang.blaze3d.pipeline.RenderPipeline
 //?}
+//? if 26.2
+//import net.minecraft.client.renderer.RenderPipelines
 //? if <26.1 {
 /*import net.minecraft.client.renderer.entity.ItemRenderer
 *///?} else {
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer
 //?}
 import net.minecraft.client.renderer.rendertype.LayeringTransform
+//? if 26.2
+//import net.minecraft.client.renderer.rendertype.OutputTarget
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
-//? if >=26.3 {
 import net.minecraft.client.renderer.rendertype.RenderTypes
-//?}
 import net.minecraft.client.renderer.rendertype.TextureTransform
-//? if >=26.3 {
 import net.minecraft.resources.Identifier
-//?}
 
 object OverflowAnimationsRenderTypes {
     // Glint
@@ -70,10 +68,14 @@ object OverflowAnimationsRenderTypes {
     @JvmField
     val ARMOR_HURT_OVERLAY = armorHurtOverlay("overflowanimations_armor_hurt_overlay", OverflowAnimationsPipelines.ARMOR_HURT_OVERLAY)
 
-    //? if >=26.3 {
     @JvmField
     val SHARED_ARMOR_HURT_OVERLAY = armorHurtOverlay("overflowanimations_shared_armor_hurt_overlay", OverflowAnimationsPipelines.SHARED_ARMOR_HURT_OVERLAY)
 
+    //? if 26.2 {
+    /*// Draws are shared by everything but the name, and this never equals vanilla's main target
+    private val HURT_ARMOR_TARGET = OutputTarget("main_target", OutputTarget.MAIN_TARGET::getRenderTarget)
+
+    *///?}
     private val HURT_ARMOR = HashBiMap.create<Identifier, RenderType>()
 
     /**
@@ -81,12 +83,26 @@ object OverflowAnimationsRenderTypes {
      */
     @JvmStatic
     fun hurtArmor(texture: Identifier): RenderType = HURT_ARMOR.getOrPut(texture) {
+        //? if 26.2 {
+        /*RenderType.create(
+            "overflowanimations_hurt_armor",
+            RenderSetup.builder(RenderPipelines.ARMOR_CUTOUT_NO_CULL)
+                .withTexture("Sampler0", texture)
+                .useLightmap()
+                .useOverlay()
+                .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                .setOutputTarget(HURT_ARMOR_TARGET)
+                .affectsCrumbling()
+                .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
+                .createRenderSetup()
+        )
+        *///?} else {
         RenderType.create("overflowanimations_hurt_armor", RenderTypes.armorCutoutNoCull(texture).state)
+        //?}
     }
 
     @JvmStatic
     fun isHurtArmor(renderType: RenderType) = HURT_ARMOR.containsValue(renderType)
-    //?}
 
     private fun armorHurtOverlay(name: String, pipeline: RenderPipeline) = RenderType.create(
         name,

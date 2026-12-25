@@ -3,6 +3,8 @@ classTweaker v1 official
 #? if >1.8.9 {
 inject-interface net/minecraft/world/entity/Entity org/polyfrost/overflowanimations/util/states/ViewBobbingStorage
 inject-interface net/minecraft/client/renderer/entity/state/ArmedEntityRenderState org/polyfrost/overflowanimations/util/states/UtilityRenderState
+#? if >=26.2
+inject-interface net/minecraft/client/renderer/StagedVertexBuffer org/polyfrost/overflowanimations/handler/rendering/pipeline/HurtArmorDraws
 inject-interface net/minecraft/client/renderer/item/ItemStackRenderState org/polyfrost/overflowanimations/util/states/ItemUtilityRenderState
 #? if <26.1 {
 #inject-interface net/minecraft/client/renderer/state/CameraRenderState org/polyfrost/overflowanimations/util/states/CameraUtilityRenderState
@@ -15,7 +17,6 @@ inject-interface net/minecraft/client/renderer/state/LightmapRenderState org/pol
 #? if <26.3 {
 #inject-interface net/minecraft/world/entity/LivingEntity org/polyfrost/overflowanimations/util/duck/SwingLockExt
 #?} else {
-inject-interface net/minecraft/client/renderer/StagedVertexBuffer org/polyfrost/overflowanimations/handler/rendering/pipeline/HurtArmorDraws
 inject-interface net/minecraft/world/entity/LivingEntity$SwingState org/polyfrost/overflowanimations/util/duck/SwingStateExt
 inject-interface net/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState org/polyfrost/overflowanimations/util/duck/FirstPersonHandsAndItemsRenderStateExt
 #?}
@@ -36,7 +37,6 @@ accessible class net/minecraft/client/particle/ParticleResources$MutableSpriteSe
 #accessible field com/mojang/blaze3d/pipeline/RenderPipeline$Builder definesBuilder Ljava/util/Optional;
 #?}
 accessible method com/mojang/blaze3d/pipeline/MainTarget$Dimension listWithFallback (II)Ljava/util/List;
-#? if >=26.3
 accessible field net/minecraft/client/renderer/rendertype/RenderType state Lnet/minecraft/client/renderer/rendertype/RenderSetup;
 accessible field net/minecraft/client/renderer/item/ItemStackRenderState displayContext Lnet/minecraft/world/item/ItemDisplayContext;
 #? if <26.4

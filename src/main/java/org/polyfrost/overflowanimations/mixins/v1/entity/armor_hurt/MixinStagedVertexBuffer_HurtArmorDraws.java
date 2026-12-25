@@ -25,8 +25,9 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.armor_hurt;
 
-//? if >=26.3 {
+//? if >=26.3
 import com.mojang.renderpearl.api.commands.RenderPass;
+//? if >=26.2 {
 import com.moulberry.mixinconstraints.annotations.IfModAbsent;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -56,11 +57,11 @@ public abstract class MixinStagedVertexBuffer_HurtArmorDraws implements HurtArmo
     }
 
     @Override
-    public void overflowanimations$drawHurtOverlays(final RenderPass renderPass) {
+    public void overflowanimations$drawHurtOverlays(/*? if >=26.3 {*/final RenderPass renderPass/*?}*/) {
         this.overflowanimations$hurtArmor.forEach((draw, overlay) -> {
             final StagedVertexBuffer.ExecuteInfo info = this.getExecuteInfo(draw);
             if (info != null) {
-                overlay.drawFromBuffer(info, renderPass);
+                overlay.drawFromBuffer(info/*? if >=26.3 {*/, renderPass/*?}*/);
             }
         });
     }
