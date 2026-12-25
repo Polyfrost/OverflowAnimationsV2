@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added a Disable Swing Rotation option (#66)
+- Added position and rotation sliders for the blocking sword in third person
 
 ### Changed
 

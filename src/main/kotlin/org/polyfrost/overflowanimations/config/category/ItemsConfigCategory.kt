@@ -354,6 +354,24 @@ class ItemsConfigCategory : Category {
     var blockingScale = 0.0F
 
     @JvmField
+    var thirdPersonBlockingPositionX = 0.0F
+
+    @JvmField
+    var thirdPersonBlockingPositionY = 0.0F
+
+    @JvmField
+    var thirdPersonBlockingPositionZ = 0.0F
+
+    @JvmField
+    var thirdPersonBlockingRotationX = 0.0F
+
+    @JvmField
+    var thirdPersonBlockingRotationY = 0.0F
+
+    @JvmField
+    var thirdPersonBlockingRotationZ = 0.0F
+
+    @JvmField
     var droppedPositionX = 0.0F
 
     @JvmField
@@ -418,6 +436,10 @@ class ItemsConfigCategory : Category {
 
     fun customizesItemOffsetOrScale(): Boolean =
         itemOffsetX != 0.0F || itemOffsetY != 0.0F || itemOffsetZ != 0.0F || itemScaleX != 1.0F || itemScaleY != 1.0F || itemScaleZ != 1.0F
+
+    fun customizesThirdPersonBlocking(): Boolean =
+        thirdPersonBlockingPositionX != 0.0F || thirdPersonBlockingPositionY != 0.0F || thirdPersonBlockingPositionZ != 0.0F ||
+            thirdPersonBlockingRotationX != 0.0F || thirdPersonBlockingRotationY != 0.0F || thirdPersonBlockingRotationZ != 0.0F
 
     override fun bundle(): EntryBundle {
         val bundle = EntryBundle(this, "items")
@@ -552,6 +574,14 @@ class ItemsConfigCategory : Category {
             .floatRange("blockingRotationY", -180.0F, 180.0F, 1.0F)
             .floatRange("blockingRotationZ", -180.0F, 180.0F, 1.0F)
             .floatRange("blockingScale", -1.0F, 1.0F, 0.01F)
+
+        bundle.group("third_person_blocking_position")
+            .floatRange("thirdPersonBlockingPositionX", -2.0F, 2.0F, 0.01F)
+            .floatRange("thirdPersonBlockingPositionY", -2.0F, 2.0F, 0.01F)
+            .floatRange("thirdPersonBlockingPositionZ", -2.0F, 2.0F, 0.01F)
+            .floatRange("thirdPersonBlockingRotationX", -180.0F, 180.0F, 1.0F)
+            .floatRange("thirdPersonBlockingRotationY", -180.0F, 180.0F, 1.0F)
+            .floatRange("thirdPersonBlockingRotationZ", -180.0F, 180.0F, 1.0F)
 
         bundle.group("dropped_position")
             .floatRange("droppedPositionX", -2.0F, 2.0F, 0.01F)

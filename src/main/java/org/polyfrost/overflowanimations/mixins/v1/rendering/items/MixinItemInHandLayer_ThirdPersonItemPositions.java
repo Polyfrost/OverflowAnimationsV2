@@ -47,12 +47,24 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
+import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
 import org.polyfrost.overflowanimations.util.ItemUtilKt;
+import org.polyfrost.overflowanimations.util.TransformUtilKt;
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
 @Mixin(ItemInHandLayer.class)
 public abstract class MixinItemInHandLayer_ThirdPersonItemPositions<S extends ArmedEntityRenderState> {
+    @Inject(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/ArmedModel;translateToHand(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V", shift = At.Shift.AFTER))
+    private void overflowanimations$thirdPersonBlockingOffset(final S state, final ItemStackRenderState item, final ItemStack itemStack, final HumanoidArm arm, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final CallbackInfo ci) {
+        if (OverflowAnimations.isEnabled() && EntityUtilKt.isBlockingArm(arm, state)) {
+            final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
+            if (items.customizesThirdPersonBlocking() && !ItemUtilKt.isShieldItem(state.overflowanimations$getItemHeldByArm(arm))) {
+                TransformUtilKt.applyThirdPersonBlockingOffset(poseStack, EntityUtilKt.getArmMultiplier(arm), items);
+            }
+        }
+    }
+
     @WrapOperation(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
     private void overflowanimations$inline$oldTransformTranslation(final PoseStack instance, final float x, final float y, final float z, final Operation<Void> original, final S state, final ItemStackRenderState item, final ItemStack itemStack, final HumanoidArm arm) {
         final ItemStack stack = state.overflowanimations$getItemHeldByArm(arm);

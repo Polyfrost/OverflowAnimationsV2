@@ -27,6 +27,7 @@ package org.polyfrost.overflowanimations.util
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
+import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory
 import kotlin.math.exp
 
 fun applyLegacyTransform(poseStack: PoseStack, x: Float, y: Float, z: Float, rotationX: Float, rotationY: Float, rotationZ: Float, scale: Float) {
@@ -42,4 +43,11 @@ fun applyLegacyTransform(poseStack: PoseStack, x: Float, y: Float, z: Float, rot
     //?}
     val factor = exp(scale)
     poseStack.scale(factor, factor, factor)
+}
+
+fun applyThirdPersonBlockingOffset(poseStack: PoseStack, direction: Int, items: ItemsConfigCategory) {
+    poseStack.translate(direction * -0.0625F, 0.4375F, 0.0625F)
+    poseStack.translate(direction * -items.thirdPersonBlockingPositionX, -items.thirdPersonBlockingPositionY, items.thirdPersonBlockingPositionZ)
+    applyMirroredRotation(poseStack, direction, -items.thirdPersonBlockingRotationX, -items.thirdPersonBlockingRotationY, items.thirdPersonBlockingRotationZ)
+    poseStack.translate(direction * 0.0625F, -0.4375F, -0.0625F)
 }

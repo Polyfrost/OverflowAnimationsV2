@@ -47,6 +47,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
+import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory
 
 object ThirdPersonItemTransforms {
     private const val BLOCK_TRANSLATION_Y = 1.5F / 16.0F
@@ -61,12 +62,16 @@ object ThirdPersonItemTransforms {
         val items = OverflowAnimationsConfig.instance().items
         val item = stack.item
         val isBlock = model.isGui3d && item is BlockItem
-        val swordBlocking = OverflowAnimationsConfig.instance().other.thirdPersonBlockAnimation.isOld &&
-            entity is Player && entity.itemUseTimer > 0 && stack.useAction == UseAction.BLOCK
+        val blocking = entity is Player && entity.itemUseTimer > 0 && stack.useAction == UseAction.BLOCK
+        val swordBlocking = blocking && OverflowAnimationsConfig.instance().other.thirdPersonBlockAnimation.isOld
         val transformation = model.transformations.get(ModelTransformations.Type.THIRD_PERSON)
         val legacy = ItemTransformOverrides.usesLegacyThirdPerson(model) && (entity is Player || items.entityItemPositions) &&
             (!items.strictItemPositionsInThirdPerson || isBlock || item === Items.BOW || isHandheld(item)) &&
             transformation.scale.x != 0.0F && transformation.scale.y != 0.0F && transformation.scale.z != 0.0F
+
+        if (blocking && items.customizesThirdPersonBlocking()) {
+            applyBlockingOffset(items)
+        }
 
         if (!legacy) {
             if (swordBlocking) {
@@ -143,6 +148,13 @@ object ThirdPersonItemTransforms {
         GlStateManager.rotatef(-50.0F, 0.0F, 1.0F, 0.0F)
         GlStateManager.rotatef(-10.0F, 1.0F, 0.0F, 0.0F)
         GlStateManager.rotatef(-60.0F, 0.0F, 0.0F, 1.0F)
+    }
+
+    private fun applyBlockingOffset(items: ItemsConfigCategory) {
+        GlStateManager.translatef(-items.thirdPersonBlockingPositionX, -items.thirdPersonBlockingPositionY, items.thirdPersonBlockingPositionZ)
+        GlStateManager.rotatef(-items.thirdPersonBlockingRotationX, 1.0F, 0.0F, 0.0F)
+        GlStateManager.rotatef(-items.thirdPersonBlockingRotationY, 0.0F, 1.0F, 0.0F)
+        GlStateManager.rotatef(items.thirdPersonBlockingRotationZ, 0.0F, 0.0F, 1.0F)
     }
 
     private fun undo(transformation: ModelTransformation) {
