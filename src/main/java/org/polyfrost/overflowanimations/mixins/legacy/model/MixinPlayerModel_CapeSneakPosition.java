@@ -30,6 +30,7 @@ import net.minecraft.client.render.model.entity.PlayerModel;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.MovementConfigCategory;
+import org.polyfrost.overflowanimations.legacy.model.LegacyEyeHeight;
 import org.polyfrost.overflowanimations.util.enums.CapeMovementSetting;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -39,6 +40,6 @@ public abstract class MixinPlayerModel_CapeSneakPosition {
     @ModifyExpressionValue(method = "setupAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isSneaking()Z"))
     private boolean overflowanimations$capeSneakPosition(final boolean original) {
         final MovementConfigCategory movement = OverflowAnimationsConfig.instance().movement;
-        return original && (!OverflowAnimations.isEnabled() || (!movement.capeSneakPosition && movement.capeMovement != CapeMovementSetting.V1_13));
+        return original && !LegacyEyeHeight.isOldSneakModel() && (!OverflowAnimations.isEnabled() || (!movement.capeSneakPosition && movement.capeMovement != CapeMovementSetting.V1_13));
     }
 }
