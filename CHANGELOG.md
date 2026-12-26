@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed armor losing its resource pack shaders while hurt when "Armor When Hit" is on (#70, #83)
 - Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3 and newer (#56)
 - Fixed log warnings about compatible mods that aren't installed
+- Fixed settings from older versions not being converted in OneConfig profiles other than the default one
 
 ## [5.1.15] - 2026-12-21
 
