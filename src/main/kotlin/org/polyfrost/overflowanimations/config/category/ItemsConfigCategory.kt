@@ -575,13 +575,7 @@ class ItemsConfigCategory : Category {
             .floatRange("blockingRotationZ", -180.0F, 180.0F, 1.0F)
             .floatRange("blockingScale", -1.0F, 1.0F, 0.01F)
 
-        bundle.group("third_person_blocking_position")
-            .floatRange("thirdPersonBlockingPositionX", -2.0F, 2.0F, 0.01F)
-            .floatRange("thirdPersonBlockingPositionY", -2.0F, 2.0F, 0.01F)
-            .floatRange("thirdPersonBlockingPositionZ", -2.0F, 2.0F, 0.01F)
-            .floatRange("thirdPersonBlockingRotationX", -180.0F, 180.0F, 1.0F)
-            .floatRange("thirdPersonBlockingRotationY", -180.0F, 180.0F, 1.0F)
-            .floatRange("thirdPersonBlockingRotationZ", -180.0F, 180.0F, 1.0F)
+        bundle.thirdPersonBlockingGroup()
 
         bundle.group("dropped_position")
             .floatRange("droppedPositionX", -2.0F, 2.0F, 0.01F)
@@ -611,5 +605,15 @@ class ItemsConfigCategory : Category {
             .floatRange("fireballScale", -1.0F, 1.0F, 0.01F)
 
         return bundle
+    }
+
+    private fun EntryBundle.thirdPersonBlockingGroup() {
+        group("third_person_blocking_position")
+            .floatRange("thirdPersonBlockingPositionX", -2.0F, 2.0F, 0.01F)
+            .floatRange("thirdPersonBlockingPositionY", -2.0F, 2.0F, 0.01F)
+            .floatRange("thirdPersonBlockingPositionZ", -2.0F, 2.0F, 0.01F)
+            .floatRange("thirdPersonBlockingRotationX", -180.0F, 180.0F, 1.0F)
+            .floatRange("thirdPersonBlockingRotationY", -180.0F, 180.0F, 1.0F)
+            .floatRange("thirdPersonBlockingRotationZ", -180.0F, 180.0F, 1.0F)
     }
 }
