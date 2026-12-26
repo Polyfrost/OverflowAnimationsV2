@@ -27,6 +27,7 @@ package org.polyfrost.overflowanimations.mixins.legacy.tint;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.render.model.Model;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,7 +62,12 @@ public abstract class MixinLivingEntityRenderer_DamageTint {
 
     @WrapOperation(method = "render(Lnet/minecraft/world/entity/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;renderModel(Lnet/minecraft/world/entity/LivingEntity;FFFFFF)V", ordinal = 1))
     private void overflowanimations$renderFlatTint(final LivingEntityRenderer<?> instance, final LivingEntity entity, final float walkAnimationProgress, final float walkAnimationSpeed, final float bob, final float yaw, final float pitch, final float scale, final Operation<Void> original, final LivingEntity livingEntity, final double x, final double y, final double z, final float entityYaw, final float tickDelta) {
+        final boolean savesMatrix = LegacyDamageTint.beginBasePass(entity);
         original.call(instance, entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
+        if (savesMatrix) {
+            GlStateManager.popMatrix();
+        }
+
         if (!entity.isInvisible() && LegacyDamageTint.beginFlatPass(entity, tickDelta)) {
             this.model.render(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
             LegacyDamageTint.endFlatPass();
