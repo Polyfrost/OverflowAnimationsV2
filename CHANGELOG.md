@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to OneConfig 1.12.1
 - Every patch release of Minecraft 26.1, 26.2 and 26.3 is now accepted
 - Slightly better performance when holding items, and on 1.21.11 and newer when seeing other players hold items
+- Much better performance on 1.21.11, 26.1 and 26.2 around players in enchanted armor with the 1.8 armor glint, which the 1.7 and 1.8 presets use
 - The held item options now show up when searching for "viewmodel" (#67)
 - The 1.7 hurt tilt offset now holds the tilt until the next tick like 1.7 did, instead of shifting it a tick earlier (#71)
 
