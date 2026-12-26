@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.config.category
 
-import org.polyfrost.overflowanimations.handler.compatibility.HAS_VFP
 import org.polyfrost.overflowanimations.handler.config.bundle.EntryBundle
 import org.polyfrost.overflowanimations.handler.config.category.Category
 import org.polyfrost.overflowanimations.handler.config.category.Category.Companion.LEGACY
@@ -92,10 +91,7 @@ class FixesConfigCategory : Category {
         bundle.booleanEntry("fixCastLineCheck")
         bundle.booleanEntry("fixCastLineSwing")
         bundle.booleanEntry("fixFireballClientsideVisual")
-        if (!HAS_VFP) {
-            bundle.booleanEntry("fixTextStrikethroughStyle")
-        }
-
+        bundle.booleanEntry("fixTextStrikethroughStyle")
         bundle.booleanEntry("fixHighAttackSpeedIndicator")
         bundle.enumEntry("viewBobbingTilt", ViewBobbingTiltSetting::class.java)
         bundle.booleanEntry("upMinPixelTransparencyLimit")
