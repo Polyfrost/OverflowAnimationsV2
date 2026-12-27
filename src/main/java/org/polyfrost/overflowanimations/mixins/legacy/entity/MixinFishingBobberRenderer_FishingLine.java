@@ -51,12 +51,7 @@ public abstract class MixinFishingBobberRenderer_FishingLine {
         }
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
         double baseX = x, baseY = y, baseZ = z;
-        if (items.fishingRodVersion == FishingRodVersionSetting.V1_13) {
-            final double scale = Minecraft.getInstance().options.fov / 100.0;
-            baseX = -0.36 * scale;
-            baseY = -0.045 * scale;
-            baseZ = 0.4;
-        } else if (items.fishingRodVersion == FishingRodVersionSetting.V1_17) {
+        if (items.fishingRodVersion == FishingRodVersionSetting.V1_13 || items.fishingRodVersion == FishingRodVersionSetting.V1_17) {
             final Minecraft minecraft = Minecraft.getInstance();
             final double fov = minecraft.options.fov;
             final double scale = 960.0 / fov;
