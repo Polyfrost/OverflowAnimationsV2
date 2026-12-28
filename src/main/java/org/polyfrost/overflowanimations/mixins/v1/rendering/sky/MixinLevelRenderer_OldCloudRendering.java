@@ -110,9 +110,13 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     //?}
 
     //? if 26.3 {
-    /*@WrapWithCondition(method = "executeOit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;renderOit(Lnet/minecraft/client/CloudStatus;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/oit/OitRenderPassProvider$Parameters;)V"))
-    private boolean overflowanimations$disableVanillaCloudRendering$oit(final CloudRenderer instance, final CloudStatus cloudStatus, final OitStage stage, final GpuTextureView mainDepthTextureView, final OitRenderPassProvider.Parameters params) {
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering;
+    /*@WrapOperation(method = "executeOit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;renderOit(Lnet/minecraft/client/CloudStatus;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/oit/OitRenderPassProvider$Parameters;)V"))
+    private void overflowanimations$renderLegacyClouds$oit(final CloudRenderer instance, final CloudStatus cloudStatus, final OitStage stage, final GpuTextureView mainDepthTextureView, final OitRenderPassProvider.Parameters params, final Operation<Void> original) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
+            LegacyCloudRenderer.INSTANCE.renderOit(stage, mainDepthTextureView, params);
+        } else {
+            original.call(instance, cloudStatus, stage, mainDepthTextureView, params);
+        }
     }
     *///?}
 

@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the strikethrough line sitting too high with ViaFabricPlus on servers up to 1.12.2
 - Fixed "Fix Text Strikethrough Style" missing from the options with ViaFabricPlus, although it still applied
 - Fixed stripes on hurt mobs with the 1.7 hit color on 1.8.9
+- Fixed old clouds being invisible on 26.3 with Improved Transparency on
 
 ## [5.1.15] - 2026-12-21
 

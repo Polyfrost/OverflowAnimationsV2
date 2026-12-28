@@ -42,6 +42,8 @@ import com.mojang.renderpearl.api.commands.RenderPass
 //?}
 //? if 26.3 {
 /*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.renderpearl.api.textures.FilterMode
+import com.mojang.renderpearl.api.textures.GpuTextureView
 *///?}
 import net.minecraft.client.CloudStatus
 //? if <26.3 {
@@ -50,6 +52,11 @@ import net.minecraft.client.CloudStatus
 import net.minecraft.client.renderer.CloudRenderer
 import net.minecraft.client.renderer.CloudRenderer.RelativeCameraPos
 import net.minecraft.client.renderer.CloudRenderer.TextureData
+//? if 26.3 {
+/*import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.oit.OitRenderPassProvider
+import net.minecraft.client.renderer.oit.OitStage
+*///?}
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener
 import net.minecraft.util.ARGB
@@ -247,25 +254,16 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
     }
 
     //? if <26.3 {
-    /*fun render(cloudColor: Int, cloudStatus: CloudStatus, height: Float, cameraOffset: Vec3, ticks: Float) {
-        if (this.textureData != null) {
-            var x = cameraOffset.x + ticks * 0.030000001F
-            var z = cameraOffset.z + 3.96F
+    /*fun render(cloudColor: Int, cloudStatus: CloudStatus, height: Float, cameraOffset: Vec3, tickDelta: Float) {
     *///?} else {
-    data class CloudRenderState(val color: Int, val cloudStatus: CloudStatus, val bottomY: Float, val cameraPosition: Vec3, val tickDelta: Float)
-    //?}
+    private data class CloudRenderState(val color: Int, val cloudStatus: CloudStatus, val offset: Vector3f)
 
-    //? if >=26.3 {
     private var state: CloudRenderState? = null
-    //?}
 
-    //? if >=26.3 {
     fun prepare(cloudColor: Int, cloudStatus: CloudStatus, height: Float, cameraOffset: Vec3, tickDelta: Float) {
-        this.state = CloudRenderState(cloudColor, cloudStatus, height, cameraOffset, tickDelta)
-        if (this.textureData == null) return
     //?}
+        if (this.textureData == null) return
 
-        //? if >=26.3 {
         var x = cameraOffset.x + tickDelta * 0.030000001F
         var z = cameraOffset.z + 3.96F
         val scaledWidth = checkNotNull(this.textureData).width() * 12.0
@@ -274,16 +272,11 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
         z -= Mth.floor(z / scaledHeight) * scaledHeight
         val cellX = Mth.floor(x / 12.0)
         val cellZ = Mth.floor(z / 12.0)
-        //?}
-
-        //? if >=26.3 {
         val offsetBottom = (height - cameraOffset.y).toFloat()
         val offsetTop = offsetBottom + 4.0F
         val relativeCameraPos =
             if (offsetTop < 0.0F) RelativeCameraPos.ABOVE_CLOUDS else (if (offsetBottom > 0.0F) RelativeCameraPos.BELOW_CLOUDS else RelativeCameraPos.INSIDE_CLOUDS)
-        //?}
 
-        //? if >=26.3 {
         if (this.needsRebuild || cellX != this.prevCellX || cellZ != this.prevCellZ || relativeCameraPos != this.prevRelativeCameraPos || cloudStatus != this.prevType) {
             this.needsRebuild = false
             this.prevRelativeCameraPos = relativeCameraPos
@@ -292,73 +285,59 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             this.prevCellZ = cellZ
             this.setupMesh(cellX, cellZ, cloudStatus, relativeCameraPos)
         }
-    }
+
+        val offsetX = (x - cellX * 12.0F).toFloat()
+        val offsetZ = (z - cellZ * 12.0F).toFloat()
+        val offset = Vector3f(-offsetX, offsetBottom, -offsetZ)
+        //? if <26.3 {
+        /*if (this.indexCount != 0) {
+            profile("cloud_rendering") {
+                val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
+                val pipeline = pipelineSet.get(cloudStatus)
+                if (pipeline != pipelineSet.flatPipeline) {
+                    this.draw(pipelineSet.depthOnlyPipeline, offset, cloudColor)
+                }
+
+                this.draw(pipeline, offset, cloudColor)
+            }
+        }
+        *///?} else {
+        this.state = CloudRenderState(cloudColor, cloudStatus, offset)
         //?}
+    }
 
     //? if >=26.3 {
     fun render(pass: RenderPass) {
-        if (this.textureData != null && this.indexCount != 0) {
-            val state = this.state ?: return
-            var x = state.cameraPosition.x + state.tickDelta * 0.030000001F
-            var z = state.cameraPosition.z + 3.96F
+        val state = this.state ?: return
+        if (this.textureData == null || this.indexCount == 0) return
+
+        val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
+        val pipeline = pipelineSet.get(state.cloudStatus)
+        if (pipeline != pipelineSet.flatPipeline) {
+            this.draw(pass, pipelineSet.depthOnlyPipeline, state.offset, state.color)
+        }
+
+        this.draw(pass, pipeline, state.offset, state.color)
+    }
     //?}
-            val scaledWidth = checkNotNull(this.textureData).width() * 12.0
-            val scaledHeight = checkNotNull(this.textureData).height() * 12.0
-            x -= Mth.floor(x / scaledWidth) * scaledWidth
-            z -= Mth.floor(z / scaledHeight) * scaledHeight
-            val cellX = Mth.floor(x / 12.0)
-            val cellZ = Mth.floor(z / 12.0)
 
-            //? if <26.3 {
-            /*val offsetBottom = (height - cameraOffset.y).toFloat()
-            val offsetTop = offsetBottom + 4.0F
-            val relativeCameraPos =
-                if (offsetTop < 0.0F) RelativeCameraPos.ABOVE_CLOUDS else (if (offsetBottom > 0.0F) RelativeCameraPos.BELOW_CLOUDS else RelativeCameraPos.INSIDE_CLOUDS)
-            *///?} else {
-            val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
-            val pipeline = pipelineSet.get(state.cloudStatus)
-            //?}
+    //? if 26.3 {
+    /*fun renderOit(stage: OitStage, mainDepthTextureView: GpuTextureView, params: OitRenderPassProvider.Parameters) {
+        val state = this.state ?: return
+        if (this.textureData == null || this.indexCount == 0) return
 
-            //? if <26.3 {
-            /*val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
-            val pipeline = pipelineSet.get(cloudStatus)
-            if (this.needsRebuild || cellX != this.prevCellX || cellZ != this.prevCellZ || relativeCameraPos != this.prevRelativeCameraPos || cloudStatus != this.prevType) {
-                this.needsRebuild = false
-                this.prevRelativeCameraPos = relativeCameraPos
-                this.prevType = cloudStatus
-                this.prevCellX = cellX
-                this.prevCellZ = cellZ
-                this.setupMesh(cellX, cellZ, cloudStatus, relativeCameraPos)
-            *///?} else {
-            val offsetBottom = (state.bottomY - state.cameraPosition.y).toFloat()
-            val offsetX = (x - cellX * 12.0F).toFloat()
-            val offsetZ = (z - cellZ * 12.0F).toFloat()
-            val offset = Vector3f(-offsetX, offsetBottom, -offsetZ)
-            if (pipeline != pipelineSet.flatPipeline) {
-                this.draw(pass, pipelineSet.depthOnlyPipeline, offset, state.color)
-            //?}
+        val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
+        OitRenderPassProvider.createRenderPass(stage, { "Legacy Clouds" }, params).use { pass ->
+            if (stage == OitStage.DEPTH_BOUNDS) {
+                pass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.BLIT_DEPTH_DURING_DEPTH_BOUNDS))
+                pass.setUniform("InSampler", mainDepthTextureView, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST))
+                pass.draw(3, 1, 0, 0)
             }
 
-            //? if <26.3 {
-            /*if (this.indexCount != 0) {
-                profile("cloud_rendering") {
-                    val offsetX = (x - cellX * 12.0F).toFloat()
-                    val offsetZ = (z - cellZ * 12.0F).toFloat()
-                    val offset = Vector3f(-offsetX, offsetBottom, -offsetZ)
-                    if (pipeline != pipelineSet.flatPipeline) {
-                        this.draw(pipelineSet.depthOnlyPipeline, offset, cloudColor)
-                    }
-            *///?}
-
-            //? if <26.3 {
-            /*this.draw(pipeline, offset, cloudColor)
-                }
-            }
-            *///?} else {
-            this.draw(pass, pipeline, offset, state.color)
-            //?}
+            this.draw(pass, pipelineSet.getOit(state.cloudStatus).getPipeline(stage), state.offset, state.color)
         }
     }
+    *///?}
 
     //? if <26.3 {
     /*private fun draw(pipeline: RenderPipeline, offset: Vector3f, color: Int) {

@@ -46,9 +46,12 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 //?}
 //? if 26.3 {
-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
+/*import com.mojang.renderpearl.api.pipeline.DepthStencilState
+import com.mojang.renderpearl.api.pipeline.RenderPipeline
 *///?}
 import net.minecraft.client.CloudStatus
+//? if 26.3
+//import net.minecraft.client.renderer.oit.OitPipelineSet
 import org.polyfrost.overflowanimations.OverflowAnimations.location
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.registerPipeline
 //? if >=26.1 {
@@ -58,9 +61,14 @@ import java.util.Optional
 data class CloudPipelineSet(
     val defaultPipeline: RenderPipeline,
     val depthOnlyPipeline: RenderPipeline,
-    val flatPipeline: RenderPipeline
+    val flatPipeline: RenderPipeline,
+    //? if 26.3 {
+    /*val oitPipelines: OitPipelineSet,
+    val flatOitPipelines: OitPipelineSet
+    *///?}
 ) {
     companion object {
+        //~ if 26.3 'snippet: RenderPipeline.Snippet)' -> 'snippet: RenderPipeline.Snippet, oitSnippet: RenderPipeline.Snippet)'
         fun create(name: String, snippet: RenderPipeline.Snippet): CloudPipelineSet {
             val defaultPipeline = registerPipeline(
                 RenderPipeline.builder(snippet)
@@ -97,12 +105,43 @@ data class CloudPipelineSet(
                     .build()
             )
 
+            //? if 26.3 {
+            /*val oitPipelines = registerPipelines(
+                OitPipelineSet.builder("overflowanimations_$name", RenderPipeline.builder(oitSnippet))
+                    .withDepthBoundsModifier { it.withDepthStencilState(DepthStencilState.DEFAULT) }
+                    .build()
+            )
+
+            val flatOitPipelines = registerPipelines(
+                OitPipelineSet.builder("overflowanimations_${name}_flat", RenderPipeline.builder(oitSnippet).withCull(false))
+                    .build()
+            )
+
+            return CloudPipelineSet(defaultPipeline, depthOnlyPipeline, flatPipeline, oitPipelines, flatOitPipelines)
+            *///?} else {
             return CloudPipelineSet(defaultPipeline, depthOnlyPipeline, flatPipeline)
+            //?}
         }
+
+        //? if 26.3 {
+        /*private fun registerPipelines(pipelines: OitPipelineSet): OitPipelineSet {
+            registerPipeline(pipelines.depthBoundsPipeline())
+            registerPipeline(pipelines.transmittancePipeline())
+            registerPipeline(pipelines.accumulatePipeline())
+            return pipelines
+        }
+        *///?}
     }
 
     fun get(status: CloudStatus) = if (status == CloudStatus.FANCY)
         defaultPipeline
     else
         flatPipeline
+
+    //? if 26.3 {
+    /*fun getOit(status: CloudStatus) = if (status == CloudStatus.FANCY)
+        oitPipelines
+    else
+        flatOitPipelines
+    *///?}
 }
