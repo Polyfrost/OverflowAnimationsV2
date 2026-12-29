@@ -41,7 +41,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinCapeLayer_Position {
     @ModifyExpressionValue(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/AvatarRenderState;FF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/CapeLayer;hasLayer(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;)Z", ordinal = 1))
     private boolean overflowanimations$capeChestplateTranslation(final boolean original) {
-        if (OverflowAnimations.isEnabled() && !OverflowAnimationsConfig.instance().movement.capeChestplateTranslation) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.capeChestplateTranslation) {
             return false;
         } else {
             return original;

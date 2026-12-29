@@ -39,7 +39,7 @@ public abstract class MixinEyeOfEnder_AgeCheck {
     @WrapOperation(method = "shouldRenderAtSqrDistance", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/projectile/EyeOfEnder;tickCount:I", opcode = Opcodes.GETFIELD))
     private int overflowanimations$projectileAgeCheck(final EyeOfEnder instance, final Operation<Integer> original) {
         final int originalTick = original.call(instance);
-        if (OverflowAnimations.isEnabled() && !OverflowAnimationsConfig.instance().other.projectileAgeCheck) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.projectileAgeCheck) {
             return originalTick + 2;
         } else {
             return originalTick;

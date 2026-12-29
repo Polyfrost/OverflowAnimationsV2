@@ -164,7 +164,7 @@ enum class PresetVersion(private val applier: Runnable) {
         movement.capeMovement = CapeMovementSetting.V1_12
         movement.disableCapeLean = false
         movement.disableCapeSwingRotation = true
-        movement.capeChestplateTranslation = false
+        movement.capeChestplateTranslation = true
         movement.capeSneakPosition = false
         movement.backwardsWalking = BackwardsWalkingSetting.V1_8
         movement.uncapBlockingHeadRotation = true
