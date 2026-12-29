@@ -53,8 +53,22 @@ import org.polyfrost.overflowanimations.util.getHorizonHeight
 import org.polyfrost.overflowanimations.util.profile
 
 object LegacySkyRenderer {
-    private val GET_VOID_BOX_GEOMETRY = { offset: Float ->
-        IndexedGeometry.compile(VertexLayouts.POSITIONED_COLOR_QUAD, 20) { vertexConsumer ->
+    private var voidBox: IndexedGeometry? = null
+    private var voidBoxOffset = 0.0F
+
+    private fun voidBoxGeometry(offset: Float): IndexedGeometry {
+        voidBox?.let {
+            if (voidBoxOffset == offset) return it
+            it.close()
+        }
+        return compileVoidBox(offset).also {
+            voidBox = it
+            voidBoxOffset = offset
+        }
+    }
+
+    private fun compileVoidBox(offset: Float) =
+        IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_COLOR_QUAD, 20) { vertexConsumer ->
             val color = ARGB.opaque(0)
             vertexConsumer.apply {
                 // Left
@@ -88,7 +102,6 @@ object LegacySkyRenderer {
                 addVertex(1.0F, -1.0F, -1.0F).setColor(color)
             }
         }
-    }
 
     //? if <26.3 {
     /*@JvmField
@@ -214,7 +227,7 @@ object LegacySkyRenderer {
                 pass.pushDebugGroup({ "Player Void Box" })
             //?}
                 renderer.setPipeline(OverflowAnimationsPipelines.VOID_BOX)
-                renderer.draw(GET_VOID_BOX_GEOMETRY(-((depth + 65.0).toFloat())))
+                renderer.draw(voidBoxGeometry(-((depth + 65.0).toFloat())))
                 //? if >=26.3 {
                 pass.popDebugGroup()
                 //?}
@@ -245,6 +258,8 @@ object LegacySkyRenderer {
 
     @JvmStatic
     fun close() {
+        voidBox?.close()
+        voidBox = null
         //? if <26.3 {
         /*TOP_GEOMETRY.close()
         BOTTOM_GEOMETRY.close()

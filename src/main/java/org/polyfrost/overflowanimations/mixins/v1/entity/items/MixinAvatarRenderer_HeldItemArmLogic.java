@@ -28,16 +28,19 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.items;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 //? if <26.3 {
 /*import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 *///?} else {
@@ -48,7 +51,7 @@ import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.HumanoidArm;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -57,16 +60,13 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 @Mixin(AvatarRenderer.class)
 public abstract class MixinAvatarRenderer_HeldItemArmLogic<AvatarLikeEntity extends Avatar & ClientAvatarEntity> extends LivingEntityRenderer<AvatarLikeEntity, AvatarRenderState, PlayerModel> {
-    @Unique
-    private final ThreadLocal<AvatarRenderState> overflowanimations$renderState = ThreadLocal.withInitial(() -> null);
-
     public MixinAvatarRenderer_HeldItemArmLogic(final EntityRendererProvider.Context context, final PlayerModel model, final float shadowRadius) {
         super(context, model, shadowRadius);
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
-    private void overflowanimations$storeAvatarState(final AvatarLikeEntity entity, final AvatarRenderState state, final float tickDelta, final CallbackInfo ci) {
-        overflowanimations$renderState.set(state);
+    @Shadow
+    private static HumanoidModel.ArmPose getArmPose(final Avatar avatar, final HumanoidArm arm) {
+        throw new AssertionError();
     }
 
     //~ if >=26.4 'renderHand' -> 'submitHand'
@@ -74,8 +74,8 @@ public abstract class MixinAvatarRenderer_HeldItemArmLogic<AvatarLikeEntity exte
     private void overflowanimations$heldItemArmLogic(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final Identifier skinTexture, final ModelPart arm, final boolean hasSleeve, final CallbackInfo ci) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.heldItemArmLogic) {
             final HumanoidArm humanoidArm = arm == model.rightArm ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
-            final var avatarRenderState = overflowanimations$renderState.get();
-            if (avatarRenderState != null && (humanoidArm == HumanoidArm.RIGHT ? avatarRenderState.rightArmPose : avatarRenderState.leftArmPose) == HumanoidModel.ArmPose.ITEM) {
+            final LocalPlayer player = Minecraft.getInstance().player;
+            if (player != null && getArmPose(player, humanoidArm) == HumanoidModel.ArmPose.ITEM) {
                 // Adapted from the ITEM arm pose rotations in HumanoidModel#poseRightArm/poseLeftArm
                 arm.xRot = arm.xRot * 0.5F - (float) (Math.PI / 10);
                 arm.yRot = 0.0F;
@@ -91,13 +91,11 @@ public abstract class MixinAvatarRenderer_HeldItemArmLogic<AvatarLikeEntity exte
     @WrapOperation(method = "submitHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;)V"))
     private void overflowanimations$damageTintArm(final SubmitNodeCollector instance, final ModelPart modelPart, final PoseStack poseStack, final RenderType renderType, final int packedLight, final int packedOverlay, final UvMapping uvMapping, final Operation<Void> original) {
     //?}
-        final var avatarRenderState = overflowanimations$renderState.get();
-
+        final LocalPlayer player = Minecraft.getInstance().player;
         int overlay = packedOverlay;
-        if (OverflowAnimations.isEnabled() && avatarRenderState != null && OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson()) {
-            overlay = LivingEntityRenderer.getOverlayCoords(avatarRenderState, 0.0F);
+        if (OverflowAnimations.isEnabled() && player != null && OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson()) {
+            overlay = OverlayTexture.pack(0, OverlayTexture.v(player.hurtTime > 0 || player.deathTime > 0));
         }
-
         //? if <26.3 {
         /*original.call(instance, modelPart, poseStack, renderType, packedLight, overlay, textureAtlasSprite);
         *///?} else {

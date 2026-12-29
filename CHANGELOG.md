@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Every patch release of Minecraft 26.1, 26.2 and 26.3 is now accepted
 - Slightly better performance when holding items, and on 1.21.11 and newer when seeing other players hold items
 - Much better performance on 1.21.11, 26.1 and 26.2 around players in enchanted armor with the 1.8 armor glint, which the 1.7 and 1.8 presets use
+- Much better performance on 1.21.11 and newer with the 1.8 block outline when looking at detailed blocks like hoppers and lecterns
+- Shorter stutter on 1.21.11 and newer the first time a compass or clock shows up in a hand
+- Slightly better performance on 1.21.11 and newer with 2D dropped items, the player void box, and the held item arm and damage tint options
 - The held item options now show up when searching for "viewmodel" (#67)
 - The 1.7 hurt tilt offset now holds the tilt until the next tick like 1.7 did, instead of shifting it a tick earlier (#71)
 
@@ -37,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed armor losing its resource pack shaders while hurt when "Armor When Hit" is on (#70, #83)
 - Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3 and newer (#56)
 - Fixed log warnings about compatible mods that aren't installed
+- Fixed the arms holding a map on 1.21.11 to 26.2 taking their position and damage tint from the last player drawn, with the held item arm and damage tint options
 - Fixed the strikethrough line sitting too high with ViaFabricPlus on servers up to 1.12.2
 - Fixed "Fix Text Strikethrough Style" missing from the options with ViaFabricPlus, although it still applied
 - Fixed stripes on hurt mobs with the 1.7 hit color on 1.8.9
