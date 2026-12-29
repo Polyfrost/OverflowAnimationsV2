@@ -35,6 +35,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.server.packs.resources.Resource
 import net.minecraft.world.item.ItemStack
 import java.lang.ref.WeakReference
+import java.util.Optional
 
 object ItemTransformOverrides {
     private val ITEM_DEFINITIONS = FileToIdConverter.json("items")
@@ -65,8 +66,7 @@ object ItemTransformOverrides {
             *///?} else {
             val vanilla = minecraft.vanillaPackResources.asResourceManager()
             //?}
-            val vanillaFiles = HashMap<Identifier, JsonObject?>()
-            val readVanilla = { file: Identifier -> vanillaFiles.getOrPut(file) { vanilla.getResource(file).orElse(null)?.let(::read) } }
+            val readVanilla = once { file -> vanilla.getResource(file).orElse(null)?.let(::read) }
             differsFromVanilla(
                 id,
                 context,
@@ -95,8 +95,14 @@ object ItemTransformOverrides {
     private fun transforms(item: Identifier, context: String, read: (Identifier) -> JsonObject?): List<Map<String, JsonElement>>? {
         val definition = read(ITEM_DEFINITIONS.idToFile(item)) ?: return null
         // a compass lists each of its 32 models several times, and they all share their parents
-        val models = HashMap<Identifier, JsonObject?>()
-        return modelIds(definition).map { model -> display(model, context) { models.getOrPut(it) { read(it) } } }
+        val readModel = once(read)
+        return modelIds(definition).map { display(it, context, readModel) }
+    }
+
+    // files that don't exist are remembered too, since every flat item ends at the missing builtin/generated
+    private fun once(read: (Identifier) -> JsonObject?): (Identifier) -> JsonObject? {
+        val files = HashMap<Identifier, Optional<JsonObject>>()
+        return { file -> files.getOrPut(file) { Optional.ofNullable(read(file)) }.orElse(null) }
     }
 
     private fun modelIds(json: JsonElement): List<Identifier> = when {
