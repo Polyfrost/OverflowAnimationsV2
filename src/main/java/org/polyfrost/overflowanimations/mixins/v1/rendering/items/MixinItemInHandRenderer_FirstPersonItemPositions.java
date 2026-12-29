@@ -49,6 +49,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
@@ -416,9 +417,9 @@ if (OverflowAnimations.isEnabled() && (ItemUtilKt.usesLegacyFirstPersonPositions
 //? if <26.3 {
 /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem && OverflowAnimationsConfig.instance().items.customizesItemOffsetOrScale() && !itemStack.isEmpty() && !itemStack.has(DataComponents.MAP_ID)) {
     final int direction = EntityUtilKt.getHandMultiplier(player, hand);
-    final ItemStackRenderState itemStackRenderState = this.overflowanimations$resolveRenderState(player, hand, itemStack, lightCoords);
-    final PoseStack rest = overflowanimations$restingPose(itemStack, itemStackRenderState, direction, false);
-    final PoseStack customized = overflowanimations$restingPose(itemStack, itemStackRenderState, direction, true);
+    final boolean isBlock3d = this.overflowanimations$isBlock3d(player, hand, itemStack, lightCoords);
+    final PoseStack rest = overflowanimations$restingPose(itemStack, isBlock3d, direction, false);
+    final PoseStack customized = overflowanimations$restingPose(itemStack, isBlock3d, direction, true);
     poseStack.mulPose(customized.last().pose().mul(rest.last().pose().invert()));
 }
 }
@@ -441,20 +442,24 @@ if (OverflowAnimations.isEnabled() && items.scaleHandWithItem) {
 
 //? if <26.3 {
 /*@Unique
-private static PoseStack overflowanimations$restingPose(final ItemStack itemStack, final ItemStackRenderState itemStackRenderState, final int direction, final boolean offsetAndScale) {
+private static PoseStack overflowanimations$restingPose(final ItemStack itemStack, final boolean isBlock3d, final int direction, final boolean offsetAndScale) {
     final PoseStack poseStack = new PoseStack();
     if (OverflowAnimationsConfig.instance().items.lunarItemPositions) {
         FirstPersonUtilKt.applyLunarItemPosition(poseStack, itemStack, direction);
     }
     poseStack.translate(direction * 0.56F, -0.52F, -0.72F);
-    overflowanimations$applyItemPositions(poseStack, itemStack, itemStackRenderState, direction, offsetAndScale);
+    overflowanimations$applyItemPositions(poseStack, itemStack, isBlock3d, direction, offsetAndScale);
     return poseStack;
 }
 *///?}
 
 //? if <26.3 {
 /*@Unique
-private ItemStackRenderState overflowanimations$resolveRenderState(final AbstractClientPlayer player, final InteractionHand hand, final ItemStack itemStack, final int lightCoords) {
+private boolean overflowanimations$isBlock3d(final AbstractClientPlayer player, final InteractionHand hand, final ItemStack itemStack, final int lightCoords) {
+    // resolving the model is expensive, and only the block light of block items matters
+    if (!(itemStack.getItem() instanceof BlockItem)) {
+        return false;
+    }
     final ItemDisplayContext displayContext = hand == InteractionHand.MAIN_HAND ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
     final ItemStackRenderState itemStackRenderState = new ItemStackRenderState();
     itemModelResolver.updateForTopItem(
@@ -465,7 +470,7 @@ private ItemStackRenderState overflowanimations$resolveRenderState(final Abstrac
             player,
             lightCoords
     ); // TODO/NOTE: Might be wrong
-    return itemStackRenderState;
+    return ItemUtilKt.isBlock3d(itemStack, itemStackRenderState.usesBlockLight());
 }
 *///?}
 
@@ -480,21 +485,21 @@ private ItemStackRenderState overflowanimations$resolveRenderState(final Abstrac
 //? if <26.3 {
 /*if (OverflowAnimations.isEnabled()) {
     final int direction = EntityUtilKt.getHandMultiplier(player, hand);
-    final ItemStackRenderState itemStackRenderState = this.overflowanimations$resolveRenderState(player, hand, itemStack, lightCoords);
-    overflowanimations$applyItemPositions(poseStack, itemStack, itemStackRenderState, direction, !OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem);
+    final boolean isBlock3d = this.overflowanimations$isBlock3d(player, hand, itemStack, lightCoords);
+    overflowanimations$applyItemPositions(poseStack, itemStack, isBlock3d, direction, !OverflowAnimationsConfig.instance().items.scaleAnimationsWithItem);
 }
 }
 *///?}
 
 //? if <26.3 {
 /*@Unique
-private static void overflowanimations$applyItemPositions(final PoseStack poseStack, final ItemStack itemStack, final ItemStackRenderState itemStackRenderState, final int direction, final boolean offsetAndScale) {
+private static void overflowanimations$applyItemPositions(final PoseStack poseStack, final ItemStack itemStack, final boolean isBlock3d, final int direction, final boolean offsetAndScale) {
     final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
     if (items.fishingRodVersion == FishingRodVersionSetting.V1_7 && ItemUtilKt.isFishingRodItem(itemStack)) {
         poseStack.mulPose(Axis.YP.rotationDegrees(direction * 180.0F));
     }
 
-    final boolean isNotBlock3d = !ItemUtilKt.isBlock3d(itemStack, itemStackRenderState.usesBlockLight());
+    final boolean isNotBlock3d = !isBlock3d;
     if (ItemUtilKt.usesLegacyFirstPersonPositions(itemStack) && !items.lunarItemPositions && !(items.lunarBlockHitPosition && ItemUtilKt.isSwordItem(itemStack)) && isNotBlock3d && !ItemUtilKt.isItemBlacklisted(itemStack)) {
         final float radians = 0.43633232F;
         poseStack.scale(0.6F, 0.6F, 0.6F);
