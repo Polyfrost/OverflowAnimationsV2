@@ -32,7 +32,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.core.component.DataComponents
 import net.minecraft.resources.FileToIdConverter
 import net.minecraft.resources.Identifier
-import net.minecraft.server.packs.resources.ResourceProvider
+import net.minecraft.server.packs.resources.Resource
 import net.minecraft.world.item.ItemStack
 import java.lang.ref.WeakReference
 
@@ -60,15 +60,22 @@ object ItemTransformOverrides {
         cached(id, context, model)?.let { return it }
 
         val overridden = runCatching {
+            //? if <26.3 {
+            /*val vanilla = minecraft.vanillaPackResources.asProvider()
+            *///?} else {
+            val vanilla = minecraft.vanillaPackResources.asResourceManager()
+            //?}
+            val vanillaFiles = HashMap<Identifier, JsonObject?>()
+            val readVanilla = { file: Identifier -> vanillaFiles.getOrPut(file) { vanilla.getResource(file).orElse(null)?.let(::read) } }
             differsFromVanilla(
                 id,
                 context,
-                { read(minecraft.resourceManager, it) },
-                //? if <26.3 {
-                /*{ read(minecraft.vanillaPackResources.asProvider(), it) },
-                *///?} else {
-                { read(minecraft.vanillaPackResources.asResourceManager(), it) },
-                //?}
+                { file ->
+                    val resource = minecraft.resourceManager.getResource(file).orElse(null)
+                    // most files aren't changed by any pack, so don't read those a second time
+                    if (resource?.sourcePackId() == "vanilla") readVanilla(file) else resource?.let(::read)
+                },
+                readVanilla,
             )
         }.getOrDefault(false)
         store(id, context, model, overridden)
@@ -116,6 +123,5 @@ object ItemTransformOverrides {
         return display
     }
 
-    private fun read(resources: ResourceProvider, file: Identifier) =
-        resources.getResource(file).orElse(null)?.openAsReader()?.use { JsonParser.parseReader(it).asJsonObject }
+    private fun read(resource: Resource) = resource.openAsReader().use { JsonParser.parseReader(it).asJsonObject }
 }
