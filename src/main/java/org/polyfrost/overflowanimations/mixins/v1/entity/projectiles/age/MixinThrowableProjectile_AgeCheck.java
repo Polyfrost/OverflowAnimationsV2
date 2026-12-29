@@ -39,7 +39,7 @@ public abstract class MixinThrowableProjectile_AgeCheck {
     @WrapOperation(method = "shouldRenderAtSqrDistance", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/world/entity/projectile/ThrowableProjectile;tickCount:I"))
     private int overflowanimations$projectileAgeCheck(final ThrowableProjectile instance, final Operation<Integer> original) {
         final int originalTick = original.call(instance);
-        if (OverflowAnimations.isEnabled() && !OverflowAnimationsConfig.instance().other.projectileAgeCheck) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.projectileAgeCheck) {
             return originalTick + 2;
         } else {
             return originalTick;
