@@ -85,8 +85,12 @@ object ItemTransformOverrides {
         return transforms(item, context, active) != vanillaTransforms
     }
 
-    private fun transforms(item: Identifier, context: String, read: (Identifier) -> JsonObject?) =
-        read(ITEM_DEFINITIONS.idToFile(item))?.let { definition -> modelIds(definition).map { display(it, context, read) } }
+    private fun transforms(item: Identifier, context: String, read: (Identifier) -> JsonObject?): List<Map<String, JsonElement>>? {
+        val definition = read(ITEM_DEFINITIONS.idToFile(item)) ?: return null
+        // a compass lists each of its 32 models several times, and they all share their parents
+        val models = HashMap<Identifier, JsonObject?>()
+        return modelIds(definition).map { model -> display(model, context) { models.getOrPut(it) { read(it) } } }
+    }
 
     private fun modelIds(json: JsonElement): List<Identifier> = when {
         json.isJsonArray -> json.asJsonArray.flatMap(::modelIds)
