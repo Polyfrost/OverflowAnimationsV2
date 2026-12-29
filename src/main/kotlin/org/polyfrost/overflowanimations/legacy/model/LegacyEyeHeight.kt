@@ -67,8 +67,8 @@ object LegacyEyeHeight {
         val sleeping = camera is Player && camera.isSleeping
         if (lastEyeHeight.isNaN() || camera !== lastCamera.get() || sleeping != lastSleeping) {
             eyeHeight = target
+            lastCamera = WeakReference(camera)
         }
-        lastCamera = WeakReference(camera)
         lastSleeping = sleeping
 
         lastEyeHeight = eyeHeight
