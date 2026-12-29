@@ -40,7 +40,7 @@ class WrappedRenderer(private val pass: RenderPass) : AbstractRenderer() {
     }
 
     override fun draw(geometry: Geometry) {
-        val dynamicTransforms = this.uniforms.getOrDefault(DynamicTransforms.KEY, DynamicTransforms.current())
+        val dynamicTransforms = this.uniforms[DynamicTransforms.KEY] ?: DynamicTransforms.current()
         this.render(this.pass, geometry, dynamicTransforms)
         if (!geometry.persistent()) {
             geometry.close()
