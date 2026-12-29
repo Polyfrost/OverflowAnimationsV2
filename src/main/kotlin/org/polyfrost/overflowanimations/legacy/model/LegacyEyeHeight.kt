@@ -42,6 +42,7 @@ object LegacyEyeHeight {
 
     private var lastEyeHeight = Float.NaN
     private var eyeHeight = 0.0F
+
     // weak, otherwise it would keep the old world in memory after leaving it
     private var lastCamera = WeakReference<Entity>(null)
     private var lastSleeping = false
