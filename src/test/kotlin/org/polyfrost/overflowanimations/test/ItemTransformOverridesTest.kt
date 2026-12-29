@@ -82,6 +82,15 @@ class ItemTransformOverridesTest {
     }
 
     @Test
+    fun `models shared by several frames are read once`() {
+        val frames = """{"model":{"type":"minecraft:range_dispatch","entries":[{"model":{"model":"item/sword"}},{"model":{"model":"item/sword"}}]}}"""
+        val files = vanilla + ("items/sword.json" to frames)
+        val reads = ArrayList<String>()
+        ItemTransformOverrides.differsFromVanilla(sword, "firstperson", reader(files), { reads += it.path; reader(files)(it) })
+        assertEquals(listOf("items/sword.json", "models/item/sword.json", "models/item/handheld.json"), reads)
+    }
+
+    @Test
     fun `parent cycles terminate`() {
         assertFalse(overridden(mapOf("models/item/handheld.json" to """{"parent":"minecraft:item/sword"}"""), "other"))
     }
