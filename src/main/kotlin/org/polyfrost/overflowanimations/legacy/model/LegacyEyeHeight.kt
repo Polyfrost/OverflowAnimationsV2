@@ -33,6 +33,7 @@ import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.config.category.MovementConfigCategory
 import org.polyfrost.overflowanimations.util.enums.SneakAnimationSetting
+import java.lang.ref.WeakReference
 
 // entities are compared by identity here, Entity.equals compares network IDs
 object LegacyEyeHeight {
@@ -41,7 +42,8 @@ object LegacyEyeHeight {
 
     private var lastEyeHeight = Float.NaN
     private var eyeHeight = 0.0F
-    private var lastCamera: Entity? = null
+    // weak because nothing ticks after leaving a world, which would keep the whole world loaded
+    private var lastCamera = WeakReference<Entity>(null)
     private var lastSleeping = false
 
     private fun config(): MovementConfigCategory = OverflowAnimationsConfig.instance().movement
@@ -63,10 +65,12 @@ object LegacyEyeHeight {
     fun tick(camera: Entity) {
         val target = target(camera)
         val sleeping = camera is Player && camera.isSleeping
-        if (lastEyeHeight.isNaN() || camera !== lastCamera || sleeping != lastSleeping) {
+        if (lastEyeHeight.isNaN() || camera !== lastCamera.get() || sleeping != lastSleeping) {
             eyeHeight = target
         }
-        lastCamera = camera
+        if (camera !== lastCamera.get()) {
+            lastCamera = WeakReference(camera)
+        }
         lastSleeping = sleeping
 
         lastEyeHeight = eyeHeight
