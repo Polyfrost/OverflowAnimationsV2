@@ -25,14 +25,11 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.fishing;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -53,28 +50,26 @@ public abstract class MixinItemModelResolver {
         output.overflowanimations$setItemStack(item);
     }
 
-    @WrapOperation(method = "appendItemLayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;"))
+    @ModifyExpressionValue(method = "appendItemLayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;"))
     private Object overflowanimations$stickModelWhenCastInThirdPerson(
-            final ItemStack instance,
-            final DataComponentType<?> dataComponentType,
-            final Operation<Object> original,
+            final Object original,
             final ItemStackRenderState output,
             final ItemStack item,
             final ItemDisplayContext displayContext,
             final Level level,
             final ItemOwner owner
     ) {
-        final LivingEntity livingEntity = owner == null ? null : owner.asLivingEntity();
         // TODO/FIX
         if (OverflowAnimations.isEnabled() &&
                 OverflowAnimationsConfig.instance().items.fishingRodVersion == FishingRodVersionSetting.V1_7 &&
                 item.is(Items.FISHING_ROD) &&
-                (livingEntity instanceof Player player && player.fishing != null) &&
-                ((displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND && livingEntity.getOffhandItem() == item) ||
-                        (displayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && livingEntity.getMainHandItem() == item))) {
+                owner != null &&
+                (owner.asLivingEntity() instanceof Player player && player.fishing != null) &&
+                ((displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND && player.getOffhandItem() == item) ||
+                        (displayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && player.getMainHandItem() == item))) {
             return Identifier.withDefaultNamespace("stick");
         } else {
-            return original.call(instance, dataComponentType);
+            return original;
         }
     }
 }

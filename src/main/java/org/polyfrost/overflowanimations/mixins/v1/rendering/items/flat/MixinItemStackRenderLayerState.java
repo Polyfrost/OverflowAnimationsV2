@@ -58,8 +58,8 @@ import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 import org.joml.Quaternionf;
 import org.joml.Vector3fc;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Mixin(ItemStackRenderState.LayerRenderState.class)
 public abstract class MixinItemStackRenderLayerState {
@@ -99,7 +99,7 @@ public abstract class MixinItemStackRenderLayerState {
     //?}
         if (OverflowAnimations.isEnabled() && overflowanimations$isTransformationModeValid() && !this.usesBlockLight) {
             //? if <26.3 {
-            /*return quads.stream().filter(baked -> baked.direction() == Direction.SOUTH).collect(Collectors.toList());
+            /*return overflowanimations$flatten(quads);
             *///?} else {
             return new ItemQuads(overflowanimations$flatten(quads.all()), overflowanimations$flatten(quads.solid()), overflowanimations$flatten(quads.translucent()));
             //?}
@@ -108,18 +108,22 @@ public abstract class MixinItemStackRenderLayerState {
         }
     }
 
+    @Unique
+    private static List<BakedQuad> overflowanimations$flatten(final List<BakedQuad> quads) {
+        final List<BakedQuad> front = new ArrayList<>(1);
+        for (final BakedQuad quad : quads) {
+            if (quad.direction() == Direction.SOUTH) {
+                front.add(quad);
+            }
+        }
+        return front;
+    }
+
     //? if <26.1 {
     /*@ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 8)
     *///?} elif >=26.1 <26.3 {
     /*@ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 7)
     *///?} else {
-    @Unique
-    private static List<BakedQuad> overflowanimations$flatten(final List<BakedQuad> quads) {
-        return quads.stream().filter(baked -> baked.direction() == Direction.SOUTH).collect(Collectors.toList());
-    }
-    //?}
-
-    //? if >=26.3 {
     @ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILnet/minecraft/client/resources/model/geometry/ItemQuads;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 7)
     //?}
     private ItemStackRenderState.FoilType overflowanimations$disableGlintOn2DItems(final ItemStackRenderState.FoilType foilType) {
