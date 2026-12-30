@@ -40,7 +40,7 @@ object LegacyEyeHeight {
     private const val STANDING_EYE_HEIGHT = 1.62F
     private const val OLD_SNEAK_OFFSET = 0.08F
 
-    private var lastEyeHeight = Float.NaN
+    private var lastEyeHeight = 0.0F
     private var eyeHeight = 0.0F
 
     // weak, otherwise it would keep the old world in memory after leaving it
@@ -66,7 +66,7 @@ object LegacyEyeHeight {
     fun tick(camera: Entity) {
         val target = target(camera)
         val sleeping = camera is Player && camera.isSleeping
-        if (lastEyeHeight.isNaN() || camera !== lastCamera.get() || sleeping != lastSleeping) {
+        if (camera !== lastCamera.get() || sleeping != lastSleeping) {
             eyeHeight = target
             lastCamera = WeakReference(camera)
         }
@@ -85,7 +85,7 @@ object LegacyEyeHeight {
 
     @JvmStatic
     fun get(camera: Entity, vanillaEyeHeight: Float, tickDelta: Float): Float {
-        if (isSmooth()) {
+        if (isSmooth() && camera === lastCamera.get()) {
             return lastEyeHeight + (eyeHeight - lastEyeHeight) * tickDelta
         }
 

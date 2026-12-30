@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed "Fix Text Strikethrough Style" missing from the options with ViaFabricPlus, although it still applied
 - Fixed stripes on hurt mobs with the 1.7 hit color on 1.8.9
 - Fixed the mod keeping the last world in memory after leaving it on 1.8.9
+- Fixed the world staying invisible on 1.8.9 with Argentum when the camera doesn't move after the first frame, such as in the Poly+ lobby with reduced motion
 
 ## [5.1.15] - 2026-12-21
 
