@@ -60,7 +60,7 @@ public abstract class MixinWaterFogEnvironment_OldWaterColor {
             if (camera.entity() instanceof LivingEntity livingEntity) {
                 value = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(Enchantments.RESPIRATION), livingEntity) * 0.2F;
                 if (livingEntity.hasEffect(MobEffects.WATER_BREATHING)) {
-                    value *= 0.9F;
+                    value = value * 0.3F + 0.6F;
                 }
             }
 

@@ -34,14 +34,8 @@ layout(location = 2) out vec4 vertexColor;
 void main() {
     vec3 pos = Position + ModelOffset;
     vec4 eye = ModelViewMat * vec4(pos, 1.0);
-#ifdef PLANAR_FOG
-    float dist = abs(eye.z);
-    cylindricalVertexDistance = dist;
-    sphericalVertexDistance = dist;
-#else
     cylindricalVertexDistance = fog_cylindrical_distance(pos);
     sphericalVertexDistance = fog_spherical_distance(pos);
-#endif
     gl_Position = ProjMat * eye;
     vertexColor = Color * ColorModulator;
 }

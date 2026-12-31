@@ -34,7 +34,6 @@ import org.polyfrost.overflowanimations.handler.config.category.Category.Compani
 import org.polyfrost.overflowanimations.handler.rendering.updateOverlayTint
 //? if >=1.21.6
 import org.polyfrost.overflowanimations.handler.rendering.lighting.LegacyDiffuseLighting
-import org.polyfrost.overflowanimations.util.enums.DamageTintHeldItemsSetting
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.polyfrost.overflowanimations.util.enums.VoidFogSetting
 import org.polyfrost.overflowanimations.util.enums.HitColorArmorSetting
@@ -45,9 +44,6 @@ class OtherConfigCategory : Category {
     // Sky
     @JvmField
     var blueVoidSky = LEGACY
-
-    @JvmField
-    var planarSkyFog = false
 
     @JvmField
     var cloudHeight = LEGACY
@@ -63,16 +59,10 @@ class OtherConfigCategory : Category {
 
     // Damage Tint
     @JvmField
-    var hitColorArmor = HitColorArmorSetting.RED
+    var hitColorArmor = if (LEGACY) HitColorArmorSetting.RED else HitColorArmorSetting.UNCHANGED
 
     @JvmField
     var glintAffectsArmorTint = false
-
-    @JvmField
-    var damageTintHeldItems = DamageTintHeldItemsSetting.OFF
-
-    @JvmField
-    var damageTintCape = false
 
     @JvmField
     var damageTintStyle = DamageTintSetting.VANILLA
@@ -103,7 +93,7 @@ class OtherConfigCategory : Category {
     var heldItemArmLogic = false
 
     @JvmField
-    var thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_7
+    var thirdPersonBlockAnimation = if (LEGACY) ThirdPersonBlockAnimationSetting.V1_7 else ThirdPersonBlockAnimationSetting.V1_8
 
     @JvmField
     var disableInventoryEntityScissor = LEGACY
@@ -153,8 +143,7 @@ class OtherConfigCategory : Category {
         bundle.tab("position")
             .enumEntry("thirdPersonBlockAnimation", ThirdPersonBlockAnimationSetting::class.java)
 
-        // Lunar Client handles armor tint itself, but item and cape tint still apply there.
-        val damageTint = bundle.group("damage_tint")
+        // Lunar Client handles armor tint itself
         if (!HAS_LUNAR_CLIENT) {
             val interaction = bundle.tab("interaction")
             //? if >1.8.9 {
@@ -163,11 +152,9 @@ class OtherConfigCategory : Category {
             /*interaction.enumEntry("damageTintStyle", DamageTintSetting::class.java)
             *///?}
             interaction.enumEntry("hitColorArmor", HitColorArmorSetting::class.java)
-            damageTint.booleanEntry("glintAffectsArmorTint")
+            bundle.group("damage_tint")
+                .booleanEntry("glintAffectsArmorTint")
         }
-
-        damageTint.enumEntry("damageTintHeldItems", DamageTintHeldItemsSetting::class.java)
-            .booleanEntry("damageTintCape")
 
         bundle.group("other")
             .booleanEntry("lockBlockingArmRotation")
@@ -216,7 +203,6 @@ class OtherConfigCategory : Category {
             .booleanEntry("blueVoidSky")
             .booleanEntry("playerVoidBox")
             .enumEntry("voidFog", VoidFogSetting::class.java)
-            .booleanEntry("planarSkyFog")
 
         return bundle
     }

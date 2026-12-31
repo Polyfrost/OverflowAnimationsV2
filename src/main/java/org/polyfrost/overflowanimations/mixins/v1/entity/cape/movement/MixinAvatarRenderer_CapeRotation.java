@@ -39,7 +39,6 @@ import net.minecraft.world.entity.Avatar;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.CapeMovementSetting;
@@ -56,15 +55,6 @@ public abstract class MixinAvatarRenderer_CapeRotation<AvatarLikeEntity extends 
             return Mth.lerp(delta, start, end);
         } else {
             return original.call(delta, start, end);
-        }
-    }
-
-    @ModifyArg(method = "extractCapeState", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F", ordinal = 1), index = 2)
-    private static float overflowanimations$uncapRotation(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.disableCapeLean) {
-            return Float.MAX_VALUE;
-        } else {
-            return original;
         }
     }
 

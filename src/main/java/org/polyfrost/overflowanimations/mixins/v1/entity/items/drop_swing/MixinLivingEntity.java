@@ -52,7 +52,7 @@ public abstract class MixinLivingEntity {
             //? if <26.3 {
             /*SwingUtilKt.sendSwingPacket(localPlayer, hand);
             *///?} else {
-            return SwingUtilKt.sendSwingPacket(localPlayer, hand, animation);
+            return SwingUtilKt.canStartSwing(localPlayer);
             //?}
         } else {
             //? if <26.3 {

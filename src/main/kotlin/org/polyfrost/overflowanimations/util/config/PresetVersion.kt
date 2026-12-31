@@ -29,12 +29,14 @@ import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.util.enums.ArmorGlintSetting
 import org.polyfrost.overflowanimations.util.enums.BackwardsWalkingSetting
+import org.polyfrost.overflowanimations.util.enums.BlockHittingParticlesSetting
 import org.polyfrost.overflowanimations.util.enums.BlockHittingSetting
 import org.polyfrost.overflowanimations.util.enums.BlockMiningProgressSetting
 import org.polyfrost.overflowanimations.util.enums.CameraVersionSetting
 import org.polyfrost.overflowanimations.util.enums.CapeMovementSetting
 import org.polyfrost.overflowanimations.util.enums.DamageTiltSetting
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
+import org.polyfrost.overflowanimations.util.enums.DebugCrosshairSetting
 import org.polyfrost.overflowanimations.util.enums.DropSwingSetting
 import org.polyfrost.overflowanimations.util.enums.DroppedItemsSetting
 import org.polyfrost.overflowanimations.util.enums.EquipAnimationVersionSetting
@@ -49,11 +51,16 @@ import org.polyfrost.overflowanimations.util.enums.PotionGlintSetting
 import org.polyfrost.overflowanimations.util.enums.SlimArmPositionSetting
 import org.polyfrost.overflowanimations.util.enums.SneakAnimationSetting
 import org.polyfrost.overflowanimations.util.enums.SneakBobbingSetting
+import org.polyfrost.overflowanimations.util.enums.SneakEyeHeightSetting
+import org.polyfrost.overflowanimations.util.enums.SwapSwingAnimationSetting
+import org.polyfrost.overflowanimations.util.enums.TabListSetting
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonBlockAnimationSetting
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonCrosshairSetting
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonItemPositionsSetting
 import org.polyfrost.overflowanimations.util.enums.UnsneakSetting
+import org.polyfrost.overflowanimations.util.enums.UseEquipAnimationSetting
 import org.polyfrost.overflowanimations.util.enums.UsingTextureInGUISetting
+import org.polyfrost.overflowanimations.util.enums.ViewBobbingTiltSetting
 import org.polyfrost.overflowanimations.util.enums.VoidFogSetting
 
 enum class PresetVersion(private val applier: Runnable) {
@@ -61,9 +68,9 @@ enum class PresetVersion(private val applier: Runnable) {
         // Values
         val movement = OverflowAnimationsConfig.instance().movement
         movement.sneakAnimation = SneakAnimationSetting.V1_7
+        movement.sneakEyeHeight = SneakEyeHeightSetting.V1_8
         movement.longerUnsneak = UnsneakSetting.LONG
         movement.capeMovement = CapeMovementSetting.V1_12
-        movement.disableCapeLean = false
         movement.disableCapeSwingRotation = true
         movement.capeChestplateTranslation = true
         movement.capeSneakPosition = true
@@ -79,6 +86,9 @@ enum class PresetVersion(private val applier: Runnable) {
 
         val screen = OverflowAnimationsConfig.instance().screen
         screen.thirdPersonCrosshair = ThirdPersonCrosshairSetting.V1_8
+        screen.oldCraftingSlotsPosition = true
+        screen.debugCrosshairStyle = DebugCrosshairSetting.V1_7
+        screen.tabListStyle = TabListSetting.V1_7
         screen.healthBarFlashing = HeartFlashingSetting.V1_7
         screen.centerScrollableListWidgets = true
         screen.listWidgetSelectedBorderColor = true
@@ -98,13 +108,9 @@ enum class PresetVersion(private val applier: Runnable) {
         screen.cameraVersion = CameraVersionSetting.V1_8
 
         val items = OverflowAnimationsConfig.instance().items
-        items.thinFishingRodLineThickness = false
         items.itemGlint = ItemGlintSetting.V1_7
         items.armorGlint = ArmorGlintSetting.V1_8
         items.potionGlint = PotionGlintSetting.V1_7
-        items.glintOnItemDrops2D = false
-        items.glintOnItemFramed2D = false
-        items.itemDropsFaceCameraRotationFix = false
         items.droppedItems2D = DroppedItemsSetting.FLAT
         items.itemFramed2D = true
         items.firstPersonItemPositions = FirstPersonItemPositionsSetting.V1_7
@@ -112,6 +118,11 @@ enum class PresetVersion(private val applier: Runnable) {
         items.thinBlockPositions = true
         items.skullPosition = true
         items.fishingRodVersion = FishingRodVersionSetting.V1_7
+        items.punchingDuringUsageParticles = BlockHittingParticlesSetting.SHOWN
+        items.fakeMissPenaltySwing = true
+        items.legacySwingAnimation = true
+        items.swapSwingAnimation = SwapSwingAnimationSetting.V26_2
+        items.xpOrbPosition = true
         items.punchingDuringUsage = BlockHittingSetting.V1_7
         items.equipAnimationVersion = EquipAnimationVersionSetting.V1_7
         items.disableSwingOnUse = true
@@ -126,7 +137,6 @@ enum class PresetVersion(private val applier: Runnable) {
 
         val other = OverflowAnimationsConfig.instance().other
         other.blueVoidSky = true
-        other.planarSkyFog = true
         other.cloudHeight = true
         other.playerVoidBox = true
         other.thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_7
@@ -137,7 +147,7 @@ enum class PresetVersion(private val applier: Runnable) {
         other.blockOutlineRendering = true
         other.disableModelWhilstSleeping = true
         other.hitColorArmor = HitColorArmorSetting.RED
-        other.glintAffectsArmorTint = false
+        other.glintAffectsArmorTint = true
         other.damageTintStyle = DamageTintSetting.V1_7
         other.maxGlintProperties = true
         other.restoreParticleBlending = true
@@ -148,6 +158,8 @@ enum class PresetVersion(private val applier: Runnable) {
         other.oldCloudRendering = true
         other.fastGrass = false
         other.voidFog = VoidFogSetting.PARTICLES
+        other.oldY0Height = false
+        other.oldWaterColorEffects = false
         other.oldWaterOverlayOpacity = true
         other.oldWaterColorFog = true
         other.disableRandomBlockRotations = true
@@ -155,14 +167,25 @@ enum class PresetVersion(private val applier: Runnable) {
         other.legacyLightmap = true
         other.legacyFogDarkness = true
         other.legacySplashPosition = true
+
+        val fixes = OverflowAnimationsConfig.instance().fixes
+        fixes.fixSneakingFeetPosition = true
+        fixes.fixOffHandUsingPose = true
+        fixes.fixFireballClientsideVisual = true
+        fixes.fixTextStrikethroughStyle = true
+        fixes.viewBobbingTilt = ViewBobbingTiltSetting.V1_8
+        fixes.useEquipAnimation = UseEquipAnimationSetting.V1_8
+        fixes.oldSkyRenderingCheck = true
+        //? if >=26.1
+        fixes.smoothParticles = true
     }),
     V1_8({
         // Values
         val movement = OverflowAnimationsConfig.instance().movement
         movement.sneakAnimation = SneakAnimationSetting.V1_8
+        movement.sneakEyeHeight = SneakEyeHeightSetting.V1_8
         movement.longerUnsneak = UnsneakSetting.MATCH_SNEAK_ANIMATION
         movement.capeMovement = CapeMovementSetting.V1_12
-        movement.disableCapeLean = false
         movement.disableCapeSwingRotation = true
         movement.capeChestplateTranslation = false
         movement.capeSneakPosition = false
@@ -178,6 +201,9 @@ enum class PresetVersion(private val applier: Runnable) {
 
         val screen = OverflowAnimationsConfig.instance().screen
         screen.thirdPersonCrosshair = ThirdPersonCrosshairSetting.V1_8
+        screen.oldCraftingSlotsPosition = true
+        screen.debugCrosshairStyle = DebugCrosshairSetting.V1_8
+        screen.tabListStyle = TabListSetting.V1_8
         screen.healthBarFlashing = HeartFlashingSetting.V1_8
         screen.centerScrollableListWidgets = false
         screen.listWidgetSelectedBorderColor = true
@@ -197,13 +223,9 @@ enum class PresetVersion(private val applier: Runnable) {
         screen.cameraVersion = CameraVersionSetting.V1_8
 
         val items = OverflowAnimationsConfig.instance().items
-        items.thinFishingRodLineThickness = false
         items.itemGlint = ItemGlintSetting.V1_8
         items.armorGlint = ArmorGlintSetting.V1_8
         items.potionGlint = PotionGlintSetting.V1_8
-        items.glintOnItemDrops2D = true
-        items.glintOnItemFramed2D = true
-        items.itemDropsFaceCameraRotationFix = false
         items.droppedItems2D = DroppedItemsSetting.MODEL
         items.itemFramed2D = false
         items.firstPersonItemPositions = FirstPersonItemPositionsSetting.V1_8
@@ -211,6 +233,11 @@ enum class PresetVersion(private val applier: Runnable) {
         items.thinBlockPositions = false
         items.skullPosition = true
         items.fishingRodVersion = FishingRodVersionSetting.V1_8
+        items.punchingDuringUsageParticles = BlockHittingParticlesSetting.HIDDEN
+        items.fakeMissPenaltySwing = false
+        items.legacySwingAnimation = true
+        items.swapSwingAnimation = SwapSwingAnimationSetting.V26_2
+        items.xpOrbPosition = false
         items.punchingDuringUsage = BlockHittingSetting.V1_8
         items.equipAnimationVersion = EquipAnimationVersionSetting.V1_8
         items.disableSwingOnUse = true
@@ -225,7 +252,6 @@ enum class PresetVersion(private val applier: Runnable) {
 
         val other = OverflowAnimationsConfig.instance().other
         other.blueVoidSky = true
-        other.planarSkyFog = true
         other.cloudHeight = true
         other.playerVoidBox = true
         other.thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_8
@@ -236,7 +262,7 @@ enum class PresetVersion(private val applier: Runnable) {
         other.blockOutlineRendering = true
         other.disableModelWhilstSleeping = true
         other.hitColorArmor = HitColorArmorSetting.UNCHANGED
-        other.glintAffectsArmorTint = true
+        other.glintAffectsArmorTint = false
         other.damageTintStyle = DamageTintSetting.VANILLA
         other.maxGlintProperties = true
         other.restoreParticleBlending = true
@@ -247,6 +273,8 @@ enum class PresetVersion(private val applier: Runnable) {
         other.oldCloudRendering = true
         other.fastGrass = false
         other.voidFog = VoidFogSetting.OFF
+        other.oldY0Height = false
+        other.oldWaterColorEffects = false
         other.oldWaterOverlayOpacity = true
         other.oldWaterColorFog = true
         other.disableRandomBlockRotations = false
@@ -254,18 +282,29 @@ enum class PresetVersion(private val applier: Runnable) {
         other.legacyLightmap = true
         other.legacyFogDarkness = true
         other.legacySplashPosition = true
+
+        val fixes = OverflowAnimationsConfig.instance().fixes
+        fixes.fixSneakingFeetPosition = true
+        fixes.fixOffHandUsingPose = true
+        fixes.fixFireballClientsideVisual = true
+        fixes.fixTextStrikethroughStyle = true
+        fixes.viewBobbingTilt = ViewBobbingTiltSetting.V1_8
+        fixes.useEquipAnimation = UseEquipAnimationSetting.V1_8
+        fixes.oldSkyRenderingCheck = true
+        //? if >=26.1
+        fixes.smoothParticles = true
     }),
     VANILLA({
         // Values
         val movement = OverflowAnimationsConfig.instance().movement
         movement.sneakAnimation = SneakAnimationSetting.VANILLA
+        movement.sneakEyeHeight = SneakEyeHeightSetting.VANILLA
         movement.longerUnsneak = UnsneakSetting.MATCH_SNEAK_ANIMATION
         //? if <=1.8.9 {
         /*movement.capeMovement = CapeMovementSetting.V1_12
         *///?} else {
         movement.capeMovement = CapeMovementSetting.V1_13
         //?}
-        movement.disableCapeLean = false
         movement.disableCapeSwingRotation = false
         movement.capeChestplateTranslation = false
         movement.capeSneakPosition = false
@@ -281,6 +320,9 @@ enum class PresetVersion(private val applier: Runnable) {
 
         val screen = OverflowAnimationsConfig.instance().screen
         screen.thirdPersonCrosshair = ThirdPersonCrosshairSetting.VANILLA
+        screen.oldCraftingSlotsPosition = false
+        screen.debugCrosshairStyle = DebugCrosshairSetting.VANILLA
+        screen.tabListStyle = TabListSetting.V1_8
         screen.healthBarFlashing = HeartFlashingSetting.V1_8
         screen.centerScrollableListWidgets = false
         screen.listWidgetSelectedBorderColor = false
@@ -300,13 +342,9 @@ enum class PresetVersion(private val applier: Runnable) {
         screen.cameraVersion = CameraVersionSetting.VANILLA
 
         val items = OverflowAnimationsConfig.instance().items
-        items.thinFishingRodLineThickness = false
         items.itemGlint = ItemGlintSetting.VANILLA
         items.armorGlint = ArmorGlintSetting.VANILLA
         items.potionGlint = PotionGlintSetting.VANILLA
-        items.glintOnItemDrops2D = true
-        items.glintOnItemFramed2D = true
-        items.itemDropsFaceCameraRotationFix = false
         items.droppedItems2D = DroppedItemsSetting.MODEL
         items.itemFramed2D = false
         items.firstPersonItemPositions = FirstPersonItemPositionsSetting.V1_8
@@ -314,6 +352,11 @@ enum class PresetVersion(private val applier: Runnable) {
         items.thinBlockPositions = false
         items.skullPosition = false
         items.fishingRodVersion = FishingRodVersionSetting.VANILLA
+        items.punchingDuringUsageParticles = BlockHittingParticlesSetting.HIDDEN
+        items.fakeMissPenaltySwing = false
+        items.legacySwingAnimation = false
+        items.swapSwingAnimation = SwapSwingAnimationSetting.VANILLA
+        items.xpOrbPosition = false
         items.punchingDuringUsage = BlockHittingSetting.V1_8
         items.equipAnimationVersion = EquipAnimationVersionSetting.VANILLA
         items.disableSwingOnUse = false
@@ -328,7 +371,6 @@ enum class PresetVersion(private val applier: Runnable) {
 
         val other = OverflowAnimationsConfig.instance().other
         other.blueVoidSky = false
-        other.planarSkyFog = false
         other.cloudHeight = false
         other.playerVoidBox = false
         other.thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_8
@@ -350,6 +392,8 @@ enum class PresetVersion(private val applier: Runnable) {
         other.oldCloudRendering = false
         other.fastGrass = false
         other.voidFog = VoidFogSetting.OFF
+        other.oldY0Height = false
+        other.oldWaterColorEffects = false
         other.oldWaterOverlayOpacity = false
         other.oldWaterColorFog = false
         other.disableRandomBlockRotations = false
@@ -357,6 +401,17 @@ enum class PresetVersion(private val applier: Runnable) {
         other.legacyLightmap = false
         other.legacyFogDarkness = false
         other.legacySplashPosition = false
+
+        val fixes = OverflowAnimationsConfig.instance().fixes
+        fixes.fixSneakingFeetPosition = false
+        fixes.fixOffHandUsingPose = false
+        fixes.fixFireballClientsideVisual = false
+        fixes.fixTextStrikethroughStyle = false
+        fixes.viewBobbingTilt = ViewBobbingTiltSetting.VANILLA
+        fixes.useEquipAnimation = UseEquipAnimationSetting.VANILLA
+        fixes.oldSkyRenderingCheck = false
+        //? if >=26.1
+        fixes.smoothParticles = false
     });
 
     fun apply(reload: Boolean = true) {

@@ -25,6 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.rotations;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.util.Mth;
@@ -47,12 +48,12 @@ public abstract class MixinLivingEntity extends Entity {
         super(type, level);
     }
 
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;abs(F)F"))
-    private float overflowanimations$rotateBackwardsWalking(final float value, final Operation<Float> original) {
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;abs(F)F"))
+    private float overflowanimations$rotateBackwardsWalking(final float original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.backwardsWalking.isLegacy()) {
             return 0F;
         } else {
-            return original.call(value);
+            return original;
         }
     }
 

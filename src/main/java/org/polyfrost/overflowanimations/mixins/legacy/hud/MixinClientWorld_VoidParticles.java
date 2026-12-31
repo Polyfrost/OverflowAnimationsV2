@@ -52,8 +52,8 @@ public abstract class MixinClientWorld_VoidParticles {
             if (world.random.nextInt(8) > pos.getY() && VoidFog.hasVoidFog(world)) {
                 world.addParticle(ParticleType.SUSPENDED_DEPTH, pos.getX() + world.random.nextFloat(), pos.getY() + world.random.nextFloat(), pos.getZ() + world.random.nextFloat(), 0.0, 0.0, 0.0);
             }
-        } else {
-            original.call(instance, world, pos, state, random);
         }
+
+        original.call(instance, world, pos, state, random);
     }
 }

@@ -26,34 +26,17 @@
 package org.polyfrost.overflowanimations.util
 
 import net.minecraft.client.player.LocalPlayer
-import net.minecraft.core.registries.BuiltInRegistries
-//? if >=26.3 {
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState
-//?}
 //? if <26.3 {
-/*import net.minecraft.network.protocol.game.ClientboundAnimatePacket
-import net.minecraft.network.protocol.game.ServerboundSwingPacket
-*///?} else {
-import net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket
-//?}
-import net.minecraft.server.level.ServerLevel
-import net.minecraft.tags.EntityTypeTags
+/*import net.minecraft.network.protocol.game.ServerboundSwingPacket
+*///?}
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.effect.MobEffectUtil
-import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.Entity
+//? if >=26.3 {
 import net.minecraft.world.entity.LivingEntity
+//?}
 import net.minecraft.world.entity.player.Player
 //? if >=26.3 {
 import net.minecraft.world.item.component.SwingAnimation
 //?}
-import net.minecraft.world.item.enchantment.Enchantments
-import org.polyfrost.overflowanimations.OverflowAnimations
-import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
-import org.polyfrost.overflowanimations.handler.compatibility.HAS_OVERFLOW_PARTICLES
-import org.polyfrost.overflowanimations.handler.compatibility.OverflowParticlesCompat
-import kotlin.math.exp
-import kotlin.math.max
 
 //? if <26.3 {
 /*// Fake Swinging, Doesn't Send A Packet
@@ -71,18 +54,9 @@ fun Player.isNotSwinging() =
 
 // Sends necessary swing packets, without playing the player hand swing animation
 fun LocalPlayer.sendSwingPacket(hand: InteractionHand) {
-    val level = this.level()
-    if (this.isNotSwinging() && level is ServerLevel) {
-        val swingHand =
-            if (hand == InteractionHand.MAIN_HAND) ClientboundAnimatePacket.SWING_MAIN_HAND else ClientboundAnimatePacket.SWING_OFF_HAND
-        level.chunkSource.sendToTrackingPlayers(this, ClientboundAnimatePacket(this, swingHand))
-    }
-
     this.connection.send(ServerboundSwingPacket(hand))
 }
 *///?} else {
-fun attackArm(state: HumanoidRenderState) = state.currentSwing?.hand()?.asArm(state.mainArm) ?: state.mainArm
-
 fun swingState(livingEntity: LivingEntity) = livingEntity.swingState
 
 fun activeSwing(livingEntity: LivingEntity) = swingState(livingEntity).currentSwing
@@ -99,79 +73,5 @@ fun Player.fakeHandSwing(hand: InteractionHand) {
     )
 }
 
-// Sends necessary swing packets, without playing the player hand swing animation
-fun LocalPlayer.sendSwingPacket(hand: InteractionHand, animation: SwingAnimation): Boolean {
-    return if (swingState(this).`overflowanimations$canStartSwing`()) {
-        val level = this.level()
-        if (level is ServerLevel) {
-            level.chunkSource.sendToTrackingPlayers(this, ClientboundSwingAnimationPacket(this, hand, animation))
-        }
-
-        true
-    } else {
-        false
-    }
-}
+fun LocalPlayer.canStartSwing(): Boolean = swingState(this).`overflowanimations$canStartSwing`()
 //?}
-
-/**
- * Code sourced from Animatium Legacy & Modified for Modern Use
- */
-//? if <26.3 {
-/*fun LivingEntity.getItemSwingSpeed(fallback: Int): Int {
-*///?} else {
-fun LivingEntity.getItemSwingSpeed(animation: SwingAnimation, fallback: Int): Int {
-//?}
-    val items = OverflowAnimationsConfig.instance().items
-    if (OverflowAnimations.isEnabled() && items.customSwingSpeed) {
-        //? if <26.3 {
-        /*val swingingHand = this.swingingArm ?: InteractionHand.MAIN_HAND
-        val stack = this.getItemInHand(swingingHand)
-        val swingDuration = this.`overflowanimations$swingAnimation`(stack.swingAnimation).duration()
-        *///?}
-
-        //? if >=26.3 {
-        val swingDuration = animation.duration()
-        //?}
-        val itemSwingSpeed = items.itemSwingSpeed
-        val hasteSwingSpeed = items.hasteSwingSpeed
-        val miningFatigueSwingSpeed = items.miningFatigueSwingSpeed
-        if (!(itemSwingSpeed == 0.0F && hasteSwingSpeed == 0.0F && miningFatigueSwingSpeed == 0.0F)) {
-            if (MobEffectUtil.hasDigSpeed(this) && !items.ignoreHasteSpeed) {
-                val durationOffset =
-                    swingDuration - (1 + MobEffectUtil.getDigSpeedAmplification(this))
-                return max((durationOffset * exp(-hasteSwingSpeed)).toInt(), 1)
-            } else if (this.hasEffect(MobEffects.MINING_FATIGUE) && !items.ignoreMiningFatigueSpeed) {
-                val durationOffset =
-                    swingDuration + (1 + checkNotNull(this.getEffect(MobEffects.MINING_FATIGUE)).amplifier) * 2
-                return max((durationOffset * exp(-miningFatigueSwingSpeed)).toInt(), 1)
-            } else {
-                return max((swingDuration * exp(-itemSwingSpeed)).toInt(), 1)
-            }
-        }
-    }
-
-    return fallback
-}
-
-private val CONDITIONAL_DAMAGE_ENCHANTMENTS = mapOf(
-    Enchantments.SMITE to EntityTypeTags.SENSITIVE_TO_SMITE,
-    Enchantments.BANE_OF_ARTHROPODS to EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS,
-    Enchantments.IMPALING to EntityTypeTags.SENSITIVE_TO_IMPALING,
-)
-
-fun LocalPlayer.fakeAttackParticles(target: Entity) {
-    if (this.isSpectator || !target.isAttackable) {
-        return
-    }
-    if (this.fallDistance > 0.0F && !this.onGround() && !this.onClimbable() && !this.isInWater && !this.hasEffect(MobEffects.BLINDNESS) && !this.isPassenger && target is LivingEntity) {
-        this.crit(target)
-    }
-    val type = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target.type)
-    if (this.mainHandItem.enchantments.keySet().any { enchantment -> enchantment.`is`(Enchantments.SHARPNESS) || CONDITIONAL_DAMAGE_ENCHANTMENTS.any { (key, tag) -> enchantment.`is`(key) && type.`is`(tag) } }) {
-        this.magicCrit(target)
-    }
-    if (HAS_OVERFLOW_PARTICLES) {
-        OverflowParticlesCompat.postAttack(this, target)
-    }
-}

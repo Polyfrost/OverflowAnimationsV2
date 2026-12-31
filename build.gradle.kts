@@ -36,7 +36,6 @@ polyfrost {
 }
 
 dependencies {
-    modCompileOnly("maven.modrinth:overflowparticles:${polyfrost.prop("deps.overflowparticles")}") { isTransitive = false }
     if (isOrnithe) {
         val argentum = "dev.rdh:argentum:${polyfrost.prop("deps.argentum")}"
         modCompileOnly(argentum) { isTransitive = false }
@@ -58,7 +57,6 @@ sourceSets.main {
                 "org/polyfrost/overflowanimations/config/**",
                 "org/polyfrost/overflowanimations/handler/config/**",
                 "org/polyfrost/overflowanimations/handler/compatibility/Mods.kt",
-                "org/polyfrost/overflowanimations/handler/compatibility/OverflowParticlesCompat.kt",
                 "org/polyfrost/overflowanimations/util/enums/**",
                 "org/polyfrost/overflowanimations/util/config/GeneralConfigUtil.kt",
                 "org/polyfrost/overflowanimations/OverflowAnimations.kt",

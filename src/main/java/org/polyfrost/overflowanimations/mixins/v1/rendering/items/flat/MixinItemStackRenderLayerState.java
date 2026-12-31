@@ -127,10 +127,7 @@ public abstract class MixinItemStackRenderLayerState {
     @ModifyArg(method = "submit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILnet/minecraft/client/resources/model/geometry/ItemQuads;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"), index = 7)
     //?}
     private ItemStackRenderState.FoilType overflowanimations$disableGlintOn2DItems(final ItemStackRenderState.FoilType foilType) {
-        final boolean glintDropped = !OverflowAnimationsConfig.instance().items.glintOnItemDrops2D;
-        final boolean glintFramed = !OverflowAnimationsConfig.instance().items.glintOnItemFramed2D;
-        if (OverflowAnimations.isEnabled() && this.overflowanimations$isTransformationModeValid() && ((glintDropped && this.itemStackRenderState.displayContext == ItemDisplayContext.GROUND) ||
-                (glintFramed && this.itemStackRenderState.displayContext == ItemDisplayContext.FIXED))) {
+        if (OverflowAnimations.isEnabled() && this.overflowanimations$isTransformationModeValid()) {
             return ItemStackRenderState.FoilType.NONE;
         } else {
             return foilType;

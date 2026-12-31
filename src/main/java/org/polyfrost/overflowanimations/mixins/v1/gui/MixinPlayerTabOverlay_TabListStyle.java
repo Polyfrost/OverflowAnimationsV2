@@ -52,7 +52,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
@@ -138,16 +137,6 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
         if (footerLines != null) {
             this.overflowanimations$drawLines(graphics, font, footerLines, screenWidth, lineWidth, top + rows * 9 + 1);
         }
-    }
-
-    //? if <26.1 {
-    /*@ModifyVariable(method = "render", at = @At("STORE"), ordinal = 0)
-    *///?} else {
-    //~ if >=26.4 'extractRenderState' -> 'extractContents'
-    @ModifyVariable(method = "extractContents", at = @At("STORE"), ordinal = 0)
-    //?}
-    private boolean overflowanimations$disablePlayerHeads(final boolean showHead) {
-        return showHead && !(OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.tabListStyle == TabListSetting.NO_HEADS);
     }
 
     @Unique

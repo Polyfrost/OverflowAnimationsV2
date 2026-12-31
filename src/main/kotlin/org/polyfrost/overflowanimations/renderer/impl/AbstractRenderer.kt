@@ -70,39 +70,48 @@ import org.polyfrost.overflowanimations.renderer.buffer.Geometry
 import org.polyfrost.overflowanimations.renderer.texture.TextureAndSampler
 
 abstract class AbstractRenderer : AutoCloseable {
-    //? if >=26.3 {
     companion object {
-        private fun flattenSamplers(groups: List<BindGroupLayout>): List<String> {
-            return BindGroupLayout.flattenUniforms(groups)
-                .stream()
+        private fun samplerNames(pipeline: RenderPipeline): List<String> =
+            //? if <26.2 {
+            /*pipeline.samplers
+            *///?} elif 26.2 {
+            /*BindGroupLayout.flattenSamplers(pipeline.bindGroupLayouts)
+            *///?} else {
+            BindGroupLayout.flattenUniforms(pipeline.bindGroupLayouts)
                 .filter { it.type == UniformType.COMBINED_IMAGE_SAMPLER }
                 .map(BindGroupLayout.UniformDescription::name)
-                .toList()
-        }
+            //?}
+
+        private fun uniformNames(pipeline: RenderPipeline): List<String> =
+            //? if <26.2 {
+            /*pipeline.uniforms.map(UniformDescription::name)
+            *///?} elif 26.2 {
+            /*BindGroupLayout.flattenUniforms(pipeline.bindGroupLayouts).map(BindGroupLayout.UniformDescription::name)
+            *///?} else {
+            BindGroupLayout.flattenUniforms(pipeline.bindGroupLayouts)
+                .filter { it.type == UniformType.UNIFORM_BUFFER }
+                .map(BindGroupLayout.UniformDescription::name)
+            //?}
     }
-    //?}
 
     protected var pipeline: RenderPipeline? = null
+    private var samplerNames = emptyList<String>()
+    private var uniformNames = emptyList<String>()
     protected val textures = Object2ObjectOpenHashMap<String, TextureAndSampler>()
     protected val uniforms = Object2ObjectOpenHashMap<String, GpuBufferSlice>()
 
     fun setPipeline(pipeline: RenderPipeline, irisPipeline: IrisPipeline): AbstractRenderer {
         this.pipeline = pipeline
+        this.samplerNames = samplerNames(pipeline)
+        this.uniformNames = uniformNames(pipeline)
         IrisUtil.assignPipeline(pipeline, irisPipeline)
         return this
     }
 
     fun setPipeline(pipeline: RenderPipeline): AbstractRenderer {
-        //? if <26.2 {
-        /*val samplers = pipeline.samplers
-        *///?} elif 26.2 {
-        /*val samplers = BindGroupLayout.flattenSamplers(pipeline.bindGroupLayouts)
-        *///?} else {
-        val samplers = flattenSamplers(pipeline.bindGroupLayouts)
-        //?}
         return this.setPipeline(
             pipeline,
-            if (samplers.contains("Sampler0")) {
+            if (samplerNames(pipeline).contains("Sampler0")) {
                 IrisPipeline.TEXTURED
             } else {
                 IrisPipeline.BASIC
@@ -141,23 +150,6 @@ abstract class AbstractRenderer : AutoCloseable {
             //?}
 
             //? if <26.2 {
-            /*val descriptions = pipeline.uniforms
-            *///?} else {
-            val bindGroupLayouts = pipeline.bindGroupLayouts
-            val descriptions = BindGroupLayout.flattenUniforms(bindGroupLayouts)
-            //?}
-                .stream()
-                //? if <26.2 {
-                /*.map(UniformDescription::name)
-                *///?} elif >=26.3 {
-                .filter { it.type == UniformType.UNIFORM_BUFFER }
-                //?}
-                //? if >=26.2 {
-                .map(BindGroupLayout.UniformDescription::name)
-                //?}
-                .toList()
-
-            //? if <26.2 {
             /*val indexBuffer = RenderSystem.getSequentialBuffer(pipeline.vertexFormatMode)
             *///?} else {
             val indexBuffer = RenderSystem.getSequentialBuffer(pipeline.primitiveTopology)
@@ -170,21 +162,14 @@ abstract class AbstractRenderer : AutoCloseable {
                     continue // Special Handling Above
                 }
 
-                if (descriptions.contains(name)) {
+                if (this.uniformNames.contains(name)) {
                     pass.setUniform(entry.key, entry.value)
                 }
             }
 
-            //? if <26.2 {
-            /*val samplers = pipeline.samplers
-            *///?} elif 26.2 {
-            /*val samplers = BindGroupLayout.flattenSamplers(bindGroupLayouts)
-            *///?} else {
-            val samplers = flattenSamplers(bindGroupLayouts)
-            //?}
             for (entry in this.textures) {
                 val name = entry.key
-                if (samplers.contains(name)) {
+                if (this.samplerNames.contains(name)) {
                     //? if <26.3 {
                     /*pass.bindTexture(name, entry.value.textureView, entry.value.sampler)
                     *///?} else {

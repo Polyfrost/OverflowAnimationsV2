@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.legacy.hud;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.entity.Entity;
@@ -36,15 +35,10 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.legacy.hud.VoidFog;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(GameRenderer.class)
 public abstract class MixinGameRenderer_Fog {
-    @Unique
-    private static final int GL_EYE_PLANE_ABSOLUTE_NV = 34140;
-
     @Shadow
     private Minecraft minecraft;
 
@@ -66,10 +60,5 @@ public abstract class MixinGameRenderer_Fog {
         }
         depth = Math.max(depth, 0.0);
         return Math.min(renderDistance, Math.max(100.0F * (float) (depth * depth), 5.0F));
-    }
-
-    @ModifyArg(method = "setupFog", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glFogi(II)V", remap = false), index = 1)
-    private int overflowanimations$planarSkyFog(final int distanceMode, @Local(argsOnly = true, ordinal = 0) final int mode) {
-        return mode == -1 && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.planarSkyFog ? GL_EYE_PLANE_ABSOLUTE_NV : distanceMode;
     }
 }

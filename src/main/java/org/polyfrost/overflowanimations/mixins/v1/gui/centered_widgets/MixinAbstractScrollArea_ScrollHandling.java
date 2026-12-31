@@ -30,47 +30,30 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 @Mixin(AbstractScrollArea.class)
 public abstract class MixinAbstractScrollArea_ScrollHandling {
-    // only written, vanilla reads it
-    @SuppressWarnings("UnusedVariable")
-    @Shadow
-    private double scrollAmount;
-
-    @Shadow
-    protected abstract int contentHeight();
-
-    @Shadow
-    public abstract int maxScrollAmount();
-
-    @Inject(method = "setScrollAmount", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$allowNegativeScrolling(final double scrollAmount, final CallbackInfo ci) {
+    @WrapOperation(method = "setScrollAmount", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"))
+    private double overflowanimations$allowNegativeScrolling(final double scrollAmount, final double min, final double max, final Operation<Double> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets && (Object) this instanceof AbstractSelectionList<?> abstractSelectionList) {
-            ci.cancel();
-            int maxScrollY = maxScrollAmount();
+            int maxScrollY = (int) max;
             if (maxScrollY < 0) {
-                maxScrollY /= 2;
+                maxScrollY = abstractSelectionList.centerListVertically ? maxScrollY / 2 : 0;
             }
 
-            if (!abstractSelectionList.centerListVertically && maxScrollY < 0) {
-                maxScrollY = 0;
-            }
-
-            this.scrollAmount = Math.min(Math.max(0, scrollAmount), maxScrollY);
+            return Math.min(Math.max(min, scrollAmount), maxScrollY);
+        } else {
+            return original.call(scrollAmount, min, max);
         }
     }
 
     @WrapOperation(method = "maxScrollAmount", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(II)I"))
     public int overflowanimations$modifyMaxScroll(final int left, final int right, final Operation<Integer> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets && (Object) this instanceof AbstractSelectionList<?> abstractSelectionList) {
-            return this.contentHeight() - abstractSelectionList.getHeight();
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets && (Object) this instanceof AbstractSelectionList<?>) {
+            return right;
         } else {
             return original.call(left, right);
         }

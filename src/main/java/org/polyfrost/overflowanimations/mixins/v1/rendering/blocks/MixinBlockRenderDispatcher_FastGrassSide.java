@@ -26,8 +26,7 @@
 package org.polyfrost.overflowanimations.mixins.v1.rendering.blocks;
 
 //? if <26.1 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
@@ -52,15 +51,15 @@ public abstract class MixinBlockRenderDispatcher_FastGrassSide {
 *///?}
 
 //? if <26.1 {
-/*@WrapOperation(method = "getBlockModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getBlockModel(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/model/BlockStateModel;"))
-private BlockStateModel overflowanimations$fastGrass(final BlockModelShaper instance, final BlockState state, final Operation<BlockStateModel> original) {
+/*@ModifyExpressionValue(method = "getBlockModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getBlockModel(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/model/BlockStateModel;"))
+private BlockStateModel overflowanimations$fastGrass(final BlockStateModel original, final BlockState state) {
     if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
         final BlockStateModel model = this.blockModelShaper.getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
         if (model != null) {
             return model;
         }
     }
-    return original.call(instance, state);
+    return original;
 }
 }
 *///?}

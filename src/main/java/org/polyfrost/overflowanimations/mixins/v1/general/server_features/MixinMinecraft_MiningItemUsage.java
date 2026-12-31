@@ -28,10 +28,7 @@ package org.polyfrost.overflowanimations.mixins.v1.general.server_features;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.overflowanimations.handler.server_features.ServerFeatureManager;
@@ -51,12 +48,12 @@ public abstract class MixinMinecraft_MiningItemUsage {
         }
     }
 
-    @WrapOperation(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z"))
-    private boolean overflowanimations$miningItemUsage(final LocalPlayer instance, final Operation<Boolean> original) {
+    @ModifyExpressionValue(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z"))
+    private boolean overflowanimations$miningItemUsage(final boolean original) {
         if (ServerFeatureManager.isPresent(ServerFeatures.MINING_ITEM_USAGE)) {
             return false;
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 }

@@ -48,7 +48,7 @@ public abstract class MixinEntityRenderer_SneakAnimationWhileFlying {
     //?}
     private boolean overflowanimations$sneakAnimationWhileFlying(final EntityRenderState instance, final Operation<Boolean> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation.compareTo(SneakAnimationSetting.V1_13) <= 0 && instance instanceof LivingEntityRenderState livingEntityRenderState) {
-            return livingEntityRenderState.isDiscrete || livingEntityRenderState.hasPose(Pose.CROUCHING);
+            return original.call(instance) || livingEntityRenderState.hasPose(Pose.CROUCHING);
         } else {
             return original.call(instance);
         }

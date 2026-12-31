@@ -27,7 +27,6 @@ package org.polyfrost.overflowanimations.util.enums
 
 enum class DamageTintSetting(private val colorGetter: (brightness: Float) -> Int) {
     V1_7({ brightness -> argb(0.6F, brightness, 0.0F, 0.0F) }),
-    V1_8_ORANGE_MARSHALL(argb(0.5F, 1.0F, 0.0F, 0.0F)),
     VANILLA(-1);
 
     constructor(color: Int) : this({ color })

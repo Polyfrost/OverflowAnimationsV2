@@ -61,6 +61,16 @@ import org.polyfrost.overflowanimations.handler.rendering.LegacySkyRenderer;
 
 @Mixin(SkyRenderer.class)
 public abstract class MixinSkyRenderer_SkyAdditions {
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void overflowanimations$initSkyRenderer(final CallbackInfo ci) {
+        // Load it before anything (Static Variables don't load until used, which would cause a issue in the RenderPass)
+        //? if <26.3 {
+        /*LegacySkyRenderer.BOTTOM_GEOMETRY.getVertexBuffer();
+        *///?} else {
+        LegacySkyRenderer.initialize();
+        //?}
+    }
+
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void overflowanimations$extractHorizonHeight(final ClientLevel level, final float tickDelta, final Camera camera, final SkyRenderState state, final CallbackInfo ci) {
         state.overflowanimations$setHorizonHeight(LegacySkyRenderer.getHorizonEyeHeight(level, tickDelta));

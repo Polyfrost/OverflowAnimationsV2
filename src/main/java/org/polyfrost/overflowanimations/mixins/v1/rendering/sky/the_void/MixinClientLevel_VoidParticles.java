@@ -59,8 +59,8 @@ public abstract class MixinClientLevel_VoidParticles {
                     0.0,
                     0.0
             );
-        } else {
-            original.call(instance, state, level, pos, random);
         }
+
+        original.call(instance, state, level, pos, random);
     }
 }

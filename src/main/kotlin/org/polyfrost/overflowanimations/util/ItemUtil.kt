@@ -28,7 +28,6 @@ package org.polyfrost.overflowanimations.util
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
-import net.minecraft.client.renderer.entity.state.AvatarRenderState
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.BucketItem
@@ -151,9 +150,7 @@ fun usesLegacyThirdPersonPositions(stack: ItemStack): Boolean {
 }
 
 fun shouldApplyItemPositionsInThirdPerson(armedEntityRenderState: ArmedEntityRenderState, stack: ItemStack, useBlockLight: Boolean) =
-    if (usesLegacyThirdPersonPositions(stack) &&
-        (OverflowAnimationsConfig.instance().items.entityItemPositions || armedEntityRenderState is AvatarRenderState)
-    ) {
+    if (usesLegacyThirdPersonPositions(stack)) {
         hasLegacyThirdPersonTransform(stack, useBlockLight)
     } else if (OverflowAnimationsConfig.instance().items.fishingRodVersion == FishingRodVersionSetting.V1_7) {
         isFishingRodItem(armedEntityRenderState.`overflowanimations$getItemHeldByArm`(armedEntityRenderState.mainArm))
@@ -165,8 +162,7 @@ fun shouldApplyItemPositionsInThirdPerson(armedEntityRenderState: ArmedEntityRen
     }
 
 fun hasLegacyThirdPersonTransform(stack: ItemStack, usesBlockLight: Boolean) =
-    !OverflowAnimationsConfig.instance().items.strictItemPositionsInThirdPerson ||
-        isBlock3d(stack, usesBlockLight) ||
+    isBlock3d(stack, usesBlockLight) ||
         stack.`is`(Items.BOW) ||
         isHandheldItem(stack)
 
@@ -191,12 +187,3 @@ fun getLegacyItemRarity(stack: ItemStack) =
     } else {
         stack.rarity
     }
-
-// TODO/NOTE: Might need rework? as vanilla now has the fix as of 1.21.11+ but doesn't seem fully the same/accurate
-fun shouldInstantlyReplaceVisibleItemLegacy(prevStack: ItemStack, currentStack: ItemStack): Boolean {
-    // TODO/NOTE: Apparently 1.7 doesn't do any special checks inside the inventory
-    val itemsMatch = ItemStack.isSameItem(prevStack, currentStack)
-    val durabilityMatch = prevStack.damageValue == currentStack.damageValue
-    val countMatch = prevStack.count == currentStack.count
-    return (itemsMatch && (!durabilityMatch || !countMatch))
-}

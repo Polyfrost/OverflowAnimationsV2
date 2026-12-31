@@ -54,11 +54,15 @@ fun reinitializeInventorySlots() {
     val player = Minecraft.getInstance().player
     if (player != null && player.gameMode() != GameType.CREATIVE) {
         // Re-initialize the inventory, to reset the slot positions modified by "Old Crafting Slots Position"
+        val previousMenu = player.inventoryMenu
         player.inventoryMenu = InventoryMenu(
             player.inventory,
             !player.level().isClientSide,
             player
         )
+        if (player.containerMenu === previousMenu) {
+            player.containerMenu = player.inventoryMenu
+        }
     }
 }
 

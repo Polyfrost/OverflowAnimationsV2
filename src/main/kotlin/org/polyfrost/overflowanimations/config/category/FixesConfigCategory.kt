@@ -33,72 +33,40 @@ import org.polyfrost.overflowanimations.util.enums.ViewBobbingTiltSetting
 
 class FixesConfigCategory : Category {
     @JvmField
-    var fixSneakingFeetPosition = true
+    var fixSneakingFeetPosition = LEGACY
 
     @JvmField
-    var fixMirrorArmSwing = true
+    var fixOffHandUsingPose = LEGACY
 
     @JvmField
-    var fixOffHandUsingPose = true
+    var fixFireballClientsideVisual = LEGACY
 
     @JvmField
-    var fixCastLineCheck = true
-
-    @JvmField
-    var fixCastLineSwing = true
-
-    @JvmField
-    var fixFireballClientsideVisual = true
-
-    @JvmField
-    var fixTextStrikethroughStyle = true
-
-    @JvmField
-    var fixHighAttackSpeedIndicator = true
+    var fixTextStrikethroughStyle = LEGACY
 
     @JvmField
     var viewBobbingTilt = if (LEGACY) ViewBobbingTiltSetting.V1_14 else ViewBobbingTiltSetting.VANILLA
 
     @JvmField
-    var upMinPixelTransparencyLimit = true
+    var useEquipAnimation = if (LEGACY) UseEquipAnimationSetting.V1_8 else UseEquipAnimationSetting.VANILLA
 
     @JvmField
-    var useEquipAnimation = UseEquipAnimationSetting.V1_8
-
-    @JvmField
-    var fixItemUsageVisualInGUI = true
-
-    @JvmField
-    var fixDoubleUsageVisual = true
-
-    @JvmField
-    var fixArmorSwapEmptyHand = true
-
-    @JvmField
-    var oldSkyRenderingCheck = true
+    var oldSkyRenderingCheck = LEGACY
 
     //? if >=26.1 {
     @JvmField
-    var smoothParticles = true
+    var smoothParticles = false
     //?}
 
     override fun bundle(): EntryBundle {
         val bundle = EntryBundle(this, "fixes")
 
         bundle.booleanEntry("fixSneakingFeetPosition")
-        bundle.booleanEntry("fixMirrorArmSwing")
         bundle.booleanEntry("fixOffHandUsingPose")
-        bundle.booleanEntry("fixCastLineCheck")
-        bundle.booleanEntry("fixCastLineSwing")
         bundle.booleanEntry("fixFireballClientsideVisual")
         bundle.booleanEntry("fixTextStrikethroughStyle")
-        bundle.booleanEntry("fixHighAttackSpeedIndicator")
         bundle.enumEntry("viewBobbingTilt", ViewBobbingTiltSetting::class.java)
-        bundle.booleanEntry("upMinPixelTransparencyLimit")
         bundle.enumEntry("useEquipAnimation", UseEquipAnimationSetting::class.java)
-        bundle.booleanEntry("fixItemUsageVisualInGUI")
-        bundle.booleanEntry("fixDoubleUsageVisual")
-        bundle.booleanEntry("fixArmorSwapEmptyHand")
         bundle.booleanEntry("oldSkyRenderingCheck")
         //? if >=26.1 {
         bundle.booleanEntry("smoothParticles")

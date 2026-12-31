@@ -84,9 +84,6 @@ class ScreenConfigCategory : Category {
     var legacyLoadingScreen = LEGACY
 
     @JvmField
-    var legacyLoadingScreenProgressBar = false
-
-    @JvmField
     var oldChatPosition = LEGACY
 
     @JvmField
@@ -131,7 +128,6 @@ class ScreenConfigCategory : Category {
         bundle.booleanEntry("listBackgroundGradient")
         bundle.booleanEntry("panoramaRendering")
         bundle.booleanEntry("legacyLoadingScreen")
-        bundle.booleanEntry("legacyLoadingScreenProgressBar")
         bundle.booleanEntry("oldChatPosition")
         bundle.booleanEntry("oldCrosshairPosition")
         bundle.booleanEntry("disconnectServerToTitleScreen")

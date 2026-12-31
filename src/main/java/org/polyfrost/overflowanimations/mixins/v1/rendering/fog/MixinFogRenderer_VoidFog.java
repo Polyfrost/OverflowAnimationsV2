@@ -52,9 +52,10 @@ public abstract class MixinFogRenderer_VoidFog {
     private float overflowanimations$voidFog(final float original, final Camera camera, final int renderDistanceInChunks, final DeltaTracker deltaTracker, final float darkenWorldAmount, final ClientLevel level) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.voidFog.hasFog() && LevelUtilKt.hasVoidFog(level) && camera.entity() instanceof Player player && !(player.isCreative() || player.isSpectator())) {
             final double light = level.getLightEngine().getLayerListener(LightLayer.SKY).getLightValue(player.blockPosition()) / 16.0;
-            final double yOffset = (Mth.lerp(deltaTracker.getGameTimeDeltaPartialTick(true), player.yo, player.getY()) + 4.0) / 32.0;
-            if (light + yOffset < 1.0) {
-                return Math.min(original, Math.max(100.0F * (float) Math.pow(Math.max(light, 0.0), 2), 5.0F));
+            final double eyeOffset = player.isLocalPlayer() ? player.getEyeHeight() : 0.0;
+            final double depth = light + (Mth.lerp(deltaTracker.getGameTimeDeltaPartialTick(true), player.yo, player.getY()) + eyeOffset + 4.0) / 32.0;
+            if (depth < 1.0) {
+                return Math.min(original, Math.max(100.0F * (float) Math.pow(Math.max(depth, 0.0), 2), 5.0F));
             }
         }
 

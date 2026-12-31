@@ -17,6 +17,7 @@ stonecutter parameters {
             replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
             // vanilla calls Java's clamp instead of Mth's, which no longer exists
             replace("Lnet/minecraft/util/Mth;clamp(FFF)F", "Ljava/lang/Math;clamp(FFF)F")
+            replace("Lnet/minecraft/util/Mth;clamp(DDD)D", "Ljava/lang/Math;clamp(DDD)D")
         }
     }
 }

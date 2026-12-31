@@ -25,111 +25,25 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.firstperson;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.render.ItemInHandRenderer;
-import net.minecraft.client.render.entity.ItemRenderer;
-import com.mojang.blaze3d.platform.GlStateManager;
-import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
-import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.legacy.firstperson.LegacyFirstPerson;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
 public abstract class MixinItemInHandRenderer_Swing {
-    @Unique
-    private static final float overflowanimations$PIVOT_MULTIPLIER = 0.05F;
-
     @Shadow
     @Final
     private Minecraft minecraft;
 
-    @Shadow
-    private @Nullable ItemStack itemInHand;
-
-    @Shadow
-    @Final
-    private ItemRenderer renderer;
-
-    @Unique
-    private boolean overflowanimations$movesSwingPivot() {
-        final ItemsConfigCategory items = LegacyFirstPerson.items();
-        return OverflowAnimations.isEnabled() && items.disableSwingPivot && !items.scaleAnimationsWithItem && (items.applyCustomizationToBlockItems || this.itemInHand == null || !LegacyFirstPerson.isBlockLike(this.renderer.getModelShaper().getModel(this.itemInHand)));
-    }
-
     @ModifyArg(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyFirstPersonTransform(FF)V"), index = 1)
     private float overflowanimations$itemUsageSwinging(final float swingProgress, @Local(argsOnly = true) final float tickDelta) {
         return OverflowAnimations.isEnabled() && LegacyFirstPerson.items().punchingDuringUsage.isOld() ? this.minecraft.player.getAttackAnimationProgress(tickDelta) : swingProgress;
-    }
-
-    @ModifyExpressionValue(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;getItemUseTimer()I"))
-    private int overflowanimations$itemUsageVisualInGUI(final int original) {
-        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixItemUsageVisualInGUI && this.minecraft.screen != null ? 0 : original;
-    }
-
-    @WrapWithCondition(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;applyHandSway(Lnet/minecraft/client/player/LocalPlayer;F)V"))
-    private boolean overflowanimations$disableHandSway(final ItemInHandRenderer instance, final LocalPlayer player, final float tickDelta) {
-        return !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().disableHandSway);
-    }
-
-    @WrapOperation(method = "applyArmSwing", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;translatef(FFF)V"))
-    private void overflowanimations$swingTranslate(final float x, final float y, final float z, final Operation<Void> original) {
-        if (!OverflowAnimations.isEnabled()) {
-            original.call(x, y, z);
-            return;
-        }
-        final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (items.disableSwingTranslate) {
-            return;
-        }
-        float scaleX = 1.0F + items.swingPositionX;
-        float scaleY = 1.0F - items.swingPositionY;
-        float scaleZ = 1.0F + items.swingPositionZ;
-        if (items.smartSwingScaling && !items.scaleAnimationsWithItem) {
-            scaleX *= items.itemScaleX;
-            scaleY *= items.itemScaleY;
-            scaleZ *= items.itemScaleZ;
-        }
-        original.call(x * scaleX, y * scaleY, z * scaleZ);
-    }
-
-    @WrapWithCondition(method = "applyFirstPersonTransform", at = {
-            @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1),
-            @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 2),
-            @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3)
-    })
-    private boolean overflowanimations$disableSwingRotation(final float angle, final float x, final float y, final float z) {
-        return !(OverflowAnimations.isEnabled() && LegacyFirstPerson.items().disableSwingRotation);
-    }
-
-    @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1))
-    private void overflowanimations$preSwingPivot(final float equipProgress, final float swingProgress, final CallbackInfo ci) {
-        final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (this.overflowanimations$movesSwingPivot()) {
-            GlStateManager.translatef(items.itemOffsetX * overflowanimations$PIVOT_MULTIPLIER, items.itemOffsetY * overflowanimations$PIVOT_MULTIPLIER, items.itemOffsetZ * overflowanimations$PIVOT_MULTIPLIER);
-        }
-    }
-
-    @Inject(method = "applyFirstPersonTransform", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", ordinal = 3, shift = At.Shift.AFTER))
-    private void overflowanimations$postSwingPivot(final float equipProgress, final float swingProgress, final CallbackInfo ci) {
-        final ItemsConfigCategory items = LegacyFirstPerson.items();
-        if (this.overflowanimations$movesSwingPivot()) {
-            GlStateManager.translatef(-items.itemOffsetX * overflowanimations$PIVOT_MULTIPLIER, -items.itemOffsetY * overflowanimations$PIVOT_MULTIPLIER, -items.itemOffsetZ * overflowanimations$PIVOT_MULTIPLIER);
-        }
     }
 }

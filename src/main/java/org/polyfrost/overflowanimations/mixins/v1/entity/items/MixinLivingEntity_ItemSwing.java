@@ -25,15 +25,11 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.items;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.minecraft.world.entity.LivingEntity;
 //? if >=26.3 {
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.SwingAnimation;
-//?}
 import org.spongepowered.asm.mixin.Mixin;
-//? if >=26.3 {
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -42,27 +38,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.SwapSwingAnimationSetting;
-//?}
-import org.polyfrost.overflowanimations.util.SwingUtilKt;
-//? if >=26.3 {
 import java.util.function.Function;
-//?}
 
 // TODO/FIX: Should not affect swing code, only visual, currently matches Legacy Animatium tho
 @Mixin(LivingEntity.class)
 public abstract class MixinLivingEntity_ItemSwing {
-    //? if <26.3 {
-    /*@WrapMethod(method = "getCurrentSwingDuration")
-    private int overflowanimations$customSwingAnimationSpeed(final Operation<Integer> original) {
-        return SwingUtilKt.getItemSwingSpeed((LivingEntity) (Object) this, original.call());
-    *///?} else {
-    @WrapMethod(method = "getModifiedSwingDuration")
-    private int overflowanimations$customSwingAnimationSpeed(final SwingAnimation animation, final Operation<Integer> original) {
-        return SwingUtilKt.getItemSwingSpeed((LivingEntity) (Object) this, animation, original.call(animation));
-    //?}
-    }
-
-    //? if >=26.3 {
     @Unique
     private LivingEntity.@Nullable SwingDescription overflowanimations$trackedSwing;
 
@@ -102,5 +82,5 @@ public abstract class MixinLivingEntity_ItemSwing {
             swingState.currentSwing = this.overflowanimations$trackedSwing;
         }
     }
-    //?}
 }
+//?}

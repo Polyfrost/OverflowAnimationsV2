@@ -124,7 +124,7 @@ public abstract class MixinMinecraft_EquipUseLogic {
             //? if <26.3 {
             /*SwingUtilKt.sendSwingPacket(instance, hand);
             *///?} else {
-            return SwingUtilKt.sendSwingPacket(instance, hand, animation);
+            return SwingUtilKt.canStartSwing(instance);
             //?}
         } else {
             //? if <26.3 {
@@ -144,7 +144,7 @@ public abstract class MixinMinecraft_EquipUseLogic {
     @WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z", ordinal = 0))
     private boolean overflowanimations$swingOnEntityInteract(final LocalPlayer instance, final InteractionHand hand, final SwingAnimation animation, final boolean sendToSwingingEntity, final Operation<Boolean> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnEntityInteract) {
-            return SwingUtilKt.sendSwingPacket(instance, hand, animation);
+            return SwingUtilKt.canStartSwing(instance);
     //?}
         } else {
             //? if <26.3 {

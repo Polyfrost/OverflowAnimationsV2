@@ -44,6 +44,8 @@ import net.minecraft.util.DevUtil
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 //? if >=1.21.6
 import org.polyfrost.overflowanimations.handler.rendering.lighting.LegacyDiffuseLighting
+//? if >1.8.9
+import org.polyfrost.overflowanimations.handler.rendering.updateOverlayTint
 //? if >=1.21.9
 import org.polyfrost.overflowanimations.handler.screen.debug.OverflowAnimationsDebugEntry
 import org.polyfrost.overflowanimations.util.config.GeneralConfigUtil
@@ -66,7 +68,12 @@ object OverflowAnimations {
 
     @JvmStatic
     fun reloadIfInWorld() {
-        if (Minecraft.getInstance().level != null) reload()
+        if (Minecraft.getInstance().level != null) {
+            reload()
+        } else {
+            //? if >1.8.9
+            updateOverlayTint()
+        }
     }
 
     @JvmStatic
@@ -79,8 +86,10 @@ object OverflowAnimations {
         //?}
         //? if >=1.21.6
         LegacyDiffuseLighting.refresh()
-        //? if >1.8.9
+        //? if >1.8.9 {
+        updateOverlayTint()
         reinitializeInventorySlots()
+        //?}
     }
 
     //? if >1.8.9 {

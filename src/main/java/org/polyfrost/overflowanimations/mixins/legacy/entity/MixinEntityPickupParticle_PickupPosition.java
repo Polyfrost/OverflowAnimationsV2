@@ -32,7 +32,6 @@ import net.minecraft.world.entity.Entity;
 import org.objectweb.asm.Opcodes;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -46,11 +45,9 @@ public abstract class MixinEntityPickupParticle_PickupPosition {
     @SuppressWarnings("ReferenceEquality")
     @ModifyExpressionValue(method = "render", at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/particle/EntityPickupParticle;offsetY:F", opcode = Opcodes.GETFIELD))
     private float overflowanimations$pickupTarget(final float offsetY) {
-        if (!OverflowAnimations.isEnabled()) {
+        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.itemPickupPosition) {
             return offsetY;
         }
-        final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        final float target = items.itemPickupPosition ? (this.collector == Minecraft.getInstance().player ? 1.12F : -0.5F) : offsetY;
-        return target + items.itemPickupOffset;
+        return this.collector == Minecraft.getInstance().player ? 1.12F : -0.5F;
     }
 }

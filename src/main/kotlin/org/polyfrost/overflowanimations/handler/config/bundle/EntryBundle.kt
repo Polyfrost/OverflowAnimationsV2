@@ -39,47 +39,29 @@ import java.util.function.Supplier
 open class EntryBundle(protected val category: Category, private val name: String) : Bundle() {
     companion object {
         private val LEGACY_ONLY_OPTIONS = listOf(
-            "disableHurtCamera", "itemDrops2DColors", "fireballModel", "itemPickupOffset", "legacyProjectiles",
-            "disableDropSwingInContainers", "resetMiningOnUse", "blockHitWhileMining", "disableAdventureSwing",
-            "disableAdventureUsageSwinging", "disableAdventureUsageParticles", "potionColors",
-            "fishingRodLineFov", "fishingRodLineThickness", "legacyDebugScreen"
+            "itemDrops2DColors", "fireballModel", "legacyProjectiles",
+            "blockHitWhileMining", "potionColors", "legacyDebugScreen"
         )
 
         private val ALIASES = mapOf(
             "punchingDuringUsage" to listOf("block hit", "blockhit", "block hitting", "1.7 animations", "old animations", "swing while blocking", "swing while eating"),
             "punchingDuringUsageParticles" to listOf("block hit", "blockhit"),
             "blockHitWhileMining" to listOf("block hit", "blockhit"),
-            "lunarBlockHitPosition" to listOf("block hit", "blockhit", "lunar", "cheatbreaker"),
-            "alwaysUsageSwing" to listOf("block hit", "blockhit", "air swing"),
-            "offhandUsageSwinging" to listOf("block hit", "blockhit", "offhand"),
             "thirdPersonBlockAnimation" to listOf("block hit", "blockhit", "sword block", "third person block"),
             "firstPersonItemPositions" to listOf("1.7 animations", "old animations", "1.7 sword", "item position", "held item", "viewmodel", "view model", "hand position"),
             "thirdPersonItemPositions" to listOf("1.7 animations", "old animations", "third person sword"),
-            "lunarItemPositions" to listOf("lunar", "cheatbreaker"),
             "fishingRodVersion" to listOf("rod position", "1.7 rod"),
             "equipAnimationVersion" to listOf("item switch", "swap animation", "re-equip", "reequip"),
             "legacySwingAnimation" to listOf("attack cooldown", "1.8 swing"),
-            "customSwingSpeed" to listOf("swing speed", "slow swing"),
-            "itemScaleX" to listOf("item size", "small items", "smaller items", "viewmodel", "view model", "item position", "hand position"),
-            "itemScaleY" to listOf("item size", "small items", "smaller items", "viewmodel", "view model", "item position", "hand position"),
-            "itemScaleZ" to listOf("item size", "small items", "smaller items", "viewmodel", "view model", "item position", "hand position"),
-            "itemOffsetX" to listOf("viewmodel", "view model", "item position", "hand position"),
-            "itemOffsetY" to listOf("viewmodel", "view model", "item position", "hand position"),
-            "itemOffsetZ" to listOf("viewmodel", "view model", "item position", "hand position"),
-            "itemRotationX" to listOf("viewmodel", "view model", "item position", "hand position"),
-            "itemRotationY" to listOf("viewmodel", "view model", "item position", "hand position"),
-            "itemRotationZ" to listOf("viewmodel", "view model", "item position", "hand position"),
-            "scaleHandWithItem" to listOf("viewmodel", "view model", "item position", "hand position"),
             "itemGlint" to listOf("enchant", "enchantment glint", "shiny"),
             "armorGlint" to listOf("enchant", "enchantment glint", "shiny armor"),
-            "droppedItems2D" to listOf("2d items", "flat items", "dropped items", "face camera"),
+            "droppedItems2D" to listOf("2d items", "flat items", "dropped items"),
             "itemFramed2D" to listOf("2d items", "flat items", "item frame"),
             "hitColorArmor" to listOf("red armor", "hurt color", "hit color"),
             "damageTintStyle" to listOf("red armor", "hurt color", "hit color", "red tint"),
             "sneakAnimation" to listOf("smooth sneak", "crouch"),
             "longerUnsneak" to listOf("smooth sneak", "crouch"),
             "damageTilt" to listOf("hurt cam", "hurt tilt"),
-            "disableHurtCamera" to listOf("hurt cam", "screen shake"),
             "cameraVersion" to listOf("eye height", "camera height"),
             "healthBarFlashing" to listOf("heart flash", "health blink"),
             "dropSwing" to listOf("drop animation"),
@@ -98,22 +80,20 @@ open class EntryBundle(protected val category: Category, private val name: Strin
             /*addAll(listOf(
                 "disableCapeSwingRotation", "capeChestplateTranslation", "uncapBlockingHeadRotation", "skullPosition",
                 "disableSwingOnUse", "disableSwingOnEntityInteract", "durabilityBarColors",
-                "legacyItemRarities", "heldItemVisibilityInBoat", "offhandUsageSwinging", "legacySwingAnimation",
+                "legacyItemRarities", "heldItemVisibilityInBoat", "legacySwingAnimation",
                 "listWidgetSelectedBorderColor", "legacyWidgetHoverTextColor",
                 "disableCameraTransparentPassthrough", "tooltipStyleRendering", "slotHoverStyleRendering",
                 "listBackgroundGradient", "panoramaRendering",
-                "legacyLoadingScreen", "legacyLoadingScreenProgressBar", "oldChatPosition", "oldCrosshairPosition",
+                "legacyLoadingScreen", "oldChatPosition", "oldCrosshairPosition",
                 "oldCraftingSlotsPosition", "fixSneakingFeetPosition", "oldSkyRenderingCheck", "smoothParticles",
-                "fixMirrorArmSwing", "fixOffHandUsingPose",
-                "fixCastLineCheck", "fixCastLineSwing", "fixFireballClientsideVisual", "fixTextStrikethroughStyle",
-                "fixHighAttackSpeedIndicator", "upMinPixelTransparencyLimit", "fixDoubleUsageVisual", "fixArmorSwapEmptyHand", "blueVoidSky",
+                "fixOffHandUsingPose", "fixFireballClientsideVisual", "fixTextStrikethroughStyle", "blueVoidSky",
                 "cloudHeight", "playerVoidBox", "oldY0Height", "oldWaterOverlayOpacity", "oldWaterColorFog",
                 "oldWaterColorEffects", "oldCloudRendering", "legacyLightmap", "legacyFogDarkness",
                 "restoreParticleBlending", "disableInventoryEntityScissor",
                 "projectileAgeCheck", "blockOutlineRendering",
                 "disableModelWhilstSleeping", "flameDimensions", "heldItemArmLogic",
                 "legacySplashPosition", "legacyDiffuseLighting",
-                "disableCapeLean", "deathLimbs", "bowArmMovement", "lockBlockingArmRotation"
+                "deathLimbs", "bowArmMovement", "lockBlockingArmRotation"
             ))
             *///?} else {
             addAll(LEGACY_ONLY_OPTIONS)

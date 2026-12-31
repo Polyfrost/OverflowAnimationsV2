@@ -52,13 +52,12 @@ object LegacyDamageTint {
     fun usesFlatPass(entity: Entity): Boolean = flatTint() && isHurt(entity)
 
     @JvmStatic
-    fun putCombinerTint(buffer: FloatBuffer, brightness: Float) {
-        val style = config().damageTintStyle
-        if (!OverflowAnimations.isEnabled() || style == DamageTintSetting.VANILLA) {
+    fun putCombinerTint(buffer: FloatBuffer) {
+        if (!OverflowAnimations.isEnabled() || config().damageTintStyle == DamageTintSetting.VANILLA) {
             return
         }
 
-        val color = style.getColor(if (style == DamageTintSetting.V1_7) 1.0F else brightness)
+        val color = DamageTintSetting.V1_7.getColor(1.0F)
         buffer.clear()
         buffer.put((color shr 16 and 0xFF) / 255.0F).put((color shr 8 and 0xFF) / 255.0F).put((color and 0xFF) / 255.0F).put(1.0F - (color ushr 24) / 255.0F)
     }

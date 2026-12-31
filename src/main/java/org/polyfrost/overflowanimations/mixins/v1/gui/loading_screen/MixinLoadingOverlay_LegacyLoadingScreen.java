@@ -25,6 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.loading_screen;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -63,8 +64,6 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 //? if <26.4
 //import org.polyfrost.overflowanimations.handler.rendering.LegacyLogoTexture;
 
-import java.util.function.IntSupplier;
-
 @Mixin(LoadingOverlay.class)
 public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     @Shadow
@@ -82,25 +81,25 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     *///?}
 
     //? if <26.1 {
-    /*@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))
+    /*@ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))
     *///?} else {
-    @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))
+    @ModifyExpressionValue(method = "extractRenderState", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))
     //?}
-    private int overflowanimations$replaceBackgroundColor(final IntSupplier instance, final Operation<Integer> original) {
+    private int overflowanimations$replaceBackgroundColor(final int original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
             return ARGB.white(1.0F);
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 
     // TODO/NOTE: It still doesn't feel instant, as the debug hud renders before the title screen does meaning theres still some time inbetween
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;isReadyToFadeOut()Z"))
-    private boolean overflowanimations$instantFadeOut(final LoadingOverlay instance, final Operation<Boolean> original) {
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;isReadyToFadeOut()Z"))
+    private boolean overflowanimations$instantFadeOut(final boolean original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen && this.reload.isDone()) {
             return true;
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 
@@ -177,19 +176,6 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;extractProgressBar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIF)V"))
     private boolean overflowanimations$disableProgressBar(final LoadingOverlay instance, final GuiGraphicsExtractor graphics, final int x0, final int y0, final int x1, final int y1, final float fade) {
     //?}
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.legacyLoadingScreen || OverflowAnimationsConfig.instance().screen.legacyLoadingScreenProgressBar;
-    }
-
-    //? if <26.1 {
-    /*@WrapOperation(method = "drawProgressBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;color(IIII)I"))
-    *///?} else {
-    @WrapOperation(method = "extractProgressBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;color(IIII)I"))
-    //?}
-    private int overflowanimations$blackProgressBar(final int alpha, final int red, final int green, final int blue, final Operation<Integer> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen && OverflowAnimationsConfig.instance().screen.legacyLoadingScreenProgressBar) {
-            return ARGB.color(alpha, 0, 0, 0);
-        } else {
-            return original.call(alpha, red, green, blue);
-        }
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.legacyLoadingScreen;
     }
 }

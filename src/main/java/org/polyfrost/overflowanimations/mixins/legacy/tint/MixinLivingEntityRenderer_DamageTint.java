@@ -51,7 +51,7 @@ public abstract class MixinLivingEntityRenderer_DamageTint {
     @Inject(method = "setupOverlayColor(Lnet/minecraft/world/entity/LivingEntity;FZ)Z", at = @At(value = "INVOKE", target = "Ljava/nio/FloatBuffer;flip()Ljava/nio/Buffer;"))
     private void overflowanimations$applyTintStyle(final LivingEntity entity, final float tickDelta, final boolean alwaysRender, final CallbackInfoReturnable<Boolean> cir) {
         if (LegacyDamageTint.isHurt(entity)) {
-            LegacyDamageTint.putCombinerTint(this.tintBuffer, entity.getBrightness(tickDelta));
+            LegacyDamageTint.putCombinerTint(this.tintBuffer);
         }
     }
 

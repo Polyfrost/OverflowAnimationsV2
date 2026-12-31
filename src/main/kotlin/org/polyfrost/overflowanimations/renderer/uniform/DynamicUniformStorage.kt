@@ -29,14 +29,15 @@ package org.polyfrost.overflowanimations.renderer.uniform
 /*import com.mojang.blaze3d.buffers.GpuBuffer
 *///?}
 import com.mojang.blaze3d.buffers.Std140Builder
+import com.mojang.blaze3d.buffers.Std140SizeCalculator
 import com.mojang.blaze3d.systems.RenderSystem
 //? if >=26.3 {
 import com.mojang.renderpearl.api.buffers.GpuBuffer
 //?}
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
 
-class DynamicUniformStorage : UniformStorage, AutoCloseable {
-    val name: String
+class DynamicUniformStorage : AutoCloseable {
+    private val name: String
 
     private val keys: List<UniformKey<*>>
     private val values = Object2ObjectOpenHashMap<UniformKey<*>, Any?>()
@@ -46,16 +47,12 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
     /*private var buffer: GpuBuffer
     *///?}
 
-    var isClosed = false
-        private set
+    private var isClosed = false
 
-    private constructor(name: String, keys: List<UniformKey<*>>, defaults: Map<UniformKey<*>, Any?>, size: Int) {
+    private constructor(name: String, keys: List<UniformKey<*>>, size: Int) {
         this.name = name
         this.keys = keys
         this.size = size
-        for (key in this.keys) {
-            this.values[key] = defaults[key]
-        }
 
         //? if <26.2 {
         /*this.buffer = RenderSystem.getDevice().createBuffer(
@@ -71,9 +68,7 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
         fun builder(name: String) = Builder(name)
     }
 
-    override fun name(): String = this.name
-
-    override fun <T> set(key: UniformKey<T>, value: T) = if (this.isClosed) {
+    fun <T> set(key: UniformKey<T>, value: T) = if (this.isClosed) {
         error("Cannot set value in Uniform Storage (${this.name}) as it has been closed!")
     } else if (!this.keys.contains(key)) {
         error("Uniform storage does not contain key '${key.name}'!")
@@ -82,11 +77,7 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
         this
     }
 
-    // set() only stores a value under a key of the same type
-    @Suppress("UNCHECKED_CAST")
-    override fun <T> get(key: UniformKey<T>) = if (!this.keys.contains(key)) null else this.values[key] as T?
-
-    override fun upload() = if (this.isClosed) {
+    fun upload() = if (this.isClosed) {
         error("Cannot upload Uniform Storage (${this.name}) as it has been closed!")
     } else {
         //? if <26.2 {
@@ -107,10 +98,9 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
                 val value = this.values[key]
                     ?: error("Failed to bind \"${key.name}\" in Uniform Storage (${this.name}) as value is not set!")
 
-                // set() only stores a value under a key of the same type, so the key's serializer takes it
+                // set() only stores a value under a key of the same type, so the key's put takes it
                 @Suppress("UNCHECKED_CAST")
-                val serializer = key.serializer as UniformSerializer<Any>
-                serializer.put(builder, value)
+                (key as UniformKey<Any>).put(builder, value)
             }
 
             //? if >=26.2 {
@@ -133,14 +123,18 @@ class DynamicUniformStorage : UniformStorage, AutoCloseable {
         }
     }
 
-    class Builder(private val name: String) : UniformStorage.Builder() {
-        override fun build(): DynamicUniformStorage {
-            val size = this.calculator.get()
-            if (size == 0) {
-                error("Cannot build Uniform Storage (${this.name}) as it contains no uniforms!")
-            } else {
-                return DynamicUniformStorage(this.name, this.keys.toList(), HashMap(this.defaults), size)
-            }
+    class Builder(private val name: String) {
+        private val keys = arrayListOf<UniformKey<*>>()
+
+        fun with(key: UniformKey<*>): Builder {
+            this.keys.add(key)
+            return this
+        }
+
+        fun build(): DynamicUniformStorage {
+            val calculator = Std140SizeCalculator()
+            this.keys.forEach { it.size(calculator) }
+            return DynamicUniformStorage(this.name, this.keys.toList(), calculator.get())
         }
     }
 }

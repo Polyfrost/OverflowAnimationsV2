@@ -35,7 +35,6 @@ import net.minecraft.block.PumpkinBlock
 import net.minecraft.block.SnowLayerBlock
 import net.minecraft.block.TrapdoorBlock
 import net.minecraft.client.Minecraft
-import net.minecraft.client.render.model.block.BakedModel
 import net.minecraft.client.resource.model.ModelTransformation
 import net.minecraft.client.resource.model.ModelTransformations
 import net.minecraft.item.UseAction
@@ -64,8 +63,8 @@ object ThirdPersonItemTransforms {
         val swordBlocking = OverflowAnimationsConfig.instance().other.thirdPersonBlockAnimation.isOld &&
             entity is Player && entity.itemUseTimer > 0 && stack.useAction == UseAction.BLOCK
         val transformation = model.transformations.get(ModelTransformations.Type.THIRD_PERSON)
-        val legacy = ItemTransformOverrides.usesLegacyThirdPerson(model) && (entity is Player || items.entityItemPositions) &&
-            (!items.strictItemPositionsInThirdPerson || isBlock || item === Items.BOW || isHandheld(item)) &&
+        val legacy = ItemTransformOverrides.usesLegacyThirdPerson(model) &&
+            (isBlock || item === Items.BOW || isHandheld(item)) &&
             transformation.scale.x != 0.0F && transformation.scale.y != 0.0F && transformation.scale.z != 0.0F
 
         if (!legacy) {
@@ -91,7 +90,7 @@ object ThirdPersonItemTransforms {
             GlStateManager.scalef(0.625F, -0.625F, 0.625F)
             GlStateManager.rotatef(-100.0F, 1.0F, 0.0F, 0.0F)
             GlStateManager.rotatef(45.0F, 0.0F, 1.0F, 0.0F)
-        } else if (isHandheld(item)) {
+        } else {
             if (item.isFlippedWhenWielded) {
                 GlStateManager.rotatef(180.0F, 0.0F, 0.0F, 1.0F)
                 GlStateManager.translatef(0.0F, -0.125F, 0.0F)
@@ -105,12 +104,6 @@ object ThirdPersonItemTransforms {
             GlStateManager.scalef(0.625F, -0.625F, 0.625F)
             GlStateManager.rotatef(-100.0F, 1.0F, 0.0F, 0.0F)
             GlStateManager.rotatef(45.0F, 0.0F, 1.0F, 0.0F)
-        } else {
-            GlStateManager.translatef(0.25F, 0.1875F, -0.1875F)
-            GlStateManager.scalef(0.375F, 0.375F, 0.375F)
-            GlStateManager.rotatef(60.0F, 0.0F, 0.0F, 1.0F)
-            GlStateManager.rotatef(-90.0F, 1.0F, 0.0F, 0.0F)
-            GlStateManager.rotatef(20.0F, 0.0F, 0.0F, 1.0F)
         }
 
         if (isBlock) {
@@ -159,6 +152,6 @@ object ThirdPersonItemTransforms {
 
     private fun isHandheld(item: Item): Boolean = item.isWielded && item !== Items.BLAZE_ROD
 
-    private fun isThinBlock(block: Block): Boolean = block is CarpetBlock || block is TrapdoorBlock || block is AbstractPressurePlateBlock ||
+    fun isThinBlock(block: Block): Boolean = block is CarpetBlock || block is TrapdoorBlock || block is AbstractPressurePlateBlock ||
         block is SnowLayerBlock || block is DaylightDetectorBlock
 }

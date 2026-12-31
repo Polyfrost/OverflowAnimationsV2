@@ -25,6 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.general.camera.sneaking;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Camera;
@@ -40,7 +41,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.util.EntityUtilKt;
 import org.polyfrost.overflowanimations.util.enums.SneakAnimationSetting;
 
 @Mixin(Camera.class)
@@ -68,12 +68,12 @@ public abstract class MixinCamera_Sneaking {
         }
     }
 
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getEyeHeight()F"))
-    private float overflowanimations$useOldEyeHeight(final Entity instance, final Operation<Float> original) {
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getEyeHeight()F"))
+    private float overflowanimations$useOldEyeHeight(final float original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakEyeHeight.isLegacy()) {
             return this.overflowanimations$getSneakingEyeHeight();
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 
@@ -82,10 +82,10 @@ public abstract class MixinCamera_Sneaking {
         final SneakAnimationSetting sneakAnimation = OverflowAnimationsConfig.instance().movement.sneakAnimation;
         if (OverflowAnimations.isEnabled() && sneakAnimation != SneakAnimationSetting.VANILLA && sneakAnimation != SneakAnimationSetting.V1_14 && this.entity.isCrouching()) {
             if (sneakAnimation == SneakAnimationSetting.V1_7 && this.entity.getEyeHeight() < this.eyeHeight) {
-                this.eyeHeight = this.overflowanimations$getSneakingEyeHeight();
+                original.call(instance, this.overflowanimations$getSneakingEyeHeight());
                 return;
             } else if (!overflowanimations$isLongUnsneak() && this.entity.getEyeHeight() > this.eyeHeight) {
-                this.eyeHeight = this.entity.getEyeHeight(Pose.STANDING) * EntityUtilKt.getScale(this.entity);
+                original.call(instance, this.entity.getEyeHeight(Pose.STANDING));
                 return;
             }
         }

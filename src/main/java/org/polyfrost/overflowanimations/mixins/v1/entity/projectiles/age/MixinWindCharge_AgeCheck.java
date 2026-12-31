@@ -39,7 +39,7 @@ public abstract class MixinWindCharge_AgeCheck {
     @WrapOperation(method = "shouldRenderAtSqrDistance", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/world/entity/projectile/hurtingprojectile/windcharge/WindCharge;tickCount:I"))
     private int overflowanimations$projectileAgeCheck(final WindCharge instance, final Operation<Integer> original) {
         final int originalTick = original.call(instance);
-        if (OverflowAnimations.isEnabled() && !OverflowAnimationsConfig.instance().other.projectileAgeCheck) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.projectileAgeCheck) {
             return originalTick + 2;
         } else {
             return originalTick;

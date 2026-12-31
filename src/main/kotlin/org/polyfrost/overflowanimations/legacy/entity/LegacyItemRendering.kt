@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.legacy.entity
 
-import com.mojang.blaze3d.platform.GlStateManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.render.model.block.BakedModel
 import net.minecraft.client.render.model.block.BakedQuad
@@ -38,7 +37,6 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.legacy.tint.LegacyGlint
 import java.util.Collections
 import java.util.WeakHashMap
-import kotlin.math.exp
 
 object LegacyItemRendering {
     private val FLAT_MODELS = WeakHashMap<BakedModel, BakedModel>()
@@ -83,16 +81,6 @@ object LegacyItemRendering {
     fun isFlatModel(model: BakedModel?): Boolean = FLAT.contains(model)
 
     @JvmStatic
-    fun hideGlint(model: BakedModel?): Boolean {
-        if (!isFlat(model)) {
-            return false
-        }
-
-        val items = OverflowAnimationsConfig.instance().items
-        return if (transform == ModelTransformations.Type.GROUND) !items.glintOnItemDrops2D else !items.glintOnItemFramed2D
-    }
-
-    @JvmStatic
     fun guiUseModel(item: ItemStack): String? {
         val player = Minecraft.getInstance().player
         if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().items.usingTextureInGUI.isLegacy || player == null) {
@@ -114,19 +102,5 @@ object LegacyItemRendering {
             }
         }
         return null
-    }
-
-    @JvmStatic
-    fun applyTransform(x: Float, y: Float, z: Float, rotationX: Float, rotationY: Float, rotationZ: Float, scale: Float) {
-        if (x == 0.0F && y == 0.0F && z == 0.0F && rotationX == 0.0F && rotationY == 0.0F && rotationZ == 0.0F && scale == 0.0F) {
-            return
-        }
-
-        GlStateManager.translatef(x, y, z)
-        GlStateManager.rotatef(rotationX, 1.0F, 0.0F, 0.0F)
-        GlStateManager.rotatef(rotationY, 0.0F, 1.0F, 0.0F)
-        GlStateManager.rotatef(rotationZ, 0.0F, 0.0F, 1.0F)
-        val factor = exp(scale)
-        GlStateManager.scalef(factor, factor, factor)
     }
 }

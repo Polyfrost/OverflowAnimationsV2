@@ -203,20 +203,22 @@ class LegacyPanoramaRenderer : AutoCloseable {
     }
 
     private fun rotateAndBlurCubeMap(pose: Matrix3x2f, width: Int, height: Int) {
-        repeat(7) {
-            copyTextureToTexture(
-                checkNotNull(this.panoramaTarget.getColorTexture()),
-                this.backgroundTexture
-            )
-
-            DeferredRenderer.of(descriptor("Legacy Panorama Blur")).use { renderer ->
-                renderer.setPipeline(OverflowAnimationsPipelines.LEGACY_PANORAMA_BLUR)
-                renderer.setTexture(
-                    "Sampler0",
-                    this.backgroundTextureView,
-                    RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)
+        Geometry.texturedScreenQuad(pose, width, height).use { quad ->
+            repeat(7) {
+                copyTextureToTexture(
+                    checkNotNull(this.panoramaTarget.getColorTexture()),
+                    this.backgroundTexture
                 )
-                renderer.drawGui(Geometry.texturedScreenQuad(pose, width, height))
+
+                DeferredRenderer.of(descriptor("Legacy Panorama Blur")).use { renderer ->
+                    renderer.setPipeline(OverflowAnimationsPipelines.LEGACY_PANORAMA_BLUR)
+                    renderer.setTexture(
+                        "Sampler0",
+                        this.backgroundTextureView,
+                        RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)
+                    )
+                    renderer.drawGui(quad)
+                }
             }
         }
     }

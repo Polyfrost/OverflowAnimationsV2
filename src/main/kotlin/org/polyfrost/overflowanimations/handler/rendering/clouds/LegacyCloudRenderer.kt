@@ -57,7 +57,6 @@ import net.minecraft.util.Mth
 import net.minecraft.util.profiling.ProfilerFiller
 import net.minecraft.world.phys.Vec3
 import org.joml.Vector3f
-import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines
 import org.polyfrost.overflowanimations.renderer.DynamicTransforms
 import org.polyfrost.overflowanimations.renderer.buffer.IndexedGeometry
@@ -315,12 +314,12 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
             val relativeCameraPos =
                 if (offsetTop < 0.0F) RelativeCameraPos.ABOVE_CLOUDS else (if (offsetBottom > 0.0F) RelativeCameraPos.BELOW_CLOUDS else RelativeCameraPos.INSIDE_CLOUDS)
             *///?} else {
-            val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
+            val pipelineSet = OverflowAnimationsPipelines.LEGACY_CLOUDS
             val pipeline = pipelineSet.get(state.cloudStatus)
             //?}
 
             //? if <26.3 {
-            /*val pipelineSet = OverflowAnimationsPipelines.getCloudsSet(OverflowAnimationsConfig.instance().other.planarSkyFog)
+            /*val pipelineSet = OverflowAnimationsPipelines.LEGACY_CLOUDS
             val pipeline = pipelineSet.get(cloudStatus)
             if (this.needsRebuild || cellX != this.prevCellX || cellZ != this.prevCellZ || relativeCameraPos != this.prevRelativeCameraPos || cloudStatus != this.prevType) {
                 this.needsRebuild = false
@@ -423,9 +422,9 @@ class LegacyCloudRenderer : SimplePreparableReloadListener<Optional<TextureData>
                                 cells[x + y * width] = CloudRenderer.packCellData(
                                     pixel,
                                     CloudRenderer.isCellEmpty(nativeImage.getPixel(x, Math.floorMod(y - 1, height))),
-                                    CloudRenderer.isCellEmpty(nativeImage.getPixel(Math.floorMod(x + 1, height), y)),
+                                    CloudRenderer.isCellEmpty(nativeImage.getPixel(Math.floorMod(x + 1, width), y)),
                                     CloudRenderer.isCellEmpty(nativeImage.getPixel(x, Math.floorMod(y + 1, height))),
-                                    CloudRenderer.isCellEmpty(nativeImage.getPixel(Math.floorMod(x - 1, height), y))
+                                    CloudRenderer.isCellEmpty(nativeImage.getPixel(Math.floorMod(x - 1, width), y))
                                 )
                             }
                         }

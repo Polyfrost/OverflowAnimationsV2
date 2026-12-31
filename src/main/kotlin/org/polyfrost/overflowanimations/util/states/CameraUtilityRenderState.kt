@@ -57,12 +57,4 @@ interface CameraUtilityRenderState {
     fun `overflowanimations$setYRot`(yRot: Float) {
         throw UnsupportedOperationException()
     }
-
-    fun `overflowanimations$getXRot`(): Float {
-        throw UnsupportedOperationException()
-    }
-
-    fun `overflowanimations$setXRot`(xRot: Float) {
-        throw UnsupportedOperationException()
-    }
 }

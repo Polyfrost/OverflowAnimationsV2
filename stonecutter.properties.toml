@@ -1,7 +1,7 @@
 mod.id = "overflowanimations"
 mod.name = "OverflowAnimations"
 mod.group = "org.polyfrost"
-mod.version = "5.1.15"
+mod.version = "6.0.0-alpha.1"
 mod.description = "Visual Tweaks/QOL Settings For Modern Minecraft Versions, Aimed At 1.7/1.8 players."
 
 publish.modrinth = "4Hfmgaef"
@@ -12,20 +12,6 @@ publish.github = "Polyfrost/OverflowAnimationsV2"
 deps.osl = "0.21.0"
 deps.argentum = "1.0.0+b45107a"
 deps.celeritas = "2.5.0-pre.1"
-deps.overflowparticles = "GPN2xTSL" # Modrinth version ID, v1.2.1
-
-["1.21.11"]
-deps.overflowparticles = "WXSZXTjq" # Modrinth version ID, v1.2.1
 
 ["26.1"]
 deps.minecraft = "26.1.2"
-deps.overflowparticles = "Qbu0w67p" # Modrinth version ID, v1.2.1
-
-["26.2"]
-deps.overflowparticles = "iHhwtsNj" # Modrinth version ID, v1.2.1
-
-["26.3"]
-deps.overflowparticles = "vOTB64cU" # Modrinth version ID, v1.2.1
-
-["26.4"]
-deps.overflowparticles = "vOTB64cU" # Modrinth version ID, v1.2.1 for 26.3; only its config and event API is used

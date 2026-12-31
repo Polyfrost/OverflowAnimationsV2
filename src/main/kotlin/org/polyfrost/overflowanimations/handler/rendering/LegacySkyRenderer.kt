@@ -37,7 +37,6 @@ import net.minecraft.util.ARGB
 /*import org.joml.Matrix4f
 *///?}
 import org.joml.Vector4f
-import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.handler.compatibility.IrisPipeline
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines
 import org.polyfrost.overflowanimations.renderer.DynamicTransforms
@@ -105,26 +104,8 @@ object LegacySkyRenderer {
 
     //? if <26.3 {
     /*@JvmField
-    val TOP_GEOMETRY = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
-        buildSkyHalf(
-            vertexConsumer,
-            16.0F,
-            false
-        )
-    }
-    *///?} else {
-    @JvmField
-    var TOP_GEOMETRY: IndexedGeometry? = null
-    //?}
-
-    //? if <26.3 {
-    /*@JvmField
     val BOTTOM_GEOMETRY = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
-        buildSkyHalf(
-            vertexConsumer,
-            -16.0F,
-            true
-        )
+        buildLowerSky(vertexConsumer)
     *///?} else {
     @JvmField
     var BOTTOM_GEOMETRY: IndexedGeometry? = null
@@ -133,22 +114,8 @@ object LegacySkyRenderer {
     //? if >=26.3 {
     @JvmStatic
     fun initialize() {
-        TOP_GEOMETRY = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
-            buildSkyHalf(
-                vertexConsumer,
-                16.0F,
-                false
-            )
-        }
-    //?}
-
-        //? if >=26.3 {
         BOTTOM_GEOMETRY = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
-            buildSkyHalf(
-                vertexConsumer,
-                -16.0F,
-                true
-            )
+            buildLowerSky(vertexConsumer)
         }
         //?}
     }
@@ -187,7 +154,7 @@ object LegacySkyRenderer {
                 )
 
                 renderer.setPipeline(
-                    OverflowAnimationsPipelines.getSkyPipeline(OverflowAnimationsConfig.instance().other.planarSkyFog),
+                    OverflowAnimationsPipelines.LEGACY_SKY,
                     IrisPipeline.SKY_BASIC
                 )
 
@@ -235,23 +202,14 @@ object LegacySkyRenderer {
         }
     }
 
-    private fun buildSkyHalf(vertexConsumer: VertexConsumer, y: Float, bottom: Boolean) {
+    private fun buildLowerSky(vertexConsumer: VertexConsumer) {
         val width = 64
         for (k in -384..384 step width) {
             for (l in -384..384 step width) {
-                var g = k
-                var h = k + width
-                if (bottom) {
-                    // Swap them
-                    val b = g
-                    g = h
-                    h = b
-                }
-
-                vertexConsumer.addVertex(g.toFloat(), y, l.toFloat())
-                vertexConsumer.addVertex(h.toFloat(), y, l.toFloat())
-                vertexConsumer.addVertex(h.toFloat(), y, (l + width).toFloat())
-                vertexConsumer.addVertex(g.toFloat(), y, (l + width).toFloat())
+                vertexConsumer.addVertex((k + width).toFloat(), -16.0F, l.toFloat())
+                vertexConsumer.addVertex(k.toFloat(), -16.0F, l.toFloat())
+                vertexConsumer.addVertex(k.toFloat(), -16.0F, (l + width).toFloat())
+                vertexConsumer.addVertex((k + width).toFloat(), -16.0F, (l + width).toFloat())
             }
         }
     }
@@ -261,10 +219,8 @@ object LegacySkyRenderer {
         voidBox?.close()
         voidBox = null
         //? if <26.3 {
-        /*TOP_GEOMETRY.close()
-        BOTTOM_GEOMETRY.close()
+        /*BOTTOM_GEOMETRY.close()
         *///?} else {
-        TOP_GEOMETRY?.close()
         BOTTOM_GEOMETRY?.close()
         //?}
     }

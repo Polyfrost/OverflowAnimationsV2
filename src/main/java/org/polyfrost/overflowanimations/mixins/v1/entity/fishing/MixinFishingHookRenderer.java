@@ -28,24 +28,20 @@ package org.polyfrost.overflowanimations.mixins.v1.entity.fishing;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
 import net.minecraft.client.renderer.entity.state.FishingHookRenderState;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
-import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
@@ -71,22 +67,10 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
     @ModifyArg(method = "lambda$submit$1", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/FishingHookRenderer;stringVertex(FFFLcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)V"), index = 7)
     //?}
     private static float overflowanimations$fishingRodLineThickness(final float lineWidth) {
-        if (OverflowAnimationsConfig.instance().items.thinFishingRodLineThickness) {
-            return 1.0F;
-        } else if (OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_13) <= 0) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_13) <= 0) {
             return 2.0F;
         } else {
             return lineWidth;
-        }
-    }
-
-    @ModifyExpressionValue(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;scale(D)Lnet/minecraft/world/phys/Vec3;"))
-    private Vec3 overflowanimations$customRodLine(final Vec3 original, final Player player, final float swing, final float partialTicks, @Local final int invert) {
-        final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        if (OverflowAnimations.isEnabled() && items.customRodLine) {
-            return original.add(new Vec3(items.rodLinePositionX * invert, items.rodLinePositionY, items.rodLinePositionZ).xRot(-player.getViewXRot(partialTicks) * Mth.DEG_TO_RAD).yRot(-player.getViewYRot(partialTicks) * Mth.DEG_TO_RAD));
-        } else {
-            return original;
         }
     }
 
@@ -124,26 +108,6 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
     private double overflowanimations$fishingRodLinePositionThirdPerson(final double original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.fishingRodVersion == FishingRodVersionSetting.V1_7) {
             return original + 0.05;
-        } else {
-            return original;
-        }
-    }
-
-    @WrapOperation(method = "getPlayerHandPos", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/FishingHookRenderer;getHoldingArm(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/entity/HumanoidArm;"))
-    private HumanoidArm overflowanimations$fixCastLineCheck(final Player owner, final Operation<HumanoidArm> original) {
-        final HumanoidArm value = original.call(owner);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixCastLineCheck && value != owner.getMainArm() && !(owner.getOffhandItem().getItem() instanceof FishingRodItem)) {
-            return value.getOpposite();
-        } else {
-            return value;
-        }
-    }
-
-    @ModifyArg(method = "extractRenderState(Lnet/minecraft/world/entity/projectile/FishingHook;Lnet/minecraft/client/renderer/entity/state/FishingHookRenderState;F)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/FishingHookRenderer;getPlayerHandPos(Lnet/minecraft/world/entity/player/Player;FF)Lnet/minecraft/world/phys/Vec3;"), index = 1)
-    private float overflowanimations$fixCastLineSwing(final float original, @Local(argsOnly = true, ordinal = 0) final FishingHook entity) {
-        final Player player = entity.getPlayerOwner();
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixCastLineSwing && player != null) {
-            return original * EntityUtilKt.getHandMultiplier(player);
         } else {
             return original;
         }

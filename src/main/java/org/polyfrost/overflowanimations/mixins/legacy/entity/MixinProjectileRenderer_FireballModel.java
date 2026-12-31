@@ -37,10 +37,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
-import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -62,25 +59,10 @@ public abstract class MixinProjectileRenderer_FireballModel extends EntityRender
         GlStateManager.rotatef(180.0F - this.dispatcher.cameraYaw, 0.0F, 1.0F, 0.0F);
         GlStateManager.rotatef(-this.dispatcher.cameraPitch, 1.0F, 0.0F, 0.0F);
         GlStateManager.translatef(0.0F, 0.125F, 0.0F);
-        overflowanimations$fireballTransforms();
         Minecraft.getInstance().getItemRenderer().renderItemInHand(new ItemStack(Items.FIRE_CHARGE), ModelTransformations.Type.GROUND);
         GlStateManager.disableRescaleNormal();
         GlStateManager.popMatrix();
         super.render(entity, dx, dy, dz, yaw, tickDelta);
         ci.cancel();
-    }
-
-    @Inject(method = "render(Lnet/minecraft/entity/projectile/ProjectileEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;begin(ILnet/minecraft/client/render/vertex/VertexFormat;)V"))
-    private void overflowanimations$fireballSpriteTransforms(final CallbackInfo ci) {
-        if (!OverflowAnimations.isEnabled()) {
-            return;
-        }
-        overflowanimations$fireballTransforms();
-    }
-
-    @Unique
-    private static void overflowanimations$fireballTransforms() {
-        final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        LegacyItemRendering.applyTransform(items.fireballPositionX, items.fireballPositionY, items.fireballPositionZ, items.fireballRotationX, items.fireballRotationY, items.fireballRotationZ, items.fireballScale);
     }
 }

@@ -44,9 +44,6 @@ class MovementConfigCategory : Category {
     var capeMovement = if (LEGACY) CapeMovementSetting.V1_12 else CapeMovementSetting.V1_13
 
     @JvmField
-    var disableCapeLean = false
-
-    @JvmField
     var disableCapeSwingRotation = LEGACY
 
     @JvmField
@@ -92,18 +89,6 @@ class MovementConfigCategory : Category {
     @JvmField
     var slimArmPosition = if (LEGACY) SlimArmPositionSetting.V1_15 else SlimArmPositionSetting.VANILLA
 
-    @JvmField
-    var disableHurtCamera = false
-
-    @JvmField
-    var dinnerboneMode = false
-
-    @JvmField
-    var dinnerboneModeEntities = false
-
-    @JvmField
-    var wavyArms = false
-
     override fun bundle(): EntryBundle {
         val bundle = EntryBundle(this, "movement")
 
@@ -124,19 +109,12 @@ class MovementConfigCategory : Category {
 
         bundle.group("modern")
             .booleanEntry("offsetHurtTiltTime")
-            .booleanEntry("disableHurtCamera")
 
         bundle.group("cape")
             .enumEntry("capeMovement", CapeMovementSetting::class.java)
-            .booleanEntry("disableCapeLean")
             .booleanEntry("disableCapeSwingRotation")
             .booleanEntry("capeChestplateTranslation")
             .booleanEntry("capeSneakPosition")
-
-        bundle.group("fun")
-            .booleanEntry("dinnerboneMode")
-            .booleanEntry("dinnerboneModeEntities")
-            .booleanEntry("wavyArms")
 
         return bundle
     }

@@ -3,11 +3,15 @@
 [![Modrinth downloads](https://img.shields.io/modrinth/dt/4Hfmgaef?style=flat&logo=modrinth&label=Modrinth&color=1bd96a)](https://modrinth.com/mod/animations)
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1147257?style=flat&logo=curseforge&label=CurseForge&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/animations)
 
-OverflowAnimations brings back animations and visuals from older versions of Minecraft, mostly 1.7 and 1.8. Every option says which version it comes from, and a lot of them let you choose between several.
+OverflowAnimations brings back animations and visuals from older versions of Minecraft, mostly 1.7 and 1.8. Every option copies a real Minecraft release and says which one, and a lot of them let you choose between several.
+
+There are no size, position or speed settings. To customize how items look in your hand, use our other mod.
 
 You can use `/overflowanimations presets` to set everything to a 1.7, 1.8 or modern look at once (Fabric versions).
 
 ### Defaults
+
+On modern versions everything starts out vanilla. On 1.8.9 these are some of the options that are on by default:
 
 - 1.7 held item and fishing rod positions
 - Swing your arm while using an item and while mining
@@ -22,9 +26,6 @@ You can use `/overflowanimations presets` to set everything to a 1.7, 1.8 or mod
 
 - Old enchantment glint for items, armor and potions
 - 2D dropped items and item frame items, like in 1.7
-- Scale, move and rotate the held item
-- Custom swing speed
-- Reposition the eating, drinking and blocking animations, dropped items and projectiles
 - Equip animation and fishing rod position from several versions
 
 ![1.7 rod position](screenshots/old_rod_position.png)
@@ -33,8 +34,7 @@ You can use `/overflowanimations presets` to set everything to a 1.7, 1.8 or mod
 
 - Sneak animation, cape movement and backwards walking from older versions
 - The 1.8 hurt camera tilt
-- Red damage tint on armor, held items and capes
-- Dinnerbone mode for players or every entity
+- The 1.7 hit color, and armor that turns red when hit
 
 ### Screen and HUD
 
@@ -56,7 +56,7 @@ Most of these need 1.21.6 or newer.
 
 ### Extras
 
-- A Fixes category for small vanilla bugs (Fabric versions)
+- Fixes that bring back how an older version behaved
 - Three optional resource packs with 1.8 era textures, the 1.12.2 panorama and old water
 - `/overflowanimations on` and `off` switch everything at once
 - Press `\` to open your settings

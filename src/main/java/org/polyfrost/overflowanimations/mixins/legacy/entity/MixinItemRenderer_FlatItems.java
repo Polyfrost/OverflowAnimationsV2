@@ -98,6 +98,6 @@ public abstract class MixinItemRenderer_FlatItems {
 
     @ModifyExpressionValue(method = "renderItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/render/model/block/BakedModel;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;hasEnchantmentGlint()Z"))
     private boolean overflowanimations$flatItemGlint(final boolean original, final ItemStack stack, final BakedModel model) {
-        return original && !LegacyItemRendering.hideGlint(model);
+        return original && !LegacyItemRendering.isFlat(model);
     }
 }

@@ -25,8 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.gui.centered_widgets;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 //? if <26.1 {
 /*import net.minecraft.client.gui.GuiGraphics;
 *///?} else {
@@ -57,15 +56,15 @@ public abstract class MixinAbstractSelectionList<E extends AbstractSelectionList
     }
 
     //? if <26.1 {
-    /*@WrapOperation(method = "renderItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractSelectionList;isFocused()Z"))
+    /*@ModifyExpressionValue(method = "renderItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractSelectionList;isFocused()Z"))
     *///?} else {
-    @WrapOperation(method = "extractItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractSelectionList;isFocused()Z"))
+    @ModifyExpressionValue(method = "extractItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractSelectionList;isFocused()Z"))
     //?}
-    private boolean overflowanimations$listWidgetSelectedBorderColor(AbstractSelectionList<?> instance, Operation<Boolean> original) {
+    private boolean overflowanimations$listWidgetSelectedBorderColor(final boolean original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.listWidgetSelectedBorderColor) {
             return false;
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 }

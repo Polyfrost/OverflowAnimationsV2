@@ -52,25 +52,4 @@ public abstract class MixinChatComponent_OldPosition {
             return original;
         }
     }
-
-    // TODO
-    /*@Expression("40.0")
-    @ModifyExpressionValue(method = "handleChatQueueClicked", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private double overflowanimations$oldChatPosition$handleChatQueueClicked(double original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldChatPosition) {
-            return overflowanimations$oldChatY;
-        } else {
-            return original;
-        }
-    }
-
-    @Expression("40.0")
-    @ModifyExpressionValue(method = "screenToChatY", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private double overflowanimations$oldChatPosition$screenToChatY(double original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldChatPosition) {
-            return overflowanimations$oldChatY;
-        } else {
-            return original;
-        }
-    }*/
 }

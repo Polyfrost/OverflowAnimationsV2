@@ -30,7 +30,6 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
-import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -52,15 +51,9 @@ public abstract class MixinItemSpriteRenderer_LegacyProjectiles {
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItemInHand(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/resource/model/ModelTransformations$Type;)V"))
     private void overflowanimations$projectileTransforms(final CallbackInfo ci) {
-        if (!OverflowAnimations.isEnabled()) {
-            return;
-        }
-        final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        if (items.legacyProjectiles) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyProjectiles) {
             GlStateManager.translatef(0.0F, 0.25F, 0.0F);
         }
-
-        LegacyItemRendering.applyTransform(items.projectilePositionX, items.projectilePositionY, items.projectilePositionZ, items.projectileRotationX, items.projectileRotationY, items.projectileRotationZ, items.projectileScale);
     }
 
     @Unique

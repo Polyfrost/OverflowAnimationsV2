@@ -25,14 +25,12 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.general.camera.view_bobbing;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-//? if >=1.21.9 <26.1 {
-/*import net.minecraft.client.entity.ClientAvatarState;
-*///?}
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 //? if >=26.1 {
@@ -63,16 +61,16 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     private Minecraft minecraft;
 
     //? if <26.1 {
-    /*@WrapOperation(method = "bobHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getHurtDir()F"))
-    private float overflowanimations$damageTilt(final LivingEntity instance, final Operation<Float> original) {
+    /*@ModifyExpressionValue(method = "bobHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getHurtDir()F"))
+    private float overflowanimations$damageTilt(final float original) {
     *///?} else {
-    @WrapOperation(method = "bobHurt", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;hurtDir:F", opcode = Opcodes.GETFIELD))
-    private float overflowanimations$damageTilt(final CameraEntityRenderState instance, final Operation<Float> original) {
+    @ModifyExpressionValue(method = "bobHurt", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;hurtDir:F", opcode = Opcodes.GETFIELD))
+    private float overflowanimations$damageTilt(final float original) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.damageTilt.isLegacy()) {
             return 0.0F;
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 
@@ -116,27 +114,27 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     }
 
     //? if <26.1 {
-    /*@WrapOperation(method = "bobView", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/ClientAvatarState;getBackwardsInterpolatedWalkDistance(F)F"))
-    private float overflowanimations$viewBobbing$changeDistance(final ClientAvatarState instance, final float tickDelta, final Operation<Float> original) {
+    /*@ModifyExpressionValue(method = "bobView", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/ClientAvatarState;getBackwardsInterpolatedWalkDistance(F)F"))
+    private float overflowanimations$viewBobbing$changeDistance(final float original, final PoseStack poseStack, final float tickDelta) {
         final Entity bobbingStorage = this.minecraft.getCameraEntity();
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakBobbing == SneakBobbingSetting.V1_21_1 && bobbingStorage != null) {
             final float walkDist = bobbingStorage.overflowanimations$getHorizontalSpeed();
             final float walkDistO = bobbingStorage.overflowanimations$getPreviousHorizontalSpeed();
             return -(walkDist + (walkDist - walkDistO) * tickDelta);
         } else {
-            return original.call(instance, tickDelta);
+            return original;
         }
     }
     *///?} else {
-    @WrapOperation(method = "bobView", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;backwardsInterpolatedWalkDistance:F", opcode = Opcodes.GETFIELD))
-    private float overflowanimations$viewBobbing$changeDistance(final CameraEntityRenderState instance, final Operation<Float> original) {
+    @ModifyExpressionValue(method = "bobView", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/level/CameraEntityRenderState;backwardsInterpolatedWalkDistance:F", opcode = Opcodes.GETFIELD))
+    private float overflowanimations$viewBobbing$changeDistance(final float original) {
         final Entity bobbingStorage = this.minecraft.getCameraEntity();
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakBobbing == SneakBobbingSetting.V1_21_1 && bobbingStorage != null) {
             final float walkDist = bobbingStorage.overflowanimations$getHorizontalSpeed();
             final float walkDistO = bobbingStorage.overflowanimations$getPreviousHorizontalSpeed();
             return -(walkDist + (walkDist - walkDistO) * Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true));
         } else {
-            return original.call(instance);
+            return original;
         }
     }
     //?}

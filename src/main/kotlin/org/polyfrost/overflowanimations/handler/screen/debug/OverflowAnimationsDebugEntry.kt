@@ -59,7 +59,7 @@ class OverflowAnimationsDebugEntry : DebugScreenEntry {
         list.add("OverflowAnimations " + OverflowAnimationsConstants.VERSION + (if (OverflowAnimationsConstants.IS_DEVELOPMENT) " - Development Version" else ""))
         if (!ServerFeatureManager.ENABLED_SERVER_FEATURES.isEmpty()) {
             list.add("Enabled Server Features:")
-            for (feature in ServerFeatures.allFeatures()) {
+            for (feature in ServerFeatureManager.ENABLED_SERVER_FEATURES) {
                 if (feature != ServerFeatures.ALL) {
                     list.add(" - " + feature.identifier.path)
                 }

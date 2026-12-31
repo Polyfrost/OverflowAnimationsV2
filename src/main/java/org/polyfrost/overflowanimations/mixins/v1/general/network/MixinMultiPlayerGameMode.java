@@ -43,14 +43,11 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 @Mixin(MultiPlayerGameMode.class)
 public abstract class MixinMultiPlayerGameMode {
     @Shadow
-    private float destroyProgress;
-
-    @Shadow
     private GameType localPlayerMode;
 
     @ModifyReturnValue(method = "getDestroyStage", at = @At("RETURN"))
     private int overflowanimations$blockMiningProgress(final int original) {
-        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockMiningProgress.isLegacy() ? ((int) (this.destroyProgress * 10.0F)) - 1 : original;
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockMiningProgress.isLegacy() ? Math.max(original - 1, -1) : original;
     }
 
     @WrapOperation(method = "performUseItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;useOn(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;"))

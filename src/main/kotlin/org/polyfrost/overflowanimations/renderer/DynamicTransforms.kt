@@ -45,17 +45,11 @@ object DynamicTransforms {
 
     class Builder {
         private var modelViewMatrix: Matrix4f? = null
-        private var textureMatrix: Matrix4f? = null
         private var shaderColor = Vector4f(1.0F)
         private var modelOffset = Vector3f()
 
         fun withModelViewMatrix(matrix4f: Matrix4f): Builder {
             this.modelViewMatrix = matrix4f
-            return this
-        }
-
-        fun withTextureMatrix(matrix4f: Matrix4f): Builder {
-            this.textureMatrix = matrix4f
             return this
         }
 
@@ -90,7 +84,7 @@ object DynamicTransforms {
             //?}
             this.shaderColor,
             this.modelOffset,
-            this.textureMatrix ?: Matrix4f()
+            Matrix4f()
         )
     }
 }

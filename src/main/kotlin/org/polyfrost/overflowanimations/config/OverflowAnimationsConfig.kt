@@ -33,6 +33,7 @@ import net.fabricmc.loader.api.FabricLoader
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
+import org.polyfrost.oneconfig.api.config.v1.ConfigManager
 import org.polyfrost.oneconfig.api.config.v1.Properties
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Tree
@@ -67,7 +68,6 @@ import org.polyfrost.overflowanimations.util.enums.CapeMovementSetting
 import org.polyfrost.overflowanimations.util.enums.DebugCrosshairSetting
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting
 import org.polyfrost.overflowanimations.util.enums.DamageTiltSetting
-import org.polyfrost.overflowanimations.util.enums.DamageTintHeldItemsSetting
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.polyfrost.overflowanimations.util.enums.InventoryEffectsSetting
 import org.polyfrost.overflowanimations.util.enums.ItemGlintSetting
@@ -100,7 +100,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         *///?} else
         private const val ID = SHARED_ID
         private val CONFIG_DIR = FabricLoader.getInstance().configDir
-        private const val CONFIG_VERSION = 15
+        private const val CONFIG_VERSION = 16
 
         private var savedConfig = readSavedConfig()
         private var legacyConfig = takeLegacyConfig()
@@ -150,9 +150,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             migrateCapeMovement(root)
             migrateLegacyGlint(root)
             migrateVersionToggles(root)
-            migrateDamageTintItems(root)
             migrateRenamedLegacyToggles(root)
-            migrateDropsFaceCamera(root)
+            for ((_, category) in root.entrySet()) {
+                if (category is JsonObject) RemovedOptions.migrate(category)
+            }
             return root
         }
 
@@ -172,19 +173,32 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             return readObject(filePath)
         }
 
+        // OneConfig resets the whole file when it holds an enum class or value that no longer exists
+        private fun migrateRemovedOptions(path: Path) {
+            val root = readObject(path) ?: return
+            if (!RemovedOptions.migrate(root)) return
+
+            try {
+                val temporary = path.resolveSibling("$ID.migrating")
+                Files.writeString(temporary, GSON.toJson(root))
+                Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING)
+            } catch (exception: Exception) {
+                LOGGER.error("Failed to migrate removed options!", exception)
+            }
+        }
+
         private fun readObject(path: Path): JsonObject? = try {
             if (Files.exists(path)) GSON.fromJson(Files.readString(path), JsonObject::class.java) else null
         } catch (_: Exception) {
             null
         }
 
-        // The Extras category was removed. Its surviving options moved to Other, Screen and Items, everything else was dropped.
+        // The Extras category was removed. Its surviving options moved to Other and Items, everything else was dropped.
         private fun migrateExtras(root: JsonObject) {
             val extras = root.remove("extras") as? JsonObject ?: return
 
-            moveEntries(extras, root, "other", "damage_tint_items", "damage_tint_cape", "old_water_color_effects")
-            moveEntries(extras, root, "screen", "legacy_loading_screen_progress_bar")
-            moveEntries(extras, root, "items", "item_scale_x", "item_scale_y", "item_scale_z", "item_offset_x", "item_offset_y", "item_offset_z", "item_rotation_x", "item_rotation_y", "item_rotation_z", "apply_customization_to_block_items", "custom_swing_speed", "item_swing_speed", "haste_swing_speed", "mining_fatigue_swing_speed", "ignore_haste_speed", "ignore_mining_fatigue_speed", "offhand_usage_swinging", "always_usage_swing", "fake_miss_penalty_swing", "disable_swing_translate", "disable_swing_pivot", "legacy_swing_animation")
+            moveEntries(extras, root, "other", "old_water_color_effects")
+            moveEntries(extras, root, "items", "fake_miss_penalty_swing", "legacy_swing_animation")
         }
 
         private fun migrateSneakBobbing(root: JsonObject) {
@@ -238,19 +252,6 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
                 val value = category.remove(oldName) as? JsonPrimitive ?: continue
                 category.addProperty(newName, if (value.asBoolean) enabledValue else disabledValue)
             }
-        }
-
-        private fun migrateDropsFaceCamera(root: JsonObject) {
-            val items = root.get("items") as? JsonObject ?: return
-            if ((items.remove("item_drops_face_camera") as? JsonPrimitive)?.asBoolean == true && (items.get("dropped_items2_d") as? JsonPrimitive)?.asString != "FLAT") {
-                items.addProperty("dropped_items2_d", "MODEL_FACING_CAMERA")
-            }
-        }
-
-        private fun migrateDamageTintItems(root: JsonObject) {
-            val other = root.get("other") as? JsonObject ?: return
-            val value = other.remove("damage_tint_items") as? JsonPrimitive ?: return
-            other.addProperty("damage_tint_held_items", if (value.asBoolean) "BOTH" else "OFF")
         }
 
         private fun migrateLegacyGlint(root: JsonObject) {
@@ -351,10 +352,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
     }
 
     override fun initialize(byConfigManager: Boolean) {
+        migrateRemovedOptions(ConfigManager.active().folder.resolve(ID))
         super.initialize(byConfigManager)
         if (this.tree != null) {
             this.disableAllUnless("modEnabled")
-            this.migrateDropsFaceCamera()
         }
         val saved = savedConfig
         val legacy = legacyConfig
@@ -364,7 +365,8 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             return
         }
 
-        if (legacy != null && this.tree != null) {
+        val imported = legacy != null && this.tree != null
+        if (legacy != null && imported) {
             this.importLegacyConfig(legacy)
             legacyConfig = null
             this.save()
@@ -380,10 +382,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
                 if (saved != null && saved.has("oldCapeMovement")) {
                     this.movement.capeMovement = if (isTrue(saved, "oldCapeMovement")) CapeMovementSetting.V1_12 else CapeMovementSetting.V1_13
                 }
-                this.migrateDefaults()
+                this.migrateDefaults(imported)
             }
 
-            if (this.configVersion < 2) {
+            if (this.configVersion < 2 && !imported) {
                 this.movement.longerUnsneak = UnsneakSetting.LONG
             }
 
@@ -391,7 +393,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
                 this.movement.sneakBobbing = SneakBobbingSetting.V1_21_2
             }
 
-            if (this.configVersion < 4) {
+            if (this.configVersion < 4 && !imported) {
                 this.screen.inventoryEffects = InventoryEffectsSetting.V1_21_10
             }
 
@@ -404,14 +406,10 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             }
 
             //? if >1.8.9 {
-            if (this.configVersion < 7 && !isFalse(saved, "longUnsneakLegacyOnly")) {
+            if (this.configVersion < 7 && !imported && !isFalse(saved, "longUnsneakLegacyOnly")) {
                 this.movement.longerUnsneak = UnsneakSetting.MATCH_SNEAK_ANIMATION
             }
             //?}
-
-            if (this.configVersion < 8 && saved != null && isTrue(saved, "damageTintItems")) {
-                this.other.damageTintHeldItems = DamageTintHeldItemsSetting.BOTH
-            }
 
             //? if >1.8.9 {
             if (this.configVersion < 10) {
@@ -429,11 +427,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             }
             *///?}
 
-            if (this.configVersion < 12) {
-                this.items.fakeMissPenaltyParticles = false
-            }
-
-            if (this.configVersion < 13) {
+            if (this.configVersion < 13 && !imported) {
                 this.other.damageTintStyle = DamageTintSetting.VANILLA
             }
 
@@ -453,15 +447,6 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         }
 
         savedConfig = null
-    }
-
-    // read from the tree instead of savedConfig, which only covers the default profile
-    private fun migrateDropsFaceCamera() {
-        val facesCamera = this.tree.remove("itemDropsFaceCamera") as? Property<*> ?: return
-        if (facesCamera.get() == true && this.items.droppedItems2D == DroppedItemsSetting.MODEL) {
-            this.items.droppedItems2D = DroppedItemsSetting.MODEL_FACING_CAMERA
-        }
-        this.save()
     }
 
     private fun migrateLegacyToggles(saved: JsonObject?) {
@@ -487,15 +472,9 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         }
     }
 
-    private fun migrateDefaults() {
+    private fun migrateDefaults(imported: Boolean) {
         val items = this.items
         val screen = this.screen
-        if (items.rodLinePositionX == -0.36F && items.rodLinePositionY == 0.03F && items.rodLinePositionZ == 0.35F) {
-            items.rodLinePositionX = 0.0F
-            items.rodLinePositionY = 0.0F
-            items.rodLinePositionZ = 0.0F
-        }
-
         if (items.fishingRodVersion == FishingRodVersionSetting.VANILLA) {
             items.fishingRodVersion = FishingRodVersionSetting.V1_17
         }
@@ -504,6 +483,8 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             screen.debugCrosshairStyle = DebugCrosshairSetting.VANILLA
         }
 
+        if (imported) return
+
         items.itemPickupPosition = false
         items.fakeMissPenaltySwing = true
         //? if <=1.8.9 {
@@ -511,7 +492,6 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         items.armorGlint = ArmorGlintSetting.V1_19_4
         items.potionGlint = PotionGlintSetting.VANILLA
         *///?}
-        items.fishingRodLineFov = true
     }
 
     //? if >1.8.9 {
@@ -571,7 +551,6 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         other.persistentBlockOutline = false
         other.maxGlintProperties = false
         other.disableRandomBlockRotations = false
-        other.planarSkyFog = false
     }
     *///?}
 

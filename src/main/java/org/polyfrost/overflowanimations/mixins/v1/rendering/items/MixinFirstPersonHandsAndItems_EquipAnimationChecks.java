@@ -27,8 +27,7 @@ package org.polyfrost.overflowanimations.mixins.v1.rendering.items;
 
 //? if >=26.3 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.player.FirstPersonHandsAndItems;
 import net.minecraft.client.player.LocalPlayer;
@@ -42,7 +41,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.EquipAnimationVersionSetting;
@@ -78,43 +76,32 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
     //?}
 
     //? if >=26.3 {
-    @Inject(method = "shouldInstantlyReplaceVisibleItem", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$skipEquipAnimation(final ItemStack currentlyVisibleItem, final ItemStack expectedItem, final LocalPlayer player, final CallbackInfoReturnable<Boolean> cir) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion == EquipAnimationVersionSetting.DISABLED && player != null) {
-            cir.setReturnValue(true);
-        }
+    @ModifyReturnValue(method = "shouldInstantlyReplaceVisibleItem", at = @At("RETURN"))
+    private boolean overflowanimations$skipEquipAnimation(final boolean original) {
+        return original || (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.equipAnimationVersion == EquipAnimationVersionSetting.DISABLED);
     }
     //?}
 
     //? if >=26.3 {
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isHandsBusy()Z"))
-    private boolean overflowanimations$heldItemVisibilityInBoat(final LocalPlayer instance, final Operation<Boolean> original) {
-        return (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.heldItemVisibilityInBoat) && original.call(instance);
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isHandsBusy()Z"))
+    private boolean overflowanimations$heldItemVisibilityInBoat(final boolean original) {
+        return (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.heldItemVisibilityInBoat) && original;
     }
     //?}
 
     //? if >=26.3 {
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemSwapScale(F)F"))
-    private float overflowanimations$legacySwingAnimation(final LocalPlayer instance, final float delta, final Operation<Float> original) {
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemSwapScale(F)F"))
+    private float overflowanimations$legacySwingAnimation(final float original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacySwingAnimation) {
             return 1.0F;
         } else {
-            return original.call(instance, delta);
+            return original;
         }
-    }
-    //?}
-
-    //? if >=26.3 {
-    @ModifyExpressionValue(method = "tick", at = {@At(value = "CONSTANT", args = "floatValue=0.4F"), @At(value = "CONSTANT", args = "floatValue=-0.4F")})
-    private float overflowanimations$reequipSpeed(final float original) {
-        return OverflowAnimations.isEnabled() ? Math.copySign(OverflowAnimationsConfig.instance().items.reequipSpeed, original) : original;
     }
     //?}
 
     //? if >=26.3 {
     // Fixes MC-262560
-    // the exact held stack instance matters, not a stack with equal contents
-    @SuppressWarnings("ReferenceEquality")
     @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F", ordinal = 2), index = 0)
     private float overflowanimations$handleEquipLogic(final float value, @Local(argsOnly = true, name = "player") final LocalPlayer player, @Local(name = "attackAnim") float attackAnim) {
         final EquipAnimationVersionSetting setting = OverflowAnimationsConfig.instance().items.equipAnimationVersion;
@@ -124,15 +111,12 @@ public abstract class MixinFirstPersonHandsAndItems_EquipAnimationChecks {
     //?}
 
             //? if >=26.3 {
-            float mainHandTargetHeight = stackCopy == this.overflowanimations$mainHandItem ? scale : 0;
-            if (this.overflowanimations$mainHandItem.isEmpty() && stackCopy.isEmpty()) {
-                mainHandTargetHeight = scale;
-            }
+            float mainHandTargetHeight = this.overflowanimations$mainHandItem.isEmpty() && stackCopy.isEmpty() ? scale : 0;
             //?}
 
             //? if >=26.3 {
             if (!stackCopy.isEmpty() && !this.overflowanimations$mainHandItem.isEmpty() &&
-                    stackCopy != this.overflowanimations$mainHandItem && stackCopy.getItem() == this.overflowanimations$mainHandItem.getItem() &&
+                    ItemStack.isSameItem(stackCopy, this.overflowanimations$mainHandItem) &&
                     (stackCopy.getDamageValue() == this.overflowanimations$mainHandItem.getDamageValue() || (this.overflowanimations$currentSlot == player.getInventory().getSelectedSlot() && player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND))) {
                 this.overflowanimations$mainHandItem = stackCopy;
                 this.mainHandItem = player.getInventory().getSelectedItem();

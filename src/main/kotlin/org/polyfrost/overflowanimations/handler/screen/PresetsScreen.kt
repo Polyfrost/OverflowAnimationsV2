@@ -57,29 +57,17 @@ class PresetsScreen(private val original: Screen?) :
         this.setupVersionButtons()
 
         val doneButton = Button.builder(CommonComponents.GUI_DONE) { _: Button ->
-            if (this.presetVersion != GeneralConfigUtil.getEnum(GeneralConfigUtil.PRESET_VERSION_KEY, PresetVersion.VANILLA)) {
-                GeneralConfigUtil.put(GeneralConfigUtil.PRESET_VERSION_KEY, this.presetVersion)
-                this.presetVersion.apply()
-                //? if <26.1 {
-                /*this.minecraft.gui.chat.addMessage(
-                *///?} elif 26.1 {
-                /*this.minecraft.gui.chat.addClientSystemMessage(
-                *///?} else {
-                this.minecraft.gui.hud.chat.addClientSystemMessage(
-                //?}
-                    Component.literal("Applied preset " + this@PresetsScreen.presetVersion.name + "!").withColor(-0xFF0100)
-                )
-            } else {
-                //? if <26.1 {
-                /*this.minecraft.gui.chat.addMessage(
-                *///?} elif 26.1 {
-                /*this.minecraft.gui.chat.addClientSystemMessage(
-                *///?} else {
-                this.minecraft.gui.hud.chat.addClientSystemMessage(
-                //?}
-                    Component.literal("No preset applied as it already matches what you have!").withStyle(ChatFormatting.GOLD)
-                )
-            }
+            GeneralConfigUtil.put(GeneralConfigUtil.PRESET_VERSION_KEY, this.presetVersion)
+            this.presetVersion.apply()
+            //? if <26.1 {
+            /*this.minecraft.gui.chat.addMessage(
+            *///?} elif 26.1 {
+            /*this.minecraft.gui.chat.addClientSystemMessage(
+            *///?} else {
+            this.minecraft.gui.hud.chat.addClientSystemMessage(
+            //?}
+                Component.literal("Applied preset " + this@PresetsScreen.presetVersion.name + "!").withColor(-0xFF0100)
+            )
 
             //? if <26.2 {
             /*this.minecraft.setScreen(this.original)

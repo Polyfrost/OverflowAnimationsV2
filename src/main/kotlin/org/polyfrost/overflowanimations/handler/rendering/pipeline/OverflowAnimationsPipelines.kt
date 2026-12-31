@@ -281,21 +281,6 @@ object OverflowAnimationsPipelines {
                 .build()
         )
 
-    @JvmField
-    val LEGACY_SKY_PLANAR_FOG: RenderPipeline =
-        registerPipeline(
-            RenderPipeline.builder(LEGACY_SKY_SNIPPET)
-                .withLocation(location("pipeline/legacy_sky_planar_fog"))
-                .withShaderDefine("PLANAR_FOG")
-                .build()
-        )
-
-    @JvmStatic
-    fun getSkyPipeline(planar: Boolean) = if (planar)
-        LEGACY_SKY_PLANAR_FOG
-    else
-        LEGACY_SKY
-
     // Clouds
     @JvmField
     val LEGACY_CLOUDS_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
@@ -320,20 +305,6 @@ object OverflowAnimationsPipelines {
         "legacy_clouds",
         LEGACY_CLOUDS_SNIPPET
     )
-
-    @JvmField
-    val LEGACY_CLOUDS_PLANAR = CloudPipelineSet.create(
-        "legacy_clouds_planar",
-        RenderPipeline.builder(LEGACY_CLOUDS_SNIPPET)
-            .withShaderDefine("PLANAR_FOG")
-            .buildSnippet()
-    )
-
-    @JvmStatic
-    fun getCloudsSet(planar: Boolean) = if (planar)
-        LEGACY_CLOUDS_PLANAR
-    else
-        LEGACY_CLOUDS
 
     // Lighting
     //? if >=26.2 {

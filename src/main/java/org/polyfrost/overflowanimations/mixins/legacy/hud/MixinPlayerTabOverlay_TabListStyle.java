@@ -45,7 +45,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
@@ -107,10 +106,5 @@ public abstract class MixinPlayerTabOverlay_TabListStyle {
             }
         }
         GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F);
-    }
-
-    @ModifyVariable(method = "render", at = @At("STORE"), ordinal = 0)
-    private boolean overflowanimations$disablePlayerHeads(final boolean showHeads) {
-        return showHeads && (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.tabListStyle != TabListSetting.NO_HEADS);
     }
 }

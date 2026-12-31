@@ -25,8 +25,7 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.sneaking;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -45,12 +44,12 @@ public abstract class MixinAvatarRenderer_FixSneakFeetPosition<AvatarLikeEntity 
         super(context, model, shadowRadius);
     }
 
-    @WrapOperation(method = "getRenderOffset(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/world/phys/Vec3;", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isCrouching:Z"))
-    private boolean overflowanimations$fixSneakingFeetPosition(final AvatarRenderState instance, final Operation<Boolean> original) {
+    @ModifyExpressionValue(method = "getRenderOffset(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/world/phys/Vec3;", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isCrouching:Z"))
+    private boolean overflowanimations$fixSneakingFeetPosition(final boolean original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixSneakingFeetPosition) {
             return false;
         } else {
-            return original.call(instance);
+            return original;
         }
     }
 }

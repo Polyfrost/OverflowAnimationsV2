@@ -40,6 +40,7 @@ import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 //?}
 import net.minecraft.client.renderer.texture.OverlayTexture
+import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.joml.Matrix3x2f
@@ -190,7 +191,7 @@ fun setOverlayColor(color: Int) {
 }
 
 fun updateOverlayTint(style: DamageTintSetting = OverflowAnimationsConfig.instance().other.damageTintStyle) {
-    if (style == DamageTintSetting.VANILLA) {
+    if (!OverflowAnimations.isEnabled() || style == DamageTintSetting.VANILLA) {
         resetOverlayTexture()
     } else {
         setOverlayColor(style.getColor(1.0F))

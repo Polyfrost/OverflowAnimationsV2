@@ -54,7 +54,7 @@ data class SetServerFeaturesPayload(
                     bitSet.set(feature.raw)
                 }
 
-                buffer.writeBitSet(bitSet)
+                buffer.writeBytes(bitSet.toByteArray())
             }
 
             override fun decode(buffer: FriendlyByteBuf): Set<ServerFeature> {

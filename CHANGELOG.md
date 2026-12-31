@@ -7,44 +7,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- Added a Disable Swing Rotation option (#66)
+OverflowAnimations now only includes features that match how a full vanilla release behaved. 108 of the 216 options are gone. Your other settings carry over.
 
 ### Changed
 
-- Merged "Dropped Items Face the Camera" into the Dropped Items dropdown, as 2D and 3D Facing Camera. 2D dropped items now always face the camera
+- New installations on 1.21.11+ now start with vanilla settings. 1.8.9 keeps its old animation defaults
+- 2D dropped items now always face the camera
+- Every option names the Minecraft version it comes from
+- The 1.7 preset now tints the armor glint red with the armor. The 1.8 preset no longer sets this
+- Third person item positions always use the 1.7 item rules and also apply to mobs
+- The fishing rod line always accounts for FOV
+- 2D dropped items and item frame items never show the enchantment glint
 - Updated to OneConfig 1.12.1
-- Every patch release of Minecraft 26.1, 26.2 and 26.3 is now accepted
-- Slightly better performance when holding items, and on 1.21.11 and newer when seeing other players hold items
-- Much better performance on 1.21.11, 26.1 and 26.2 around players in enchanted armor with the 1.8 armor glint, which the 1.7 and 1.8 presets use
-- Much better performance on 1.21.11 and newer with the 1.8 block outline when looking at detailed blocks like hoppers and lecterns
-- Shorter stutter on 1.21.11 and newer the first time a compass or clock shows up in a hand
-- Slightly better performance on 1.21.11 and newer with 2D dropped items, the player void box, and the held item arm and damage tint options
-- The held item options now show up when searching for "viewmodel" (#67)
-- The 1.7 hurt tilt offset now holds the tilt until the next tick like 1.7 did, instead of shifting it a tick earlier (#71)
+- All patch releases of Minecraft 26.1, 26.2 and 26.3 are now accepted
+- Slightly faster held items, and other players' held items on 1.21.11+
+- Much faster 1.8 armor glint on 1.21.11, 26.1 and 26.2
+- Much faster 1.8 block outline on detailed blocks on 1.21.11+
+- Shorter stutter when a compass or clock first shows up in a hand on 1.21.11+
+- Slightly faster 2D dropped items and player void box on 1.21.11+
+- Held item options now show up when searching for "viewmodel" (#67)
+- The 1.7 hurt tilt offset now holds the tilt until the next tick, like 1.7 did (#71)
+- Presets now set every option and can be reapplied
 
 ### Removed
 
-- Removed the commit hash from the debug screen and the debug command
+- Removed all position, rotation, scale and speed settings for items, swinging, projectiles and the fishing rod line. Use our other mod to customize items
+- Removed Dinnerbone mode, wavy arms and `/overflowanimations birthday`
+- Removed the damage tint on held items and capes
+- Removed the Lunar Client item and block-hit positions, and the OptiFine cape lean and flat sky fog options
+- Removed options no vanilla version had, such as disabling the hurt camera or hand sway, and colored potion bottles
+- Removed vanilla bug fixes that don't restore another version's behavior, such as the mirrored arm swing fix
+- Removed 3D Facing Camera dropped items (now 3D), the tab list without heads (now 1.8) and the Orange Marshall hit color (now Vanilla)
+- Removed the commit hash from the debug screen
+- Removed the hidden `/overflowanimations debug` command
 
 ### Fixed
 
 - Fixed 2D dropped items vanishing for half of every spin
 - Fixed the armor damage tint still applying alongside Ichor
-- Fixed an empty hand flashing when equipping armor or an elytra from the hand (#58)
-- Fixed enchanted items looking see-through on the HUD with the 1.7 item glint on 1.8.9 (#59)
-- Fixed the drop swing playing on 1.8.9 when a server replaces a menu while an item is on the cursor (#69)
+- Fixed see-through enchanted items on the HUD with the 1.7 item glint on 1.8.9 (#59)
+- Fixed the drop swing playing on 1.8.9 when a server replaces a menu with an item on the cursor (#69)
 - Fixed "Equip Animation When Using Items" doing nothing with the 1.7 or 1.8 equip animation (#72)
-- Fixed the missing arrow on a drawn bow and the lowered shield with the 1.7 or 1.8 equip animation on 1.21.11 to 26.2 (#73)
-- Fixed armor losing its resource pack shaders while hurt when "Armor When Hit" is on (#70, #83)
-- Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3 and newer (#56)
+- Fixed missing bow arrows and lowered shields with the 1.7 or 1.8 equip animation on 1.21.11 to 26.2 (#73)
+- Fixed "Armor When Hit" breaking resource pack armor shaders (#70, #83)
+- Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3+ (#56)
 - Fixed log warnings about compatible mods that aren't installed
-- Fixed the arms holding a map on 1.21.11 to 26.2 taking their position and damage tint from the last player drawn, with the held item arm and damage tint options
 - Fixed the strikethrough line sitting too high with ViaFabricPlus on servers up to 1.12.2
-- Fixed "Fix Text Strikethrough Style" missing from the options with ViaFabricPlus, although it still applied
+- Fixed "Fix Text Strikethrough Style" missing from the options with ViaFabricPlus
 - Fixed stripes on hurt mobs with the 1.7 hit color on 1.8.9
-- Fixed the mod keeping the last world in memory after leaving it on 1.8.9
+- Fixed the last world staying in memory after leaving it on 1.8.9
+- Fixed picked up items not showing on the cursor in the survival inventory after a reload on 1.21.11 to 26.3
+- Fixed the hit color not updating when applying a preset or toggling the mod
+- Fixed "Show Projectiles Right Away" and "Don't Move Cape With a Chestplate" being inverted on 1.21.11+
+- Fixed the 1.7 void fog being far too thick on 1.21.11+
+- Fixed Water Breathing not brightening the old water fog on 1.21.11+
+- Fixed the camera jumping when a scaled player stops sneaking
+- Fixed the 1.7 heart flashing never showing on 1.8.9
+- Fixed the debug screen listing server features that aren't enabled
+- Fixed some settings resetting when importing an old config
+- Fixed first person pressure plates ignoring "Held Thin Block Position" on 1.8.9
+- Fixed wrong cloud edges with non-square cloud textures
 
 ## [5.1.15] - 2026-12-21
 

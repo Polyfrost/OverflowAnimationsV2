@@ -66,6 +66,5 @@ public abstract class MixinGameRenderer {
         cameraState.overflowanimations$setOldEyeHeight(this.mainCamera.eyeHeightOld);
         cameraState.overflowanimations$setEyeHeight(this.mainCamera.eyeHeight);
         cameraState.overflowanimations$setYRot(this.mainCamera.yRot());
-        cameraState.overflowanimations$setXRot(this.mainCamera.xRot());
     }
 }

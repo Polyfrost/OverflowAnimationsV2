@@ -28,14 +28,12 @@ package org.polyfrost.overflowanimations.mixins.v1.entity;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
@@ -48,8 +46,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.util.EntityUtilKt;
-import org.polyfrost.overflowanimations.util.SwingUtilKt;
 import org.polyfrost.overflowanimations.util.enums.SneakAnimationSetting;
 
 import java.util.function.Function;
@@ -85,9 +81,9 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
     }
 
     // TODO/MOVE
-    @WrapOperation(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;isCrouching:Z"))
-    private boolean overflowanimations$sneakingFeetPosition(final HumanoidRenderState instance, final Operation<Boolean> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation == SneakAnimationSetting.V1_7 && instance.isCrouching) {
+    @ModifyExpressionValue(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;isCrouching:Z"))
+    private boolean overflowanimations$sneakingFeetPosition(final boolean original) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation == SneakAnimationSetting.V1_7 && original) {
             // Values sourced from older versions
             body.xRot = 0.5F;
             rightArm.xRot += 0.4F;
@@ -99,54 +95,16 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
             head.y = 1.0F;
             return false;
         } else {
-            return original.call(instance);
-        }
-    }
-
-    @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/model/HumanoidModel;rightLeg:Lnet/minecraft/client/model/geom/ModelPart;", ordinal = 0))
-    private void overflowanimations$wavyArms(final T state, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.wavyArms) {
-            final float position = state.walkAnimationPos;
-            final float speed = state.walkAnimationSpeed / state.speedValue;
-            this.rightArm.xRot = Mth.cos(position * 0.6662F + (float) Math.PI) * 2.0F * speed;
-            this.rightArm.zRot = (Mth.cos(position * 0.2312F) + 1.0F) * speed;
-            this.leftArm.xRot = Mth.cos(position * 0.6662F) * 2.0F * speed;
-            this.leftArm.zRot = (Mth.cos(position * 0.2812F) - 1.0F) * speed;
-        }
-    }
-
-    @WrapOperation(method = "setupAttackAnimation", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/model/geom/ModelPart;xRot:F", ordinal = 0))
-    public void overflowanimations$fixMirrorArmSwing$field(final ModelPart instance, final float value, final Operation<Void> original, final T state) {
-        //? if <26.3 {
-        /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixMirrorArmSwing && state.attackArm == HumanoidArm.LEFT) {
-        *///?} else {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixMirrorArmSwing && SwingUtilKt.attackArm(state) == HumanoidArm.LEFT) {
-        //?}
-            this.rightArm.xRot -= this.body.yRot;
-        } else {
-            original.call(instance, value);
-        }
-    }
-
-    @ModifyExpressionValue(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;sin(D)F", ordinal = 5))
-    public float overflowanimations$fixMirrorArmSwing$sin(final float original, final T state) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixMirrorArmSwing) {
-            //? if <26.3 {
-            /*return original * EntityUtilKt.getArmMultiplier(state.attackArm);
-            *///?} else {
-            return original * EntityUtilKt.getArmMultiplier(SwingUtilKt.attackArm(state));
-            //?}
-        } else {
             return original;
         }
     }
 
-    @WrapOperation(method = "poseBlockingArm", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
-    private float overflowanimations$lockBlockingArmRotation(final float value, final float min, final float max, final Operation<Float> original) {
+    @ModifyExpressionValue(method = "poseBlockingArm", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
+    private float overflowanimations$lockBlockingArmRotation(final float original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.lockBlockingArmRotation) {
             return 0.0F;
         } else {
-            return original.call(value, min, max);
+            return original;
         }
     }
 

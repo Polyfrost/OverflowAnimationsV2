@@ -48,9 +48,6 @@ public abstract class MixinCameraRenderState implements CameraUtilityRenderState
     @Unique
     private float overflowanimations$yRot = 0.0F;
 
-    @Unique
-    private float overflowanimations$xRot = 0.0F;
-
     @Override
     public float overflowanimations$getPartialTickTime() {
         return this.overflowanimations$partialTickTime;
@@ -89,15 +86,5 @@ public abstract class MixinCameraRenderState implements CameraUtilityRenderState
     @Override
     public void overflowanimations$setYRot(final float yRot) {
         this.overflowanimations$yRot = yRot;
-    }
-
-    @Override
-    public float overflowanimations$getXRot() {
-        return this.overflowanimations$xRot;
-    }
-
-    @Override
-    public void overflowanimations$setXRot(final float xRot) {
-        this.overflowanimations$xRot = xRot;
     }
 }

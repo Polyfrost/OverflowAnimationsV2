@@ -25,8 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.items;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.ClientAvatarEntity;
@@ -39,13 +37,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-//? if <26.3 {
-/*import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-*///?} else {
-import net.minecraft.client.renderer.texture.UvMapping;
-//?}
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.HumanoidArm;
@@ -81,25 +72,5 @@ public abstract class MixinAvatarRenderer_HeldItemArmLogic<AvatarLikeEntity exte
                 arm.yRot = 0.0F;
             }
         }
-    }
-
-    //? if <26.3 {
-    /*@WrapOperation(method = "renderHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V"))
-    private void overflowanimations$damageTintArm(final SubmitNodeCollector instance, final ModelPart modelPart, final PoseStack poseStack, final RenderType renderType, final int packedLight, final int packedOverlay, final TextureAtlasSprite textureAtlasSprite, final Operation<Void> original) {
-    *///?} else {
-    //~ if >=26.4 'renderHand' -> 'submitHand'
-    @WrapOperation(method = "submitHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModelPart(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;)V"))
-    private void overflowanimations$damageTintArm(final SubmitNodeCollector instance, final ModelPart modelPart, final PoseStack poseStack, final RenderType renderType, final int packedLight, final int packedOverlay, final UvMapping uvMapping, final Operation<Void> original) {
-    //?}
-        final LocalPlayer player = Minecraft.getInstance().player;
-        int overlay = packedOverlay;
-        if (OverflowAnimations.isEnabled() && player != null && OverflowAnimationsConfig.instance().other.damageTintHeldItems.hasFirstPerson()) {
-            overlay = OverlayTexture.pack(0, OverlayTexture.v(player.hurtTime > 0 || player.deathTime > 0));
-        }
-        //? if <26.3 {
-        /*original.call(instance, modelPart, poseStack, renderType, packedLight, overlay, textureAtlasSprite);
-        *///?} else {
-        original.call(instance, modelPart, poseStack, renderType, packedLight, overlay, uvMapping);
-        //?}
     }
 }

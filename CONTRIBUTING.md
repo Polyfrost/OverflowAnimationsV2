@@ -1,8 +1,17 @@
 # Contributing
 
-## Scope
+## What belongs in the mod
 
-Any held item related features are out of scope and existing ones are actively being phased out. Please contribute those to [Held Item Tweaks](https://github.com/Deftu/HeldItemTweaks) instead.
+OverflowAnimations makes a part of the game match how vanilla Minecraft did it in another version, older or newer. A feature is in only if all four answers are yes. Any "no" or "not sure" means it is out.
+
+1. Can you name a full vanilla release (1.0 or later) that did this? Indev, snapshots, clients and OptiFine do not count.
+2. Did another vanilla release do it differently?
+3. Does it copy that release exactly, with no sliders, offsets, colors or speeds to tune?
+4. Does its label or dropdown name that version?
+
+Bug fixes follow the same test: they are in if they restore another version's behavior, and out if they only fix vanilla.
+
+Presets, on/off, config migration, mod compatibility and `Auto` item positions are always allowed, because they are not features.
 
 ## Commit messages
 

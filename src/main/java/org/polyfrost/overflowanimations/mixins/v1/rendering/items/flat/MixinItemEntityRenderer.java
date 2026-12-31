@@ -25,10 +25,8 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.rendering.items.flat;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.client.renderer.entity.state.ItemEntityRenderState;
 //? if <26.1 {
@@ -40,49 +38,24 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 //?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
-import org.polyfrost.overflowanimations.util.TransformUtilKt;
 import org.polyfrost.overflowanimations.util.UtilsKt;
+import org.polyfrost.overflowanimations.util.enums.DroppedItemsSetting;
 
 @Mixin(ItemEntityRenderer.class)
 public abstract class MixinItemEntityRenderer {
     //? if <26.1 {
-    /*@WrapOperation(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(FF)F"))
-    private float overflowanimations$itemDropsFaceCamera(final float ageInTicks, final float bobOffset, final Operation<Float> original, final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
+    /*@ModifyExpressionValue(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(FF)F"))
+    private float overflowanimations$itemDropsFaceCamera(final float original, final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
     *///?} else {
-    @WrapOperation(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(FF)F"))
-    private float overflowanimations$itemDropsFaceCamera(final float ageInTicks, final float bobOffset, final Operation<Float> original, final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
+    @ModifyExpressionValue(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;getSpin(FF)F"))
+    private float overflowanimations$itemDropsFaceCamera(final float original, final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.droppedItems2D.getFacesCamera() && !state.item.usesBlockLight()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.droppedItems2D == DroppedItemsSetting.FLAT && !state.item.usesBlockLight()) {
             return UtilsKt.toRadians(180.0F - camera.overflowanimations$getYRot());
         } else {
-            return original.call(ageInTicks, bobOffset);
-        }
-    }
-
-    //? if <26.1 {
-    /*@Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;mulPose(Lorg/joml/Quaternionfc;)V", shift = At.Shift.AFTER))
-    *///?} elif >=26.1 <26.3 {
-    /*@Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;mulPose(Lorg/joml/Quaternionfc;)V", shift = At.Shift.AFTER))
-    *///?} else {
-    @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;rotate(Lcom/mojang/math/Axis;F)V", shift = At.Shift.AFTER))
-    //?}
-    private void overflowanimations$fixItemDrops2dRotation(final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.droppedItems2D.getFacesCamera() && OverflowAnimationsConfig.instance().items.itemDropsFaceCameraRotationFix && !state.item.usesBlockLight()) {
-            //? if <26.3 {
-            /*poseStack.mulPose(Axis.XP.rotationDegrees(-camera.overflowanimations$getXRot()));
-            *///?} else {
-            poseStack.rotate(Axis.XP.rotationDegrees(-camera.overflowanimations$getXRot()));
-            //?}
-        }
-
-        if (OverflowAnimations.isEnabled()) {
-            final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-            TransformUtilKt.applyLegacyTransform(poseStack, items.droppedPositionX, items.droppedPositionY, items.droppedPositionZ, items.droppedRotationX, items.droppedRotationY, items.droppedRotationZ, items.droppedScale);
+            return original;
         }
     }
 }

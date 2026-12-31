@@ -25,22 +25,19 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.hud;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.renderer.GameRenderer;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.enums.DebugCrosshairSetting;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GameRenderer.class)
 public abstract class MixinGameRenderer_DebugCrosshair {
-    @Inject(method = "renderAxisIndicators", at = @At("HEAD"), cancellable = true)
-    private void overflowanimations$debugCrosshairStyle(final float tickDelta, final CallbackInfo ci) {
+    @WrapWithCondition(method = "render(IFJ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderAxisIndicators(F)V"))
+    private boolean overflowanimations$debugCrosshairStyle(final GameRenderer instance, final float tickDelta) {
         final DebugCrosshairSetting style = OverflowAnimationsConfig.instance().screen.debugCrosshairStyle;
-        if (OverflowAnimations.isEnabled() && style != DebugCrosshairSetting.V1_8 && style != DebugCrosshairSetting.VANILLA) {
-            ci.cancel();
-        }
+        return !OverflowAnimations.isEnabled() || style == DebugCrosshairSetting.V1_8 || style == DebugCrosshairSetting.VANILLA;
     }
 }

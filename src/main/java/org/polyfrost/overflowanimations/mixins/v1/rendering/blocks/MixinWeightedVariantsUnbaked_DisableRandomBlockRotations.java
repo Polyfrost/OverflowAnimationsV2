@@ -51,7 +51,7 @@ public abstract class MixinWeightedVariantsUnbaked_DisableRandomBlockRotations {
     //?}
     private WeightedVariants overflowanimations$disableRandomBlockRotations(final WeightedList<BlockStateModel> list, final Operation<WeightedVariants> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.disableRandomBlockRotations) {
-            return new WeightedVariants(WeightedList.of(List.of(list.unwrap().getFirst())));
+            return original.call(WeightedList.of(List.of(list.unwrap().getFirst())));
         } else {
             return original.call(list);
         }
