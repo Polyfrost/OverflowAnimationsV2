@@ -61,6 +61,7 @@ sourceSets.main {
                 "org/polyfrost/overflowanimations/handler/compatibility/OverflowParticlesCompat.kt",
                 "org/polyfrost/overflowanimations/util/enums/**",
                 "org/polyfrost/overflowanimations/util/config/GeneralConfigUtil.kt",
+                "org/polyfrost/overflowanimations/util/DroppedItemUtil.kt",
                 "org/polyfrost/overflowanimations/OverflowAnimations.kt",
                 "org/polyfrost/overflowanimations/OverflowAnimationsConstants.kt",
                 "org/polyfrost/overflowanimations/legacy/**",
