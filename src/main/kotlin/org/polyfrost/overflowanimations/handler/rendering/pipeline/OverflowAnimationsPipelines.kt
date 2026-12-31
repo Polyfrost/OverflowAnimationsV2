@@ -315,10 +315,22 @@ object OverflowAnimationsPipelines {
         //?}
         .buildSnippet()
 
+    //? if 26.3 {
+    /*@JvmField
+    val LEGACY_CLOUDS_OIT_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+        .withVertexShader(location("core/legacy_clouds"))
+        .withFragmentShader(location("core/legacy_clouds"))
+        .withVertexFormat(DefaultVertexFormat.POSITION_COLOR)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .buildSnippet()
+    *///?}
+
     @JvmField
     val LEGACY_CLOUDS = CloudPipelineSet.create(
         "legacy_clouds",
-        LEGACY_CLOUDS_SNIPPET
+        LEGACY_CLOUDS_SNIPPET,
+        //? if 26.3
+        //LEGACY_CLOUDS_OIT_SNIPPET
     )
 
     @JvmField
@@ -326,7 +338,12 @@ object OverflowAnimationsPipelines {
         "legacy_clouds_planar",
         RenderPipeline.builder(LEGACY_CLOUDS_SNIPPET)
             .withShaderDefine("PLANAR_FOG")
+            .buildSnippet(),
+        //? if 26.3 {
+        /*RenderPipeline.builder(LEGACY_CLOUDS_OIT_SNIPPET)
+            .withShaderDefine("PLANAR_FOG")
             .buildSnippet()
+        *///?}
     )
 
     @JvmStatic
