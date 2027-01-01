@@ -219,7 +219,7 @@ private boolean overflowanimations$isBlock3d(final AbstractClientPlayer player, 
         poseStack.translate(direction * -1.13 * 0.0625F, -3.2 * 0.0625F, -1.13 * 0.0625F);
     }
 
-    if (OverflowAnimationsConfig.instance().items.skullPosition && ItemUtilKt.isSkullBlock(itemStack)) {
+    if (OverflowAnimationsConfig.instance().items.skullPosition.isOld() && ItemUtilKt.isSkullBlock(itemStack)) {
         poseStack.mulPose(Axis.YP.rotationDegrees(45.0F));
         poseStack.scale(0.4F, 0.4F, 0.4F);
         // TODO: This is not quite right... (@Mixces)
@@ -256,14 +256,14 @@ private boolean overflowanimations$isBlock3d(final AbstractClientPlayer player, 
 //? if <26.3 {
 /*@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isHandsBusy()Z"))
 private boolean overflowanimations$heldItemVisibilityInBoat(final boolean original) {
-    return (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.heldItemVisibilityInBoat) && original;
+    return (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.heldItemVisibilityInBoat.isOld()) && original;
 }
 *///?}
 
 //? if >=1.21.11 <26.3 {
 /*@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemSwapScale(F)F"))
 private float overflowanimations$legacySwingAnimation(final float original) {
-    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacySwingAnimation) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacySwingAnimation.isOld()) {
         return 1.0F;
     } else {
         return original;

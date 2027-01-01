@@ -86,7 +86,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     @ModifyExpressionValue(method = "extractRenderState", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))
     //?}
     private int overflowanimations$replaceBackgroundColor(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld()) {
             return ARGB.white(1.0F);
         } else {
             return original;
@@ -96,7 +96,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     // TODO/NOTE: It still doesn't feel instant, as the debug hud renders before the title screen does meaning theres still some time inbetween
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;isReadyToFadeOut()Z"))
     private boolean overflowanimations$instantFadeOut(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen && this.reload.isDone()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld() && this.reload.isDone()) {
             return true;
         } else {
             return original;
@@ -109,7 +109,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;replaceAlpha(II)I"))
     //?}
     private int overflowanimations$disableFade(final int color, final int alpha, final Operation<Integer> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld()) {
             return color;
         } else {
             return original.call(color, alpha);
@@ -119,7 +119,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     //? if <1.21.6 {
     /*@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Ljava/util/function/Function;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V", ordinal = 0))
     private void overflowanimations$changeLogo(final GuiGraphics instance, final Function<Identifier, RenderType> renderType, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final int color, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld()) {
             final int size = 256;
             instance.blit(RenderType::guiTextured, overflowanimations$MOJANG_LOGO, (instance.guiWidth() - size) / 2, (instance.guiHeight() - size) / 2, 0, 0, size, size, size, size);
         } else {
@@ -140,7 +140,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     //~ if >=26.4 'RenderPipeline renderPipeline' -> 'GuiPipeline renderPipeline'
     private void overflowanimations$changeLogo(final GuiGraphicsExtractor instance, final GuiPipeline renderPipeline, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final int color, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld()) {
             final int size = 256;
             //~ if >=26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
             instance.blit(GuiPipeline.TEXTURED, overflowanimations$MOJANG_LOGO, (instance.guiWidth() - size) / 2, (instance.guiHeight() - size) / 2, 0, 0, size, size, size, size, size, size);
@@ -166,7 +166,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     //~ if >=26.4 'RenderPipeline renderPipeline' -> 'GuiPipeline renderPipeline'
     private boolean overflowanimations$disableSecondLogoDraw(final GuiGraphicsExtractor instance, final GuiPipeline renderPipeline, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final int color) {
     //?}
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.legacyLoadingScreen;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld();
     }
 
     //? if <26.1 {
@@ -176,6 +176,6 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
     @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;extractProgressBar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIF)V"))
     private boolean overflowanimations$disableProgressBar(final LoadingOverlay instance, final GuiGraphicsExtractor graphics, final int x0, final int y0, final int x1, final int y1, final float fade) {
     //?}
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.legacyLoadingScreen;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld();
     }
 }

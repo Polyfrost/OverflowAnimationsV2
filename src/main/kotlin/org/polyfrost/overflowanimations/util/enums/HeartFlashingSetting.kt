@@ -27,5 +27,7 @@ package org.polyfrost.overflowanimations.util.enums
 
 enum class HeartFlashingSetting(override val isOld: Boolean) : LegacyToggle {
     V1_7(true),
-    V1_8(false)
+    V1_8(false),
+    OFF(false),
+    VANILLA(false)
 }

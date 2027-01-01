@@ -57,7 +57,7 @@ public abstract class MixinFlameFeatureRenderer_OldFlameDimensions {
     //? if >=26.1 {
     private float overflowanimations$flameWidth(final float original, @Local(name = "state") final EntityRenderState state) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.flameDimensions && state instanceof AvatarRenderState) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.flameDimensions.isOld() && state instanceof AvatarRenderState) {
             return 0.6F;
         } else {
             return original;
@@ -75,7 +75,7 @@ public abstract class MixinFlameFeatureRenderer_OldFlameDimensions {
     //? if >=26.1 {
     private float overflowanimations$flameHeight(final float original, @Local(name = "state") final EntityRenderState state) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.flameDimensions && state instanceof AvatarRenderState) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.flameDimensions.isOld() && state instanceof AvatarRenderState) {
             return 1.8F;
         } else {
             return original;
@@ -103,7 +103,7 @@ public abstract class MixinFlameFeatureRenderer_OldFlameDimensions {
                 value = (avatarRenderState.eyeHeight * avatarRenderState.scale) - cameraLerpValue;
             }
 
-            if (OverflowAnimationsConfig.instance().other.flameOffset) {
+            if (OverflowAnimationsConfig.instance().other.flameOffset.isOld()) {
                 value += ((shouldSyncPlayerModelWithEyeHeight && avatarRenderState.isCrouching ? 0.140625F : 0.296875F) * avatarRenderState.scale);
             }
 

@@ -62,7 +62,7 @@ public abstract class MixinPanorama_LegacyPanorama {
     //? if >=26.1 {
     //~ if >=26.4 'RenderPipeline renderPipeline' -> 'GuiPipeline renderPipeline'
     private void overflowanimations$legacyPanorama(final GuiGraphicsExtractor instance, final GuiPipeline renderPipeline, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering.isOld()) {
             LegacyPanoramaRenderer.INSTANCE.extractRenderState(instance, width, height, Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks());
             instance.fillGradient(0, 0, width, height, -2130706433, 16777215);
             instance.fillGradient(0, 0, width, height, 0, Integer.MIN_VALUE);

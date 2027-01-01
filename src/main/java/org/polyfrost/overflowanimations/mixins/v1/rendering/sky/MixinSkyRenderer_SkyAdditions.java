@@ -79,13 +79,13 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     //? if 26.3 {
     /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderDarkDisc(Lcom/mojang/renderpearl/api/commands/RenderPass;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci, @Local(name = "renderPass") final RenderPass pass) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox.isOld()) {
     *///?} elif >=26.4 {
     // the sky occluder replaced the dark disc, which was only drawn below the horizon and above water
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;renderSkyOccluder(Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector4f;)V", shift = At.Shift.AFTER))
     private void overflowanimations$voidBox(final SkyRenderState state, final RenderPass pass, final Vector4f fogColor, final CallbackInfo ci) {
         final LocalPlayer player = Minecraft.getInstance().player;
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox && state.overflowanimations$getHorizonHeight() < 0.0 && player != null && !player.isUnderWater()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox.isOld() && state.overflowanimations$getHorizonHeight() < 0.0 && player != null && !player.isUnderWater()) {
     //?}
             //? if >=26.3 {
             LegacySkyRenderer.renderVoidBox(pass, state.overflowanimations$getHorizonHeight());
@@ -103,7 +103,7 @@ public abstract class MixinSkyRenderer_SkyAdditions {
     //?}
         //? if >=26.3 {
         // TODO/NOTE: Ignore the intellij warning for 'state.skyColor' here as it is wrong, it can be null
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky && state.skybox == DimensionType.Skybox.OVERWORLD && state.skyColor != null) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky.isOld() && state.skybox == DimensionType.Skybox.OVERWORLD && state.skyColor != null) {
             LegacySkyRenderer.renderBlueVoid(pass, ARGB.colorFromVector3f(state.skyColor), state.overflowanimations$getHorizonHeight());
         }
     }

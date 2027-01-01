@@ -54,7 +54,7 @@ public abstract class MixinDebugOverlay_LegacyScreen {
 
     @Inject(method = "drawGameInfo", at = @At("HEAD"), cancellable = true)
     private void overflowanimations$legacyGameInfo(final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyDebugScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyDebugScreen.isOld()) {
             LegacyDebugScreen.drawGameInfo(this.minecraft, this.textRenderer);
             ci.cancel();
         }
@@ -62,7 +62,7 @@ public abstract class MixinDebugOverlay_LegacyScreen {
 
     @Inject(method = "drawSystemInfo", at = @At("HEAD"), cancellable = true)
     private void overflowanimations$legacySystemInfo(final Window window, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyDebugScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyDebugScreen.isOld()) {
             LegacyDebugScreen.drawSystemInfo(this.textRenderer, window);
             ci.cancel();
         }
@@ -70,12 +70,12 @@ public abstract class MixinDebugOverlay_LegacyScreen {
 
     @WrapWithCondition(method = {"drawGameInfo", "drawSystemInfo"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/DebugScreenOverlay;fill(IIIII)V"))
     private boolean overflowanimations$disableDebugHudBackground(final int x1, final int y1, final int x2, final int y2, final int color) {
-        return !(OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disableDebugHudBackground);
+        return !(OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disableDebugHudBackground.isOld());
     }
 
     @WrapOperation(method = {"drawGameInfo", "drawSystemInfo"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;draw(Ljava/lang/String;III)I"))
     private int overflowanimations$debugHudTextShadow(final Font instance, final String text, final int x, final int y, final int color, final Operation<Integer> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow.isOld()) {
             return instance.draw(text, x, y, color, true);
         } else {
             return original.call(instance, text, x, y, color);

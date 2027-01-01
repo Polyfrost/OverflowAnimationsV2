@@ -46,7 +46,7 @@ import org.polyfrost.overflowanimations.handler.rendering.panorama.LegacyPanoram
 public abstract class MixinPanoramaRenderer_LegacyPanorama {
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CubeMap;render(Lnet/minecraft/client/Minecraft;FF)V"))
     private void overflowanimations$panoramaRendering(final CubeMap instance, final Minecraft minecraft, final float rotXInDegrees, final float rotYInDegrees, final Operation<Void> original, final GuiGraphics guiGraphics, final int width, final int height) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering.isOld()) {
             LegacyPanoramaRenderer.INSTANCE.extractRenderState(guiGraphics, width, height, Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks());
             LegacyPanoramaRenderer.INSTANCE.render();
         } else {
@@ -58,7 +58,7 @@ public abstract class MixinPanoramaRenderer_LegacyPanorama {
 //? if <26.1 {
 /*@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIII)V"))
 private void overflowanimations$legacyPanorama(final GuiGraphics instance, final RenderPipeline renderPipeline, final Identifier texture, final int x, final int y, final float u, final float v, final int width, final int height, final int srcWidth, final int srcHeight, final int textureWidth, final int textureHeight, final Operation<Void> original) {
-    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering.isOld()) {
         instance.fillGradient(0, 0, width, height, -2130706433, 16777215);
         instance.fillGradient(0, 0, width, height, 0, Integer.MIN_VALUE);
     } else {

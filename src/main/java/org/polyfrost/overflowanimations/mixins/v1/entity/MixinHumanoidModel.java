@@ -101,7 +101,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
 
     @ModifyExpressionValue(method = "poseBlockingArm", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
     private float overflowanimations$lockBlockingArmRotation(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.lockBlockingArmRotation) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.lockBlockingArmRotation.isOld()) {
             return 0.0F;
         } else {
             return original;
@@ -114,7 +114,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "CONSTANT", args = "floatValue=0.0", ordinal = 0))
     //?}
     private void overflowanimations$bowArmMovement(final T state, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.bowArmMovement) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.bowArmMovement.isOld()) {
             final boolean isLeftArmPose = state.leftArmPose == HumanoidModel.ArmPose.BOW_AND_ARROW;
             final boolean isRightArmPose = state.rightArmPose == HumanoidModel.ArmPose.BOW_AND_ARROW;
             if (isLeftArmPose || isRightArmPose) {
@@ -150,7 +150,7 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
 
     @ModifyExpressionValue(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;isUsingItem:Z", ordinal = 0))
     private boolean overflowanimations$fixOffHandUsingPose(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixOffHandUsingPose) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixOffHandUsingPose.isOld()) {
             return false;
         } else {
             return original;

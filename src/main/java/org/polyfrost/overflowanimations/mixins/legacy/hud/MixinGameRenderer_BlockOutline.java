@@ -36,6 +36,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinGameRenderer_BlockOutline {
     @ModifyExpressionValue(method = "shouldRenderBlockOutline", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/player/Abilities;canModifyWorld:Z"))
     private boolean overflowanimations$persistentBlockOutline(final boolean canModifyWorld) {
-        return canModifyWorld || (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.persistentBlockOutline);
+        return canModifyWorld || (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.persistentBlockOutline.isOld());
     }
 }

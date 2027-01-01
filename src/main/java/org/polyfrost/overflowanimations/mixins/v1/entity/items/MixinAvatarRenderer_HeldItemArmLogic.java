@@ -63,7 +63,7 @@ public abstract class MixinAvatarRenderer_HeldItemArmLogic<AvatarLikeEntity exte
     //~ if >=26.4 'renderHand' -> 'submitHand'
     @Inject(method = "submitHand", at = @At(value = "FIELD", target = "Lnet/minecraft/client/model/geom/ModelPart;visible:Z", ordinal = 2, opcode = Opcodes.PUTFIELD))
     private void overflowanimations$heldItemArmLogic(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final int lightCoords, final Identifier skinTexture, final ModelPart arm, final boolean hasSleeve, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.heldItemArmLogic) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.heldItemArmLogic.isOld()) {
             final HumanoidArm humanoidArm = arm == model.rightArm ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
             final LocalPlayer player = Minecraft.getInstance().player;
             if (player != null && getArmPose(player, humanoidArm) == HumanoidModel.ArmPose.ITEM) {

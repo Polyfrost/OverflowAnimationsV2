@@ -57,6 +57,9 @@ import org.polyfrost.overflowanimations.util.enums.ArmorGlintSetting
 import org.polyfrost.overflowanimations.util.enums.BackwardsWalkingSetting
 import org.polyfrost.overflowanimations.util.enums.BlockMiningProgressSetting
 import org.polyfrost.overflowanimations.util.enums.CameraVersionSetting
+//? if <=1.8.9
+//import org.polyfrost.overflowanimations.util.enums.ChangedIn1_19_4Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
 import org.polyfrost.overflowanimations.util.enums.DropSwingSetting
 import org.polyfrost.overflowanimations.util.enums.HeadRotationInterpolationSetting
 import org.polyfrost.overflowanimations.util.enums.SlimArmPositionSetting
@@ -174,16 +177,17 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         }
 
         // OneConfig resets the whole file when it holds an enum class or value that no longer exists
-        private fun migrateRemovedOptions(path: Path) {
+        private fun migrateSavedOptions(path: Path, categories: Collection<Any>) {
             val root = readObject(path) ?: return
-            if (!RemovedOptions.migrate(root)) return
+            val removed = RemovedOptions.migrate(root)
+            if (!SwitchMigration.migrate(root, categories) && !removed) return
 
             try {
                 val temporary = path.resolveSibling("$ID.migrating")
                 Files.writeString(temporary, GSON.toJson(root))
                 Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING)
             } catch (exception: Exception) {
-                LOGGER.error("Failed to migrate removed options!", exception)
+                LOGGER.error("Failed to migrate saved options!", exception)
             }
         }
 
@@ -352,7 +356,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
     }
 
     override fun initialize(byConfigManager: Boolean) {
-        migrateRemovedOptions(ConfigManager.active().folder.resolve(ID))
+        migrateSavedOptions(ConfigManager.active().folder.resolve(ID), listOf(this.movement, this.items, this.screen, this.fixes, this.other))
         super.initialize(byConfigManager)
         if (this.tree != null) {
             this.disableAllUnless("modEnabled")
@@ -438,7 +442,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
 
             //? if >1.8.9 {
             if (this.configVersion < 15 && GeneralConfigUtil.getEnum(GeneralConfigUtil.PRESET_VERSION_KEY, PresetVersion.VANILLA) == PresetVersion.V1_7) {
-                this.other.fastGrass = false
+                this.other.fastGrass = ChangedIn1_8Setting.VANILLA
             }
             //?}
 
@@ -485,8 +489,8 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
 
         if (imported) return
 
-        items.itemPickupPosition = false
-        items.fakeMissPenaltySwing = true
+        items.itemPickupPosition = ChangedIn1_8Setting.VANILLA
+        items.fakeMissPenaltySwing = ChangedIn1_8Setting.V1_7
         //? if <=1.8.9 {
         /*items.itemGlint = ItemGlintSetting.V1_15
         items.armorGlint = ArmorGlintSetting.V1_19_4
@@ -498,12 +502,12 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
     private fun migrateSplitDefaults() {
         val items = this.items
         val other = this.other
-        if (items.firstPersonItemPositions == FirstPersonItemPositionsSetting.V1_8) items.firstPersonItemPositions = FirstPersonItemPositionsSetting.V1_7
-        if (items.thirdPersonItemPositions == ThirdPersonItemPositionsSetting.V1_8) items.thirdPersonItemPositions = ThirdPersonItemPositionsSetting.V1_7
+        if (!items.firstPersonItemPositions.isOld) items.firstPersonItemPositions = FirstPersonItemPositionsSetting.V1_7
+        if (!items.thirdPersonItemPositions.isOld) items.thirdPersonItemPositions = ThirdPersonItemPositionsSetting.V1_7
         if (items.fishingRodVersion == FishingRodVersionSetting.VANILLA) items.fishingRodVersion = FishingRodVersionSetting.V1_7
-        if (items.punchingDuringUsage == BlockHittingSetting.V1_8) items.punchingDuringUsage = BlockHittingSetting.V1_7
-        if (other.hitColorArmor == HitColorArmorSetting.UNCHANGED) other.hitColorArmor = HitColorArmorSetting.RED
-        if (other.thirdPersonBlockAnimation == ThirdPersonBlockAnimationSetting.V1_8) other.thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_7
+        if (!items.punchingDuringUsage.isOld) items.punchingDuringUsage = BlockHittingSetting.V1_7
+        if (!other.hitColorArmor.isOld) other.hitColorArmor = HitColorArmorSetting.RED
+        if (!other.thirdPersonBlockAnimation.isOld) other.thirdPersonBlockAnimation = ThirdPersonBlockAnimationSetting.V1_7
     }
 
     private fun migrateVanillaDefaults() {
@@ -536,21 +540,21 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         if (items.itemGlint == ItemGlintSetting.V1_7) items.itemGlint = ItemGlintSetting.V1_15
         if (items.dropSwing == DropSwingSetting.V1_8) items.dropSwing = DropSwingSetting.V1_15
         if (items.usingTextureInGUI == UsingTextureInGUISetting.V1_8) items.usingTextureInGUI = UsingTextureInGUISetting.V1_9
-        items.thinBlockPositions = false
+        items.thinBlockPositions = ChangedIn1_8Setting.VANILLA
         if (movement.backwardsWalking == BackwardsWalkingSetting.V1_8) movement.backwardsWalking = BackwardsWalkingSetting.V1_12
         if (movement.headRotationInterpolation == HeadRotationInterpolationSetting.V1_8) movement.headRotationInterpolation = HeadRotationInterpolationSetting.V1_13
         if (movement.sneakBobbing == SneakBobbingSetting.V1_21_1) movement.sneakBobbing = SneakBobbingSetting.V1_21_2
         if (movement.slimArmPosition == SlimArmPositionSetting.V1_8) movement.slimArmPosition = SlimArmPositionSetting.V1_15
-        movement.capeSneakPosition = false
+        movement.capeSneakPosition = ChangedIn1_8Setting.VANILLA
         if (screen.thirdPersonCrosshair == ThirdPersonCrosshairSetting.V1_8) screen.thirdPersonCrosshair = ThirdPersonCrosshairSetting.V1_9
-        screen.centerScrollableListWidgets = false
-        screen.disableDebugHudBackground = false
-        screen.debugHudTextShadow = false
-        screen.disconnectServerToTitleScreen = false
+        screen.centerScrollableListWidgets = ChangedIn1_8Setting.VANILLA
+        screen.disableDebugHudBackground = ChangedIn1_8Setting.VANILLA
+        screen.debugHudTextShadow = ChangedIn1_8Setting.VANILLA
+        screen.disconnectServerToTitleScreen = ChangedIn1_8Setting.VANILLA
         if (other.blockMiningProgress == BlockMiningProgressSetting.V1_8) other.blockMiningProgress = BlockMiningProgressSetting.V1_20
-        other.persistentBlockOutline = false
-        other.maxGlintProperties = false
-        other.disableRandomBlockRotations = false
+        other.persistentBlockOutline = ChangedIn1_8Setting.VANILLA
+        other.maxGlintProperties = ChangedIn1_19_4Setting.V1_19_4
+        other.disableRandomBlockRotations = ChangedIn1_8Setting.VANILLA
     }
     *///?}
 
@@ -562,6 +566,12 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             for (field in category.javaClass.fields) {
                 val value = values.get(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES.translateName(field))
                 if (value == null || Modifier.isStatic(field.modifiers)) {
+                    continue
+                }
+
+                val switched = SwitchMigration.replacement(field, value)
+                if (switched != null) {
+                    field.set(category, switched)
                     continue
                 }
 

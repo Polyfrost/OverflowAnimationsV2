@@ -96,9 +96,9 @@ object LegacyDebugScreen {
 
     private fun draw(textRenderer: Font, text: String, x: Int, y: Int, color: Int) {
         val config = OverflowAnimationsConfig.instance().screen
-        if (!config.disableDebugHudBackground) {
+        if (!config.disableDebugHudBackground.isOld) {
             GuiElement.fill(x - 1, y - 1, x + textRenderer.width(text) + 1, y + textRenderer.lineHeight - 1, -1873784752)
         }
-        textRenderer.draw(text, x.toFloat(), y.toFloat(), color, config.debugHudTextShadow)
+        textRenderer.draw(text, x.toFloat(), y.toFloat(), color, config.debugHudTextShadow.isOld)
     }
 }

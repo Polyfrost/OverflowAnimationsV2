@@ -38,7 +38,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinCamera_Passthrough {
     @ModifyExpressionValue(method = "getMaxZoom", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/ClipContext$Block;VISUAL:Lnet/minecraft/world/level/ClipContext$Block;", opcode = Opcodes.GETSTATIC))
     private ClipContext.Block overflowanimations$cameraTransparentPassthrough(final ClipContext.Block original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disableCameraTransparentPassthrough) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disableCameraTransparentPassthrough.isOld()) {
             return ClipContext.Block.OUTLINE;
         } else {
             return original;

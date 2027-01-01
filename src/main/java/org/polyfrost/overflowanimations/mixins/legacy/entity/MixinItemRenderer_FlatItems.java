@@ -89,7 +89,7 @@ public abstract class MixinItemRenderer_FlatItems {
 
     @WrapOperation(method = "applyNormal", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;postNormal(FFF)V"))
     private void overflowanimations$legacySpriteNormal(final BufferBuilder instance, final float x, final float y, final float z, final Operation<Void> original) {
-        if (LegacyItemRendering.flat && OverflowAnimationsConfig.instance().items.itemDrops2DColors) {
+        if (LegacyItemRendering.flat && OverflowAnimationsConfig.instance().items.itemDrops2DColors.isOld()) {
             original.call(instance, x, z, y);
         } else {
             original.call(instance, x, y, z);

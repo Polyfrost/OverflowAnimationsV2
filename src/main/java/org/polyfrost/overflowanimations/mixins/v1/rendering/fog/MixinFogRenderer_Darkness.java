@@ -59,7 +59,7 @@ public abstract class MixinFogRenderer_Darkness {
     private float overflowanimations$applyFogDarkness(final Vector3fc color, final Operation<Float> original, final Camera camera, final float tickDelta) {
     //?}
         float component = original.call(color);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyFogDarkness) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyFogDarkness.isOld()) {
             component *= LegacyFogDarkness.getDarkness(tickDelta);
         }
 

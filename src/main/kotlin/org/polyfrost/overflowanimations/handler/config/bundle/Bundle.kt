@@ -40,10 +40,6 @@ abstract class Bundle {
     abstract fun entry(entry: Entry): Bundle
 
     @JvmOverloads
-    fun booleanEntry(name: String, listener: Consumer<Boolean>? = null) =
-        this.entry(Entry(name, Visualizer.SwitchVisualizer::class.java, listener))
-
-    @JvmOverloads
     fun <S : Enum<S>> enumEntry(name: String, enumClazz: Class<S>, listener: Consumer<S>? = null): Bundle {
         val keys = enumClazz.enumConstants.map { "${OverflowAnimationsConstants.MOD_ID}.enum.${enumClazz.simpleName}.${it.name}" }.toTypedArray()
         return this.entry(Entry(name, Visualizer.DropdownVisualizer::class.java, listener, mapOf("options" to keys, "optionsKey" to keys)))

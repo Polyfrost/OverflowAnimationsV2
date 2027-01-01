@@ -84,9 +84,9 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
         final float hurtTime = original.call(instance);
     //?}
         //? if <26.1 {
-        /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime && hurtTime >= instance.hurtDuration) {
+        /*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime.isOld() && hurtTime >= instance.hurtDuration) {
         *///?} else {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime && hurtTime > instance.hurtDuration - 1) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime.isOld() && hurtTime > instance.hurtDuration - 1) {
         //?}
             return 0;
         }
@@ -148,7 +148,7 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJFILnet/minecraft/world/phys/Vec3;Z)V"), index = 2)
     //?}
     private double overflowanimations$forceMaxGlintStrength(final double original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties.isOld()) {
             // 100% glint strength
             return 1.0F;
         } else {

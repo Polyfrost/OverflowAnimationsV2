@@ -50,7 +50,7 @@ public abstract class MixinItemFrameRenderer {
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemFrameRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/item/ItemStackRenderState;submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V"))
     //?}
     private void overflowanimations$itemFramed2DOffset(final ItemFrameRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.itemFramed2D) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.itemFramed2D.isOld()) {
             poseStack.translate(0.0F, 0.0F, 0.0625F);
         }
     }

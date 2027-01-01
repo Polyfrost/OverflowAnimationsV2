@@ -37,27 +37,31 @@ import org.polyfrost.overflowanimations.util.enums.HeadRotationInterpolationSett
 import org.polyfrost.overflowanimations.util.enums.UnsneakSetting
 import org.polyfrost.overflowanimations.util.enums.SlimArmPositionSetting
 import org.polyfrost.overflowanimations.util.enums.SneakEyeHeightSetting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_14Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_20_2Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_21_2Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
 
 class MovementConfigCategory : Category {
     // (Movement) Cape
     @JvmField
-    var capeMovement = if (LEGACY) CapeMovementSetting.V1_12 else CapeMovementSetting.V1_13
+    var capeMovement = CapeMovementSetting.VANILLA
 
     @JvmField
-    var disableCapeSwingRotation = LEGACY
+    var disableCapeSwingRotation = ChangedIn1_21_2Setting.VANILLA
 
     @JvmField
-    var capeChestplateTranslation = LEGACY
+    var capeChestplateTranslation = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var capeSneakPosition = false
+    var capeSneakPosition = ChangedIn1_8Setting.VANILLA
 
     // (Movement) Other
     @JvmField
     var sneakAnimation = if (LEGACY) SneakAnimationSetting.V1_7 else SneakAnimationSetting.VANILLA
 
     @JvmField
-    var longerUnsneak = if (LEGACY) UnsneakSetting.LONG else UnsneakSetting.MATCH_SNEAK_ANIMATION
+    var longerUnsneak = if (LEGACY) UnsneakSetting.LONG else UnsneakSetting.VANILLA
 
     @JvmField
     var sneakEyeHeight = SneakEyeHeightSetting.VANILLA
@@ -66,7 +70,7 @@ class MovementConfigCategory : Category {
     var backwardsWalking = BackwardsWalkingSetting.VANILLA
 
     @JvmField
-    var uncapBlockingHeadRotation = LEGACY
+    var uncapBlockingHeadRotation = ChangedIn1_20_2Setting.VANILLA
 
     @JvmField
     var headRotationInterpolation = if (LEGACY) HeadRotationInterpolationSetting.V1_13 else HeadRotationInterpolationSetting.VANILLA
@@ -75,16 +79,16 @@ class MovementConfigCategory : Category {
     var sneakBobbing = if (LEGACY) SneakBobbingSetting.V1_21_2 else SneakBobbingSetting.VANILLA
 
     @JvmField
-    var deathLimbs = LEGACY
+    var deathLimbs = ChangedIn1_14Setting.VANILLA
 
     @JvmField
-    var bowArmMovement = LEGACY
+    var bowArmMovement = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
     var damageTilt = if (LEGACY) DamageTiltSetting.V1_8 else DamageTiltSetting.VANILLA
 
     @JvmField
-    var offsetHurtTiltTime = LEGACY
+    var offsetHurtTiltTime = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
     var slimArmPosition = if (LEGACY) SlimArmPositionSetting.V1_15 else SlimArmPositionSetting.VANILLA
@@ -102,19 +106,19 @@ class MovementConfigCategory : Category {
             .enumEntry("sneakBobbing", SneakBobbingSetting::class.java)
             .enumEntry("backwardsWalking", BackwardsWalkingSetting::class.java)
             .enumEntry("headRotationInterpolation", HeadRotationInterpolationSetting::class.java)
-            .booleanEntry("uncapBlockingHeadRotation")
-            .booleanEntry("bowArmMovement")
+            .enumEntry("uncapBlockingHeadRotation", ChangedIn1_20_2Setting::class.java)
+            .enumEntry("bowArmMovement", ChangedIn1_8Setting::class.java)
             .enumEntry("slimArmPosition", SlimArmPositionSetting::class.java)
-            .booleanEntry("deathLimbs")
+            .enumEntry("deathLimbs", ChangedIn1_14Setting::class.java)
 
         bundle.group("modern")
-            .booleanEntry("offsetHurtTiltTime")
+            .enumEntry("offsetHurtTiltTime", ChangedIn1_8Setting::class.java)
 
         bundle.group("cape")
             .enumEntry("capeMovement", CapeMovementSetting::class.java)
-            .booleanEntry("disableCapeSwingRotation")
-            .booleanEntry("capeChestplateTranslation")
-            .booleanEntry("capeSneakPosition")
+            .enumEntry("disableCapeSwingRotation", ChangedIn1_21_2Setting::class.java)
+            .enumEntry("capeChestplateTranslation", ChangedIn1_8Setting::class.java)
+            .enumEntry("capeSneakPosition", ChangedIn1_8Setting::class.java)
 
         return bundle
     }

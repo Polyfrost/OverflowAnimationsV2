@@ -76,7 +76,7 @@ private final LegacyLightmapRenderer overflowanimations$renderer = new LegacyLig
 //? if <26.1 {
 /*@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
 private float overflowanimations$legacyLightmap$changeFlickerDifference(final float original) {
-    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap.isOld()) {
         return 1.0F;
     } else {
         return original;
@@ -94,7 +94,7 @@ private void overflowanimations$legacyLightmap$tick(final CallbackInfo ci) {
 //? if <26.1 {
 /*@Inject(method = "updateLightTexture", at = @At("HEAD"), cancellable = true)
 private void overflowanimations$legacyLightmap(final float tickDelta, final CallbackInfo ci) {
-    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap.isOld()) {
         final LegacyLightmapState state = new LegacyLightmapState();
         this.overflowanimations$extractor.extract(this.minecraft, state, tickDelta);
         this.overflowanimations$renderer.render(state, this.textureView);

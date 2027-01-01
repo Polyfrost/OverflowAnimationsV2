@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.v1.entity.particles.smooth;
 
-//? if >=26.1 {
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.Minecraft;
@@ -37,24 +36,18 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
-//?}
 
-//? if >=26.1 {
 import java.util.List;
-//?}
 
-//? if >=26.1 {
 @Mixin(ParticleResources.MutableSpriteSet.class)
 public abstract class MixinParticleResources$MutableSpriteSet_Interpolate {
     @Shadow
     private List<TextureAtlasSprite> sprites;
-//?}
 
-    //? if >=26.1 {
     @Expression("? / ?")
     @ModifyExpressionValue(method = "get(II)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;", at = @At("MIXINEXTRAS:EXPRESSION"))
     private int overflowanimations$interpolateSpriteIndex(final int original, final int age, final int lifetime) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.smoothParticles) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.smoothParticles.isOld()) {
             final int frames = this.sprites.size() - 1;
             final float tickDelta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false); // TODO/NOTE: Find better way to do this?
             //~ if >=26.4 'Mth.clamp' -> 'Math.clamp'
@@ -64,4 +57,3 @@ public abstract class MixinParticleResources$MutableSpriteSet_Interpolate {
         }
     }
 }
-    //?}

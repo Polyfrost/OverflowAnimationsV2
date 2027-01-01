@@ -9,35 +9,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 OverflowAnimations now only includes features that match how a full vanilla release behaved. 108 of the 216 options are gone. Your other settings carry over.
 
+### Added
+
+- Added the 1.8 potion colors on 1.21.11+
+- Added "2D Drop Colors" on 1.21.11+, on in the 1.7 preset
+- Added "Smooth Particles" on 1.21.11
+- Added an "Off" choice to "Heart Flashing"
+
 ### Changed
 
-- New installations on 1.21.11+ now start with vanilla settings. 1.8.9 keeps its old animation defaults
+- New 1.21.11+ installs now start vanilla. 1.8.9 is unchanged
 - 2D dropped items now always face the camera
-- Every option names the Minecraft version it comes from
-- The 1.7 preset now tints the armor glint red with the armor. The 1.8 preset no longer sets this
-- Third person item positions always use the 1.7 item rules and also apply to mobs
+- Switches are now version choices. Saved choices carry over
+- Every dropdown now has a "Vanilla" choice
+- Only the 1.7 preset now tints the armor glint red
+- Third person item positions use 1.7 rules, also on mobs
 - The fishing rod line always accounts for FOV
-- 2D dropped items and item frame items never show the enchantment glint
+- 2D dropped and framed items never show the enchantment glint
 - Updated to OneConfig 1.12.1
-- All patch releases of Minecraft 26.1, 26.2 and 26.3 are now accepted
-- Slightly faster held items, and other players' held items on 1.21.11+
+- All 26.1, 26.2 and 26.3 patch releases are now accepted
+- Slightly faster held items, also on other players (1.21.11+)
 - Much faster 1.8 armor glint on 1.21.11, 26.1 and 26.2
-- Much faster 1.8 block outline on detailed blocks on 1.21.11+
-- Shorter stutter when a compass or clock first shows up in a hand on 1.21.11+
-- Slightly faster 2D dropped items and player void box on 1.21.11+
-- Held item options now show up when searching for "viewmodel" (#67)
-- The 1.7 hurt tilt offset now holds the tilt until the next tick, like 1.7 did (#71)
+- Much faster 1.8 outline on detailed blocks on 1.21.11+
+- Shorter stutter on first compass or clock in hand (1.21.11+)
+- Slightly faster 2D drops and player void box on 1.21.11+
+- Searching "viewmodel" now finds the held item options (#67)
+- The 1.7 hurt tilt offset now holds until the next tick (#71)
 - Presets now set every option and can be reapplied
 
 ### Removed
 
-- Removed all position, rotation, scale and speed settings for items, swinging, projectiles and the fishing rod line. Use our other mod to customize items
-- Removed Dinnerbone mode, wavy arms and `/overflowanimations birthday`
+- Removed position, rotation, scale and speed settings
+- Removed Dinnerbone mode, wavy arms and the birthday command
 - Removed the damage tint on held items and capes
-- Removed the Lunar Client item and block-hit positions, and the OptiFine cape lean and flat sky fog options
-- Removed options no vanilla version had, such as disabling the hurt camera or hand sway, and colored potion bottles
-- Removed vanilla bug fixes that don't restore another version's behavior, such as the mirrored arm swing fix
-- Removed 3D Facing Camera dropped items (now 3D), the tab list without heads (now 1.8) and the Orange Marshall hit color (now Vanilla)
+- Removed Lunar positions, OptiFine cape lean and flat sky fog
+- Removed options no vanilla version had, like no hurt camera
+- Removed vanilla bug fixes that match no other version
+- Removed 3D Facing Camera, headless tab and Orange Marshall
 - Removed the commit hash from the debug screen
 - Removed the hidden `/overflowanimations debug` command
 
@@ -45,34 +53,34 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 - Fixed 2D dropped items vanishing for half of every spin
 - Fixed the armor damage tint still applying alongside Ichor
-- Fixed see-through enchanted items on the HUD with the 1.7 item glint on 1.8.9 (#59)
-- Fixed the drop swing playing on 1.8.9 when a server replaces a menu with an item on the cursor (#69)
-- Fixed "Equip Animation When Using Items" doing nothing with the 1.7 or 1.8 equip animation (#72)
-- Fixed missing bow arrows and lowered shields with the 1.7 or 1.8 equip animation on 1.21.11 to 26.2 (#73)
-- Fixed "Armor When Hit" breaking resource pack armor shaders (#70, #83)
-- Fixed the 1.8 and 1.15 armor glint sometimes drawing under the armor on 26.3+ (#56)
-- Fixed log warnings about compatible mods that aren't installed
-- Fixed the strikethrough line sitting too high with ViaFabricPlus on servers up to 1.12.2
-- Fixed "Fix Text Strikethrough Style" missing from the options with ViaFabricPlus
-- Fixed stripes on hurt mobs with the 1.7 hit color on 1.8.9
-- Fixed the last world staying in memory after leaving it on 1.8.9
-- Fixed picked up items not showing on the cursor in the survival inventory after a reload on 1.21.11 to 26.3
-- Fixed the hit color not updating when applying a preset or toggling the mod
-- Fixed "Show Projectiles Right Away" and "Don't Move Cape With a Chestplate" being inverted on 1.21.11+
+- Fixed see-through HUD items with 1.7 glint on 1.8.9 (#59)
+- Fixed drop swing when servers replace menus on 1.8.9 (#69)
+- Fixed "Equip Animation When Using Items" doing nothing (#72)
+- Fixed bow arrows and shields with old equip animations (#73)
+- Fixed "Armor When Hit" breaking armor shaders (#70, #83)
+- Fixed 1.8 and 1.15 glint drawing under armor on 26.3+ (#56)
+- Fixed log warnings about mods that aren't installed
+- Fixed strikethrough height with ViaFabricPlus up to 1.12.2
+- Fixed missing strikethrough option with ViaFabricPlus
+- Fixed stripes on hurt mobs with 1.7 hit color on 1.8.9
+- Fixed the last world staying in memory on 1.8.9
+- Fixed invisible cursor items in the survival inventory
+- Fixed hit color not updating on preset change or mod toggle
+- Fixed inverted projectile and cape options on 1.21.11+
 - Fixed the 1.7 void fog being far too thick on 1.21.11+
-- Fixed Water Breathing not brightening the old water fog on 1.21.11+
+- Fixed Water Breathing not brightening old fog on 1.21.11+
 - Fixed the camera jumping when a scaled player stops sneaking
 - Fixed the 1.7 heart flashing never showing on 1.8.9
-- Fixed the debug screen listing server features that aren't enabled
+- Fixed the debug screen listing disabled server features
 - Fixed some settings resetting when importing an old config
-- Fixed first person pressure plates ignoring "Held Thin Block Position" on 1.8.9
+- Fixed thin block position for pressure plates on 1.8.9
 - Fixed wrong cloud edges with non-square cloud textures
 
 ## [5.1.15] - 2026-12-21
 
 ### Removed
 
-- Removed the Apollo integration. It has been moved to Poly+ (#75)
+- Moved the Apollo integration to Poly+ (#75)
 
 ## [5.1.14] - 2026-12-09
 
@@ -120,13 +128,13 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Fixed
 
-- Fixed the held item arm pose and arm swing for left-handed players
+- Fixed held item arm pose and swing for left-handed players
 
 ## [5.1.8] - 2026-11-15
 
 ### Changed
 
-- Migrated everyone to Auto held item positions instead of 1.7
+- Moved everyone from 1.7 to Auto held item positions
 
 ## [5.1.7] - 2026-11-12
 
@@ -142,7 +150,7 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Fixed
 
-- Fixed the Old Title Screen Panorama crashing or hanging the game after opening certain OneConfig screens
+- Fixed old panorama crashes after opening OneConfig screens
 
 ## [5.1.5] - 2026-11-07
 
@@ -186,8 +194,8 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Fixed
 
-- Restored the default settings on modern versions to what they were before 5.1.0, which had switched many of them to vanilla by mistake
-- The 1.12 cape movement now moves the cape after the player moves, matching 1.8.9, on 1.21.9 and newer (#39)
+- Restored modern defaults that 5.1.0 set to vanilla
+- 1.12 cape movement now matches 1.8.9 timing on 1.21.9+ (#39)
 
 ## [5.1.0] - 2026-10-21
 
@@ -198,11 +206,11 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Changed
 
-- Reorganized the config into Position, Interaction, Item Visual and HUD tabs, with less common options moved to an Advanced section
-- Rewrote option names and descriptions to be shorter and easier to understand
-- Several toggles are now choices between versions, like 1.7 or 1.8+ item positions, block hitting and heart flashing
-- 1.8.9 now uses its own config file, copied from the shared one on first launch
-- "Red Held Item When Hit" can now be set to first person, third person, both or off
+- Reorganized the config into tabs and an Advanced section
+- Made option names and descriptions shorter and clearer
+- Several toggles are now choices between versions
+- 1.8.9 now has its own config, copied from the shared one
+- "Red Held Item When Hit" can now be set per perspective
 
 ### Removed
 
@@ -252,7 +260,7 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Fixed
 
-- Fixed a vanilla bug where other players holding bows, crossbows or spyglasses from before you joined didn't register
+- Fixed item use poses of players from before you joined
 - Fixed the spyglass position
 
 ## [5.0.5] - 2026-10-05
@@ -304,12 +312,12 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Added
 
-- Added support for Minecraft 1.21.4 to 26.3 on Fabric and 1.8.9 on Ornithe
+- Added Fabric 1.21.4 to 26.3 and Ornithe 1.8.9 support
 - Added new item transformation settings
 
 ### Changed
 
-- Merged Animatium into OverflowAnimations, replacing the Forge 1.8.9 version
+- Merged in Animatium, replacing the Forge 1.8.9 version
 - Moved the config from YACL to OneConfig
 
 ### Fixed
@@ -322,7 +330,7 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 ### Changed
 
 - Modified Dulkir migration messages and detection
-- Marked Dulkir Custom Animation features as incompatible with Overflow's
+- Marked Dulkir Custom Animations as incompatible
 
 ## [2.2.4] - 2024-07-24
 
@@ -334,7 +342,7 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Added
 
-- Added "1.19.4+ Damage Tilt", which makes the hurt camera shake directional
+- Added "1.19.4+ Damage Tilt" for directional hurt shake
 
 ### Changed
 
@@ -380,9 +388,9 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 - Added 1.9+ Item Use Cooldown Animation
 - Added 1.7 Skulls
 - Added 1.7 Potion Models
-- Added different hit color modes, with the deep red 1.7 hit color now an option
+- Added hit color modes, including the deep red 1.7 color
 - Implemented a proper 1.7 third person sneaking animation
-- Added "Disable Item Re-equip Animation" and "Only Allow Re-equip Animation Upon Switching Slots"
+- Added two options to limit the item re-equip animation
 - Added "Disable Hand View Sway"
 - Added "Disable Potion Enchantment Glint"
 - Added "Disable Item Pickup Animation"
@@ -393,27 +401,27 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Removed
 
-- Removed "Particle No-Clip", which OverflowParticles replaces
+- Removed "Particle No-Clip", replaced by OverflowParticles
 
 ### Fixed
 
 - Fixed support for very old versions of Dulkir
-- Fixed the fishing rod line being detached from the rod with Patcher's parallax fix
+- Fixed the detached rod line with Patcher's parallax fix
 
 ## [2.1.1] - 2023-12-27
 
 ### Added
 
-- Added an option to let particles no-clip through blocks by not checking for collisions
-- Added the Custom Item Position "Ignore Haste Speed" option
-- Added the Custom Item Position "Disable Swing Translation" option
+- Added an option to let particles no-clip through blocks
+- Added "Ignore Haste Speed" to Custom Item Positions
+- Added "Disable Swing Translation" to Custom Item Positions
 - Added various item types to Custom Item Positions
 - Added a toggle for Custom Item Positions
 
 ### Changed
 
 - Split advanced item positions into a separate page
-- Moved Dulkir transferring from notifications to a pop-up in the config
+- Moved Dulkir transferring to a pop-up in the config
 
 ### Fixed
 
@@ -424,16 +432,16 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Added
 
-- Added Custom Item Positions, written to have 1:1 parity with DulkirMod, so a position exported from Dulkir can be imported in the OverflowAnimations config
+- Added Custom Item Positions with DulkirMod import
 - Added 1.7 Third-Person Arm Block Position
 - Added 1.15+ Backwards Walk Animation
 - Added 1.7 Third-Person Fishing Rod Cast Texture
 - Added "Render Fireball Projectile as a Model"
-- Added "Swing Arm While Using an Item", a purely visual option similar to a fake kill-aura that swings the arm while clicking and using an item
+- Added the visual "Swing Arm While Using an Item" option
 
 ### Changed
 
-- Rewrote all item transformation code, so all resource packs capable of modifying item models are now fully compatible
+- Rewrote item transformations for resource pack support
 - Rewrote the 2D Items code to be far more accurate to 1.7
 
 ### Removed
@@ -456,20 +464,20 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Added
 
-- Added OneConfig, a free and open-source configuration library: press Right Shift to open any mod that uses or supports it
-- Added 1.7 Punching During Usage Particles, which emulate digging particles when block-hitting on the ground, like in 1.7
+- Added OneConfig, opened with Right Shift
+- Added 1.7 Punching During Usage Particles
 - Added the 1.7 debug crosshair
-- Added a "visual miss penalty swing" feature, which visually removes the miss penalty swing added in 1.8 (this is not NoHitDelay)
+- Added a "visual miss penalty swing" feature
 - Added a NoHurtCam feature
-- Added an "Old Lunar Block-Hit" animation, which recreates Lunar's old block-hit animation
+- Added an "Old Lunar Block-Hit" animation
 - Resource packs can now edit item transformations
 - Added detection for Sk1er OAM
 
 ### Changed
 
-- Rewrote the mod from Sk1er's OAM, which was relicensed to LGPL 3.0, so Sk1er OAM is no longer needed
-- The new animations are much more accurate, don't need the old "Mixces Animations" toggle, and work with other mods and resource packs that change the position of items, such as DulkirMod
-- Overhauled the settings menu, so old configs may not migrate over properly
+- Rewrote the mod, so Sk1er OAM is no longer needed
+- Made animations more accurate and compatible with other mods
+- Overhauled settings, so old configs may not fully migrate
 - Changed the enchantment glint rendering
 - Made Mixces Animations not apply on non-players
 
@@ -479,7 +487,7 @@ OverflowAnimations now only includes features that match how a full vanilla rele
 
 ### Fixed
 
-- Fixed the visual delay when breaking blocks (a client-side vanilla bug)
+- Fixed the visual delay when breaking blocks
 - Fixed toggling the mod not doing anything
 - Fixed glitches with the block punch setting
 - Fixed the tab overlay not working

@@ -26,6 +26,7 @@ On modern versions everything starts out vanilla. On 1.8.9 these are some of the
 
 - Old enchantment glint for items, armor and potions
 - 2D dropped items and item frame items, like in 1.7
+- The 1.8 potion colors
 - Equip animation and fishing rod position from several versions
 
 ![1.7 rod position](screenshots/old_rod_position.png)
@@ -46,7 +47,7 @@ On modern versions everything starts out vanilla. On 1.8.9 these are some of the
 
 ### Sky, fog and lighting
 
-Most of these need 1.21.6 or newer.
+Most of these need 1.21.11 or newer.
 
 - Old clouds, the old sky colors, void fog and void particles
 - Old water fog color

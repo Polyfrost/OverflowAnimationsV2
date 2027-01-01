@@ -57,7 +57,7 @@ public abstract class MixinTextureTransform_GlintSpeeds {
     @ModifyExpressionValue(method = "setupGlintTexturing", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/OptionsRenderState;glintSpeed:D", opcode = Opcodes.GETFIELD))
     private static double overflowanimations$forceMaxGlintSpeed(final double original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties.isOld()) {
             // 100% glint speed
             return 1.0D;
         } else {

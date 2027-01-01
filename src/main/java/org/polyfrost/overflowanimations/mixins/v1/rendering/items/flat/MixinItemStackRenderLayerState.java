@@ -110,13 +110,23 @@ public abstract class MixinItemStackRenderLayerState {
 
     @Unique
     private static List<BakedQuad> overflowanimations$flatten(final List<BakedQuad> quads) {
+        final boolean legacyColors = OverflowAnimationsConfig.instance().items.itemDrops2DColors.isOld();
         final List<BakedQuad> front = new ArrayList<>(1);
         for (final BakedQuad quad : quads) {
             if (quad.direction() == Direction.SOUTH) {
-                front.add(quad);
+                front.add(legacyColors ? overflowanimations$faceUp(quad) : quad);
             }
         }
         return front;
+    }
+
+    @Unique
+    private static BakedQuad overflowanimations$faceUp(final BakedQuad quad) {
+        //? if <26.1 {
+        /*return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(), quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.tintIndex(), Direction.UP, quad.sprite(), quad.shade(), quad.lightEmission());
+        *///?} else {
+        return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(), quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), Direction.UP, quad.materialInfo());
+        //?}
     }
 
     //? if <26.1 {
@@ -175,7 +185,7 @@ public abstract class MixinItemStackRenderLayerState {
                     localPose.translate(-x, -y, -z);
                 }
 
-                if (OverflowAnimationsConfig.instance().items.thinBlockPositions && ItemUtilKt.isThinBlockItem(stack)) {
+                if (OverflowAnimationsConfig.instance().items.thinBlockPositions.isOld() && ItemUtilKt.isThinBlockItem(stack)) {
                     if (isFirstPerson) {
                         localPose.translate(0.0F, -4.2F * 0.0625F, 0.0F);
                     } else if (isThirdPerson) {
@@ -184,7 +194,7 @@ public abstract class MixinItemStackRenderLayerState {
                 }
 
                 // TODO/NEED TO FIX
-                if (OverflowAnimationsConfig.instance().items.skullPosition && ItemUtilKt.isSkullBlock(stack) && isGui) {
+                if (OverflowAnimationsConfig.instance().items.skullPosition.isOld() && ItemUtilKt.isSkullBlock(stack) && isGui) {
                     localPose.translate(x, y, z);
                     overflowanimations$rotate(localPose, Axis.XP.rotationDegrees(rotation.z()));
                     overflowanimations$rotate(localPose, Axis.YP.rotationDegrees(rotation.y()));
@@ -214,7 +224,7 @@ public abstract class MixinItemStackRenderLayerState {
     @Unique
     private boolean overflowanimations$isTransformationModeValid() {
         final boolean itemDrops2D = OverflowAnimationsConfig.instance().items.droppedItems2D.isOld();
-        final boolean itemFramed2D = OverflowAnimationsConfig.instance().items.itemFramed2D;
+        final boolean itemFramed2D = OverflowAnimationsConfig.instance().items.itemFramed2D.isOld();
         return (itemDrops2D && this.itemStackRenderState.displayContext == ItemDisplayContext.GROUND) || (itemFramed2D && this.itemStackRenderState.displayContext == ItemDisplayContext.FIXED);
     }
 }

@@ -30,19 +30,23 @@ import org.polyfrost.overflowanimations.handler.config.category.Category
 import org.polyfrost.overflowanimations.handler.config.category.Category.Companion.LEGACY
 import org.polyfrost.overflowanimations.util.enums.UseEquipAnimationSetting
 import org.polyfrost.overflowanimations.util.enums.ViewBobbingTiltSetting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_12Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_13Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_14Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_18Setting
 
 class FixesConfigCategory : Category {
     @JvmField
-    var fixSneakingFeetPosition = LEGACY
+    var fixSneakingFeetPosition = ChangedIn1_12Setting.VANILLA
 
     @JvmField
-    var fixOffHandUsingPose = LEGACY
+    var fixOffHandUsingPose = ChangedIn1_18Setting.VANILLA
 
     @JvmField
-    var fixFireballClientsideVisual = LEGACY
+    var fixFireballClientsideVisual = ChangedIn1_14Setting.VANILLA
 
     @JvmField
-    var fixTextStrikethroughStyle = LEGACY
+    var fixTextStrikethroughStyle = ChangedIn1_13Setting.VANILLA
 
     @JvmField
     var viewBobbingTilt = if (LEGACY) ViewBobbingTiltSetting.V1_14 else ViewBobbingTiltSetting.VANILLA
@@ -51,26 +55,22 @@ class FixesConfigCategory : Category {
     var useEquipAnimation = if (LEGACY) UseEquipAnimationSetting.V1_8 else UseEquipAnimationSetting.VANILLA
 
     @JvmField
-    var oldSkyRenderingCheck = LEGACY
+    var oldSkyRenderingCheck = ChangedIn1_18Setting.VANILLA
 
-    //? if >=26.1 {
     @JvmField
-    var smoothParticles = false
-    //?}
+    var smoothParticles = ChangedIn1_14Setting.VANILLA
 
     override fun bundle(): EntryBundle {
         val bundle = EntryBundle(this, "fixes")
 
-        bundle.booleanEntry("fixSneakingFeetPosition")
-        bundle.booleanEntry("fixOffHandUsingPose")
-        bundle.booleanEntry("fixFireballClientsideVisual")
-        bundle.booleanEntry("fixTextStrikethroughStyle")
+        bundle.enumEntry("fixSneakingFeetPosition", ChangedIn1_12Setting::class.java)
+        bundle.enumEntry("fixOffHandUsingPose", ChangedIn1_18Setting::class.java)
+        bundle.enumEntry("fixFireballClientsideVisual", ChangedIn1_14Setting::class.java)
+        bundle.enumEntry("fixTextStrikethroughStyle", ChangedIn1_13Setting::class.java)
         bundle.enumEntry("viewBobbingTilt", ViewBobbingTiltSetting::class.java)
         bundle.enumEntry("useEquipAnimation", UseEquipAnimationSetting::class.java)
-        bundle.booleanEntry("oldSkyRenderingCheck")
-        //? if >=26.1 {
-        bundle.booleanEntry("smoothParticles")
-        //?}
+        bundle.enumEntry("oldSkyRenderingCheck", ChangedIn1_18Setting::class.java)
+        bundle.enumEntry("smoothParticles", ChangedIn1_14Setting::class.java)
 
         return bundle
     }

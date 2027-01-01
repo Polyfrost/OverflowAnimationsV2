@@ -45,7 +45,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinBlockStateModelSet_FastGrassSide {
     @ModifyReturnValue(method = "get", at = @At("RETURN"))
     private BlockStateModel overflowanimations$fastGrass(final BlockStateModel original, final BlockState state) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass.isOld() && (state.is(Blocks.GRASS_BLOCK) && !state.getValue(GrassBlock.SNOWY))) {
             final BlockStateModel model = Minecraft.getInstance().getModelManager().getModel(OverflowAnimationsConstants.FAST_GRASS_MODEL_KEY);
             if (model != null) {
                 return model;

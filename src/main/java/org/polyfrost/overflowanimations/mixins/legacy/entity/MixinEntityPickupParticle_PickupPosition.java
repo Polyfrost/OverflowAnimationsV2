@@ -45,7 +45,7 @@ public abstract class MixinEntityPickupParticle_PickupPosition {
     @SuppressWarnings("ReferenceEquality")
     @ModifyExpressionValue(method = "render", at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/particle/EntityPickupParticle;offsetY:F", opcode = Opcodes.GETFIELD))
     private float overflowanimations$pickupTarget(final float offsetY) {
-        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.itemPickupPosition) {
+        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.itemPickupPosition.isOld()) {
             return offsetY;
         }
         return this.collector == Minecraft.getInstance().player ? 1.12F : -0.5F;

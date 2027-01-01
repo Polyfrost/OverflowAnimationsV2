@@ -64,7 +64,7 @@ public abstract class MixinLightmapRenderStateExtractor_LegacyLightmap {
     //? if >=26.1 {
     @ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
     private float overflowanimations$legacyLightmap$changeFlickerDifference(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap.isOld()) {
             return 1.0F;
         } else {
             return original;
@@ -82,7 +82,7 @@ public abstract class MixinLightmapRenderStateExtractor_LegacyLightmap {
     //? if >=26.1 {
     @Inject(method = "extract", at = @At("HEAD"), cancellable = true)
     private void overflowanimations$legacyLightmap$extract(final LightmapRenderState renderState, final float tickDelta, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap.isOld()) {
             final LegacyLightmapState state = new LegacyLightmapState();
             this.overflowanimations$extractor.extract(this.minecraft, state, tickDelta);
             renderState.overflowanimations$setState(state);

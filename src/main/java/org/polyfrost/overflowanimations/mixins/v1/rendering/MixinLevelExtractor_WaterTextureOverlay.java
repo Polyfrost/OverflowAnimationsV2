@@ -39,7 +39,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinLevelExtractor_WaterTextureOverlay {
     @ModifyExpressionValue(method = "extractPlayerState", at = @At(value = "CONSTANT", args = "floatValue=0.1"))
     private static float overflowanimations$useOldWaterOverlayOpacity(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterOverlayOpacity) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterOverlayOpacity.isOld()) {
             return 0.5F;
         } else {
             return original;

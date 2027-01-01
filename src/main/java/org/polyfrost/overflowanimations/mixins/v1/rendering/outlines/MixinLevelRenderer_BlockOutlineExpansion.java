@@ -60,7 +60,7 @@ public abstract class MixinLevelRenderer_BlockOutlineExpansion {
     //?}
     private VoxelShape overflowanimations$blockOutlineRendering(final BlockOutlineRenderState instance, final Operation<VoxelShape> original) {
         final VoxelShape shape = original.call(instance);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockOutlineRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockOutlineRendering.isOld()) {
             if (shape != this.overflowanimations$outlineShape || this.overflowanimations$expandedOutlineShape == null) {
                 this.overflowanimations$outlineShape = shape;
                 this.overflowanimations$expandedOutlineShape = UtilsKt.expandVoxelShape(shape, 0.0020000000949949026D); // Value sourced from older minecraft version

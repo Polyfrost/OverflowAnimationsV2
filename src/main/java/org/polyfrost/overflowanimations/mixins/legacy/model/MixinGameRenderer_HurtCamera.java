@@ -40,6 +40,6 @@ public abstract class MixinGameRenderer_HurtCamera {
     @WrapOperation(method = "applyHurtCam", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/world/entity/LivingEntity;hurtTime:I"))
     private int overflowanimations$hurtTime(final LivingEntity instance, final Operation<Integer> original) {
         final int hurtTime = original.call(instance);
-        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime && hurtTime >= instance.damagedTime ? 0 : hurtTime;
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.offsetHurtTiltTime.isOld() && hurtTime >= instance.damagedTime ? 0 : hurtTime;
     }
 }

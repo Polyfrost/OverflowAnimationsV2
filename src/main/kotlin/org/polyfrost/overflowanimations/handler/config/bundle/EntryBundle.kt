@@ -39,8 +39,7 @@ import java.util.function.Supplier
 open class EntryBundle(protected val category: Category, private val name: String) : Bundle() {
     companion object {
         private val LEGACY_ONLY_OPTIONS = listOf(
-            "itemDrops2DColors", "fireballModel", "legacyProjectiles",
-            "blockHitWhileMining", "potionColors", "legacyDebugScreen"
+            "fireballModel", "legacyProjectiles", "blockHitWhileMining", "legacyDebugScreen"
         )
 
         private val ALIASES = mapOf(

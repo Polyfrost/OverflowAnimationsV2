@@ -40,8 +40,10 @@ import net.minecraft.client.gui.Hud;
 //?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
+import org.polyfrost.overflowanimations.util.enums.HeartFlashingSetting;
 
 //? if <26.2 {
 /*@Mixin(Gui.class)
@@ -60,6 +62,15 @@ public abstract class MixinHud_CrosshairAndHearts {
         } else {
             return original;
         }
+    }
+
+    //? if <26.1 {
+    /*@ModifyVariable(method = "renderHearts", at = @At("HEAD"), argsOnly = true)
+    *///?} else {
+    @ModifyVariable(method = "extractHearts", at = @At("HEAD"), argsOnly = true)
+    //?}
+    private boolean overflowanimations$disableHeartFlash(final boolean blink) {
+        return blink && (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.healthBarFlashing != HeartFlashingSetting.OFF);
     }
 
     //? if <26.1 {

@@ -39,7 +39,7 @@ public abstract class MixinThrownEgg_SnowballParticles {
     // TODO/NOTE: Should x/y/z speed be 0.0?
     @ModifyExpressionValue(method = "handleEntityEvent", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg;getItem()Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack overflowanimations$eggSnowballParticles(final ItemStack original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.eggSnowballParticles) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.eggSnowballParticles.isOld()) {
             return new ItemStack(Items.SNOWBALL);
         } else {
             return original;

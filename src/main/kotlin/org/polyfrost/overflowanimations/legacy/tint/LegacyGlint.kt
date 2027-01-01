@@ -142,10 +142,10 @@ object LegacyGlint {
     }
 
     @JvmStatic
-    fun modernSpeed(): Double = if (OverflowAnimationsConfig.instance().other.maxGlintProperties) 1.0 else 0.5
+    fun modernSpeed(): Double = if (OverflowAnimationsConfig.instance().other.maxGlintProperties.isOld) 1.0 else 0.5
 
     @JvmStatic
-    fun modernStrength(): Float = if (OverflowAnimationsConfig.instance().other.maxGlintProperties) 1.0F else 0.75F
+    fun modernStrength(): Float = if (OverflowAnimationsConfig.instance().other.maxGlintProperties.isOld) 1.0F else 0.75F
 
     // GlintColorizer reads the layer
     @Suppress("UnusedParameter")

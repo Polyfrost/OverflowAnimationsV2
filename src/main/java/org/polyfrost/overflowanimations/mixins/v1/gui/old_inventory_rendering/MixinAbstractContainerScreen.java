@@ -57,7 +57,7 @@ public abstract class MixinAbstractContainerScreen {
     @WrapWithCondition(method = "extractContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractSlotHighlightBack(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
     private boolean overflowanimations$slotHoverStyleRendering$disableBack(final AbstractContainerScreen<?> instance, final GuiGraphicsExtractor graphics) {
     //?}
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.slotHoverStyleRendering;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.slotHoverStyleRendering.isOld();
     }
 
     //? if <26.1 {
@@ -68,7 +68,7 @@ public abstract class MixinAbstractContainerScreen {
     private void overflowanimations$slotHoverStyleRendering(final AbstractContainerScreen<?> instance, final GuiGraphicsExtractor graphics, final Operation<Void> original) {
     //?}
         final Slot slot = this.hoveredSlot;
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.slotHoverStyleRendering && slot != null && slot.isHighlightable()) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.slotHoverStyleRendering.isOld() && slot != null && slot.isHighlightable()) {
             graphics.fillGradient(slot.x, slot.y, slot.x + 16, slot.y + 16, -2130706433, -2130706433);
         } else {
             original.call(instance, graphics);

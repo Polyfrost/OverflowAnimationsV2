@@ -51,7 +51,7 @@ public abstract class MixinItemSpriteRenderer_LegacyProjectiles {
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItemInHand(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/resource/model/ModelTransformations$Type;)V"))
     private void overflowanimations$projectileTransforms(final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyProjectiles) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyProjectiles.isOld()) {
             GlStateManager.translatef(0.0F, 0.25F, 0.0F);
         }
     }
@@ -59,6 +59,6 @@ public abstract class MixinItemSpriteRenderer_LegacyProjectiles {
     @Unique
     private static boolean overflowanimations$shouldMirror() {
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        return OverflowAnimations.isEnabled() && (items.legacyProjectiles || items.droppedItems2D.isOld());
+        return OverflowAnimations.isEnabled() && (items.legacyProjectiles.isOld() || items.droppedItems2D.isOld());
     }
 }

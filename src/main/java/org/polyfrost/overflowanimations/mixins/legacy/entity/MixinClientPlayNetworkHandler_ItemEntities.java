@@ -36,6 +36,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinClientPlayNetworkHandler_ItemEntities {
     @ModifyExpressionValue(method = "handleAddExperienceOrb", at = @At(value = "CONSTANT", args = "doubleValue=32.0"))
     private double overflowanimations$xpOrbPosition(final double original) {
-        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.xpOrbPosition ? 1.0 : original;
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.xpOrbPosition.isOld() ? 1.0 : original;
     }
 }

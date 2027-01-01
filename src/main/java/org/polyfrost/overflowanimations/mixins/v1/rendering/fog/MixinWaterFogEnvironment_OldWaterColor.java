@@ -55,7 +55,7 @@ public abstract class MixinWaterFogEnvironment_OldWaterColor {
     *///?} else {
     private Vector3fc overflowanimations$oldWaterFogColor(final Vector3fc original, final ClientLevel level, final Camera camera) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterColorFog) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldWaterColorFog.isOld()) {
             float value = 0.0F;
             if (camera.entity() instanceof LivingEntity livingEntity) {
                 value = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(Enchantments.RESPIRATION), livingEntity) * 0.2F;

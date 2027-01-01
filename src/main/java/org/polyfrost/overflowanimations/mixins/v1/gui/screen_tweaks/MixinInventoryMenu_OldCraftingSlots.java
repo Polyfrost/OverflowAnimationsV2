@@ -41,7 +41,7 @@ public abstract class MixinInventoryMenu_OldCraftingSlots {
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;addCraftingGridSlots(II)V"))
     private void overflowanimations$modifyCraftingSlotsPosition(final InventoryMenu instance, final int x, final int y, final Operation<Void> original) {
         int newX = x, newY = y;
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition.isOld()) {
             newX -= 10;
             newY += 8;
         }
@@ -52,7 +52,7 @@ public abstract class MixinInventoryMenu_OldCraftingSlots {
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;addResultSlot(Lnet/minecraft/world/entity/player/Player;II)Lnet/minecraft/world/inventory/Slot;"))
     private Slot overflowanimations$modifyCraftingResultSlotPosition(final InventoryMenu instance, final Player player, final int x, final int y, final Operation<Slot> original) {
         int newX = x, newY = y;
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition.isOld()) {
             newX -= 10;
             newY += 8;
         }
@@ -62,7 +62,7 @@ public abstract class MixinInventoryMenu_OldCraftingSlots {
 
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;addSlot(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;", ordinal = 1))
     private Slot overflowanimations$moveOffhandSlot(final InventoryMenu instance, final Slot slot, final Operation<Slot> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition.isOld()) {
             slot.x += 75;
         }
 

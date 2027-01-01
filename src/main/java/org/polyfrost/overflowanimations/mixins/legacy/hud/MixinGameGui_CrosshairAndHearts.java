@@ -37,6 +37,7 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.legacy.hud.DebugCrosshair;
 import org.polyfrost.overflowanimations.util.enums.DebugCrosshairSetting;
+import org.polyfrost.overflowanimations.util.enums.HeartFlashingSetting;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -56,7 +57,8 @@ public abstract class MixinGameGui_CrosshairAndHearts {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.healthBarFlashing.isOld()) {
             final int invulnerableTimer = minecraft.player.invulnerableTimer;
             return invulnerableTimer >= 10 && invulnerableTimer / 3 % 2 == 1;
-        } else return value;
+        }
+        return value && (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().screen.healthBarFlashing != HeartFlashingSetting.OFF);
     }
 
     @ModifyExpressionValue(method = "hasCrosshair", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;debugEnabled:Z"))

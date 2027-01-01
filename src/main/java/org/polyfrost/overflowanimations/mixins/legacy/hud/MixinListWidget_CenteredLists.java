@@ -41,12 +41,12 @@ public abstract class MixinListWidget_CenteredLists {
 
     @WrapOperation(method = "getMaxScroll", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(II)I"))
     private int overflowanimations$allowNegativeMaxScroll(final int zero, final int maxScroll, final Operation<Integer> original) {
-        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets ? maxScroll : original.call(zero, maxScroll);
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets.isOld() ? maxScroll : original.call(zero, maxScroll);
     }
 
     @WrapOperation(method = "capScrolling", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
     private float overflowanimations$legacyCapScrolling(final float scrollAmount, final float min, final float max, final Operation<Float> original) {
-        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets) {
+        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets.isOld()) {
             return original.call(scrollAmount, min, max);
         }
         int maxScroll = (int) max;

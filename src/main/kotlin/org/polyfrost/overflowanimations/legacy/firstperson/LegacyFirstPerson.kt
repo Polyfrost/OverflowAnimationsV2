@@ -82,7 +82,7 @@ object LegacyFirstPerson {
                 val frontOnSouth = block is FurnaceBlock || block is DispenserBlock || block is PumpkinBlock
                 GlStateManager.rotatef(if (frontOnSouth) 270.0F else 90.0F, 0.0F, 1.0F, 0.0F)
             }
-            if (items.thinBlockPositions && ThirdPersonItemTransforms.isThinBlock(block)) {
+            if (items.thinBlockPositions.isOld && ThirdPersonItemTransforms.isThinBlock(block)) {
                 if (block is TrapdoorBlock) {
                     GlStateManager.translatef(0.0F, 6.5F / 32.0F, 0.0F)
                 }

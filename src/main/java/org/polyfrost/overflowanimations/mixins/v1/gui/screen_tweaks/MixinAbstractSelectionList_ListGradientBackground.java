@@ -67,7 +67,7 @@ public abstract class MixinAbstractSelectionList_ListGradientBackground extends 
     //? if >=26.1 {
     private void overflowanimations$renderListBackgroundGradient(final GuiGraphicsExtractor graphics, final CallbackInfo ci) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.listBackgroundGradient) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.listBackgroundGradient.isOld()) {
             graphics.fillGradient(this.getX(), this.getY(), this.getRight(), this.getY() + 4, -16777216, 0);
             graphics.fillGradient(this.getX(), this.getBottom() - 4, this.getRight(), this.getBottom(), 0, -16777216);
         }

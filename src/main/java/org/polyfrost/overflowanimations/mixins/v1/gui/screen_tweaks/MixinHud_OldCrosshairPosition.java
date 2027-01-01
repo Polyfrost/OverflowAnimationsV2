@@ -63,7 +63,7 @@ public abstract class MixinHud_OldCrosshairPosition {
     @ModifyExpressionValue(method = "extractCrosshair", at = @At("MIXINEXTRAS:EXPRESSION"))
     //?}
     private int overflowanimations$oldCrosshairPosition(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCrosshairPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCrosshairPosition.isOld()) {
             return original + 1;
         } else {
             return original;

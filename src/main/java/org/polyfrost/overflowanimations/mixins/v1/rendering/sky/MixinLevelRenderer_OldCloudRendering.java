@@ -63,7 +63,7 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     @WrapOperation(method = "invalidateCompiledGeometry", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;markForRebuild()V"))
     //?}
     private void overflowanimations$markLegacyCloudsForRebuild$1(final CloudRenderer instance, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld()) {
             LegacyCloudRenderer.INSTANCE.markForRebuild();
         } else {
             original.call(instance);
@@ -82,7 +82,7 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     @WrapOperation(method = {"prepareTranslucents", "lambda$addCloudsPass$0"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"))
     private void overflowanimations$prepareLegacyClouds(final CloudRenderer instance, final int color, final CloudStatus cloudStatus, final float bottomY, final int range, final Vec3 cameraPosition, final long gameTime, final float tickDelta, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld()) {
             //? if <26.3 {
             /*LegacyCloudRenderer.INSTANCE.render(color, cloudStatus, bottomY, cameraPosition, tickDelta);
             *///?} else {
@@ -101,7 +101,7 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     //~ if >=26.4 'method = "executeClassicTransparency"' -> 'method = {"executeClassicTransparency", "lambda$addCloudsPass$0"}'
     @WrapOperation(method = {"executeClassicTransparency", "lambda$addCloudsPass$0"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;render(Lnet/minecraft/client/CloudStatus;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
     private void overflowanimations$disableVanillaCloudRendering$normal(final CloudRenderer instance, final CloudStatus cloudStatus, final RenderPass renderPass, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld()) {
             LegacyCloudRenderer.INSTANCE.render(renderPass);
         } else {
             original.call(instance, cloudStatus, renderPass);
@@ -112,12 +112,12 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     //? if 26.3 {
     /*@WrapWithCondition(method = "executeOit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;renderOit(Lnet/minecraft/client/CloudStatus;Lnet/minecraft/client/renderer/oit/OitStage;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lnet/minecraft/client/renderer/oit/OitRenderPassProvider$Parameters;)V"))
     private boolean overflowanimations$disableVanillaCloudRendering$oit(final CloudRenderer instance, final CloudStatus cloudStatus, final OitStage stage, final GpuTextureView mainDepthTextureView, final OitRenderPassProvider.Parameters params) {
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld();
     }
     *///?}
 
     @WrapWithCondition(method = "endFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;endFrame()V"))
     private boolean overflowanimations$endLegacyCloudsFrame(final CloudRenderer instance) {
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld();
     }
 }

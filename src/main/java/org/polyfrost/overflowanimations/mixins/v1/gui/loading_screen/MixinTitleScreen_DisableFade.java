@@ -41,7 +41,7 @@ public abstract class MixinTitleScreen_DisableFade {
     @ModifyExpressionValue(method = "extractRenderState", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/TitleScreen;fading:Z", opcode = Opcodes.GETFIELD))
     //?}
     private boolean overflowanimations$disableFade(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld()) {
             return false;
         } else {
             return original;

@@ -36,7 +36,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinMinecraft_DisconnectToTitleScreen {
     @ModifyExpressionValue(method = "disconnectFromWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;isLocalServer()Z"))
     private boolean overflowanimations$disconnectServerToTitleScreen(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disconnectServerToTitleScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disconnectServerToTitleScreen.isOld()) {
             return true;
         } else {
             return original;

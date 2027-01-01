@@ -36,7 +36,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinGameRenderer_PersistentBlockOutline {
     @ModifyExpressionValue(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;shouldRenderBlockOutline()Z"))
     private boolean overflowanimations$persistentBlockOutline(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.persistentBlockOutline) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.persistentBlockOutline.isOld()) {
             return true;
         } else {
             return original;

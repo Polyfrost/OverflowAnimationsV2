@@ -63,7 +63,7 @@ object ArmorGlint {
     }
 
     @JvmStatic
-    fun tintsWithArmor(): Boolean = OverflowAnimationsConfig.instance().items.armorGlint == ArmorGlintSetting.V1_8 && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint
+    fun tintsWithArmor(): Boolean = OverflowAnimationsConfig.instance().items.armorGlint == ArmorGlintSetting.V1_8 && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint.isOld
 
     private fun modernMatrix(): Matrix4f {
         val time = Util.getMillis() * 8L

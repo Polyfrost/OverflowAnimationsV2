@@ -47,7 +47,7 @@ public abstract class MixinSlotWidget {
 
     @WrapOperation(method = "extractSlotHighlight", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void overflowanimations$slotHoverStyleRendering(final GuiGraphicsExtractor graphics, final GuiPipeline pipeline, final Identifier sprite, final int x, final int y, final int width, final int height, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.slotHoverStyleRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.slotHoverStyleRendering.isOld()) {
             // the legacy highlight only covers the slot itself, on top of its item
             if (sprite.equals(SLOT_HIGHLIGHT_FRONT_SPRITE)) {
                 graphics.fillGradient(x + 4, y + 4, x + 20, y + 20, -2130706433, -2130706433);

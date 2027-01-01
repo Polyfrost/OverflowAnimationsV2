@@ -26,6 +26,7 @@
 package org.polyfrost.overflowanimations.util.enums
 
 enum class PotionColorsSetting {
+    V1_8,
     VANILLA,
     V1_20
 }

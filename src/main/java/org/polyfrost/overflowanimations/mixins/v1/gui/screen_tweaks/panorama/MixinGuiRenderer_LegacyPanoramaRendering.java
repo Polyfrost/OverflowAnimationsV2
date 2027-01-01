@@ -42,7 +42,7 @@ import org.polyfrost.overflowanimations.handler.rendering.panorama.LegacyPanoram
 public abstract class MixinGuiRenderer_LegacyPanoramaRendering {
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CubeMap;render(FF)V", ordinal = 0))
     private void overflowanimations$panoramaRendering(final CubeMap instance, final float rotXInDegrees, final float rotYInDegrees, final Operation<Void> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.panoramaRendering.isOld()) {
             LegacyPanoramaRenderer.INSTANCE.render();
         } else {
             original.call(instance, rotXInDegrees, rotYInDegrees);

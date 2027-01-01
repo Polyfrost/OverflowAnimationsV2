@@ -28,4 +28,5 @@ package org.polyfrost.overflowanimations.util.enums
 enum class DroppedItemsSetting(override val isOld: Boolean) : LegacyToggle {
     FLAT(true),
     MODEL(false),
+    VANILLA(false)
 }

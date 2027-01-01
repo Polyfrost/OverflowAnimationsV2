@@ -51,7 +51,7 @@ public abstract class MixinEntity_XpOrbPosition {
     private void overflowanimations$snapLegacyXpOrb(final PositionPath path, final float yRot, final float xRot, final boolean hasRotation, final CallbackInfo ci) {
         final Vec3 position = path == null ? null : path.endPosition();
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.xpOrbPosition && position != null && (Object) this instanceof ExperienceOrb orb && orb.position().distanceToSqr(position) > 4096.0) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.xpOrbPosition.isOld() && position != null && (Object) this instanceof ExperienceOrb orb && orb.position().distanceToSqr(position) > 4096.0) {
             orb.snapTo(position);
             ci.cancel();
         }

@@ -55,7 +55,7 @@ public abstract class MixinModelFeatureRenderer_CapeSwinging {
     @Inject(method = "prepareModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/Model;setupAnim(Ljava/lang/Object;)V", shift = At.Shift.AFTER))
     private <S> void overflowanimations$capeSwingRotation(final ModelFeatureRenderer.Submit<S> submit, final CallbackInfo ci) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.disableCapeSwingRotation && submit.model() instanceof PlayerCapeModel playerCapeModel) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.disableCapeSwingRotation.isOld() && submit.model() instanceof PlayerCapeModel playerCapeModel) {
             playerCapeModel.body.yRot = 0;
         }
     }

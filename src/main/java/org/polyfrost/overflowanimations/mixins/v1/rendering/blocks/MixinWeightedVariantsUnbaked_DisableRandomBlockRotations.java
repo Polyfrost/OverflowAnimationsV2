@@ -50,7 +50,7 @@ public abstract class MixinWeightedVariantsUnbaked_DisableRandomBlockRotations {
     @WrapOperation(method = "bake", at = @At(value = "NEW", target = "(Lnet/minecraft/util/random/WeightedList;)Lnet/minecraft/client/renderer/block/dispatch/WeightedVariants;"))
     //?}
     private WeightedVariants overflowanimations$disableRandomBlockRotations(final WeightedList<BlockStateModel> list, final Operation<WeightedVariants> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.disableRandomBlockRotations) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.disableRandomBlockRotations.isOld()) {
             return original.call(WeightedList.of(List.of(list.unwrap().getFirst())));
         } else {
             return original.call(list);

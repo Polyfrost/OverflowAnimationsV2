@@ -72,7 +72,7 @@ object ThirdPersonItemTransforms {
                 applySwordBlocking()
             }
 
-            if (items.thinBlockPositions && isBlock && isThinBlock(Block.byItem(item)) && transformation.translation.y < BLOCK_TRANSLATION_Y) {
+            if (items.thinBlockPositions.isOld && isBlock && isThinBlock(Block.byItem(item)) && transformation.translation.y < BLOCK_TRANSLATION_Y) {
                 GlStateManager.translatef(0.0F, 2.0F * (BLOCK_TRANSLATION_Y - transformation.translation.y), 0.0F)
             }
 

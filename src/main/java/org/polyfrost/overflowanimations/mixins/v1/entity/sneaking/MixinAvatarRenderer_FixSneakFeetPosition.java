@@ -46,7 +46,7 @@ public abstract class MixinAvatarRenderer_FixSneakFeetPosition<AvatarLikeEntity 
 
     @ModifyExpressionValue(method = "getRenderOffset(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/world/phys/Vec3;", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isCrouching:Z"))
     private boolean overflowanimations$fixSneakingFeetPosition(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixSneakingFeetPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixSneakingFeetPosition.isOld()) {
             return false;
         } else {
             return original;

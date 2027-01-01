@@ -41,13 +41,13 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinBlockRenderDispatcher_BlockModels {
     @ModifyExpressionValue(method = "getModel(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/client/render/model/block/BakedModel;", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;allowBlockAlternatives:Z"))
     private boolean overflowanimations$disableRandomBlockRotations(final boolean original) {
-        return original && !(OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.disableRandomBlockRotations);
+        return original && !(OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.disableRandomBlockRotations.isOld());
     }
 
     @ModifyReturnValue(method = "getModel(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/client/render/model/block/BakedModel;", at = @At("RETURN"))
     // items, materials and generator types are singletons, so identity is their equality
     @SuppressWarnings("ReferenceEquality")
     private BakedModel overflowanimations$fastGrass(final BakedModel model, final BlockState state) {
-        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass && state.getBlock() == Blocks.GRASS ? FastGrassModel.of(model) : model;
+        return OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.fastGrass.isOld() && state.getBlock() == Blocks.GRASS ? FastGrassModel.of(model) : model;
     }
 }

@@ -29,7 +29,8 @@ enum class VoidFogSetting {
     BOTH,
     PARTICLES,
     FOG,
-    OFF;
+    OFF,
+    VANILLA;
 
     fun hasFog() = this == BOTH || this == FOG
 

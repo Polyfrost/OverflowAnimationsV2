@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestMethodOrder
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import org.polyfrost.overflowanimations.util.config.PresetVersion
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting
 import org.polyfrost.overflowanimations.util.enums.InventoryEffectsSetting
 import org.polyfrost.overflowanimations.util.enums.UnsneakSetting
@@ -45,8 +46,8 @@ class ConfigMigrationTest {
     fun `an imported config keeps its choices`() {
         val config = OverflowAnimationsConfig.instance()
         assertEquals(UnsneakSetting.LONG, config.movement.longerUnsneak)
-        assertEquals(true, config.items.itemPickupPosition)
-        assertEquals(false, config.items.fakeMissPenaltySwing)
+        assertEquals(ChangedIn1_8Setting.V1_7, config.items.itemPickupPosition)
+        assertEquals(ChangedIn1_8Setting.VANILLA, config.items.fakeMissPenaltySwing)
         assertEquals(InventoryEffectsSetting.V1_8, config.screen.inventoryEffects)
         assertEquals(DamageTintSetting.V1_7, config.other.damageTintStyle)
     }
@@ -54,7 +55,7 @@ class ConfigMigrationTest {
     @Test
     @Order(2)
     fun `presets set every option`() {
-        val legacyOnly = setOf("itemDrops2DColors", "legacyProjectiles", "fireballModel", "blockHitWhileMining", "potionColors", "legacyDebugScreen")
+        val legacyOnly = setOf("legacyProjectiles", "fireballModel", "blockHitWhileMining", "legacyDebugScreen")
         val config = OverflowAnimationsConfig.instance()
         val options = listOf(config.movement, config.items, config.screen, config.fixes, config.other).flatMap { category ->
             category.javaClass.fields
@@ -81,11 +82,10 @@ class ConfigMigrationTest {
     fun `defaults match the vanilla preset`() {
         PresetVersion.VANILLA.apply(false)
         val config = OverflowAnimationsConfig.instance()
-        val legacyOnly = setOf("blockHitWhileMining")
         for (category in listOf(config.movement, config.items, config.screen, config.fixes, config.other)) {
             val defaults = category.javaClass.getConstructor().newInstance()
             for (field in category.javaClass.fields) {
-                if (Modifier.isStatic(field.modifiers) || field.name in legacyOnly) continue
+                if (Modifier.isStatic(field.modifiers)) continue
                 assertEquals(field.get(category), field.get(defaults), field.name)
             }
         }

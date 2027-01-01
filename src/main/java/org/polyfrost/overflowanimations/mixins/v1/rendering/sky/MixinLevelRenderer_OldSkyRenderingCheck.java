@@ -74,7 +74,7 @@ public abstract class MixinLevelRenderer_OldSkyRenderingCheck {
     @Expression("renderSky")
     *///?}
     private boolean overflowanimations$oldSkyRenderingCheck(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.oldSkyRenderingCheck) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.oldSkyRenderingCheck.isOld()) {
             //~ if >=26.4 'this.minecraft' -> 'Minecraft.getInstance()'
             return original && Minecraft.getInstance().options.getEffectiveRenderDistance() >= 4;
         } else {

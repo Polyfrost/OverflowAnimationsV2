@@ -51,7 +51,7 @@ public abstract class MixinProjectileRenderer_FireballModel extends EntityRender
     @AllowInjector.CancellableInject(reason = "Draws its own model after vanilla's transform setup and must skip the rest of vanilla's render")
     @Inject(method = "render(Lnet/minecraft/entity/projectile/ProjectileEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;scalef(FFF)V", shift = At.Shift.AFTER), cancellable = true)
     private void overflowanimations$fireballModel(final ProjectileEntity entity, final double dx, final double dy, final double dz, final float yaw, final float tickDelta, final CallbackInfo ci) {
-        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().items.fireballModel) {
+        if (!OverflowAnimations.isEnabled() || OverflowAnimationsConfig.instance().items.fireballModel.isOld()) {
             return;
         }
 

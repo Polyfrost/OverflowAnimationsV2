@@ -41,7 +41,7 @@ public abstract class MixinAtmosphericFogEnvironment_OldCloudRendering {
     @Expression("(float) (? * 16)")
     @ModifyExpressionValue(method = "setupFog", at = @At("MIXINEXTRAS:EXPRESSION"))
     private float overflowanimations$oldCloudFogDistance(final float original, final FogData fogData, final Camera camera, final ClientLevel level, final float renderDistance) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld()) {
             return renderDistance;
         } else {
             return original;

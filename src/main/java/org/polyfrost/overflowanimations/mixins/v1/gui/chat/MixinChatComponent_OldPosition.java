@@ -46,7 +46,7 @@ public abstract class MixinChatComponent_OldPosition {
     @ModifyExpressionValue(method = "extractRenderState(Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;)V", at = @At("MIXINEXTRAS:EXPRESSION"))
     //?}
     private int overflowanimations$oldChatPosition$render(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldChatPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldChatPosition.isOld()) {
             return overflowanimations$oldChatY;
         } else {
             return original;

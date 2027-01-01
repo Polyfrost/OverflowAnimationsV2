@@ -38,7 +38,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinClientLevel_ClientLevelData_OldMinY {
     @ModifyExpressionValue(method = "getHorizonHeight", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/LevelHeightAccessor;getMinY()I"))
     private int overflowanimations$skyHorizonHeight(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height.isOld()) {
             return 0;
         } else {
             return original;

@@ -56,12 +56,12 @@ object LegacyItemRendering {
         }
 
         val items = OverflowAnimationsConfig.instance().items
-        return (transform == ModelTransformations.Type.GROUND && items.droppedItems2D.isOld) || (transform == ModelTransformations.Type.FIXED && items.itemFramed2D)
+        return (transform == ModelTransformations.Type.GROUND && items.droppedItems2D.isOld) || (transform == ModelTransformations.Type.FIXED && items.itemFramed2D.isOld)
     }
 
     @JvmStatic
     fun flatModel(model: BakedModel): BakedModel {
-        val lit = OverflowAnimationsConfig.instance().items.itemDrops2DColors
+        val lit = OverflowAnimationsConfig.instance().items.itemDrops2DColors.isOld
         return (if (lit) FLAT_LIT_MODELS else FLAT_MODELS).computeIfAbsent(model) { key ->
             val flatModel = LegacyGlint.transform(key) { quad ->
                 if (quad.face != Direction.SOUTH) {

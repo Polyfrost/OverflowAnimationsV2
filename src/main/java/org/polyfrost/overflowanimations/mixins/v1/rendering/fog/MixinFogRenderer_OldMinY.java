@@ -36,7 +36,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinFogRenderer_OldMinY {
     @ModifyExpressionValue(method = "computeFogColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getMinY()I"))
     private int overflowanimations$oldMinY(final int original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height.isOld()) {
             return 0;
         } else {
             return original;

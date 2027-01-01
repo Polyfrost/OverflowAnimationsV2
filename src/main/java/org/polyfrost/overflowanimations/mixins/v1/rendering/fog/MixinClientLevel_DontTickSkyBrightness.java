@@ -52,6 +52,6 @@ public abstract class MixinClientLevel_DontTickSkyBrightness extends Level {
     // In 1.21.2, they fixed (https://mojira.dev/MC-259651), so this reverts that bug fix
     @WrapWithCondition(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;updateSkyBrightness()V"))
     private boolean overflowanimations$disableBrightnessUpdate(final ClientLevel instance) {
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.legacyFogDarkness;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().other.legacyFogDarkness.isOld();
     }
 }

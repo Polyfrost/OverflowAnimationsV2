@@ -79,7 +79,7 @@ public abstract class MixinLighting_LegacyDiffuseLighting {
     //?}
         LegacyDiffuseLighting.setItem3dPose(item3DPose);
         LegacyDiffuseLighting.setUpdateLightingInvoker((entry, lights) -> this.updateBuffer(entry, lights.light0, lights.light1));
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting.isOld()) {
             LegacyDiffuseLighting.refresh();
         }
     }
@@ -92,7 +92,7 @@ public abstract class MixinLighting_LegacyDiffuseLighting {
     @ModifyExpressionValue(method = "updateLevel", at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/platform/Lighting;NETHER_DIFFUSE_LIGHT_0:Lorg/joml/Vector3fc;", opcode = Opcodes.GETSTATIC))
     private Vector3fc overflowanimations$legacyDiffuseLighting$useDiffuse0Nether(final Vector3fc original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting.isOld()) {
             return DIFFUSE_LIGHT_0;
         } else {
             return original;
@@ -106,7 +106,7 @@ public abstract class MixinLighting_LegacyDiffuseLighting {
     @ModifyExpressionValue(method = "updateLevel", at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/platform/Lighting;NETHER_DIFFUSE_LIGHT_1:Lorg/joml/Vector3fc;", opcode = Opcodes.GETSTATIC))
     private Vector3fc overflowanimations$legacyDiffuseLighting$useDiffuse1Nether(final Vector3fc original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting.isOld()) {
             return DIFFUSE_LIGHT_1;
         } else {
             return original;

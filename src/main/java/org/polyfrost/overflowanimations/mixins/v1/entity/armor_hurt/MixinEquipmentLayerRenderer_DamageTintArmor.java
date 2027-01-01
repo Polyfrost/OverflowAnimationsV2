@@ -168,7 +168,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     /*private <S> RenderType overflowanimations$useOverlayArmorGlint(final Operation<RenderType> original, final EquipmentClientInfo.LayerType layerType, final ResourceKey<EquipmentAsset> assetId, final Model<? super S> model, final S state) {
     *///?}
     //? if <26.3 {
-    /*if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get()) {
+    /*if (this.overflowanimations$isArmorHurt(state) && OverflowAnimationsConfig.instance().other.glintAffectsArmorTint.isOld() && !Minecraft.getInstance().options.improvedTransparency().get()) {
     *///?}
     //? if <26.3 {
     /*return OverflowAnimationsRenderTypes.ARMOR_GLINT;
@@ -222,7 +222,7 @@ public abstract class MixinEquipmentLayerRenderer_DamageTintArmor {
     //? if >=26.3 {
     @Unique
     private boolean overflowanimations$usesTintedGlint(final ItemStack itemStack) {
-        return OverflowAnimationsConfig.instance().other.glintAffectsArmorTint && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty();
+        return OverflowAnimationsConfig.instance().other.glintAffectsArmorTint.isOld() && !Minecraft.getInstance().options.improvedTransparency().get() && itemStack.hasFoil() && ArmorGlint.layers().isEmpty();
     }
 
     // Polydium's instancing leaves no vertices to draw again unless a pack overrides the entity shader.

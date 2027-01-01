@@ -40,7 +40,7 @@ public abstract class MixinSplashRenderer_LegacySplashPosition {
     @ModifyExpressionValue(method = "extractRenderState", at = @At(value = "CONSTANT", args = "floatValue=123.0"))
     //?}
     private float overflowanimations$legacySplashPosition(final float original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacySplashPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacySplashPosition.isOld()) {
             return 90.0F;
         } else {
             return original;

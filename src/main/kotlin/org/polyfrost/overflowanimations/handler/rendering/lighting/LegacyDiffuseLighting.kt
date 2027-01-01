@@ -50,7 +50,7 @@ object LegacyDiffuseLighting {
 
     @JvmStatic
     fun refresh() {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyDiffuseLighting.isOld) {
             val lights = Lights(
                 checkNotNull(item3dPose).transformDirection(DIFFUSE_LIGHT_0, Vector3f()),
                 checkNotNull(item3dPose).transformDirection(DIFFUSE_LIGHT_1, Vector3f())

@@ -36,7 +36,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinPlayer_UncapHeadRotation {
     @ModifyExpressionValue(method = "getMaxHeadRotationRelativeToBody", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isBlocking()Z"))
     private boolean overflowanimations$uncapBlockingHeadRotation(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.uncapBlockingHeadRotation) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.uncapBlockingHeadRotation.isOld()) {
             return false;
         } else {
             return original;

@@ -51,7 +51,7 @@ public abstract class MixinLevelRenderer_LegacyCloudHeight {
 *///?}
 //? if >=1.21.11 <26.2 {
 /*private Object overflowanimations$cloudHeight(final Object original) {
-    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.cloudHeight && this.level != null && !this.level.dimensionType().hasCeiling()) {
+    if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.cloudHeight.isOld() && this.level != null && !this.level.dimensionType().hasCeiling()) {
         return 128.0F;
     } else {
         return original;

@@ -64,7 +64,7 @@ private static void overflowanimations$voidBox(final GpuBufferSlice gpuBufferSli
 /*private void overflowanimations$voidBox(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci) {
 *///?}
 //? if <26.3 {
-/*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox) {
+/*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.playerVoidBox.isOld()) {
     LegacySkyRenderer.renderVoidBox(state.overflowanimations$getHorizonHeight());
 }
 }
@@ -82,7 +82,7 @@ private static void overflowanimations$voidBox(final GpuBufferSlice gpuBufferSli
 /*private static void overflowanimations$blueVoid(final GpuBufferSlice skyFog, final SkyRenderState state, final CallbackInfo ci) {
 *///?}
 //? if <26.3 {
-/*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky && state.skybox == DimensionType.Skybox.OVERWORLD) {
+/*if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blueVoidSky.isOld() && state.skybox == DimensionType.Skybox.OVERWORLD) {
 *///?}
 //? if <26.3 {
 /*LegacySkyRenderer.renderBlueVoid(state.skyColor, state.overflowanimations$getHorizonHeight());

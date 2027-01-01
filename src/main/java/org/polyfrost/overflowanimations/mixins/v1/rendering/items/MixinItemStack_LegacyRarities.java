@@ -38,7 +38,7 @@ import org.polyfrost.overflowanimations.util.ItemUtilKt;
 public abstract class MixinItemStack_LegacyRarities {
     @ModifyExpressionValue(method = "getStyledHoverName", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getRarity()Lnet/minecraft/world/item/Rarity;"))
     private Rarity overflowanimations$itemRarities$getFormattedName(final Rarity original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyItemRarities) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyItemRarities.isOld()) {
             return ItemUtilKt.getLegacyItemRarity((ItemStack) (Object) this);
         } else {
             return original;
@@ -47,7 +47,7 @@ public abstract class MixinItemStack_LegacyRarities {
 
     @ModifyExpressionValue(method = "getDisplayName", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getRarity()Lnet/minecraft/world/item/Rarity;"))
     private Rarity overflowanimations$itemRarities$toHoverableText(final Rarity original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyItemRarities) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.legacyItemRarities.isOld()) {
             return ItemUtilKt.getLegacyItemRarity((ItemStack) (Object) this);
         } else {
             return original;

@@ -42,6 +42,12 @@ import org.polyfrost.overflowanimations.util.enums.PotionColorsSetting
 import org.polyfrost.overflowanimations.util.enums.PotionGlintSetting
 import org.polyfrost.overflowanimations.util.enums.SwapSwingAnimationSetting
 import org.polyfrost.overflowanimations.util.enums.UsingTextureInGUISetting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_11Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_14Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_15Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_21_2Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_9Setting
 
 class ItemsConfigCategory : Category {
     // (Items) Enchantment Glint
@@ -56,42 +62,42 @@ class ItemsConfigCategory : Category {
 
     // (Items) 2D Drops
     @JvmField
-    var droppedItems2D = DroppedItemsSetting.MODEL
+    var droppedItems2D = DroppedItemsSetting.VANILLA
 
     @JvmField
-    var itemFramed2D = false
+    var itemFramed2D = ChangedIn1_8Setting.VANILLA
 
     // (Items) Transformations
     @JvmField
-    var firstPersonItemPositions = if (LEGACY) FirstPersonItemPositionsSetting.AUTO else FirstPersonItemPositionsSetting.V1_8
+    var firstPersonItemPositions = if (LEGACY) FirstPersonItemPositionsSetting.AUTO else FirstPersonItemPositionsSetting.VANILLA
 
     @JvmField
-    var thirdPersonItemPositions = if (LEGACY) ThirdPersonItemPositionsSetting.AUTO else ThirdPersonItemPositionsSetting.V1_8
+    var thirdPersonItemPositions = if (LEGACY) ThirdPersonItemPositionsSetting.AUTO else ThirdPersonItemPositionsSetting.VANILLA
 
     @JvmField
-    var thinBlockPositions = false
+    var thinBlockPositions = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var skullPosition = LEGACY
+    var skullPosition = ChangedIn1_9Setting.VANILLA
 
     @JvmField
     var fishingRodVersion = if (LEGACY) FishingRodVersionSetting.V1_7 else FishingRodVersionSetting.VANILLA
 
     // (Items) Other
     @JvmField
-    var punchingDuringUsage = if (LEGACY) BlockHittingSetting.V1_7 else BlockHittingSetting.V1_8
+    var punchingDuringUsage = if (LEGACY) BlockHittingSetting.V1_7 else BlockHittingSetting.VANILLA
 
     @JvmField
-    var punchingDuringUsageParticles = if (LEGACY) BlockHittingParticlesSetting.SHOWN else BlockHittingParticlesSetting.HIDDEN
+    var punchingDuringUsageParticles = if (LEGACY) BlockHittingParticlesSetting.SHOWN else BlockHittingParticlesSetting.VANILLA
 
     @JvmField
-    var disableSwingOnUse = LEGACY
+    var disableSwingOnUse = ChangedIn1_15Setting.VANILLA
 
     @JvmField
     var dropSwing = if (LEGACY) DropSwingSetting.V1_15 else DropSwingSetting.VANILLA
 
     @JvmField
-    var disableSwingOnEntityInteract = LEGACY
+    var disableSwingOnEntityInteract = ChangedIn1_15Setting.VANILLA
 
     @JvmField
     var usingTextureInGUI = if (LEGACY) UsingTextureInGUISetting.V1_9 else UsingTextureInGUISetting.VANILLA
@@ -100,45 +106,45 @@ class ItemsConfigCategory : Category {
     var equipAnimationVersion = if (LEGACY) EquipAnimationVersionSetting.V1_7 else EquipAnimationVersionSetting.VANILLA
 
     @JvmField
-    var durabilityBarColors = LEGACY
+    var durabilityBarColors = ChangedIn1_11Setting.VANILLA
 
     @JvmField
-    var legacyItemRarities = LEGACY
+    var legacyItemRarities = ChangedIn1_21_2Setting.VANILLA
 
     @JvmField
-    var heldItemVisibilityInBoat = LEGACY
+    var heldItemVisibilityInBoat = ChangedIn1_9Setting.VANILLA
 
     @JvmField
-    var itemPickupPosition = LEGACY
+    var itemPickupPosition = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var eggSnowballParticles = LEGACY
+    var eggSnowballParticles = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     // Item Swing
     @JvmField
-    var fakeMissPenaltySwing = LEGACY
+    var fakeMissPenaltySwing = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var legacySwingAnimation = false
+    var legacySwingAnimation = ChangedIn1_9Setting.VANILLA
 
     @JvmField
     var swapSwingAnimation = if (LEGACY) SwapSwingAnimationSetting.V26_2 else SwapSwingAnimationSetting.VANILLA
 
     // (Items) Other Legacy
     @JvmField
-    var itemDrops2DColors = false
+    var itemDrops2DColors = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var legacyProjectiles = false
+    var legacyProjectiles = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var xpOrbPosition = false
+    var xpOrbPosition = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var fireballModel = false
+    var fireballModel = ChangedIn1_14Setting.VANILLA
 
     @JvmField
-    var blockHitWhileMining = true
+    var blockHitWhileMining = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
     var potionColors = PotionColorsSetting.VANILLA
@@ -164,33 +170,33 @@ class ItemsConfigCategory : Category {
             .enumEntry("usingTextureInGUI", UsingTextureInGUISetting::class.java)
 
         bundle.group("combat")
-            .booleanEntry("blockHitWhileMining")
-            .booleanEntry("fakeMissPenaltySwing")
-            .booleanEntry("legacySwingAnimation")
-            .booleanEntry("disableSwingOnUse")
-            .booleanEntry("disableSwingOnEntityInteract")
+            .enumEntry("blockHitWhileMining", ChangedIn1_8Setting::class.java)
+            .enumEntry("fakeMissPenaltySwing", ChangedIn1_8Setting::class.java)
+            .enumEntry("legacySwingAnimation", ChangedIn1_9Setting::class.java)
+            .enumEntry("disableSwingOnUse", ChangedIn1_15Setting::class.java)
+            .enumEntry("disableSwingOnEntityInteract", ChangedIn1_15Setting::class.java)
             .enumEntry("dropSwing", DropSwingSetting::class.java)
             .enumEntry("swapSwingAnimation", SwapSwingAnimationSetting::class.java)
 
         bundle.group("transformations")
-            .booleanEntry("thinBlockPositions")
-            .booleanEntry("skullPosition")
-            .booleanEntry("heldItemVisibilityInBoat")
+            .enumEntry("thinBlockPositions", ChangedIn1_8Setting::class.java)
+            .enumEntry("skullPosition", ChangedIn1_9Setting::class.java)
+            .enumEntry("heldItemVisibilityInBoat", ChangedIn1_9Setting::class.java)
 
         bundle.group("drops2d")
-            .booleanEntry("itemDrops2DColors")
-            .booleanEntry("itemFramed2D")
-            .booleanEntry("itemPickupPosition")
+            .enumEntry("itemDrops2DColors", ChangedIn1_8Setting::class.java)
+            .enumEntry("itemFramed2D", ChangedIn1_8Setting::class.java)
+            .enumEntry("itemPickupPosition", ChangedIn1_8Setting::class.java)
 
         bundle.group("legacy_drops")
-            .booleanEntry("legacyProjectiles")
-            .booleanEntry("fireballModel")
-            .booleanEntry("eggSnowballParticles")
-            .booleanEntry("xpOrbPosition")
+            .enumEntry("legacyProjectiles", ChangedIn1_8Setting::class.java)
+            .enumEntry("fireballModel", ChangedIn1_14Setting::class.java)
+            .enumEntry("eggSnowballParticles", ChangedIn1_8Setting::class.java)
+            .enumEntry("xpOrbPosition", ChangedIn1_8Setting::class.java)
 
         bundle.group("other")
-            .booleanEntry("durabilityBarColors")
-            .booleanEntry("legacyItemRarities")
+            .enumEntry("durabilityBarColors", ChangedIn1_11Setting::class.java)
+            .enumEntry("legacyItemRarities", ChangedIn1_21_2Setting::class.java)
 
         bundle.group("legacy_potions")
             .enumEntry("potionColors", PotionColorsSetting::class.java)

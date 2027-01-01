@@ -79,7 +79,7 @@ public abstract class MixinLivingEntityRenderer<S extends LivingEntityRenderStat
 
     @ModifyExpressionValue(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"))
     private boolean overflowanimations$deathLimbs(final boolean original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.deathLimbs) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.deathLimbs.isOld()) {
             return true;
         } else {
             return original;
@@ -93,7 +93,7 @@ public abstract class MixinLivingEntityRenderer<S extends LivingEntityRenderStat
     //?}
     private void overflowanimations$disableModelWhilstSleeping(final S state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera, final CallbackInfo ci) {
         if (OverflowAnimations.isEnabled()
-                && OverflowAnimationsConfig.instance().other.disableModelWhilstSleeping
+                && OverflowAnimationsConfig.instance().other.disableModelWhilstSleeping.isOld()
                 && state instanceof ArmedEntityRenderState armedEntityRenderState
                 && EntityUtilKt.isSelf(armedEntityRenderState)
                 && armedEntityRenderState.hasPose(Pose.SLEEPING)

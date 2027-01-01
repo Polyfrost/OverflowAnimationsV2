@@ -45,7 +45,7 @@ public abstract class MixinFontPreparedTextBuilder_FixStrikethroughStyle {
 
     @ModifyArg(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/glyphs/EffectGlyph;createEffect(FFFFFIIF)Lnet/minecraft/client/gui/font/TextRenderable;", ordinal = 0), index = 1)
     private float overflowanimations$fixTextStrikethroughStyle$minY(final float minY) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixTextStrikethroughStyle) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixTextStrikethroughStyle.isOld()) {
             return Math.min(minY, this.y + 3.5F - overflowanimations$strikethroughOffset);
         } else {
             return minY;
@@ -54,7 +54,7 @@ public abstract class MixinFontPreparedTextBuilder_FixStrikethroughStyle {
 
     @ModifyArg(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/glyphs/EffectGlyph;createEffect(FFFFFIIF)Lnet/minecraft/client/gui/font/TextRenderable;", ordinal = 0), index = 3)
     private float overflowanimations$fixTextStrikethroughStyle$maxY(final float maxY) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixTextStrikethroughStyle) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().fixes.fixTextStrikethroughStyle.isOld()) {
             return Math.min(maxY, this.y + 4.5F - overflowanimations$strikethroughOffset);
         } else {
             return maxY;

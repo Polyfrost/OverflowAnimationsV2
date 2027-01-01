@@ -46,7 +46,7 @@ public abstract class MixinMinecraft_LoadOverlayTextures {
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;registerTextures(Lnet/minecraft/client/renderer/texture/TextureManager;)V"))
     private void overflowanimations$disableVanillaLoading(final TextureManager textureManager, final Operation<Void> original) {
         final Runnable runnable = () -> original.call(textureManager);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld()) {
             this.overflowanimations$loadOverlayTextures.set(runnable);
         } else {
             runnable.run();
@@ -56,7 +56,7 @@ public abstract class MixinMinecraft_LoadOverlayTextures {
     @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/packs/resources/ReloadableResourceManager;createReload(Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;Ljava/util/concurrent/CompletableFuture;Ljava/util/List;)Lnet/minecraft/server/packs/resources/ReloadInstance;", shift = At.Shift.AFTER))
     private void overflowanimations$loadOverlayTextures(final GameConfig gameConfig, final CallbackInfo ci) {
         final Runnable runnable = this.overflowanimations$loadOverlayTextures.get();
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen && runnable != null) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyLoadingScreen.isOld() && runnable != null) {
             runnable.run();
         }
     }

@@ -66,7 +66,7 @@ public abstract class MixinLightmap_LegacyLightmap {
     private void overflowanimations$legacyLightmap(final LightmapRenderState renderState, final CallbackInfo ci) {
         final LegacyLightmapState state = renderState.overflowanimations$getState();
         // null until the first extraction with the option turned on
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap && state != null) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.legacyLightmap.isOld() && state != null) {
             this.overflowanimations$renderer.render(state, this.textureView);
             ci.cancel();
         }

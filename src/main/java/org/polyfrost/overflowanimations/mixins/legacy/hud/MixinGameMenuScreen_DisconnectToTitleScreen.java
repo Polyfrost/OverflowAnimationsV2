@@ -36,6 +36,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MixinGameMenuScreen_DisconnectToTitleScreen {
     @ModifyExpressionValue(method = "buttonClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;isIntegratedServerRunning()Z"))
     private boolean overflowanimations$disconnectServerToTitleScreen(final boolean original) {
-        return (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disconnectServerToTitleScreen) || original;
+        return (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.disconnectServerToTitleScreen.isOld()) || original;
     }
 }

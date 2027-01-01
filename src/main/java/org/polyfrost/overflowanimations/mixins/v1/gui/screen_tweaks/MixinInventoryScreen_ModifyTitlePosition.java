@@ -47,7 +47,7 @@ public abstract class MixinInventoryScreen_ModifyTitlePosition extends AbstractR
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void overflowanimations$modifyTitlePosition(final Player player, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.oldCraftingSlotsPosition.isOld()) {
             this.titleLabelX -= 10;
             this.titleLabelY += 8;
         }

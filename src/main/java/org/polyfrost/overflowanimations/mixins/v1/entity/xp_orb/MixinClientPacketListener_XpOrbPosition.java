@@ -38,7 +38,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinClientPacketListener_XpOrbPosition {
     @ModifyArg(method = "handleAddEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;addEntity(Lnet/minecraft/world/entity/Entity;)V"))
     private Entity overflowanimations$xpOrbPosition(final Entity entity) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.xpOrbPosition && entity instanceof ExperienceOrb) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.xpOrbPosition.isOld() && entity instanceof ExperienceOrb) {
             entity.setPos(entity.position().scale(32.0));
         }
 

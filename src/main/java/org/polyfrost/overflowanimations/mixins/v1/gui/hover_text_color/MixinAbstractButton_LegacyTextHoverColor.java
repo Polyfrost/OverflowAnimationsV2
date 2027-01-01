@@ -48,7 +48,7 @@ public abstract class MixinAbstractButton_LegacyTextHoverColor extends AbstractW
     //?}
     private Component overflowanimations$renderWidget$old$textColor(final AbstractButton instance, final Operation<Component> original) {
         final Component component = original.call(instance);
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyWidgetHoverTextColor) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.legacyWidgetHoverTextColor.isOld()) {
             //~ if >=26.4 'isHoveredOrFocused' -> 'isHighlighted'
             return component.copy().withColor(!this.active ? 0xA0A0A0 : (this.isHighlighted() ? 0xFFFFA0 : 0xE0E0E0));
         } else {

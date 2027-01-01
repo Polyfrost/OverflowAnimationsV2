@@ -36,6 +36,15 @@ import org.polyfrost.overflowanimations.util.enums.DebugCrosshairSetting
 import org.polyfrost.overflowanimations.util.enums.CameraVersionSetting
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonCrosshairSetting
 import org.polyfrost.overflowanimations.util.enums.HeartFlashingSetting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_12Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_13Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_14Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_15Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_16Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_20_5Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_21_2Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_9Setting
 
 class ScreenConfigCategory : Category {
     @JvmField
@@ -45,64 +54,64 @@ class ScreenConfigCategory : Category {
     var thirdPersonCrosshair = if (LEGACY) ThirdPersonCrosshairSetting.V1_9 else ThirdPersonCrosshairSetting.VANILLA
 
     @JvmField
-    var healthBarFlashing = if (LEGACY) HeartFlashingSetting.V1_7 else HeartFlashingSetting.V1_8
+    var healthBarFlashing = if (LEGACY) HeartFlashingSetting.V1_7 else HeartFlashingSetting.VANILLA
 
     @JvmField
-    var centerScrollableListWidgets = false
+    var centerScrollableListWidgets = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var listWidgetSelectedBorderColor = LEGACY
+    var listWidgetSelectedBorderColor = ChangedIn1_16Setting.VANILLA
 
     @JvmField
-    var legacyWidgetHoverTextColor = LEGACY
+    var legacyWidgetHoverTextColor = ChangedIn1_15Setting.VANILLA
 
     @JvmField
-    var disableDebugHudBackground = false
+    var disableDebugHudBackground = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var debugHudTextShadow = false
+    var debugHudTextShadow = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var disableCameraTransparentPassthrough = LEGACY
+    var disableCameraTransparentPassthrough = ChangedIn1_16Setting.VANILLA
 
     @JvmField
-    var tooltipStyleRendering = LEGACY
+    var tooltipStyleRendering = ChangedIn1_21_2Setting.VANILLA
 
     @JvmField
-    var slotHoverStyleRendering = LEGACY
+    var slotHoverStyleRendering = ChangedIn1_21_2Setting.VANILLA
 
     @JvmField
-    var listBackgroundGradient = LEGACY
+    var listBackgroundGradient = ChangedIn1_20_5Setting.VANILLA
 
     @JvmField
     var inventoryEffects = if (LEGACY) InventoryEffectsSetting.V1_8 else InventoryEffectsSetting.VANILLA
 
     @JvmField
-    var panoramaRendering = LEGACY
+    var panoramaRendering = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var legacyLoadingScreen = LEGACY
+    var legacyLoadingScreen = ChangedIn1_14Setting.VANILLA
 
     @JvmField
-    var oldChatPosition = LEGACY
+    var oldChatPosition = ChangedIn1_12Setting.VANILLA
 
     @JvmField
-    var oldCrosshairPosition = LEGACY
+    var oldCrosshairPosition = ChangedIn1_14Setting.VANILLA
 
     @JvmField
-    var disconnectServerToTitleScreen = false
+    var disconnectServerToTitleScreen = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var oldCraftingSlotsPosition = false
+    var oldCraftingSlotsPosition = ChangedIn1_9Setting.VANILLA
 
     @JvmField
     var debugCrosshairStyle = DebugCrosshairSetting.VANILLA
 
     @JvmField
-    var tabListStyle = TabListSetting.V1_8
+    var tabListStyle = TabListSetting.VANILLA
 
     @JvmField
-    var legacyDebugScreen = false
+    var legacyDebugScreen = ChangedIn1_8Setting.VANILLA
 
     override fun bundle(): EntryBundle {
         val bundle = EntryBundle(this, "screen")
@@ -117,27 +126,27 @@ class ScreenConfigCategory : Category {
             .enumEntry("tabListStyle", TabListSetting::class.java)
             .enumEntry("debugCrosshairStyle", DebugCrosshairSetting::class.java)
 
-        bundle.booleanEntry("centerScrollableListWidgets")
-        bundle.booleanEntry("listWidgetSelectedBorderColor")
-        bundle.booleanEntry("legacyWidgetHoverTextColor")
-        bundle.booleanEntry("disableDebugHudBackground")
-        bundle.booleanEntry("debugHudTextShadow")
-        bundle.booleanEntry("disableCameraTransparentPassthrough")
-        bundle.booleanEntry("tooltipStyleRendering")
-        bundle.booleanEntry("slotHoverStyleRendering")
-        bundle.booleanEntry("listBackgroundGradient")
-        bundle.booleanEntry("panoramaRendering")
-        bundle.booleanEntry("legacyLoadingScreen")
-        bundle.booleanEntry("oldChatPosition")
-        bundle.booleanEntry("oldCrosshairPosition")
-        bundle.booleanEntry("disconnectServerToTitleScreen")
+        bundle.enumEntry("centerScrollableListWidgets", ChangedIn1_8Setting::class.java)
+        bundle.enumEntry("listWidgetSelectedBorderColor", ChangedIn1_16Setting::class.java)
+        bundle.enumEntry("legacyWidgetHoverTextColor", ChangedIn1_15Setting::class.java)
+        bundle.enumEntry("disableDebugHudBackground", ChangedIn1_8Setting::class.java)
+        bundle.enumEntry("debugHudTextShadow", ChangedIn1_8Setting::class.java)
+        bundle.enumEntry("disableCameraTransparentPassthrough", ChangedIn1_16Setting::class.java)
+        bundle.enumEntry("tooltipStyleRendering", ChangedIn1_21_2Setting::class.java)
+        bundle.enumEntry("slotHoverStyleRendering", ChangedIn1_21_2Setting::class.java)
+        bundle.enumEntry("listBackgroundGradient", ChangedIn1_20_5Setting::class.java)
+        bundle.enumEntry("panoramaRendering", ChangedIn1_13Setting::class.java)
+        bundle.enumEntry("legacyLoadingScreen", ChangedIn1_14Setting::class.java)
+        bundle.enumEntry("oldChatPosition", ChangedIn1_12Setting::class.java)
+        bundle.enumEntry("oldCrosshairPosition", ChangedIn1_14Setting::class.java)
+        bundle.enumEntry("disconnectServerToTitleScreen", ChangedIn1_8Setting::class.java)
         //? if >1.8.9 {
-        bundle.booleanEntry("oldCraftingSlotsPosition") { reinitializeInventorySlots() }
+        bundle.enumEntry("oldCraftingSlotsPosition", ChangedIn1_9Setting::class.java) { reinitializeInventorySlots() }
         //?} else
-        //bundle.booleanEntry("oldCraftingSlotsPosition")
+        //bundle.enumEntry("oldCraftingSlotsPosition", ChangedIn1_9Setting::class.java)
 
         bundle.group("legacy_hud")
-            .booleanEntry("legacyDebugScreen")
+            .enumEntry("legacyDebugScreen", ChangedIn1_8Setting::class.java)
 
         return bundle
     }

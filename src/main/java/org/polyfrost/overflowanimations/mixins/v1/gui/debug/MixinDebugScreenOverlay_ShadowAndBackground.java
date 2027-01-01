@@ -49,7 +49,7 @@ public abstract class MixinDebugScreenOverlay_ShadowAndBackground {
     @WrapWithCondition(method = "extractLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
     private boolean overflowanimations$removeDebugBackground(final GuiGraphicsExtractor instance, final int x0, final int y0, final int x1, final int y1, final int col) {
     //?}
-        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.disableDebugHudBackground;
+        return !OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.disableDebugHudBackground.isOld();
     }
 
     //? if <26.1 {
@@ -58,7 +58,7 @@ public abstract class MixinDebugScreenOverlay_ShadowAndBackground {
     @ModifyArg(method = "extractLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)V"), index = 5)
     //?}
     private boolean overflowanimations$addDebugShadow(final boolean dropShadow) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.debugHudTextShadow.isOld()) {
             return true;
         } else {
             return dropShadow;

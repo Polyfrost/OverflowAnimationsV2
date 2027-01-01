@@ -40,7 +40,7 @@ import org.polyfrost.overflowanimations.util.ItemUtilKt;
 public abstract class MixinItem_DurabilityBarColor {
     @ModifyReturnValue(method = "getBarColor", at = @At("RETURN"))
     private int overflowanimations$durabilityBarColors(final int original, final ItemStack stack) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.durabilityBarColors && !((Item) (Object) this instanceof BundleItem)) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.durabilityBarColors.isOld() && !((Item) (Object) this instanceof BundleItem)) {
             final int value = ItemUtilKt.getLegacyDurabilityColorValue(stack);
             return ARGB.color(255 - value, value, 0);
         } else {

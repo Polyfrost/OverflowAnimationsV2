@@ -42,7 +42,7 @@ fun ClientLevel.hasVoidFog(): Boolean {
 //? if >=26.4 {
 // vanilla has no horizon height of its own from 26.4 onwards
 fun ClientLevel.getHorizonHeight(): Double = if (this.getLevelData().isFlat) {
-    (if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height) 0 else this.minY).toDouble()
+    (if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldY0Height.isOld) 0 else this.minY).toDouble()
 } else {
     63.0
 }

@@ -39,6 +39,6 @@ public abstract class MixinPlayerModel_CapeSneakPosition {
     @ModifyExpressionValue(method = "setupAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isSneaking()Z"))
     private boolean overflowanimations$capeSneakPosition(final boolean original) {
         final MovementConfigCategory movement = OverflowAnimationsConfig.instance().movement;
-        return original && (!OverflowAnimations.isEnabled() || (!movement.capeSneakPosition && movement.capeMovement != CapeMovementSetting.V1_13));
+        return original && (!OverflowAnimations.isEnabled() || (!movement.capeSneakPosition.isOld() && movement.capeMovement != CapeMovementSetting.V1_13));
     }
 }

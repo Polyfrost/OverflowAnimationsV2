@@ -69,7 +69,7 @@ public abstract class MixinLivingEntity_Particles extends Entity {
         double red = velocityX;
         double green = velocityY;
         double blue = velocityZ;
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.restoreParticleBlending) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.restoreParticleBlending.isOld()) {
             int color;
             if (this.activeEffects.isEmpty()) {
                 color = 0xFF385DC6;

@@ -39,103 +39,116 @@ import org.polyfrost.overflowanimations.util.enums.VoidFogSetting
 import org.polyfrost.overflowanimations.util.enums.HitColorArmorSetting
 import org.polyfrost.overflowanimations.util.enums.ThirdPersonBlockAnimationSetting
 import org.polyfrost.overflowanimations.util.enums.BlockMiningProgressSetting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_13Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_13_2Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_14Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_15Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_16Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_17Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_19_4Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_20Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_20_2Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_21Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_21_6Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
+import org.polyfrost.overflowanimations.util.enums.ChangedIn1_9Setting
 
 class OtherConfigCategory : Category {
     // Sky
     @JvmField
-    var blueVoidSky = LEGACY
+    var blueVoidSky = ChangedIn1_14Setting.VANILLA
 
     @JvmField
-    var cloudHeight = LEGACY
+    var cloudHeight = ChangedIn1_17Setting.VANILLA
 
     @JvmField
-    var playerVoidBox = LEGACY
+    var playerVoidBox = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var oldCloudRendering = LEGACY
+    var oldCloudRendering = ChangedIn1_21_6Setting.VANILLA
 
     @JvmField
-    var voidFog = if (LEGACY) VoidFogSetting.PARTICLES else VoidFogSetting.OFF
+    var voidFog = if (LEGACY) VoidFogSetting.PARTICLES else VoidFogSetting.VANILLA
 
     // Damage Tint
     @JvmField
-    var hitColorArmor = if (LEGACY) HitColorArmorSetting.RED else HitColorArmorSetting.UNCHANGED
+    var hitColorArmor = if (LEGACY) HitColorArmorSetting.RED else HitColorArmorSetting.VANILLA
 
     @JvmField
-    var glintAffectsArmorTint = false
+    var glintAffectsArmorTint = ChangedIn1_8Setting.VANILLA
 
     @JvmField
     var damageTintStyle = DamageTintSetting.VANILLA
 
     // Other
     @JvmField
-    var restoreParticleBlending = LEGACY
+    var restoreParticleBlending = ChangedIn1_21Setting.VANILLA
 
     @JvmField
-    var lockBlockingArmRotation = LEGACY
+    var lockBlockingArmRotation = ChangedIn1_20Setting.VANILLA
 
     @JvmField
     var blockMiningProgress = if (LEGACY) BlockMiningProgressSetting.V1_20 else BlockMiningProgressSetting.VANILLA
 
     @JvmField
-    var projectileAgeCheck = LEGACY
+    var projectileAgeCheck = ChangedIn1_15Setting.VANILLA
 
     @JvmField
-    var blockOutlineRendering = LEGACY
+    var blockOutlineRendering = ChangedIn1_15Setting.VANILLA
 
     @JvmField
-    var disableModelWhilstSleeping = LEGACY
+    var disableModelWhilstSleeping = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var flameDimensions = LEGACY
+    var flameDimensions = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var heldItemArmLogic = false
+    var heldItemArmLogic = ChangedIn1_9Setting.VANILLA
 
     @JvmField
-    var thirdPersonBlockAnimation = if (LEGACY) ThirdPersonBlockAnimationSetting.V1_7 else ThirdPersonBlockAnimationSetting.V1_8
+    var thirdPersonBlockAnimation = if (LEGACY) ThirdPersonBlockAnimationSetting.V1_7 else ThirdPersonBlockAnimationSetting.VANILLA
 
     @JvmField
-    var disableInventoryEntityScissor = LEGACY
+    var disableInventoryEntityScissor = ChangedIn1_20_2Setting.VANILLA
 
     @JvmField
-    var maxGlintProperties = false
+    var maxGlintProperties = if (LEGACY) ChangedIn1_19_4Setting.V1_19_4 else ChangedIn1_19_4Setting.VANILLA
 
     @JvmField
-    var flameOffset = LEGACY
+    var flameOffset = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var persistentBlockOutline = false
+    var persistentBlockOutline = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var fastGrass = false
+    var fastGrass = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var oldY0Height = false
+    var oldY0Height = ChangedIn1_17Setting.VANILLA
 
     @JvmField
-    var oldWaterOverlayOpacity = LEGACY
+    var oldWaterOverlayOpacity = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var oldWaterColorFog = LEGACY
+    var oldWaterColorFog = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var oldWaterColorEffects = false
+    var oldWaterColorEffects = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var disableRandomBlockRotations = false
+    var disableRandomBlockRotations = ChangedIn1_8Setting.VANILLA
 
     @JvmField
-    var legacyDiffuseLighting = LEGACY
+    var legacyDiffuseLighting = ChangedIn1_16Setting.VANILLA
 
     @JvmField
-    var legacyLightmap = LEGACY
+    var legacyLightmap = ChangedIn1_13Setting.VANILLA
 
     @JvmField
-    var legacyFogDarkness = LEGACY
+    var legacyFogDarkness = ChangedIn1_13_2Setting.VANILLA
 
     @JvmField
-    var legacySplashPosition = LEGACY
+    var legacySplashPosition = ChangedIn1_13Setting.VANILLA
 
     override fun bundle(): EntryBundle {
         val bundle = EntryBundle(this, "other")
@@ -153,55 +166,55 @@ class OtherConfigCategory : Category {
             *///?}
             interaction.enumEntry("hitColorArmor", HitColorArmorSetting::class.java)
             bundle.group("damage_tint")
-                .booleanEntry("glintAffectsArmorTint")
+                .enumEntry("glintAffectsArmorTint", ChangedIn1_8Setting::class.java)
         }
 
         bundle.group("other")
-            .booleanEntry("lockBlockingArmRotation")
+            .enumEntry("lockBlockingArmRotation", ChangedIn1_20Setting::class.java)
             .enumEntry("blockMiningProgress", BlockMiningProgressSetting::class.java)
-            .booleanEntry("persistentBlockOutline")
-            .booleanEntry("blockOutlineRendering")
-            .booleanEntry("restoreParticleBlending")
-            .booleanEntry("projectileAgeCheck")
-            .booleanEntry("disableModelWhilstSleeping")
-            .booleanEntry("flameDimensions")
-            .booleanEntry("heldItemArmLogic")
-            .booleanEntry("disableInventoryEntityScissor")
-            .booleanEntry("maxGlintProperties")
-            .booleanEntry("flameOffset")
+            .enumEntry("persistentBlockOutline", ChangedIn1_8Setting::class.java)
+            .enumEntry("blockOutlineRendering", ChangedIn1_15Setting::class.java)
+            .enumEntry("restoreParticleBlending", ChangedIn1_21Setting::class.java)
+            .enumEntry("projectileAgeCheck", ChangedIn1_15Setting::class.java)
+            .enumEntry("disableModelWhilstSleeping", ChangedIn1_13Setting::class.java)
+            .enumEntry("flameDimensions", ChangedIn1_13Setting::class.java)
+            .enumEntry("heldItemArmLogic", ChangedIn1_9Setting::class.java)
+            .enumEntry("disableInventoryEntityScissor", ChangedIn1_20_2Setting::class.java)
+            .enumEntry("maxGlintProperties", ChangedIn1_19_4Setting::class.java)
+            .enumEntry("flameOffset", ChangedIn1_8Setting::class.java)
             //? if <26.2 {
-            /*.booleanEntry("fastGrass") { Minecraft.getInstance().levelRenderer.allChanged() }
+            /*.enumEntry("fastGrass", ChangedIn1_8Setting::class.java) { Minecraft.getInstance().levelRenderer.allChanged() }
             *///?} else {
-            .booleanEntry("fastGrass") { Minecraft.getInstance().levelExtractor.allChanged() }
+            .enumEntry("fastGrass", ChangedIn1_8Setting::class.java) { Minecraft.getInstance().levelExtractor.allChanged() }
             //?}
-            .booleanEntry("oldY0Height")
-            .booleanEntry("oldWaterOverlayOpacity")
-            .booleanEntry("oldWaterColorFog")
+            .enumEntry("oldY0Height", ChangedIn1_17Setting::class.java)
+            .enumEntry("oldWaterOverlayOpacity", ChangedIn1_13Setting::class.java)
+            .enumEntry("oldWaterColorFog", ChangedIn1_13Setting::class.java)
             //? if <=1.8.9 {
-            /*.booleanEntry("oldWaterColorEffects")
+            /*.enumEntry("oldWaterColorEffects", ChangedIn1_13Setting::class.java)
             *///?} elif <26.2 {
-            /*.booleanEntry("oldWaterColorEffects") { Minecraft.getInstance().levelRenderer.allChanged() }
+            /*.enumEntry("oldWaterColorEffects", ChangedIn1_13Setting::class.java) { Minecraft.getInstance().levelRenderer.allChanged() }
             *///?} else {
-            .booleanEntry("oldWaterColorEffects") { Minecraft.getInstance().levelExtractor.allChanged() }
+            .enumEntry("oldWaterColorEffects", ChangedIn1_13Setting::class.java) { Minecraft.getInstance().levelExtractor.allChanged() }
             //?}
             //? if <=1.8.9 {
-            /*.booleanEntry("disableRandomBlockRotations") { Minecraft.getInstance().levelRenderer.allChanged() }
+            /*.enumEntry("disableRandomBlockRotations", ChangedIn1_8Setting::class.java) { Minecraft.getInstance().levelRenderer.allChanged() }
             *///?} else
-            .booleanEntry("disableRandomBlockRotations")
+            .enumEntry("disableRandomBlockRotations", ChangedIn1_8Setting::class.java)
             //? if <1.21.6 {
-            /*.booleanEntry("legacyDiffuseLighting")
+            /*.enumEntry("legacyDiffuseLighting", ChangedIn1_16Setting::class.java)
             *///?} else {
-            .booleanEntry("legacyDiffuseLighting") { LegacyDiffuseLighting.refresh() }
+            .enumEntry("legacyDiffuseLighting", ChangedIn1_16Setting::class.java) { LegacyDiffuseLighting.refresh() }
             //?}
-            .booleanEntry("legacyLightmap")
-            .booleanEntry("legacyFogDarkness")
-            .booleanEntry("legacySplashPosition")
+            .enumEntry("legacyLightmap", ChangedIn1_13Setting::class.java)
+            .enumEntry("legacyFogDarkness", ChangedIn1_13_2Setting::class.java)
+            .enumEntry("legacySplashPosition", ChangedIn1_13Setting::class.java)
 
         bundle.group("sky")
-            .booleanEntry("oldCloudRendering")
-            .booleanEntry("cloudHeight")
-            .booleanEntry("blueVoidSky")
-            .booleanEntry("playerVoidBox")
+            .enumEntry("oldCloudRendering", ChangedIn1_21_6Setting::class.java)
+            .enumEntry("cloudHeight", ChangedIn1_17Setting::class.java)
+            .enumEntry("blueVoidSky", ChangedIn1_14Setting::class.java)
+            .enumEntry("playerVoidBox", ChangedIn1_13Setting::class.java)
             .enumEntry("voidFog", VoidFogSetting::class.java)
 
         return bundle

@@ -44,7 +44,7 @@ public abstract class MixinItemPickupParticle_LegacyPickupPosition {
     @ModifyExpressionValue(method = "updatePosition", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getEyeY()D"))
     private double overflowanimations$itemPickupPosition(final double original) {
         // TODO: Check this setting, I think the description of it might of been wrong
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.itemPickupPosition) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.itemPickupPosition.isOld()) {
             return this.target.position().y;
         } else {
             return original;

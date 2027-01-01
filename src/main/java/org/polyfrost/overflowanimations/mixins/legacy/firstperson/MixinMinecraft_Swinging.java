@@ -102,7 +102,7 @@ public abstract class MixinMinecraft_Swinging {
     @Inject(method = "startAttack", at = @At("HEAD"))
     private void overflowanimations$fakeMissPenaltySwing(final CallbackInfo ci) {
         final HitResult hitResult = this.hitResult;
-        if (!OverflowAnimations.isEnabled() || !LegacyFirstPerson.items().fakeMissPenaltySwing || this.missTime <= 0 || this.missTime > 10 || hitResult == null || !this.gameMode.hasAttackCooldown()) {
+        if (!OverflowAnimations.isEnabled() || !LegacyFirstPerson.items().fakeMissPenaltySwing.isOld() || this.missTime <= 0 || this.missTime > 10 || hitResult == null || !this.gameMode.hasAttackCooldown()) {
             return;
         }
         if (hitResult.type == HitResult.Type.BLOCK && this.overflowanimations$targetedBlock() == null) {
@@ -113,7 +113,7 @@ public abstract class MixinMinecraft_Swinging {
 
     @ModifyExpressionValue(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;isMiningBlock()Z"))
     private boolean overflowanimations$blockHitWhileMining(final boolean original) {
-        return original && (!OverflowAnimations.isEnabled() || !LegacyFirstPerson.items().blockHitWhileMining);
+        return original && (!OverflowAnimations.isEnabled() || !LegacyFirstPerson.items().blockHitWhileMining.isOld());
     }
 
     @Inject(method = "startUseItem", at = @At("HEAD"))

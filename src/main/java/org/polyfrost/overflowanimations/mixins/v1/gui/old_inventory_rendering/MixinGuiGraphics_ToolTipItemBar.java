@@ -59,7 +59,7 @@ public abstract class MixinGuiGraphics_ToolTipItemBar {
     @WrapOperation(method = "tooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/TooltipRenderUtil;extractTooltipBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIILnet/minecraft/resources/Identifier;)V"))
     private void overflowanimations$tooltipStyleRendering(final GuiGraphicsExtractor graphics, final int x, final int y, final int w, final int h, final Identifier style, final Operation<Void> original) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.tooltipStyleRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.tooltipStyleRendering.isOld()) {
             int n = x - 3;
             int o = y - 3;
             int p = w + 6;
@@ -93,7 +93,7 @@ public abstract class MixinGuiGraphics_ToolTipItemBar {
     //? if >=26.1 {
     private void overflowanimations$oldDurabilityBar(final ItemStack itemStack, final int x, final int y, final CallbackInfo ci, @Local(name = "left") final int left, final @Local(name = "top") int top) {
     //?}
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.durabilityBarColors && !(itemStack.getItem() instanceof BundleItem)) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.durabilityBarColors.isOld() && !(itemStack.getItem() instanceof BundleItem)) {
             final int color = ARGB.opaque(ARGB.color((255 - ItemUtilKt.getLegacyDurabilityColorValue(itemStack)) / 4, 64, 0));
             //? if <26.1 {
             /*RenderUtilsKt.fillRectangle((GuiGraphics) (Object) this, left, top, 12, 1, color);

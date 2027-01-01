@@ -36,7 +36,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinWindow_BlockOutlineWidth {
     @ModifyReturnValue(method = "getAppropriateLineWidth", at = @At("RETURN"))
     private float overflowanimations$oldBlockOutline(final float lineWidth) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockOutlineRendering) {
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.blockOutlineRendering.isOld()) {
             return lineWidth * 0.8F;
         } else {
             return lineWidth;
