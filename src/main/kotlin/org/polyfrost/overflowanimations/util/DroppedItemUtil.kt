@@ -28,18 +28,15 @@ package org.polyfrost.overflowanimations.util
 import kotlin.math.PI
 import kotlin.math.sin
 
-// twice the gap vanilla leaves between the copies of a flat stack
 private const val DEPTH_SPREAD = 0.09375F
 private const val BOB_HEIGHT = 0.1F
 
-/**
- * How far to move a dropped item toward the camera. Items facing the camera are all parallel, so stacks in the same
- * spot would z-fight. [bobOffset] is random per entity and never changes, which keeps their order stable.
- *
- * [pitch] is the tilt in degrees. A tilted item gets closer and further as it bobs, so that part is taken out.
- */
 fun facingCameraDepth(bobOffset: Float, ageInTicks: Float, pitch: Float): Float {
     val spread = (bobOffset / (2.0F * PI.toFloat()) - 0.5F) * DEPTH_SPREAD
+    if (pitch == 0.0F) {
+        return spread
+    }
+
     val bob = sin(ageInTicks / 10.0F + bobOffset) * BOB_HEIGHT
     return spread - bob * sin(pitch * PI.toFloat() / 180.0F)
 }
