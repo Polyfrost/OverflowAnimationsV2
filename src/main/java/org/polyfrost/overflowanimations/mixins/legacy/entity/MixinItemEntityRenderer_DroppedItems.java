@@ -41,6 +41,7 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
 import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
+import org.polyfrost.overflowanimations.util.DroppedItemUtilKt;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -72,8 +73,12 @@ public abstract class MixinItemEntityRenderer_DroppedItems extends EntityRendere
     @Inject(method = "applyItemBobbing", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;rotatef(FFFF)V", shift = At.Shift.AFTER))
     private void overflowanimations$itemDropsFaceCameraPitch(final ItemEntity entity, final double dx, final double dy, final double dz, final float tickDelta, final BakedModel model, final CallbackInfoReturnable<Integer> cir) {
         final ItemsConfigCategory items = OverflowAnimationsConfig.instance().items;
-        if (OverflowAnimations.isEnabled() && !model.isGui3d() && items.droppedItems2D.getFacesCamera() && items.itemDropsFaceCameraRotationFix) {
-            GlStateManager.rotatef(-this.dispatcher.cameraPitch, 1.0F, 0.0F, 0.0F);
+        if (OverflowAnimations.isEnabled() && !model.isGui3d() && items.droppedItems2D.getFacesCamera()) {
+            final float pitch = items.itemDropsFaceCameraRotationFix ? this.dispatcher.cameraPitch : 0.0F;
+            if (pitch != 0.0F) {
+                GlStateManager.rotatef(-pitch, 1.0F, 0.0F, 0.0F);
+            }
+            GlStateManager.translatef(0.0F, 0.0F, DroppedItemUtilKt.facingCameraDepth(entity.bobOffset, entity.getAge() + tickDelta, pitch));
         }
     }
 

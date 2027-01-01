@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed 2D dropped items vanishing for half of every spin
+- Fixed dropped items that face the camera flickering through each other when several stacks lie in the same spot
 - Fixed the armor damage tint still applying alongside Ichor
 - Fixed an empty hand flashing when equipping armor or an elytra from the hand (#58)
 - Fixed enchanted items looking see-through on the HUD with the 1.7 item glint on 1.8.9 (#59)

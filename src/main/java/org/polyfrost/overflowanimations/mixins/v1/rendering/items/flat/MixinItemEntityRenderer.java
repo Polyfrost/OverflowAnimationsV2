@@ -45,6 +45,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory;
+import org.polyfrost.overflowanimations.util.DroppedItemUtilKt;
 import org.polyfrost.overflowanimations.util.TransformUtilKt;
 import org.polyfrost.overflowanimations.util.UtilsKt;
 
@@ -72,12 +73,16 @@ public abstract class MixinItemEntityRenderer {
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/ItemEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;rotate(Lcom/mojang/math/Axis;F)V", shift = At.Shift.AFTER))
     //?}
     private void overflowanimations$fixItemDrops2dRotation(final ItemEntityRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final CameraRenderState camera, final CallbackInfo ci) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.droppedItems2D.getFacesCamera() && OverflowAnimationsConfig.instance().items.itemDropsFaceCameraRotationFix && !state.item.usesBlockLight()) {
-            //? if <26.3 {
-            /*poseStack.mulPose(Axis.XP.rotationDegrees(-camera.overflowanimations$getXRot()));
-            *///?} else {
-            poseStack.rotate(Axis.XP.rotationDegrees(-camera.overflowanimations$getXRot()));
-            //?}
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.droppedItems2D.getFacesCamera() && !state.item.usesBlockLight()) {
+            final float pitch = OverflowAnimationsConfig.instance().items.itemDropsFaceCameraRotationFix ? camera.overflowanimations$getXRot() : 0.0F;
+            if (pitch != 0.0F) {
+                //? if <26.3 {
+                /*poseStack.mulPose(Axis.XP.rotationDegrees(-pitch));
+                *///?} else {
+                poseStack.rotate(Axis.XP.rotationDegrees(-pitch));
+                //?}
+            }
+            poseStack.translate(0.0F, 0.0F, DroppedItemUtilKt.facingCameraDepth(state.bobOffset, state.ageInTicks, pitch));
         }
 
         if (OverflowAnimations.isEnabled()) {
