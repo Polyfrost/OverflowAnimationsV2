@@ -1,5 +1,9 @@
 # Contributing
 
+## Scope
+
+Any held item related features are out of scope and existing ones are actively being phased out. Please contribute those to [Held Item Tweaks](https://github.com/Deftu/HeldItemTweaks) instead.
+
 ## Commit messages
 
 Commits follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
