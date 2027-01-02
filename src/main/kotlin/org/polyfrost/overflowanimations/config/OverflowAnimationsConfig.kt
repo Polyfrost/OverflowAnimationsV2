@@ -454,6 +454,9 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             this.save()
         }
 
+        if (this.tree != null) {
+            this.tree.onAllProps { _, property -> property.revaluateDisplay() }
+        }
         savedConfig = null
     }
 
@@ -479,10 +482,17 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         disableIf("itemPickupPosition") { items.disableItemPickupAnimation }
         disableIf("punchingDuringUsageParticles", "alwaysUsageSwing") { !items.punchingDuringUsage.isOld }
         disableIf("smartSwingScaling", "scaleConsumeWithItem", "disableSwingPivot") { items.scaleAnimationsWithItem }
+        disableIf("swingPositionX", "swingPositionY", "swingPositionZ", "smartSwingScaling") { items.disableSwingTranslate }
+        disableIf("strictItemPositionsInThirdPerson", "entityItemPositions") { !items.thirdPersonItemPositions.isOld }
         disableIf("dinnerboneMode") { movement.dinnerboneModeEntities }
         if (!HAS_LUNAR_CLIENT) disableIf("glintAffectsArmorTint") { !other.hitColorArmor.isOld }
         //? if >1.8.9 {
         disableIf("offhandUsageSwinging") { !items.punchingDuringUsage.isOld }
+        addDependency("legacyLoadingScreenProgressBar", "legacyLoadingScreen")
+        disableIf("longerUnsneak") { !movement.sneakAnimation.isSmooth() }
+        disableIf("ignoreHasteSpeed", "ignoreMiningFatigueSpeed") {
+            items.itemSwingSpeed == 0.0F && items.hasteSwingSpeed == 0.0F && items.miningFatigueSwingSpeed == 0.0F
+        }
         //?} else {
         /*disableIf("disableAdventureUsageSwinging", "disableAdventureUsageParticles") { !items.punchingDuringUsage.isOld }
         disableIf("hasteSwingSpeed") { items.ignoreHasteSpeed }
@@ -491,6 +501,11 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         disableIf("itemPickupOffset") { items.disableItemPickupAnimation }
         disableIf("itemDrops2DColors") { items.droppedItems2D != DroppedItemsSetting.FLAT && !items.itemFramed2D }
         disableIf("disableDropSwingInContainers") { items.dropSwing.isLegacy }
+        disableIf("disableAdventureUsageParticles") { !items.punchingDuringUsageParticles.isOld }
+        disableIf("fishingRodLineFov") { items.fishingRodVersion == FishingRodVersionSetting.V1_13 || items.fishingRodVersion == FishingRodVersionSetting.V1_17 }
+        disableIf("longerUnsneak") { movement.sneakAnimation == SneakAnimationSetting.V1_8 || movement.sneakAnimation == SneakAnimationSetting.VANILLA }
+        disableIf("capeSneakPosition") { movement.capeMovement == CapeMovementSetting.V1_13 }
+        disableIf("offsetHurtTiltTime", "damageTilt") { movement.disableHurtCamera }
         *///?}
     }
 
