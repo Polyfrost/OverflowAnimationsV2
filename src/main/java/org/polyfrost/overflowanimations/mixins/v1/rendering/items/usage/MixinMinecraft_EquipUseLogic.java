@@ -140,26 +140,28 @@ public abstract class MixinMinecraft_EquipUseLogic {
     private void overflowanimations$swingOnDrop(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.dropSwing.isLegacy()) {
             SwingUtilKt.sendSwingPacket(instance, hand);
+        } else {
+            original.call(instance, hand);
+        }
+    }
+    *///?}
+
+    //? if <26.3 {
+    /*@WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;)V", ordinal = 0))
+    private void overflowanimations$swingOnEntityInteract(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original) {
     *///?} else {
     @WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z", ordinal = 0))
     private boolean overflowanimations$swingOnEntityInteract(final LocalPlayer instance, final InteractionHand hand, final SwingAnimation animation, final boolean sendToSwingingEntity, final Operation<Boolean> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnEntityInteract.isOld()) {
-            return SwingUtilKt.canStartSwing(instance);
     //?}
+        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnEntityInteract.isOld()) {
+            //? if <26.3 {
+            /*SwingUtilKt.sendSwingPacket(instance, hand);
+            *///?} else {
+            return SwingUtilKt.canStartSwing(instance);
+            //?}
         } else {
             //? if <26.3 {
             /*original.call(instance, hand);
-            }
-            }
-            *///?}
-
-            //? if <26.3 {
-            /*@WrapOperation(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;)V", ordinal = 0))
-            private void overflowanimations$swingOnEntityInteract(final LocalPlayer instance, final InteractionHand hand, final Operation<Void> original) {
-                if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().items.disableSwingOnEntityInteract.isOld()) {
-            SwingUtilKt.sendSwingPacket(instance, hand);
-                } else {
-            original.call(instance, hand);
             *///?} else {
             return original.call(instance, hand, animation, sendToSwingingEntity);
             //?}

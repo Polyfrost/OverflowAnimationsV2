@@ -134,9 +134,6 @@ fun GuiGraphicsExtractor.drawScaledText(font: Font, text: String, x: Int, y: Int
     stack.popMatrix()
 }
 
-/**
- * Please mojang, just make `overlay texture -> overlay color` and be a part of EntityRenderState :pray: :pray: :pray:
- */
 fun resetOverlayTexture() {
     val gameRenderer = Minecraft.getInstance().gameRenderer
     gameRenderer.overlayTexture().close()
@@ -158,35 +155,21 @@ fun setOverlayColor(color: Int) {
     } finally {
         overlayTintOverride = null
     }
-    //?} else {
-    /*val overlayTexture = Minecraft.getInstance().gameRenderer.overlayTexture()
-    val dynamicTexture = overlayTexture.texture
+    //?} elif >=26.1 {
+    /*val dynamicTexture = Minecraft.getInstance().gameRenderer.overlayTexture().texture
     val pixels = dynamicTexture.pixels
-    //? if <26.1 {
-    /*if (pixels != null) {
-        for (y in 0..<16) {
-            for (x in 0..<16) {
-                if (y < 8) {
-                    pixels.setPixel(x, y, color)
-                }
     *///?} else {
-    for (y in 0..<16) {
+    /*val dynamicTexture = Minecraft.getInstance().gameRenderer.overlayTexture().texture
+    val pixels = dynamicTexture.pixels ?: return
+    *///?}
+    //? if <26.4 {
+    /*for (y in 0..<8) {
         for (x in 0..<16) {
-            if (y < 8) {
-                pixels.setPixel(x, y, color)
-    //?}
-            }
+            pixels.setPixel(x, y, color)
         }
-    //? if >=26.1 {
     }
-    //?}
 
-    //? if <26.1 {
-        /*dynamicTexture.upload()
-    }
-    *///?} else {
     dynamicTexture.upload()
-    //?}
     *///?}
 }
 

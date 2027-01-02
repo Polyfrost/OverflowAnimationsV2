@@ -59,6 +59,6 @@ public abstract class MixinGameRenderer_Fog {
             return renderDistance;
         }
         depth = Math.max(depth, 0.0);
-        return Math.min(renderDistance, Math.max(100.0F * (float) (depth * depth), 5.0F));
+        return Math.clamp(100.0F * (float) (depth * depth), Math.min(5.0F, renderDistance), renderDistance);
     }
 }

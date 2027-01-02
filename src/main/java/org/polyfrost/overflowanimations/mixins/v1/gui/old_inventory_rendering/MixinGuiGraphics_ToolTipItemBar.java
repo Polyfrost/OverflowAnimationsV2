@@ -60,18 +60,17 @@ public abstract class MixinGuiGraphics_ToolTipItemBar {
     private void overflowanimations$tooltipStyleRendering(final GuiGraphicsExtractor graphics, final int x, final int y, final int w, final int h, final Identifier style, final Operation<Void> original) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.tooltipStyleRendering.isOld()) {
-            int n = x - 3;
-            int o = y - 3;
-            int p = w + 6;
-            int q = h + 6;
-            // TODO/NOTE: Figure out good names for these variables LOL
+            final int left = x - 3;
+            final int top = y - 3;
+            final int width = w + 6;
+            final int height = h + 6;
             final int lineColor = -267386864;
-            RenderUtilsKt.fillHorizontalLine(graphics, n, o - 1, p, lineColor);
-            RenderUtilsKt.fillHorizontalLine(graphics, n, o + q, p, lineColor);
-            RenderUtilsKt.fillRectangle(graphics, n, o, p, q, lineColor);
-            RenderUtilsKt.fillVerticalLine(graphics, n - 1, o, q, lineColor);
-            RenderUtilsKt.fillVerticalLine(graphics, n + p, o, q, lineColor);
-            RenderUtilsKt.fillFrameGradient(graphics, n, o + 1, p, q, 0x505000FF, 0x5028007F);
+            RenderUtilsKt.fillHorizontalLine(graphics, left, top - 1, width, lineColor);
+            RenderUtilsKt.fillHorizontalLine(graphics, left, top + height, width, lineColor);
+            RenderUtilsKt.fillRectangle(graphics, left, top, width, height, lineColor);
+            RenderUtilsKt.fillVerticalLine(graphics, left - 1, top, height, lineColor);
+            RenderUtilsKt.fillVerticalLine(graphics, left + width, top, height, lineColor);
+            RenderUtilsKt.fillFrameGradient(graphics, left, top + 1, width, height, 0x505000FF, 0x5028007F);
         } else {
             original.call(graphics, x, y, w, h, style);
         }

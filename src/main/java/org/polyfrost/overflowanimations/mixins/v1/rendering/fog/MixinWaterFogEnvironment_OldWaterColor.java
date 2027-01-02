@@ -48,9 +48,7 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 @Mixin(WaterFogEnvironment.class)
 public abstract class MixinWaterFogEnvironment_OldWaterColor {
     @ModifyReturnValue(method = "getBaseColor", at = @At("RETURN"))
-    //? if <26.1 {
-    /*private int overflowanimations$oldWaterFogColor(final int original, final ClientLevel level, final Camera camera) {
-    *///?} elif >=26.1 <26.3 {
+    //? if <26.3 {
     /*private int overflowanimations$oldWaterFogColor(final int original, final ClientLevel level, final Camera camera) {
     *///?} else {
     private Vector3fc overflowanimations$oldWaterFogColor(final Vector3fc original, final ClientLevel level, final Camera camera) {

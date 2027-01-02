@@ -46,13 +46,11 @@ public abstract class MixinListWidget_CenteredLists {
 
     @WrapOperation(method = "capScrolling", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
     private float overflowanimations$legacyCapScrolling(final float scrollAmount, final float min, final float max, final Operation<Float> original) {
-        if (!OverflowAnimations.isEnabled() || !OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets.isOld()) {
-            return original.call(scrollAmount, min, max);
+        if (max < 0.0F && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets.isOld()) {
+            final int centered = (int) max / 2;
+            return this.centerAlongY ? centered : 0.0F;
         }
-        int maxScroll = (int) max;
-        if (maxScroll < 0) {
-            maxScroll = this.centerAlongY ? maxScroll / 2 : 0;
-        }
-        return Math.min(Math.max(scrollAmount, min), maxScroll);
+
+        return original.call(scrollAmount, min, max);
     }
 }

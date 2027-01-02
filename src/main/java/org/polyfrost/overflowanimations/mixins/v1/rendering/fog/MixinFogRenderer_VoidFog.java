@@ -55,7 +55,7 @@ public abstract class MixinFogRenderer_VoidFog {
             final double eyeOffset = player.isLocalPlayer() ? player.getEyeHeight() : 0.0;
             final double depth = light + (Mth.lerp(deltaTracker.getGameTimeDeltaPartialTick(true), player.yo, player.getY()) + eyeOffset + 4.0) / 32.0;
             if (depth < 1.0) {
-                return Math.min(original, Math.max(100.0F * (float) Math.pow(Math.max(depth, 0.0), 2), 5.0F));
+                return Math.clamp(100.0F * (float) Math.pow(Math.max(depth, 0.0), 2), Math.min(5.0F, original), original);
             }
         }
 

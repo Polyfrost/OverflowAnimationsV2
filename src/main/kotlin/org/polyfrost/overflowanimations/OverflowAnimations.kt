@@ -98,37 +98,34 @@ object OverflowAnimations {
 
     // Network channels of Animatium, which this mod is based on, so servers built for it keep working
     fun animatiumLocation(path: String) = Identifier.fromNamespaceAndPath("animatium", path)
+    //?}
 
     @JvmStatic
     fun initialize() {
+        //? if >1.8.9 {
         if (OverflowAnimationsConstants.IS_DEVELOPMENT) {
             //~ if >=26.4 'SharedConstants' -> 'DevUtil'
             DevUtil.IS_RUNNING_IN_IDE = true
         }
 
+        //?} else
+        //OverflowAnimationsConfig.load()
         try {
             GeneralConfigUtil.load()
             enabled = GeneralConfigUtil.getBoolean(GeneralConfigUtil.ENABLED_KEY)
+            //? if >1.8.9
             LOGGER.info("Successfully loaded the overflowanimations utility config!")
         } catch (_: Exception) {
+            //? if >1.8.9
             LOGGER.error("Failed to load overflowanimations utility config, defaulting...")
         }
-        OverflowAnimationsConfig.load()
 
-        //? if <26.4 {
-        /*DebugScreenEntries.register(OverflowAnimationsDebugEntry.GROUP, OverflowAnimationsDebugEntry())
-        *///?} else
-        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, location("debug"), OverflowAnimationsDebugEntry())
-    }
-    //?} else {
-    /*@JvmStatic
-    fun initialize() {
+        //? if >1.8.9
         OverflowAnimationsConfig.load()
-        try {
-            GeneralConfigUtil.load()
-            enabled = GeneralConfigUtil.getBoolean(GeneralConfigUtil.ENABLED_KEY)
-        } catch (_: Exception) {
-        }
+        //? if >1.8.9 <26.4 {
+        /*DebugScreenEntries.register(OverflowAnimationsDebugEntry.GROUP, OverflowAnimationsDebugEntry())
+        *///?} elif >=26.4 {
+        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, location("debug"), OverflowAnimationsDebugEntry())
+        //?}
     }
-    *///?}
 }

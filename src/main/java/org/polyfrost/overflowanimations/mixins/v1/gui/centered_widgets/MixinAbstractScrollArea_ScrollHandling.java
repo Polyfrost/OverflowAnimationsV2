@@ -38,16 +38,12 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public abstract class MixinAbstractScrollArea_ScrollHandling {
     @WrapOperation(method = "setScrollAmount", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"))
     private double overflowanimations$allowNegativeScrolling(final double scrollAmount, final double min, final double max, final Operation<Double> original) {
-        if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets.isOld() && (Object) this instanceof AbstractSelectionList<?> abstractSelectionList) {
-            int maxScrollY = (int) max;
-            if (maxScrollY < 0) {
-                maxScrollY = abstractSelectionList.centerListVertically ? maxScrollY / 2 : 0;
-            }
-
-            return Math.min(Math.max(min, scrollAmount), maxScrollY);
-        } else {
-            return original.call(scrollAmount, min, max);
+        if (max < 0.0 && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.centerScrollableListWidgets.isOld() && (Object) this instanceof AbstractSelectionList<?> abstractSelectionList) {
+            final int centered = (int) max / 2;
+            return abstractSelectionList.centerListVertically ? centered : 0.0;
         }
+
+        return original.call(scrollAmount, min, max);
     }
 
     @WrapOperation(method = "maxScrollAmount", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(II)I"))

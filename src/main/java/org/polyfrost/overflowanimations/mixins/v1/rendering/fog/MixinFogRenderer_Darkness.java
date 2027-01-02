@@ -51,9 +51,7 @@ public abstract class MixinFogRenderer_Darkness {
             @At(value = "INVOKE", target = "Lorg/joml/Vector3fc;z()F"),
             //?}
     })
-    //? if <26.1 {
-    /*private float overflowanimations$applyFogDarkness(final int color, final Operation<Float> original, final Camera camera, final float tickDelta) {
-    *///?} elif >=26.1 <26.3 {
+    //? if <26.3 {
     /*private float overflowanimations$applyFogDarkness(final int color, final Operation<Float> original, final Camera camera, final float tickDelta) {
     *///?} else {
     private float overflowanimations$applyFogDarkness(final Vector3fc color, final Operation<Float> original, final Camera camera, final float tickDelta) {
