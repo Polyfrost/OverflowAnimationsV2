@@ -48,6 +48,7 @@ import org.polyfrost.overflowanimations.config.category.ItemsConfigCategory
 import org.polyfrost.overflowanimations.config.category.MovementConfigCategory
 import org.polyfrost.overflowanimations.config.category.OtherConfigCategory
 import org.polyfrost.overflowanimations.config.category.ScreenConfigCategory
+import org.polyfrost.overflowanimations.handler.compatibility.HAS_LUNAR_CLIENT
 //? if >1.8.9 {
 import org.polyfrost.overflowanimations.util.config.GeneralConfigUtil
 import org.polyfrost.overflowanimations.util.config.PresetVersion
@@ -355,6 +356,7 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
         if (this.tree != null) {
             this.disableAllUnless("modEnabled")
             this.migrateDropsFaceCamera()
+            this.grayOutInertOptions()
         }
         val saved = savedConfig
         val legacy = legacyConfig
@@ -462,6 +464,40 @@ class OverflowAnimationsConfig private constructor() : Config(ID, "/assets/overf
             this.items.droppedItems2D = DroppedItemsSetting.MODEL_FACING_CAMERA
         }
         this.save()
+    }
+
+    private fun grayOutInertOptions() {
+        for (option in arrayOf("itemSwingSpeed", "hasteSwingSpeed", "miningFatigueSwingSpeed", "ignoreHasteSpeed", "ignoreMiningFatigueSpeed")) {
+            addDependency(option, "customSwingSpeed")
+        }
+        for (option in arrayOf("rodLinePositionX", "rodLinePositionY", "rodLinePositionZ")) {
+            addDependency(option, "customRodLine")
+        }
+        addDependency("glintOnItemFramed2D", "itemFramed2D")
+        disableIf("glintOnItemDrops2D") { items.droppedItems2D != DroppedItemsSetting.FLAT }
+        disableIf("itemDropsFaceCameraRotationFix") { !items.droppedItems2D.facesCamera }
+        disableIf("itemPickupPosition") { items.disableItemPickupAnimation }
+        disableIf("punchingDuringUsageParticles", "alwaysUsageSwing") { !items.punchingDuringUsage.isOld }
+        disableIf("smartSwingScaling", "scaleConsumeWithItem", "disableSwingPivot") { items.scaleAnimationsWithItem }
+        disableIf("dinnerboneMode") { movement.dinnerboneModeEntities }
+        if (!HAS_LUNAR_CLIENT) disableIf("glintAffectsArmorTint") { !other.hitColorArmor.isOld }
+        //? if >1.8.9 {
+        disableIf("offhandUsageSwinging") { !items.punchingDuringUsage.isOld }
+        //?} else {
+        /*disableIf("disableAdventureUsageSwinging", "disableAdventureUsageParticles") { !items.punchingDuringUsage.isOld }
+        disableIf("hasteSwingSpeed") { items.ignoreHasteSpeed }
+        disableIf("miningFatigueSwingSpeed") { items.ignoreMiningFatigueSpeed }
+        disableIf("fishingRodLineThickness") { items.thinFishingRodLineThickness }
+        disableIf("itemPickupOffset") { items.disableItemPickupAnimation }
+        disableIf("itemDrops2DColors") { items.droppedItems2D != DroppedItemsSetting.FLAT && !items.itemFramed2D }
+        disableIf("disableDropSwingInContainers") { items.dropSwing.isLegacy }
+        *///?}
+    }
+
+    private fun disableIf(vararg options: String, condition: () -> Boolean) {
+        for (option in options) {
+            addDependency(option, null) { if (condition()) Property.Display.DISABLED else Property.Display.SHOWN }
+        }
     }
 
     private fun migrateLegacyToggles(saved: JsonObject?) {

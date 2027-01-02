@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Slightly better performance on 1.21.11 and newer with 2D dropped items, the player void box, and the held item arm and damage tint options
 - The held item options now show up when searching for "viewmodel" (#67)
 - The 1.7 hurt tilt offset now holds the tilt until the next tick like 1.7 did, instead of shifting it a tick earlier (#71)
+- Options that have no effect with your other settings are now grayed out
 
 ### Removed
 
