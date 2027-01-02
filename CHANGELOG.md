@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed Fishing Rod Position only moving the held rod for 1.7 on 1.8.9, and not moving rods with a 3D model from a resource pack
 - Fixed 2D dropped items vanishing for half of every spin
 - Fixed the armor damage tint still applying alongside Ichor
 - Fixed an empty hand flashing when equipping armor or an elytra from the hand (#58)
