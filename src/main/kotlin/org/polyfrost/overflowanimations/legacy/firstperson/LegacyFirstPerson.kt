@@ -137,12 +137,13 @@ object LegacyFirstPerson {
         if (item.isFlippedWhenWielded) {
             when (items.fishingRodVersion) {
                 FishingRodVersionSetting.V1_7 -> {
-                    if (!items.lunarItemPositions && !model.isGui3d) {
+                    if (items.lunarItemPositions) return false
+                    if (!model.isGui3d) {
                         GlStateManager.rotatef(180.0F, 0.0F, 1.0F, 0.0F)
                         applyLegacyItemTransform()
                         return true
                     }
-                    GlStateManager.translatef(0.0F, 0.0F, -0.25F)
+                    GlStateManager.translatef(0.12F, 0.036F, -0.23F)
                 }
 
                 FishingRodVersionSetting.V1_13, FishingRodVersionSetting.V1_17 -> GlStateManager.translatef(-0.04419417F, -0.125F, -0.08080583F)
