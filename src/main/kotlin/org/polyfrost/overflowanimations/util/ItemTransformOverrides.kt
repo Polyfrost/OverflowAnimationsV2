@@ -32,9 +32,10 @@ import net.minecraft.client.Minecraft
 import net.minecraft.core.component.DataComponents
 import net.minecraft.resources.FileToIdConverter
 import net.minecraft.resources.Identifier
-import net.minecraft.server.packs.resources.ResourceProvider
+import net.minecraft.server.packs.resources.Resource
 import net.minecraft.world.item.ItemStack
 import java.lang.ref.WeakReference
+import java.util.Optional
 
 object ItemTransformOverrides {
     private val ITEM_DEFINITIONS = FileToIdConverter.json("items")
@@ -60,15 +61,21 @@ object ItemTransformOverrides {
         cached(id, context, model)?.let { return it }
 
         val overridden = runCatching {
+            //? if <26.3 {
+            /*val vanilla = minecraft.vanillaPackResources.asProvider()
+            *///?} else {
+            val vanilla = minecraft.vanillaPackResources.asResourceManager()
+            //?}
+            val readVanilla = once { file -> vanilla.getResource(file).orElse(null)?.let(::read) }
             differsFromVanilla(
                 id,
                 context,
-                { read(minecraft.resourceManager, it) },
-                //? if <26.3 {
-                /*{ read(minecraft.vanillaPackResources.asProvider(), it) },
-                *///?} else {
-                { read(minecraft.vanillaPackResources.asResourceManager(), it) },
-                //?}
+                { file ->
+                    val resource = minecraft.resourceManager.getResource(file).orElse(null)
+                    // most files aren't changed by any pack, so don't read those a second time
+                    if (resource?.sourcePackId() == "vanilla") readVanilla(file) else resource?.let(::read)
+                },
+                readVanilla,
             )
         }.getOrDefault(false)
         store(id, context, model, overridden)
@@ -85,8 +92,18 @@ object ItemTransformOverrides {
         return transforms(item, context, active) != vanillaTransforms
     }
 
-    private fun transforms(item: Identifier, context: String, read: (Identifier) -> JsonObject?) =
-        read(ITEM_DEFINITIONS.idToFile(item))?.let { definition -> modelIds(definition).map { display(it, context, read) } }
+    private fun transforms(item: Identifier, context: String, read: (Identifier) -> JsonObject?): List<Map<String, JsonElement>>? {
+        val definition = read(ITEM_DEFINITIONS.idToFile(item)) ?: return null
+        // a compass lists each of its 32 models several times, and they all share their parents
+        val readModel = once(read)
+        return modelIds(definition).map { display(it, context, readModel) }
+    }
+
+    // files that don't exist are remembered too, since every flat item ends at the missing builtin/generated
+    private fun once(read: (Identifier) -> JsonObject?): (Identifier) -> JsonObject? {
+        val files = HashMap<Identifier, Optional<JsonObject>>()
+        return { file -> files.getOrPut(file) { Optional.ofNullable(read(file)) }.orElse(null) }
+    }
 
     private fun modelIds(json: JsonElement): List<Identifier> = when {
         json.isJsonArray -> json.asJsonArray.flatMap(::modelIds)
@@ -112,6 +129,5 @@ object ItemTransformOverrides {
         return display
     }
 
-    private fun read(resources: ResourceProvider, file: Identifier) =
-        resources.getResource(file).orElse(null)?.openAsReader()?.use { JsonParser.parseReader(it).asJsonObject }
+    private fun read(resource: Resource) = resource.openAsReader().use { JsonParser.parseReader(it).asJsonObject }
 }

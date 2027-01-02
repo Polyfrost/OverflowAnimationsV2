@@ -63,6 +63,17 @@ object LegacyDamageTint {
         buffer.put((color shr 16 and 0xFF) / 255.0F).put((color shr 8 and 0xFF) / 255.0F).put((color and 0xFF) / 255.0F).put(1.0F - (color ushr 24) / 255.0F)
     }
 
+    // parts without a rotation undo their translation with a second one, whose rounding error would make a later pass or layer
+    // miss the depth of this one, so each pass has to restore the matrix
+    @JvmStatic
+    fun beginBasePass(entity: Entity): Boolean {
+        val savesMatrix = usesFlatPass(entity)
+        if (savesMatrix) {
+            GlStateManager.pushMatrix()
+        }
+        return savesMatrix
+    }
+
     @JvmStatic
     fun beginFlatPass(entity: Entity, tickDelta: Float): Boolean {
         if (!usesFlatPass(entity)) {
@@ -71,6 +82,7 @@ object LegacyDamageTint {
 
         val brightness = entity.getBrightness(tickDelta)
         val color = if (DamageTint.active() && entity is LivingEntity) damageTintColor(entity, brightness) else DamageTintSetting.V1_7.getColor(brightness)
+        GlStateManager.pushMatrix()
         Minecraft.getInstance().gameRenderer.disableLightMap()
         GlStateManager.disableTexture()
         GlStateManager.disableAlphaTest()
@@ -91,6 +103,7 @@ object LegacyDamageTint {
 
     @JvmStatic
     fun endFlatPass() {
+        GlStateManager.popMatrix()
         GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F)
         GlStateManager.depthFunc(GL11.GL_LEQUAL)
         GlStateManager.disableBlend()

@@ -30,6 +30,9 @@ import com.mojang.math.Axis
 import kotlin.math.exp
 
 fun applyLegacyTransform(poseStack: PoseStack, x: Float, y: Float, z: Float, rotationX: Float, rotationY: Float, rotationZ: Float, scale: Float) {
+    if (x == 0.0F && y == 0.0F && z == 0.0F && rotationX == 0.0F && rotationY == 0.0F && rotationZ == 0.0F && scale == 0.0F) {
+        return
+    }
     poseStack.translate(x, y, z)
     //? if <26.3 {
     /*poseStack.mulPose(Axis.XP.rotationDegrees(rotationX))

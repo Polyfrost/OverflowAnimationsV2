@@ -24,12 +24,14 @@
 		"overflowanimations.mixins.json"
 	],
 	"environment": "client",
-	"provides": ["animatium"],
 	"depends": {
 		"fabricloader": ">=${loader_version}",
 		"minecraft": "${minecraft_version_range}",
 		"fabric-language-kotlin": "*",
 		"oneconfigv1": ">=${oneconfig_version}"
+	},
+	"breaks": {
+		"animatium": "*"
 	},
 	"custom": {
 		"modmenu": {

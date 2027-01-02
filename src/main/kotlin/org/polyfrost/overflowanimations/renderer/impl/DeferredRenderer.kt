@@ -118,11 +118,11 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
         }
 
         //? if <26.2 {
-        /*val dynamicTransforms = this.uniforms.getOrDefault(DynamicTransforms.KEY, DynamicTransforms.current())
+        /*val dynamicTransforms = this.uniforms[DynamicTransforms.KEY] ?: DynamicTransforms.current()
         *///?}
         this.descriptor.createPass().use { pass ->
             //? if >=26.2 {
-            val dynamicTransforms = this.uniforms.getOrDefault(DynamicTransforms.KEY, DynamicTransforms.current())
+            val dynamicTransforms = this.uniforms[DynamicTransforms.KEY] ?: DynamicTransforms.current()
             //?}
             this.render(pass, geometry, dynamicTransforms)
             if (!geometry.persistent()) {
