@@ -29,13 +29,6 @@ import org.polyfrost.oneconfig.api.config.v1.Visualizer
 import org.polyfrost.overflowanimations.OverflowAnimationsConstants
 import java.util.function.Consumer
 
-class Entry(
-    val name: String,
-    val visualizer: Class<out Visualizer>,
-    val listener: Consumer<*>? = null,
-    val metadata: Map<String, Any> = emptyMap()
-)
-
 abstract class Bundle {
     abstract fun entry(entry: Entry): Bundle
 
