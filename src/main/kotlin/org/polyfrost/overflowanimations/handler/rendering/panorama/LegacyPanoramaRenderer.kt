@@ -57,6 +57,7 @@ import org.joml.Matrix4f
 //? if >=26.2 {
 import org.joml.Vector4f
 //?}
+import org.polyfrost.overflowanimations.OverflowAnimationsConstants
 import org.polyfrost.overflowanimations.handler.rendering.copyTextureToTexture
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines
 import org.polyfrost.overflowanimations.renderer.DynamicTransforms
@@ -139,7 +140,7 @@ class LegacyPanoramaRenderer : AutoCloseable {
 
     fun render() {
         this.state?.let {
-            profile("panorama") {
+            profile("${OverflowAnimationsConstants.MOD_ID}_panorama") {
                 val xRot = Mth.sin(it.spin / 400.0) * 25.0F + 20.0F
                 val yRot = -it.spin * 0.1F
                 this.renderCubeMap(xRot, yRot)

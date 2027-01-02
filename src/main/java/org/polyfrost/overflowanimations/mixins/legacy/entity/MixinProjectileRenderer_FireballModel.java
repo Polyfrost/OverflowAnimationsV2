@@ -38,12 +38,16 @@ import net.minecraft.world.item.Items;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ProjectileRenderer.class)
 public abstract class MixinProjectileRenderer_FireballModel extends EntityRenderer<ProjectileEntity> {
+    @Unique
+    private static final ItemStack overflowanimations$FIRE_CHARGE = new ItemStack(Items.FIRE_CHARGE);
+
     protected MixinProjectileRenderer_FireballModel(final EntityRenderDispatcher dispatcher) {
         super(dispatcher);
     }
@@ -59,7 +63,7 @@ public abstract class MixinProjectileRenderer_FireballModel extends EntityRender
         GlStateManager.rotatef(180.0F - this.dispatcher.cameraYaw, 0.0F, 1.0F, 0.0F);
         GlStateManager.rotatef(-this.dispatcher.cameraPitch, 1.0F, 0.0F, 0.0F);
         GlStateManager.translatef(0.0F, 0.125F, 0.0F);
-        Minecraft.getInstance().getItemRenderer().renderItemInHand(new ItemStack(Items.FIRE_CHARGE), ModelTransformations.Type.GROUND);
+        Minecraft.getInstance().getItemRenderer().renderItemInHand(overflowanimations$FIRE_CHARGE, ModelTransformations.Type.GROUND);
         GlStateManager.disableRescaleNormal();
         GlStateManager.popMatrix();
         super.render(entity, dx, dy, dz, yaw, tickDelta);

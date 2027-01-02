@@ -37,6 +37,7 @@ import net.minecraft.util.ARGB
 /*import org.joml.Matrix4f
 *///?}
 import org.joml.Vector4f
+import org.polyfrost.overflowanimations.OverflowAnimationsConstants
 import org.polyfrost.overflowanimations.handler.compatibility.IrisPipeline
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines
 import org.polyfrost.overflowanimations.renderer.DynamicTransforms
@@ -70,31 +71,26 @@ object LegacySkyRenderer {
         IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_COLOR_QUAD, 20) { vertexConsumer ->
             val color = ARGB.opaque(0)
             vertexConsumer.apply {
-                // Left
                 addVertex(-1.0F, offset, 1.0F).setColor(color)
                 addVertex(1.0F, offset, 1.0F).setColor(color)
                 addVertex(1.0F, -1.0F, 1.0F).setColor(color)
                 addVertex(-1.0F, -1.0F, 1.0F).setColor(color)
 
-                // Right
                 addVertex(-1.0F, -1.0F, -1.0F).setColor(color)
                 addVertex(1.0F, -1.0F, -1.0F).setColor(color)
                 addVertex(1.0F, offset, -1.0F).setColor(color)
                 addVertex(-1.0F, offset, -1.0F).setColor(color)
 
-                // Back
                 addVertex(1.0F, -1.0F, -1.0F).setColor(color)
                 addVertex(1.0F, -1.0F, 1.0F).setColor(color)
                 addVertex(1.0F, offset, 1.0F).setColor(color)
                 addVertex(1.0F, offset, -1.0F).setColor(color)
 
-                // Front
                 addVertex(-1.0F, offset, -1.0F).setColor(color)
                 addVertex(-1.0F, offset, 1.0F).setColor(color)
                 addVertex(-1.0F, -1.0F, 1.0F).setColor(color)
                 addVertex(-1.0F, -1.0F, -1.0F).setColor(color)
 
-                // Bottom
                 addVertex(-1.0F, -1.0F, -1.0F).setColor(color)
                 addVertex(-1.0F, -1.0F, 1.0F).setColor(color)
                 addVertex(1.0F, -1.0F, 1.0F).setColor(color)
@@ -102,49 +98,35 @@ object LegacySkyRenderer {
             }
         }
 
-    //? if <26.3 {
-    /*@JvmField
-    val BOTTOM_GEOMETRY = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
-        buildLowerSky(vertexConsumer)
-    *///?} else {
-    @JvmField
-    var BOTTOM_GEOMETRY: IndexedGeometry? = null
-    //?}
+    private var bottomGeometry: IndexedGeometry? = null
 
-    //? if >=26.3 {
     @JvmStatic
     fun initialize() {
-        BOTTOM_GEOMETRY = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
+        bottomGeometry = IndexedGeometry.compilePersistent(VertexLayouts.POSITIONED_QUAD, 676) { vertexConsumer ->
             buildLowerSky(vertexConsumer)
         }
-        //?}
     }
 
     @JvmStatic
     //? if <26.3 {
     /*fun renderBlueVoid(skyColor: Int, depth: Double) {
-        val geometry = BOTTOM_GEOMETRY
     *///?} else {
     fun renderBlueVoid(pass: RenderPass, skyColor: Int, depth: Double) {
-        val geometry = BOTTOM_GEOMETRY ?: return
     //?}
-        profile("blue_void") {
+        val geometry = bottomGeometry ?: return
+        profile("${OverflowAnimationsConstants.MOD_ID}_blue_void") {
             //? if <26.3 {
             /*DeferredRenderer.of("Lower Sky Disc").use { renderer ->
-            *///?}
-            //? if <26.2 {
-            /*val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).translate(
-            *///?} elif >=26.3 {
+            *///?} else {
             WrappedRenderer.of(pass).use { renderer ->
                 pass.pushDebugGroup({ "Lower Sky Disc" })
             //?}
-                //? if >=26.2 {
-                val matrix = RenderSystem.getModelViewMatrixCopy().translate(
+                //? if <26.2 {
+                /*val modelViewMatrix = Matrix4f(RenderSystem.getModelViewMatrix())
+                *///?} else {
+                val modelViewMatrix = RenderSystem.getModelViewMatrixCopy()
                 //?}
-                    0.0F,
-                    -((depth - 16.0).toFloat()),
-                    0.0F
-                )
+                val matrix = modelViewMatrix.translate(0.0F, -((depth - 16.0).toFloat()), 0.0F)
 
                 val color = Vector4f(
                     ARGB.redFloat(skyColor) * 0.2F + 0.04F,
@@ -186,7 +168,7 @@ object LegacySkyRenderer {
     *///?} else {
     fun renderVoidBox(pass: RenderPass, depth: Double) {
     //?}
-        profile("player_void_box") {
+        profile("${OverflowAnimationsConstants.MOD_ID}_player_void_box") {
             //? if <26.3 {
             /*DeferredRenderer.of("Player Void Box").use { renderer ->
             *///?} else {
@@ -218,10 +200,7 @@ object LegacySkyRenderer {
     fun close() {
         voidBox?.close()
         voidBox = null
-        //? if <26.3 {
-        /*BOTTOM_GEOMETRY.close()
-        *///?} else {
-        BOTTOM_GEOMETRY?.close()
-        //?}
+        bottomGeometry?.close()
+        bottomGeometry = null
     }
 }

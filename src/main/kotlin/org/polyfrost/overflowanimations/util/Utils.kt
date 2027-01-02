@@ -33,7 +33,6 @@ import net.minecraft.world.level.GameType
 import net.minecraft.world.phys.shapes.BooleanOp
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
-import org.polyfrost.overflowanimations.OverflowAnimationsConstants
 
 fun toRadians(angle: Float) = angle * Mth.DEG_TO_RAD
 
@@ -66,9 +65,9 @@ fun reinitializeInventorySlots() {
     }
 }
 
-fun profile(name: String, lambda: () -> Unit) {
+inline fun profile(name: String, lambda: () -> Unit) {
     val profiler = Profiler.get()
-    profiler.push("${OverflowAnimationsConstants.MOD_ID}_$name")
+    profiler.push(name)
     lambda()
     profiler.pop()
 }

@@ -83,11 +83,9 @@ public abstract class MixinLevelRenderer_OldCloudRendering {
     private void overflowanimations$prepareLegacyClouds(final CloudRenderer instance, final int color, final CloudStatus cloudStatus, final float bottomY, final int range, final Vec3 cameraPosition, final long gameTime, final float tickDelta, final Operation<Void> original) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.oldCloudRendering.isOld()) {
-            //? if <26.3 {
-            /*LegacyCloudRenderer.INSTANCE.render(color, cloudStatus, bottomY, cameraPosition, tickDelta);
-            *///?} else {
             LegacyCloudRenderer.INSTANCE.prepare(color, cloudStatus, bottomY, cameraPosition, tickDelta);
-            //?}
+            //? if <26.3
+            //LegacyCloudRenderer.INSTANCE.render();
         } else {
             //? if <26.1 {
             /*original.call(instance, color, cloudStatus, bottomY, cameraPosition, gameTime, tickDelta);

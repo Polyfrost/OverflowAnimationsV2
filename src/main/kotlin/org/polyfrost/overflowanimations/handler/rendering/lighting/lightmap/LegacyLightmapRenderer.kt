@@ -30,6 +30,7 @@ package org.polyfrost.overflowanimations.handler.rendering.lighting.lightmap
 *///?} else {
 import com.mojang.renderpearl.api.textures.GpuTextureView
 //?}
+import org.polyfrost.overflowanimations.OverflowAnimationsConstants
 import org.polyfrost.overflowanimations.handler.rendering.pipeline.OverflowAnimationsPipelines
 import org.polyfrost.overflowanimations.renderer.buffer.BasicGeometry
 import org.polyfrost.overflowanimations.renderer.impl.DeferredRenderer
@@ -60,7 +61,7 @@ class LegacyLightmapRenderer : AutoCloseable {
 
     fun render(state: LegacyLightmapState, textureView: GpuTextureView) {
         if (state.needsUpdate) {
-            profile("lightmap") {
+            profile("${OverflowAnimationsConstants.MOD_ID}_lightmap") {
                 DeferredRenderer.of("Legacy Lightmap Update", textureView, null).use { renderer ->
                     renderer.setPipeline(OverflowAnimationsPipelines.LEGACY_LIGHTMAP)
                     renderer.setUniform(

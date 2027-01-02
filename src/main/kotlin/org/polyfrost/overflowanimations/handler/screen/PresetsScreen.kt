@@ -49,10 +49,12 @@ class PresetsScreen(private val original: Screen?) :
     private var modernButton: Button? = null
 
     private var presetVersion = PresetVersion.VANILLA
+    private var savedVersionText = ""
 
     override fun init() {
         this.original?.init(this.width, this.height)
         this.presetVersion = GeneralConfigUtil.getEnum(GeneralConfigUtil.PRESET_VERSION_KEY, PresetVersion.VANILLA)
+        this.savedVersionText = "Current saved version: ${this.presetVersion}"
 
         this.setupVersionButtons()
 
@@ -167,10 +169,7 @@ class PresetsScreen(private val original: Screen?) :
         graphics.centeredText(
         //?}
             this.font,
-            "Current saved version: " + GeneralConfigUtil.getEnum(
-                GeneralConfigUtil.PRESET_VERSION_KEY,
-                this.presetVersion
-            ),
+            this.savedVersionText,
             this.width / 2,
             (this.height / 1.3F).toInt(),
             ARGB.white(0.625F)

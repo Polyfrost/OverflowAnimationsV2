@@ -62,6 +62,7 @@ import com.mojang.renderpearl.api.textures.GpuSampler
 import com.mojang.renderpearl.api.textures.GpuTextureView
 //?}
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap
 import net.minecraft.resources.Identifier
 import org.polyfrost.overflowanimations.handler.compatibility.IrisPipeline
 import org.polyfrost.overflowanimations.handler.compatibility.IrisUtil
@@ -71,6 +72,9 @@ import org.polyfrost.overflowanimations.renderer.texture.TextureAndSampler
 
 abstract class AbstractRenderer : AutoCloseable {
     companion object {
+        private val samplerNameCache = Reference2ObjectOpenHashMap<RenderPipeline, List<String>>()
+        private val uniformNameCache = Reference2ObjectOpenHashMap<RenderPipeline, List<String>>()
+
         private fun samplerNames(pipeline: RenderPipeline): List<String> =
             //? if <26.2 {
             /*pipeline.samplers
@@ -102,8 +106,8 @@ abstract class AbstractRenderer : AutoCloseable {
 
     fun setPipeline(pipeline: RenderPipeline, irisPipeline: IrisPipeline): AbstractRenderer {
         this.pipeline = pipeline
-        this.samplerNames = samplerNames(pipeline)
-        this.uniformNames = uniformNames(pipeline)
+        this.samplerNames = samplerNameCache.getOrPut(pipeline) { samplerNames(pipeline) }
+        this.uniformNames = uniformNameCache.getOrPut(pipeline) { uniformNames(pipeline) }
         IrisUtil.assignPipeline(pipeline, irisPipeline)
         return this
     }
@@ -111,7 +115,7 @@ abstract class AbstractRenderer : AutoCloseable {
     fun setPipeline(pipeline: RenderPipeline): AbstractRenderer {
         return this.setPipeline(
             pipeline,
-            if (samplerNames(pipeline).contains("Sampler0")) {
+            if (samplerNameCache.getOrPut(pipeline) { samplerNames(pipeline) }.contains("Sampler0")) {
                 IrisPipeline.TEXTURED
             } else {
                 IrisPipeline.BASIC
@@ -159,7 +163,7 @@ abstract class AbstractRenderer : AutoCloseable {
             for (entry in this.uniforms) {
                 val name = entry.key
                 if (name == DynamicTransforms.KEY) {
-                    continue // Special Handling Above
+                    continue
                 }
 
                 if (this.uniformNames.contains(name)) {
