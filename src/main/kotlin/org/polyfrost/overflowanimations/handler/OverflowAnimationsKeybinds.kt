@@ -36,17 +36,11 @@ import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import org.polyfrost.overflowanimations.OverflowAnimations
 import org.polyfrost.overflowanimations.OverflowAnimations.location
-import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig
 import java.util.function.Consumer
 
 object OverflowAnimationsKeybinds {
     private val REGISTRY = arrayListOf<Binding>()
     private val OVERFLOWANIMATIONS_CATEGORY = KeyMapping.Category(location("common"))
-
-    val CONFIG_SCREEN = create(
-        "Open Mod Configuration",
-        InputConstants.KEY_BACKSLASH
-    ) { OverflowAnimationsConfig.openScreen() }
 
     val RELOAD = create(
         "Reload Mod",

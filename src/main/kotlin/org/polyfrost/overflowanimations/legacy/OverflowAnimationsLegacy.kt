@@ -42,13 +42,10 @@ class OverflowAnimationsLegacy : ClientModInitializer {
         OverflowAnimations.initialize()
 
         KeybindEvents.REGISTER_KEYBINDS.register {
-            val configKey = KeybindRegistry.register("Open Mod Configuration", Keyboard.KEY_BACKSLASH, "key.category.overflowanimations.common")
             val reloadKey = KeybindRegistry.register("Reload Mod", Keyboard.KEY_END, "key.category.overflowanimations.common")
             MinecraftClientEvents.TICK_END.register { minecraft ->
-                var pressed = openConfig
+                if (openConfig && minecraft.screen == null) OverflowAnimationsConfig.openScreen()
                 openConfig = false
-                while (configKey.consumeClick()) pressed = true
-                if (pressed && minecraft.screen == null) OverflowAnimationsConfig.openScreen()
                 var reload = false
                 while (reloadKey.consumeClick()) reload = true
                 if (reload) OverflowAnimations.reload()
