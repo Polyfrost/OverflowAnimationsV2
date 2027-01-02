@@ -52,6 +52,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
+import org.polyfrost.overflowanimations.util.PoseStackUtilKt;
 import org.polyfrost.overflowanimations.util.enums.SneakBobbingSetting;
 
 @Mixin(GameRenderer.class)
@@ -105,11 +106,7 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
             *///?} else {
             final float fallDist = Mth.lerp(cameraState.overflowanimations$getPartialTickTime(), player.overflowanimations$getPreviousBobbingTilt(), player.overflowanimations$getBobbingTilt());
             //?}
-            //? if <26.3 {
-            /*poseStack.mulPose(Axis.XP.rotationDegrees(fallDist));
-            *///?} else {
-            poseStack.rotate(Axis.XP.rotationDegrees(fallDist));
-            //?}
+            PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(fallDist));
         }
     }
 
@@ -139,7 +136,6 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     }
     //?}
 
-    // TODO/MOVE
     //? if <26.1 {
     /*@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlobalSettingsUniform;update(IIDJLnet/minecraft/client/DeltaTracker;ILnet/minecraft/client/Camera;Z)V"), index = 2)
     *///?} elif >=26.1 <26.3 {
@@ -149,7 +145,6 @@ public abstract class MixinGameRenderer_ModifyViewBobbing {
     //?}
     private double overflowanimations$forceMaxGlintStrength(final double original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties.isOld()) {
-            // 100% glint strength
             return 1.0F;
         } else {
             return original;

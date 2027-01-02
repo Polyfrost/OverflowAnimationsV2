@@ -49,6 +49,7 @@ import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 import org.polyfrost.overflowanimations.util.EntityUtilKt;
 import org.polyfrost.overflowanimations.util.ItemUtilKt;
+import org.polyfrost.overflowanimations.util.PoseStackUtilKt;
 import org.polyfrost.overflowanimations.util.enums.FishingRodVersionSetting;
 
 @Mixin(ItemInHandLayer.class)
@@ -97,143 +98,77 @@ public abstract class MixinItemInHandLayer_ThirdPersonItemPositions<S extends Ar
                     if (ItemUtilKt.isBlock3d(stack, usesBlockLight)) {
                         final float scale = 0.375F;
                         poseStack.translate(0.0F, 0.1875F, -0.3125F);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.XP.rotationDegrees(20.0F));
-                        poseStack.mulPose(Axis.YP.rotationDegrees(direction * 45.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.XP.rotationDegrees(20.0F));
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * 45.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(20.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * 45.0F));
                         poseStack.scale(-scale, -scale, scale);
                     } else if (stack.is(Items.BOW)) {
                         final float scale = 0.625F;
                         poseStack.translate(direction * 0.0F, 0.125F, 0.3125F);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * -20.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * -20.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -20.0F));
                         poseStack.translate(direction * -0.0625F, 0.0F, 0.0F);
                         poseStack.scale(scale, scale, scale);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.XP.rotationDegrees(180));
-                        poseStack.mulPose(Axis.XP.rotationDegrees(100.0F));
-                        poseStack.mulPose(Axis.YP.rotationDegrees(direction * -145.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.XP.rotationDegrees(180));
-                        poseStack.rotate(Axis.XP.rotationDegrees(100.0F));
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * -145.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(180));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(100.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -145.0F));
                         poseStack.translate(-0.011765625F, 0.0F, 0.002125F);
                     } else if (ItemUtilKt.isHandheldItem(stack)) {
                         final float scale = 0.625F;
                         if (ItemUtilKt.isFishingRodItem(stack) && !isStickRod) {
-                            //? if <26.3 {
-                            /*poseStack.mulPose(Axis.ZP.rotationDegrees(direction * 180.0F));
-                            *///?} else {
-                            poseStack.rotate(Axis.ZP.rotationDegrees(direction * 180.0F));
-                            //?}
+                            PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * 180.0F));
                             poseStack.translate(0.0F, -0.125F, 0.0F);
                         }
 
                         if (EntityUtilKt.isBlockingArm(arm, state)) {
                             poseStack.translate(direction * 0.05F, 0.0F, -0.1F);
-                            //? if <26.3 {
-                            /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * -50.0F));
-                            poseStack.mulPose(Axis.XP.rotationDegrees(-10.0F));
-                            poseStack.mulPose(Axis.ZP.rotationDegrees(direction * -60.0F));
-                            *///?} else {
-                            poseStack.rotate(Axis.YP.rotationDegrees(direction * -50.0F));
-                            poseStack.rotate(Axis.XP.rotationDegrees(-10.0F));
-                            poseStack.rotate(Axis.ZP.rotationDegrees(direction * -60.0F));
-                            //?}
+                            PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -50.0F));
+                            PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(-10.0F));
+                            PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * -60.0F));
                         }
 
                         poseStack.translate(direction * -0.0625F, 0.1875F, 0.0F);
                         poseStack.scale(scale, scale, scale);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.XP.rotationDegrees(180));
-                        poseStack.mulPose(Axis.XP.rotationDegrees(100));
-                        poseStack.mulPose(Axis.YP.rotationDegrees(direction * -145));
-                        *///?} else {
-                        poseStack.rotate(Axis.XP.rotationDegrees(180));
-                        poseStack.rotate(Axis.XP.rotationDegrees(100));
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * -145));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(180));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(100));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -145));
                         poseStack.translate(-0.011765625F, 0.0F, 0.002125F);
                     } else {
                         final float scale = 0.375F;
                         poseStack.translate(direction * 0.25F, 0.1875F, -0.1875F);
                         poseStack.scale(scale, scale, scale);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.ZP.rotationDegrees(direction * 60.0F));
-                        poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-                        poseStack.mulPose(Axis.ZP.rotationDegrees(direction * 20.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.ZP.rotationDegrees(direction * 60.0F));
-                        poseStack.rotate(Axis.XP.rotationDegrees(-90.0F));
-                        poseStack.rotate(Axis.ZP.rotationDegrees(direction * 20.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * 60.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(-90.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * 20.0F));
                     }
 
                     if (!ItemUtilKt.isBlock3d(stack, usesBlockLight)) {
                         poseStack.translate(0.0F, -0.3F, 0.0F);
                         poseStack.scale(1.5F, 1.5F, 1.5F);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * 50.0F));
-                        poseStack.mulPose(Axis.ZP.rotationDegrees(direction * 335.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * 50.0F));
-                        poseStack.rotate(Axis.ZP.rotationDegrees(direction * 335.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * 50.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * 335.0F));
                         poseStack.translate(direction * -0.9375F, -0.0625F, 0.0F);
 
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * 180.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * 180.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * 180.0F));
                         poseStack.translate(direction * -0.5F, 0.5F, 0.03125F);
                     }
 
                     if (ItemUtilKt.isBlock3d(stack, usesBlockLight)) {
                         poseStack.scale(1 / 0.375F, 1 / 0.375F, 1 / 0.375F);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * -45.0F));
-                        poseStack.mulPose(Axis.XP.rotationDegrees(-75.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * -45.0F));
-                        poseStack.rotate(Axis.XP.rotationDegrees(-75.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -45.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(-75.0F));
                         poseStack.translate(0.0F, -2.5F * 0.0625F, 0.0F);
                     } else if (stack.is(Items.BOW)) {
                         poseStack.scale(1 / 0.9F, 1 / 0.9F, 1 / 0.9F);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.ZP.rotationDegrees(direction * 40.0F));
-                        poseStack.mulPose(Axis.YP.rotationDegrees(direction * -260.0F));
-                        poseStack.mulPose(Axis.XP.rotationDegrees(80.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.ZP.rotationDegrees(direction * 40.0F));
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * -260.0F));
-                        poseStack.rotate(Axis.XP.rotationDegrees(80.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * 40.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -260.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.XP.rotationDegrees(80.0F));
                         poseStack.translate(direction * 0.0625F, 2.0F * 0.0625F, -2.5F * 0.0625F);
                     } else if (ItemUtilKt.isHandheldItem(stack)) {
                         final boolean isRod = ItemUtilKt.isFishingRodItem(stack) && !isStickRod;
                         poseStack.scale(1 / 0.85F, 1 / 0.85F, 1 / 0.85F);
-                        //? if <26.3 {
-                        /*poseStack.mulPose(Axis.ZP.rotationDegrees(direction * -55.0F));
-                        poseStack.mulPose(Axis.YP.rotationDegrees(direction * 90.0F));
-                        *///?} else {
-                        poseStack.rotate(Axis.ZP.rotationDegrees(direction * -55.0F));
-                        poseStack.rotate(Axis.YP.rotationDegrees(direction * 90.0F));
-                        //?}
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.ZP.rotationDegrees(direction * -55.0F));
+                        PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * 90.0F));
                         if (isRod) {
-                            //? if <26.3 {
-                            /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * -180.0F));
-                            *///?} else {
-                            poseStack.rotate(Axis.YP.rotationDegrees(direction * -180.0F));
-                            //?}
+                            PoseStackUtilKt.rotateBy(poseStack, Axis.YP.rotationDegrees(direction * -180.0F));
                         }
 
                         poseStack.translate(0.0F, -4.0F * 0.0625F, -0.5F * 0.0625F);

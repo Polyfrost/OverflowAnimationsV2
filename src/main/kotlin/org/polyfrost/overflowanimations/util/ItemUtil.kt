@@ -123,20 +123,15 @@ fun isSwingItemBlacklisted(item: Item) =
 
 fun isBlock3d(stack: ItemStack, usesBlockLight: Boolean) = stack.item is BlockItem && usesBlockLight
 
-fun applyLegacyFirstPersonTransforms(poseStack: PoseStack, direction: Int, runnable: Runnable) {
-    //? if <26.3 {
-    /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * 45.0F))
-    *///?} else {
-    poseStack.rotate(Axis.YP.rotationDegrees(direction * 45.0F))
-    //?}
+fun applyLegacySwordBlock(poseStack: PoseStack, direction: Int) {
+    poseStack.rotateBy(Axis.YP.rotationDegrees(direction * 45.0F))
     poseStack.scale(0.4F, 0.4F, 0.4F)
-    runnable.run()
+    poseStack.translate(direction * -0.5F, 0.2F, 0.0F)
+    poseStack.rotateBy(Axis.YP.rotationDegrees(direction * 30.0F))
+    poseStack.rotateBy(Axis.XP.rotationDegrees(-80.0F))
+    poseStack.rotateBy(Axis.YP.rotationDegrees(direction * 60.0F))
     poseStack.scale(1 / 0.4F, 1 / 0.4F, 1 / 0.4F)
-    //? if <26.3 {
-    /*poseStack.mulPose(Axis.YP.rotationDegrees(direction * -45.0F))
-    *///?} else {
-    poseStack.rotate(Axis.YP.rotationDegrees(direction * -45.0F))
-    //?}
+    poseStack.rotateBy(Axis.YP.rotationDegrees(direction * -45.0F))
 }
 
 fun usesLegacyFirstPersonPositions(stack: ItemStack): Boolean {
@@ -175,15 +170,11 @@ fun getLegacyDurabilityColorValue(stack: ItemStack): Int {
     }
 }
 
-fun getLegacyItemRarity(stack: ItemStack) =
-    if (listOf(Items.GOLDEN_APPLE, Items.END_CRYSTAL).contains(stack.item)) {
-        Rarity.RARE
-    } else if (listOf(Items.NETHER_STAR, Items.ELYTRA, Items.DRAGON_HEAD).contains(stack.item)) {
-        Rarity.UNCOMMON
-    } else if (stack.item == Items.ENCHANTED_GOLDEN_APPLE) {
-        Rarity.EPIC
-    } else if (stack.item == Items.TRIDENT) {
-        Rarity.COMMON
-    } else {
-        stack.rarity
+fun getLegacyItemRarity(stack: ItemStack): Rarity =
+    when (stack.item) {
+        Items.GOLDEN_APPLE, Items.END_CRYSTAL -> Rarity.RARE
+        Items.NETHER_STAR, Items.ELYTRA, Items.DRAGON_HEAD -> Rarity.UNCOMMON
+        Items.ENCHANTED_GOLDEN_APPLE -> Rarity.EPIC
+        Items.TRIDENT -> Rarity.COMMON
+        else -> stack.rarity
     }
