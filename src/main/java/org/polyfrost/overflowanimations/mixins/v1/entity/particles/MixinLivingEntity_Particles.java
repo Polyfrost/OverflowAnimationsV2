@@ -78,7 +78,7 @@ public abstract class MixinLivingEntity_Particles extends Entity {
             }
 
             if (color == 0) {
-                return; // No potion particles are visible
+                return;
             }
 
             options = ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, ARGB.color((int) ((hasAmbience ? 0.15F : 1.0F) * 255), color));

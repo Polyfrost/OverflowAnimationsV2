@@ -83,7 +83,6 @@ public abstract class MixinFishingHookRenderer extends EntityRenderer<FishingHoo
             if (OverflowAnimationsConfig.instance().items.fishingRodVersion.compareTo(FishingRodVersionSetting.V1_13) <= 0) {
                 eyeHeight = Mth.lerp(tickDelta, camera.eyeHeightOld, camera.eyeHeight);
             } else if (OverflowAnimationsConfig.instance().movement.sneakEyeHeight.isLegacy()) {
-                // Non-lerped eyeheight trick
                 eyeHeight = camera.eyeHeight;
             } else {
                 return originalPos;

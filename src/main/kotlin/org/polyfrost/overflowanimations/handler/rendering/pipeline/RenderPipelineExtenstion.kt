@@ -55,9 +55,6 @@ import com.mojang.renderpearl.api.pipeline.ShaderType
 import java.util.Optional
 //?}
 
-/**
- * Registers [pipeline] for precompilation on versions that allow it, and otherwise returns it as is.
- */
 fun registerPipeline(pipeline: RenderPipeline): RenderPipeline =
     //? if <26.4 {
     /*RenderPipelines.register(pipeline)

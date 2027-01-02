@@ -71,11 +71,6 @@ fun applySwingWhilstMining(level: ClientLevel?, player: Player, hitResult: HitRe
     }
 }
 
-/**
- * Can always safely assume that if this returns true, the provided render-state is AvatarRenderState
- *
- * @return Entity id matches the client player id
- */
 fun LivingEntityRenderState.isSelf(): Boolean {
     val player = Minecraft.getInstance().player
     return player != null && this is AvatarRenderState && this.id == player.id

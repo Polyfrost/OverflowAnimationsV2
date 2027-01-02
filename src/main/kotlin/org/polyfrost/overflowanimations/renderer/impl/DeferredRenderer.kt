@@ -80,7 +80,6 @@ class DeferredRenderer(private val descriptor: RenderDescriptor) : AbstractRende
         //?}
     }
 
-    // Data
     private val name: String = descriptor.name.get()
     private var projectionMatrix: Matrix4f? = null
 

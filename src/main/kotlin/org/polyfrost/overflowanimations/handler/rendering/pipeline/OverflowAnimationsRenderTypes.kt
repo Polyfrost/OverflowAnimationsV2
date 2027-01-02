@@ -48,7 +48,6 @@ import net.minecraft.client.renderer.rendertype.TextureTransform
 import net.minecraft.resources.Identifier
 
 object OverflowAnimationsRenderTypes {
-    // Glint
     @JvmField
     val ARMOR_GLINT = RenderType.create(
         "overflowanimations_armor_glint",

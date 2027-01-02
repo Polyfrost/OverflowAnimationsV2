@@ -80,7 +80,6 @@ public abstract class MixinHumanoidModel<T extends HumanoidRenderState> extends 
         super(modelPart, function);
     }
 
-    // TODO/MOVE
     @ModifyExpressionValue(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;isCrouching:Z"))
     private boolean overflowanimations$sneakingFeetPosition(final boolean original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().movement.sneakAnimation == SneakAnimationSetting.V1_7 && original) {

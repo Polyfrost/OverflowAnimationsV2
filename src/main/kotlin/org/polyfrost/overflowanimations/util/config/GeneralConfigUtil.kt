@@ -49,7 +49,6 @@ object GeneralConfigUtil {
     const val PRESET_VERSION_KEY = "preset_version"
 
     init {
-        // Defaults
         this.data.addProperty(ENABLED_KEY, true)
         //? if >1.8.9
         this.data.addProperty(PRESET_VERSION_KEY, PresetVersion.VANILLA.name)

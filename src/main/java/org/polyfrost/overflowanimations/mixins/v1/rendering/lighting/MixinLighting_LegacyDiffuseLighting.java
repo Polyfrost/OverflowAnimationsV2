@@ -70,7 +70,6 @@ public abstract class MixinLighting_LegacyDiffuseLighting {
     protected abstract void updateBuffer(final Lighting.Entry entry, final Vector3fc light0, final Vector3fc light1);
     //?}
 
-    // Use old "setupGui3DDiffuseLighting" calculation w/ normal diffuse lighting
     @Inject(method = "<init>", at = @At("TAIL"))
     //? if <26.1 {
     /*private void overflowanimations$legacyDiffuseLighting(final CallbackInfo ci, @Local(ordinal = 1) final Matrix4f item3DPose) {
@@ -84,7 +83,6 @@ public abstract class MixinLighting_LegacyDiffuseLighting {
         }
     }
 
-    // Use normal light in nether
     //? if <26.2 {
     /*@ModifyExpressionValue(method = "updateLevel", at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/platform/Lighting;NETHER_DIFFUSE_LIGHT_0:Lorg/joml/Vector3f;", opcode = Opcodes.GETSTATIC))
     private Vector3f overflowanimations$legacyDiffuseLighting$useDiffuse0Nether(final Vector3f original) {

@@ -54,7 +54,6 @@ import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
 import org.polyfrost.overflowanimations.util.enums.ChangedIn1_9Setting
 
 class OtherConfigCategory : Category {
-    // Sky
     @JvmField
     var blueVoidSky = ChangedIn1_14Setting.VANILLA
 
@@ -70,7 +69,6 @@ class OtherConfigCategory : Category {
     @JvmField
     var voidFog = if (LEGACY) VoidFogSetting.PARTICLES else VoidFogSetting.VANILLA
 
-    // Damage Tint
     @JvmField
     var hitColorArmor = if (LEGACY) HitColorArmorSetting.RED else HitColorArmorSetting.VANILLA
 
@@ -80,7 +78,6 @@ class OtherConfigCategory : Category {
     @JvmField
     var damageTintStyle = DamageTintSetting.VANILLA
 
-    // Other
     @JvmField
     var restoreParticleBlending = ChangedIn1_21Setting.VANILLA
 

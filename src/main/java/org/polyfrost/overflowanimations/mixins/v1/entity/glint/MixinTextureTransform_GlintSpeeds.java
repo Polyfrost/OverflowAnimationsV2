@@ -58,7 +58,6 @@ public abstract class MixinTextureTransform_GlintSpeeds {
     private static double overflowanimations$forceMaxGlintSpeed(final double original) {
     //?}
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().other.maxGlintProperties.isOld()) {
-            // 100% glint speed
             return 1.0D;
         } else {
             return original;

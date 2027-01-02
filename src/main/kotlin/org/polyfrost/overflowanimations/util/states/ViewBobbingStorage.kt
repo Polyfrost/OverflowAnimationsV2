@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.util.states
 
 interface ViewBobbingStorage {
-    // Bobbing Tilt
     fun `overflowanimations$setBobbingTilt`(bobbingTilt: Float) {
         throw UnsupportedOperationException()
     }
@@ -39,7 +38,6 @@ interface ViewBobbingStorage {
         throw UnsupportedOperationException()
     }
 
-    // Horizontal Speed
     fun `overflowanimations$getHorizontalSpeed`(): Float {
         throw UnsupportedOperationException()
     }

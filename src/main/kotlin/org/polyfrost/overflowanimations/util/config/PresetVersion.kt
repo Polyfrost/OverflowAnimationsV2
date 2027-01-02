@@ -84,7 +84,6 @@ import org.polyfrost.overflowanimations.util.enums.ChangedIn1_9Setting
 
 enum class PresetVersion(private val applier: Runnable) {
     V1_7({
-        // Values
         val movement = OverflowAnimationsConfig.instance().movement
         movement.sneakAnimation = SneakAnimationSetting.V1_7
         movement.sneakEyeHeight = SneakEyeHeightSetting.V1_8
@@ -200,7 +199,6 @@ enum class PresetVersion(private val applier: Runnable) {
         fixes.smoothParticles = ChangedIn1_14Setting.V1_13
     }),
     V1_8({
-        // Values
         val movement = OverflowAnimationsConfig.instance().movement
         movement.sneakAnimation = SneakAnimationSetting.V1_8
         movement.sneakEyeHeight = SneakEyeHeightSetting.V1_8
@@ -316,7 +314,6 @@ enum class PresetVersion(private val applier: Runnable) {
         fixes.smoothParticles = ChangedIn1_14Setting.V1_13
     }),
     VANILLA({
-        // Values
         val movement = OverflowAnimationsConfig.instance().movement
         movement.sneakAnimation = SneakAnimationSetting.VANILLA
         movement.sneakEyeHeight = SneakEyeHeightSetting.VANILLA

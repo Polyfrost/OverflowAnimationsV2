@@ -76,7 +76,7 @@ public abstract class MixinEffectsInInventory_EffectBackgroundWidthAndPosition {
     //?}
     private int overflowanimations$fullWidthInventoryEffects$useOldWidth(final int min, final int max, final Operation<Integer> original) {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.inventoryEffects != InventoryEffectsSetting.VANILLA) {
-            return min == 120 ? 120 : 32; // Hardcode old width values
+            return min == 120 ? 120 : 32;
         } else {
             return original.call(min, max);
         }

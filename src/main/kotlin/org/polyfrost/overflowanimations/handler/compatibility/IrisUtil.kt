@@ -44,16 +44,13 @@ object IrisUtil {
 
     init {
         try {
-            // API
             val irisApiClass = Class.forName("net.irisshaders.iris.api.v0.IrisApi")
             IRIS_INSTANCE = irisApiClass.getMethod("getInstance").invoke(null)
             IRIS_SHADER_PACK_IN_USE_METHOD = irisApiClass.getMethod("isShaderPackInUse")
 
-            // Enums
             val irisProgramEnum = Class.forName("net.irisshaders.iris.api.v0.IrisProgram").asSubclass(Enum::class.java)
             Arrays.stream(IrisPipeline.VALUES).forEach { it.initialize(irisProgramEnum) }
 
-            // Methods
             IRIS_ASSIGN_PIPELINE_METHOD = checkNotNull(IRIS_INSTANCE)::class.java.getMethod("assignPipeline", RenderPipeline::class.java, irisProgramEnum)
         } catch (_: Exception) {
         }

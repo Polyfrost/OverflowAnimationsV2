@@ -107,7 +107,6 @@ object OverflowAnimationsPipelines {
     val NO_DEPTH_WRITE = DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false)
     //?}
 
-    // Panorama
     @JvmField
     val PANORAMA_BLEND = BlendFunction(
         //? if <26.2 {
@@ -216,7 +215,6 @@ object OverflowAnimationsPipelines {
             .build()
     )
 
-    // Sky
     @JvmField
     val VOID_BOX_SNIPPET =
         //? if <26.1 {
@@ -281,7 +279,6 @@ object OverflowAnimationsPipelines {
                 .build()
         )
 
-    // Clouds
     @JvmField
     val LEGACY_CLOUDS_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
         .withVertexShader(location("core/legacy_clouds"))
@@ -306,7 +303,6 @@ object OverflowAnimationsPipelines {
         LEGACY_CLOUDS_SNIPPET
     )
 
-    // Lighting
     //? if >=26.2 {
     @JvmField
     val LEGACY_LIGHTMAP_INFO: BindGroupLayout = BindGroupLayout.builder()
@@ -336,7 +332,6 @@ object OverflowAnimationsPipelines {
             .build()
     )
 
-    // Glint
     @JvmField
     //? if <26.2 {
     /*val POSITION_TEX_OVERLAY = VertexFormat.builder()

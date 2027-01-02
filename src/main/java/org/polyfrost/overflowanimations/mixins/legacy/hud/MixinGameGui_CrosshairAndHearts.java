@@ -51,8 +51,7 @@ public abstract class MixinGameGui_CrosshairAndHearts {
     private Minecraft minecraft;
 
     @ModifyVariable(method = "renderStatusBars", at = @At(value = "STORE", ordinal = 0), ordinal = 0)
-    private boolean overflowanimations$useOldHealthLogic(boolean value) { // thanks mixces <3
-        /* taken straight from 1.7 */
+    private boolean overflowanimations$useOldHealthLogic(boolean value) {
         /* MC-2930 aimed to revert this... MC-73438 wants to bring this back.... there is no winning :/ */
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.healthBarFlashing.isOld()) {
             final int invulnerableTimer = minecraft.player.invulnerableTimer;

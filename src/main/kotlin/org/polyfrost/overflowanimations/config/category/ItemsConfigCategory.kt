@@ -50,7 +50,6 @@ import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
 import org.polyfrost.overflowanimations.util.enums.ChangedIn1_9Setting
 
 class ItemsConfigCategory : Category {
-    // (Items) Enchantment Glint
     @JvmField
     var itemGlint = if (LEGACY) ItemGlintSetting.V1_15 else ItemGlintSetting.VANILLA
 
@@ -60,14 +59,12 @@ class ItemsConfigCategory : Category {
     @JvmField
     var potionGlint = if (LEGACY) PotionGlintSetting.V1_7 else PotionGlintSetting.VANILLA
 
-    // (Items) 2D Drops
     @JvmField
     var droppedItems2D = DroppedItemsSetting.VANILLA
 
     @JvmField
     var itemFramed2D = ChangedIn1_8Setting.VANILLA
 
-    // (Items) Transformations
     @JvmField
     var firstPersonItemPositions = if (LEGACY) FirstPersonItemPositionsSetting.AUTO else FirstPersonItemPositionsSetting.VANILLA
 
@@ -83,7 +80,6 @@ class ItemsConfigCategory : Category {
     @JvmField
     var fishingRodVersion = if (LEGACY) FishingRodVersionSetting.V1_7 else FishingRodVersionSetting.VANILLA
 
-    // (Items) Other
     @JvmField
     var punchingDuringUsage = if (LEGACY) BlockHittingSetting.V1_7 else BlockHittingSetting.VANILLA
 
@@ -120,7 +116,6 @@ class ItemsConfigCategory : Category {
     @JvmField
     var eggSnowballParticles = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
-    // Item Swing
     @JvmField
     var fakeMissPenaltySwing = if (LEGACY) ChangedIn1_8Setting.V1_7 else ChangedIn1_8Setting.VANILLA
 
@@ -130,7 +125,6 @@ class ItemsConfigCategory : Category {
     @JvmField
     var swapSwingAnimation = if (LEGACY) SwapSwingAnimationSetting.V26_2 else SwapSwingAnimationSetting.VANILLA
 
-    // (Items) Other Legacy
     @JvmField
     var itemDrops2DColors = ChangedIn1_8Setting.VANILLA
 

@@ -43,7 +43,6 @@ import org.polyfrost.overflowanimations.util.enums.ChangedIn1_21_2Setting
 import org.polyfrost.overflowanimations.util.enums.ChangedIn1_8Setting
 
 class MovementConfigCategory : Category {
-    // (Movement) Cape
     @JvmField
     var capeMovement = CapeMovementSetting.VANILLA
 
@@ -56,7 +55,6 @@ class MovementConfigCategory : Category {
     @JvmField
     var capeSneakPosition = ChangedIn1_8Setting.VANILLA
 
-    // (Movement) Other
     @JvmField
     var sneakAnimation = if (LEGACY) SneakAnimationSetting.V1_7 else SneakAnimationSetting.VANILLA
 

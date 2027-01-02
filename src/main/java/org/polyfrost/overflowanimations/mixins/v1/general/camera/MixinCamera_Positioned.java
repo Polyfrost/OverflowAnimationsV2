@@ -62,12 +62,9 @@ public abstract class MixinCamera_Positioned {
         if (OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.cameraVersion != CameraVersionSetting.VANILLA && !this.detached && !(this.entity instanceof LivingEntity && ((LivingEntity) this.entity).isSleeping())) {
             final CameraVersionSetting version = OverflowAnimationsConfig.instance().screen.cameraVersion;
             if (version.compareTo(CameraVersionSetting.V1_14_TO_V1_14_3) <= 0) {
-                // <= 1.14.3
                 this.move(-0.05F, 0.0F, 0.0F);
-                // <= 1.13.2
                 if (version.compareTo(CameraVersionSetting.V1_9_TO_V1_13_2) <= 0) {
                     this.move(0.1F, 0.0F, 0.0F);
-                    // <= 1.8
                     if (version == CameraVersionSetting.V1_8) {
                         this.move(-0.15F, 0, 0); // unfixing parallax
                     }

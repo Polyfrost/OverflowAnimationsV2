@@ -61,7 +61,7 @@ class OverflowAnimationsFabricClient : ClientModInitializer {
         OverflowAnimationsNetworking.bootstrap()
 
         Minecraft.getInstance().execute {
-            updateOverlayTint() // Force update overlay for damageTintStyle
+            updateOverlayTint()
         }
     }
 }
