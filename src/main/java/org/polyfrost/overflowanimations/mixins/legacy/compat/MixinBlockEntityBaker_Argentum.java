@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.legacy.compat;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.rdh.argentum.impl.render.blockentity.BlockEntityBaker;
 import net.minecraft.client.render.model.block.BakedModel;
 import org.joml.Matrix4f;
 import org.polyfrost.overflowanimations.legacy.entity.LegacyItemRendering;
@@ -39,7 +38,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Pseudo
-@Mixin(value = BlockEntityBaker.class, remap = false)
+@Mixin(targets = "dev.rdh.argentum.impl.render.blockentity.BlockEntityBaker", remap = false)
 public abstract class MixinBlockEntityBaker_Argentum {
     @Shadow
     @Final

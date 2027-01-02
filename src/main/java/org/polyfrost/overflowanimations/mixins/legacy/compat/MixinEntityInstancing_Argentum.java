@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.legacy.compat;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import dev.rdh.argentum.impl.render.entity.instancing.EntityInstancing;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.legacy.tint.LegacyDamageTint;
 import org.polyfrost.overflowanimations.util.enums.DamageTintSetting;
@@ -35,7 +34,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Pseudo
-@Mixin(value = EntityInstancing.class, remap = false)
+@Mixin(targets = "dev.rdh.argentum.impl.render.entity.instancing.EntityInstancing", remap = false)
 public abstract class MixinEntityInstancing_Argentum {
     // Argentum renders hurt entities normally once it sees an overlay pass, which lets the 1.7 flat tint draw over them
     @ModifyReturnValue(method = "overlayPassDetected", at = @At("RETURN"))

@@ -25,7 +25,6 @@
 
 package org.polyfrost.overflowanimations.mixins.legacy.compat;
 
-import dev.rdh.argentum.impl.render.entity.instancing.EntityCapture;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.client.render.model.block.BakedModel;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +40,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Pseudo
-@Mixin(value = EntityCapture.class, remap = false)
+@Mixin(targets = "dev.rdh.argentum.impl.render.entity.instancing.EntityCapture", remap = false)
 public abstract class MixinEntityCapture_Argentum {
     @ModifyVariable(method = "recordItem", at = @At("HEAD"), argsOnly = true)
     private BakedModel overflowanimations$flatItems(final BakedModel model) {

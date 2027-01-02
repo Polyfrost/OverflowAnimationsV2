@@ -26,7 +26,6 @@
 package org.polyfrost.overflowanimations.mixins.legacy.compat;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import dev.rdh.argentum.impl.render.blockentity.BakedItemFrames;
 import net.minecraft.client.render.model.block.BakedModel;
 import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
@@ -36,7 +35,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Pseudo
-@Mixin(value = BakedItemFrames.class, remap = false)
+@Mixin(targets = "dev.rdh.argentum.impl.render.blockentity.BakedItemFrames", remap = false)
 public abstract class MixinBakedItemFrames_Argentum {
     @ModifyExpressionValue(method = "snapshot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/item/ItemModelShaper;getModel(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/client/render/model/block/BakedModel;", remap = true))
     private static BakedModel overflowanimations$flatFramedItems(final BakedModel model) {
